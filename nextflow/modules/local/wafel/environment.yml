@@ -1,0 +1,18 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/environment-schema.json
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  # Versions are the ones the wafel 0.2.0 test suite was run against.
+  - conda-forge::python=3.13
+  - conda-forge::numpy=2.5.3
+  - conda-forge::scipy=1.18.1
+  - conda-forge::pandas=3.0.5
+  - conda-forge::numba=0.68.1
+  - conda-forge::matplotlib-base=3.11.2
+  - bioconda::pysam=0.24.1
+  - conda-forge::pip
+  # wafel itself is not packaged yet: install it from the repository tag, e.g.
+  #   pip install "wafel @ git+https://github.com/jdemeul/wafel"
+  # (pin a tag or commit there once one is released) and replace this comment with the pip entry.

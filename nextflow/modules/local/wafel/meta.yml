@@ -1,0 +1,141 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "wafel"
+description: Subclonal allele-specific copy number from bulk long-read tumour sequencing
+keywords:
+  - copy-number
+  - subclonal
+  - allele-specific
+  - somatic
+  - long-read
+  - purity
+  - ploidy
+tools:
+  - "wafel":
+      description: "Purity, ploidy and clonal/subclonal allele-specific copy number from haplotagged long reads; tumour-only or matched tumour-normal"
+      licence: ["not yet chosen"]
+
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. `[ id:'sample1', sex:'female' ]`
+    - tumor_input:
+        type: file
+        description: Tumour BAM/CRAM, haplotagged (HP/PS) or plain
+        pattern: "*.{bam,cram}"
+    - tumor_index:
+        type: file
+        description: Tumour index
+        pattern: "*.{bai,crai}"
+    - normal_input:
+        type: file
+        description: Normal BAM/CRAM (optional; [] for tumour-only)
+        pattern: "*.{bam,cram}"
+    - normal_index:
+        type: file
+        description: Normal index (optional)
+        pattern: "*.{bai,crai}"
+    - vcf:
+        type: file
+        description: Phased germline VCF (from the normal, or from the tumour in tumour-only mode)
+        pattern: "*.vcf.gz"
+    - breakpoints:
+        type: file
+        description: Somatic SV calls or BED of candidate breakpoints (optional)
+        pattern: "*.{bed,vcf,vcf.gz}"
+  - - meta2:
+        type: map
+        description: Groovy Map containing reference information
+    - reference:
+        type: file
+        description: Reference genome FASTA
+        pattern: "*.{fasta,fa,fna}"
+  - - meta3:
+        type: map
+        description: Groovy Map containing reference index information
+    - fai:
+        type: file
+        description: FASTA index
+        pattern: "*.fai"
+
+output:
+  segments:
+    - - meta:
+          type: map
+          description: Groovy Map containing sample information
+      - "*.segments.tsv":
+          type: file
+          description: Clonal and subclonal allele-specific copy number per segment
+          pattern: "*.segments.tsv"
+  solutions:
+    - - meta:
+          type: map
+          description: Groovy Map containing sample information
+      - "*.solutions.tsv":
+          type: file
+          description: Ranked purity/ploidy solutions
+          pattern: "*.solutions.tsv"
+  alternatives:
+    - - meta:
+          type: map
+          description: Groovy Map containing sample information
+      - "*.alternatives.tsv":
+          type: file
+          description: Alternative two-state solutions for subclonal segments
+          pattern: "*.alternatives.tsv"
+  phaselets:
+    - - meta:
+          type: map
+          description: Groovy Map containing sample information
+      - "*.phaselets.tsv.gz":
+          type: file
+          description: Phase-set orientations and stitched haplotype blocks
+          pattern: "*.phaselets.tsv.gz"
+  bins:
+    - - meta:
+          type: map
+          description: Groovy Map containing sample information
+      - "*.bins.tsv.gz":
+          type: file
+          description: Per-bin depth and molecule counts
+          pattern: "*.bins.tsv.gz"
+  hap:
+    - - meta:
+          type: map
+          description: Groovy Map containing sample information
+      - "*.hap.tsv.gz":
+          type: file
+          description: Per-bin, per-phase-set haplotagged molecule counts
+          pattern: "*.hap.tsv.gz"
+  run_json:
+    - - meta:
+          type: map
+          description: Groovy Map containing sample information
+      - "*.run.json":
+          type: file
+          description: Versions, parameters, noise estimates and manual overrides
+          pattern: "*.run.json"
+  plots:
+    - - meta:
+          type: map
+          description: Groovy Map containing sample information
+      - "*.png":
+          type: file
+          description: Genome profile, sunrise and lattice plots
+          pattern: "*.png"
+  versions_wafel:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - wafel:
+          type: string
+          description: The name of the tool
+      - "wafel --version 2>/dev/null | sed 's/^wafel //'":
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@jdemeul"
+maintainers:
+  - "@jdemeul"

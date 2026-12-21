@@ -1,0 +1,98 @@
+{
+  "finished": "2026-12-21T14:13:06",
+  "quick": false,
+  "jobs": 2,
+  "experiments": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5",
+    "v6",
+    "v7",
+    "v8"
+  ],
+  "n_tasks": 412,
+  "wall_seconds": 1177.2,
+  "error_rows": 0,
+  "tables": [
+    "v1.tsv",
+    "v2.tsv",
+    "v3_events.tsv",
+    "v3_genomes.tsv",
+    "v4_events.tsv",
+    "v4_genomes.tsv",
+    "v5_genomes.tsv",
+    "v5_regions.tsv",
+    "v6_events.tsv",
+    "v6_genomes.tsv",
+    "v7_events.tsv",
+    "v7_genomes.tsv",
+    "v8_genomes.tsv",
+    "v8_homdels.tsv",
+    "v8_subclonal.tsv"
+  ],
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "wafel_version": "0.2.0",
+  "by_experiment": {
+    "v1": {
+      "finished": "2026-12-21T14:13:06",
+      "n_tasks": 72,
+      "jobs": 2,
+      "quick": false,
+      "cpu_seconds": 108.6
+    },
+    "v2": {
+      "finished": "2026-12-21T14:13:06",
+      "n_tasks": 60,
+      "jobs": 2,
+      "quick": false,
+      "cpu_seconds": 943.5
+    },
+    "v3": {
+      "finished": "2026-12-21T14:13:06",
+      "n_tasks": 160,
+      "jobs": 2,
+      "quick": false,
+      "cpu_seconds": 536.6
+    },
+    "v4": {
+      "finished": "2026-12-21T14:13:06",
+      "n_tasks": 24,
+      "jobs": 2,
+      "quick": false,
+      "cpu_seconds": 225.1
+    },
+    "v5": {
+      "finished": "2026-12-21T14:13:06",
+      "n_tasks": 18,
+      "jobs": 2,
+      "quick": false,
+      "cpu_seconds": 43.7
+    },
+    "v6": {
+      "finished": "2026-12-21T14:13:06",
+      "n_tasks": 48,
+      "jobs": 2,
+      "quick": false,
+      "cpu_seconds": 115.2
+    },
+    "v7": {
+      "finished": "2026-12-21T14:13:06",
+      "n_tasks": 6,
+      "jobs": 2,
+      "quick": false,
+      "cpu_seconds": 30.3
+    },
+    "v8": {
+      "finished": "2026-12-21T14:13:06",
+      "n_tasks": 24,
+      "jobs": 2,
+      "quick": false,
+      "cpu_seconds": 350.3
+    }
+  },
+  "n_tasks_all": 412,
+  "cpu_seconds_all": 2353.3
+}

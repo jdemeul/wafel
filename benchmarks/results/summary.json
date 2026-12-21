@@ -1,0 +1,5982 @@
+{
+  "values": {
+    "all": {
+      "crashed": {
+        "k": 0,
+        "n": 412,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.009237796615056889
+      },
+      "messages": {}
+    },
+    "v1": {
+      "n_aberrant": 48,
+      "n_flat": 24,
+      "errors": 0,
+      "any_sub": {
+        "k": 3,
+        "n": 48,
+        "p": 0.0625,
+        "lo": 0.021483232908389285,
+        "hi": 0.16835438054946356
+      },
+      "sub_segments": 3,
+      "sub_mb": 5.66,
+      "genome_mb": 10944.0,
+      "false_bp": 2,
+      "called_bp": 697,
+      "desert_bp": 68,
+      "fit_ok": {
+        "k": 47,
+        "n": 48,
+        "p": 0.9791666666666666,
+        "lo": 0.8910078200474812,
+        "hi": 0.9963128890224894
+      },
+      "correct_as_median": 0.9941445,
+      "correct_as_min": 0.000131579,
+      "flat_nonaberrant": {
+        "k": 23,
+        "n": 24,
+        "p": 0.9583333333333334,
+        "lo": 0.7975819352134407,
+        "hi": 0.9926065438344943
+      },
+      "flat_any_sub": {
+        "k": 0,
+        "n": 24,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.13797620467498026
+      },
+      "aberrant_nonaberrant": {
+        "k": 0,
+        "n": 48,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.07410012966611754
+      },
+      "errors_by_profile": {},
+      "truth_homdel_genomes": 0,
+      "fit_ok_truth_acceptable": {
+        "k": 47,
+        "n": 48,
+        "p": 0.9791666666666666,
+        "lo": 0.8910078200474812,
+        "hi": 0.9963128890224894
+      },
+      "fit_ok_truth_homdel": {
+        "k": 0,
+        "n": 0,
+        "p": NaN,
+        "lo": NaN,
+        "hi": NaN
+      },
+      "worst": [
+        {
+          "purity": 0.3,
+          "depth": 60,
+          "mode": "tumour_only",
+          "seed": 153073258,
+          "frac_correct_as": 0.000131579,
+          "fit_class": "doubled",
+          "d_purity": 0.124183,
+          "d_ploidy": 2.00105,
+          "n_subclonal": 0
+        },
+        {
+          "purity": 0.3,
+          "depth": 60,
+          "mode": "tumour_only",
+          "seed": 1729222470,
+          "frac_correct_as": 0.934123,
+          "fit_class": "ok",
+          "d_purity": -0.000529204,
+          "d_ploidy": 6.15301e-05,
+          "n_subclonal": 0
+        },
+        {
+          "purity": 0.9,
+          "depth": 30,
+          "mode": "matched",
+          "seed": 743046997,
+          "frac_correct_as": 0.952368,
+          "fit_class": "ok",
+          "d_purity": 0.0016785,
+          "d_ploidy": -0.000471727,
+          "n_subclonal": 0
+        }
+      ]
+    },
+    "v2": {
+      "n": 60,
+      "errors": 0,
+      "ok": {
+        "k": 53,
+        "n": 60,
+        "p": 0.8833333333333333,
+        "lo": 0.7782121197582913,
+        "hi": 0.9423227935994397
+      },
+      "rank_le2": {
+        "k": 60,
+        "n": 60,
+        "p": 1.0,
+        "lo": 0.9398281478579099,
+        "hi": 0.9999999999999999
+      },
+      "classes": {
+        "ok": 53,
+        "halved_unidentifiable": 6,
+        "doubled": 1
+      },
+      "ok_by_purity": {
+        "0.2": {
+          "k": 10,
+          "n": 12,
+          "p": 0.8333333333333334,
+          "lo": 0.5519691377470265,
+          "hi": 0.9530348578161462
+        },
+        "0.4": {
+          "k": 11,
+          "n": 12,
+          "p": 0.9166666666666666,
+          "lo": 0.646120088858883,
+          "hi": 0.9851349055950829
+        },
+        "0.6": {
+          "k": 10,
+          "n": 12,
+          "p": 0.8333333333333334,
+          "lo": 0.5519691377470265,
+          "hi": 0.9530348578161462
+        },
+        "0.8": {
+          "k": 10,
+          "n": 12,
+          "p": 0.8333333333333334,
+          "lo": 0.5519691377470265,
+          "hi": 0.9530348578161462
+        },
+        "0.95": {
+          "k": 12,
+          "n": 12,
+          "p": 1.0,
+          "lo": 0.7575059933447589,
+          "hi": 0.9999999999999999
+        }
+      },
+      "ok_by_wgd": {
+        "False": {
+          "k": 29,
+          "n": 30,
+          "p": 0.9666666666666667,
+          "lo": 0.8332960900859081,
+          "hi": 0.9940914096183875
+        },
+        "True": {
+          "k": 24,
+          "n": 30,
+          "p": 0.8,
+          "lo": 0.6269430358685175,
+          "hi": 0.9049489282271013
+        }
+      },
+      "ok_by_burden": {
+        "moderate": {
+          "k": 27,
+          "n": 30,
+          "p": 0.9,
+          "lo": 0.7437891742081592,
+          "hi": 0.9654001112526659
+        },
+        "none": {
+          "k": 26,
+          "n": 30,
+          "p": 0.8666666666666667,
+          "lo": 0.703186733179637,
+          "hi": 0.9469034451594526
+        }
+      },
+      "wrong_flagged": {
+        "k": 7,
+        "n": 7,
+        "p": 1.0,
+        "lo": 0.6456695649333125,
+        "hi": 0.9999999999999999
+      },
+      "ok_identifiable": {
+        "k": 53,
+        "n": 54,
+        "p": 0.9814814814814815,
+        "lo": 0.9022856251121805,
+        "hi": 0.9967235122817708
+      },
+      "n_truth_homdel": 0,
+      "n_wgd_no_odd": 6,
+      "ok_by_depth_identifiable": {
+        "15": {
+          "k": 19,
+          "n": 19,
+          "p": 1.0,
+          "lo": 0.8318207759473837,
+          "hi": 1.0
+        },
+        "30": {
+          "k": 18,
+          "n": 18,
+          "p": 1.0,
+          "lo": 0.8241207763533424,
+          "hi": 1.0
+        },
+        "60": {
+          "k": 16,
+          "n": 17,
+          "p": 0.9411764705882353,
+          "lo": 0.7301796936242458,
+          "hi": 0.9895395990150023
+        }
+      },
+      "ok_by_purity_identifiable": {
+        "0.2": {
+          "k": 10,
+          "n": 10,
+          "p": 1.0,
+          "lo": 0.7224672001371106,
+          "hi": 1.0
+        },
+        "0.4": {
+          "k": 11,
+          "n": 11,
+          "p": 1.0,
+          "lo": 0.7411670330319682,
+          "hi": 1.0
+        },
+        "0.6": {
+          "k": 10,
+          "n": 11,
+          "p": 0.9090909090909091,
+          "lo": 0.6226415635484044,
+          "hi": 0.9837678271141153
+        },
+        "0.8": {
+          "k": 10,
+          "n": 10,
+          "p": 1.0,
+          "lo": 0.7224672001371106,
+          "hi": 1.0
+        },
+        "0.95": {
+          "k": 12,
+          "n": 12,
+          "p": 1.0,
+          "lo": 0.7575059933447589,
+          "hi": 0.9999999999999999
+        }
+      },
+      "fp_segments_correct_fits": "3 segments in 3/53 correct fits",
+      "fp_mb_gt5_correct_fits": {
+        "k": 5,
+        "n": 53,
+        "p": 0.09433962264150944,
+        "lo": 0.04097264149725048,
+        "hi": 0.20253727376296277
+      },
+      "failures": [
+        {
+          "purity": 0.2,
+          "depth": 30,
+          "wgd": true,
+          "burden": "moderate",
+          "seed": 835172267,
+          "true_ploidy": 4.04448,
+          "purity_hat": 0.336732,
+          "ploidy_hat": 2.01731,
+          "fit_class": "halved_unidentifiable",
+          "truth_rank": 2,
+          "fit_flags": "preferred_over_x2",
+          "true_frac_homdel": 0.000110256,
+          "true_frac_odd": 0.0
+        },
+        {
+          "purity": 0.2,
+          "depth": 60,
+          "wgd": true,
+          "burden": "none",
+          "seed": 1096809901,
+          "true_ploidy": 3.87664,
+          "purity_hat": 0.333855,
+          "ploidy_hat": 1.93838,
+          "fit_class": "halved_unidentifiable",
+          "truth_rank": 2,
+          "fit_flags": "preferred_over_x2",
+          "true_frac_homdel": 5.02842e-05,
+          "true_frac_odd": 0.0496157
+        },
+        {
+          "purity": 0.4,
+          "depth": 15,
+          "wgd": true,
+          "burden": "none",
+          "seed": 1781304730,
+          "true_ploidy": 3.94076,
+          "purity_hat": 0.571779,
+          "ploidy_hat": 1.97096,
+          "fit_class": "halved_unidentifiable",
+          "truth_rank": 2,
+          "fit_flags": "preferred_over_x2",
+          "true_frac_homdel": 4.58498e-05,
+          "true_frac_odd": 0.0226184
+        },
+        {
+          "purity": 0.6,
+          "depth": 60,
+          "wgd": false,
+          "burden": "moderate",
+          "seed": 1843748740,
+          "true_ploidy": 2.00339,
+          "purity_hat": 0.428503,
+          "ploidy_hat": 4.0054,
+          "fit_class": "doubled",
+          "truth_rank": 2,
+          "fit_flags": "alt_lower_ploidy_subclonal",
+          "true_frac_homdel": 4.2192e-05,
+          "true_frac_odd": 0.888642
+        },
+        {
+          "purity": 0.6,
+          "depth": 60,
+          "wgd": true,
+          "burden": "none",
+          "seed": 359575850,
+          "true_ploidy": 4.18284,
+          "purity_hat": 0.75,
+          "ploidy_hat": 2.09163,
+          "fit_class": "halved_unidentifiable",
+          "truth_rank": 2,
+          "fit_flags": "preferred_over_x2;ambiguous;alt_higher_ploidy_explains_subclonal",
+          "true_frac_homdel": 5.48558e-05,
+          "true_frac_odd": 0.0416987
+        },
+        {
+          "purity": 0.8,
+          "depth": 30,
+          "wgd": true,
+          "burden": "none",
+          "seed": 827271660,
+          "true_ploidy": 3.81772,
+          "purity_hat": 0.884569,
+          "ploidy_hat": 1.90878,
+          "fit_class": "halved_unidentifiable",
+          "truth_rank": 2,
+          "fit_flags": "preferred_over_x2;ambiguous",
+          "true_frac_homdel": 7.75887e-05,
+          "true_frac_odd": 0.0374335
+        },
+        {
+          "purity": 0.8,
+          "depth": 60,
+          "wgd": true,
+          "burden": "moderate",
+          "seed": 36206194,
+          "true_ploidy": 3.86963,
+          "purity_hat": 0.893016,
+          "ploidy_hat": 1.93525,
+          "fit_class": "halved_unidentifiable",
+          "truth_rank": 2,
+          "fit_flags": "preferred_over_x2",
+          "true_frac_homdel": 0.000123363,
+          "true_frac_odd": 0.0348731
+        }
+      ]
+    },
+    "v3": {
+      "n_events": 1600,
+      "n_genomes": 160,
+      "errors": 0,
+      "detected": {
+        "k": 927,
+        "n": 1600,
+        "p": 0.579375,
+        "lo": 0.5550242551356298,
+        "hi": 0.6033455130250999
+      },
+      "detected_oracle": {
+        "k": 1275,
+        "n": 1600,
+        "p": 0.796875,
+        "lo": 0.7764611717652835,
+        "hi": 0.8158667012768163
+      },
+      "exact": {
+        "k": 867,
+        "n": 927,
+        "p": 0.9352750809061489,
+        "lo": 0.9175712397530006,
+        "hi": 0.9493862773975658
+      },
+      "exact_oracle": {
+        "k": 1220,
+        "n": 1275,
+        "p": 0.9568627450980393,
+        "lo": 0.9442711289153395,
+        "hi": 0.966709659175723
+      },
+      "equivalent": {
+        "k": 0,
+        "n": 927,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.004126866916264093
+      },
+      "coverage": {
+        "k": 523,
+        "n": 867,
+        "p": 0.6032295271049596,
+        "lo": 0.5702779924136978,
+        "hi": 0.6352703289103745
+      },
+      "coverage_oracle": {
+        "k": 1091,
+        "n": 1220,
+        "p": 0.8942622950819672,
+        "lo": 0.8757524504958728,
+        "hi": 0.910297076643854
+      },
+      "fit_ok": {
+        "k": 99,
+        "n": 160,
+        "p": 0.61875,
+        "lo": 0.541543504383356,
+        "hi": 0.6903880242634116
+      },
+      "fit_classes": {
+        "ok": 99,
+        "doubled": 29,
+        "ploidy_ok_purity_off": 25,
+        "other": 4,
+        "x1.5": 3
+      },
+      "fp_mb": 5186.8099999999995,
+      "fp_mb_oracle": 815.0699999999999,
+      "genome_mb": 75840.0,
+      "easy": {
+        "cnloh": {
+          "k": 73,
+          "n": 144,
+          "p": 0.5069444444444444,
+          "lo": 0.42617437058044916,
+          "hi": 0.5873536344592308
+        },
+        "gain": {
+          "k": 82,
+          "n": 144,
+          "p": 0.5694444444444444,
+          "lo": 0.48780357786706985,
+          "hi": 0.6474764725297305
+        },
+        "gain_imb": {
+          "k": 127,
+          "n": 144,
+          "p": 0.8819444444444444,
+          "lo": 0.8190685791541631,
+          "hi": 0.9249716980282393
+        },
+        "loss": {
+          "k": 96,
+          "n": 144,
+          "p": 0.6666666666666666,
+          "lo": 0.5862249854783737,
+          "hi": 0.7384471354739475
+        }
+      },
+      "easy_oracle": {
+        "cnloh": {
+          "k": 144,
+          "n": 144,
+          "p": 1.0,
+          "lo": 0.9740163628569634,
+          "hi": 1.0
+        },
+        "gain": {
+          "k": 144,
+          "n": 144,
+          "p": 1.0,
+          "lo": 0.9740163628569634,
+          "hi": 1.0
+        },
+        "gain_imb": {
+          "k": 144,
+          "n": 144,
+          "p": 1.0,
+          "lo": 0.9740163628569634,
+          "hi": 1.0
+        },
+        "loss": {
+          "k": 144,
+          "n": 144,
+          "p": 1.0,
+          "lo": 0.9740163628569634,
+          "hi": 1.0
+        }
+      },
+      "ccf01_all": {
+        "k": 94,
+        "n": 320,
+        "p": 0.29375,
+        "lo": 0.24652846884618526,
+        "hi": 0.34586467167172996
+      },
+      "ccf01_all_oracle": {
+        "k": 100,
+        "n": 320,
+        "p": 0.3125,
+        "lo": 0.26419240683066136,
+        "hi": 0.3652559027310798
+      },
+      "ccf01": {
+        "cnloh": {
+          "k": 46,
+          "n": 80,
+          "p": 0.575,
+          "lo": 0.46569289846568857,
+          "hi": 0.6774343821039822
+        },
+        "gain": {
+          "k": 22,
+          "n": 80,
+          "p": 0.275,
+          "lo": 0.18917757188084194,
+          "hi": 0.3814405864101452
+        },
+        "gain_imb": {
+          "k": 6,
+          "n": 80,
+          "p": 0.075,
+          "lo": 0.03482524929300512,
+          "hi": 0.1541201608121929
+        },
+        "loss": {
+          "k": 20,
+          "n": 80,
+          "p": 0.25,
+          "lo": 0.16806231857542375,
+          "hi": 0.3548467461923397
+        }
+      },
+      "ccf01_oracle": {
+        "cnloh": {
+          "k": 46,
+          "n": 80,
+          "p": 0.575,
+          "lo": 0.46569289846568857,
+          "hi": 0.6774343821039822
+        },
+        "gain": {
+          "k": 25,
+          "n": 80,
+          "p": 0.3125,
+          "lo": 0.22150404112894817,
+          "hi": 0.4206777574468744
+        },
+        "gain_imb": {
+          "k": 8,
+          "n": 80,
+          "p": 0.1,
+          "lo": 0.05154761556738083,
+          "hi": 0.1851068880610409
+        },
+        "loss": {
+          "k": 21,
+          "n": 80,
+          "p": 0.2625,
+          "lo": 0.1785740148850936,
+          "hi": 0.36818959664428175
+        }
+      },
+      "ccf01_oracle_40mb": {
+        "cnloh": {
+          "k": 16,
+          "n": 16,
+          "p": 1.0,
+          "lo": 0.8063923194655633,
+          "hi": 1.0
+        },
+        "gain": {
+          "k": 10,
+          "n": 16,
+          "p": 0.625,
+          "lo": 0.38641040545502714,
+          "hi": 0.8151876744113636
+        },
+        "gain_imb": {
+          "k": 3,
+          "n": 16,
+          "p": 0.1875,
+          "lo": 0.06591599071428139,
+          "hi": 0.43008880961974144
+        },
+        "loss": {
+          "k": 8,
+          "n": 16,
+          "p": 0.5,
+          "lo": 0.2799956361032601,
+          "hi": 0.7200043638967399
+        }
+      },
+      "fit_failures": [
+        {
+          "type": "gain",
+          "ccf": 0.2,
+          "depth": 30,
+          "purity": 0.4,
+          "rep": 0,
+          "seed": 306308714,
+          "purity_hat": 0.653729,
+          "ploidy_hat": 4.1337,
+          "true_ploidy": 2.14937,
+          "fit_class": "doubled",
+          "fit_flags": "ambiguous",
+          "mb_subclonal_fp": 16.67
+        },
+        {
+          "type": "gain",
+          "ccf": 0.2,
+          "depth": 60,
+          "purity": 0.4,
+          "rep": 0,
+          "seed": 1520560142,
+          "purity_hat": 0.66785,
+          "ploidy_hat": 4.13858,
+          "true_ploidy": 2.14937,
+          "fit_class": "doubled",
+          "fit_flags": "ambiguous",
+          "mb_subclonal_fp": 5.8
+        },
+        {
+          "type": "gain",
+          "ccf": 0.5,
+          "depth": 30,
+          "purity": 0.4,
+          "rep": 0,
+          "seed": 1889402131,
+          "purity_hat": 0.251086,
+          "ploidy_hat": 4.49118,
+          "true_ploidy": 2.24684,
+          "fit_class": "doubled",
+          "fit_flags": "alt_lower_ploidy_subclonal",
+          "mb_subclonal_fp": 0.0
+        },
+        {
+          "type": "gain",
+          "ccf": 0.5,
+          "depth": 30,
+          "purity": 0.4,
+          "rep": 1,
+          "seed": 127585669,
+          "purity_hat": 0.251007,
+          "ploidy_hat": 4.49022,
+          "true_ploidy": 2.24684,
+          "fit_class": "doubled",
+          "fit_flags": "alt_lower_ploidy_subclonal",
+          "mb_subclonal_fp": 0.0
+        },
+        {
+          "type": "gain",
+          "ccf": 0.5,
+          "depth": 30,
+          "purity": 0.7,
+          "rep": 0,
+          "seed": 1926972234,
+          "purity_hat": 0.534898,
+          "ploidy_hat": 4.49588,
+          "true_ploidy": 2.24684,
+          "fit_class": "doubled",
+          "fit_flags": "alt_lower_ploidy_subclonal",
+          "mb_subclonal_fp": 0.0
+        },
+        {
+          "type": "gain",
+          "ccf": 0.5,
+          "depth": 30,
+          "purity": 0.7,
+          "rep": 1,
+          "seed": 98333660,
+          "purity_hat": 0.537548,
+          "ploidy_hat": 4.49009,
+          "true_ploidy": 2.24684,
+          "fit_class": "doubled",
+          "fit_flags": "alt_lower_ploidy_subclonal",
+          "mb_subclonal_fp": 0.0
+        },
+        {
+          "type": "gain",
+          "ccf": 0.5,
+          "depth": 60,
+          "purity": 0.4,
+          "rep": 0,
+          "seed": 947778423,
+          "purity_hat": 0.24681,
+          "ploidy_hat": 4.49476,
+          "true_ploidy": 2.24684,
+          "fit_class": "doubled",
+          "fit_flags": "alt_lower_ploidy_subclonal",
+          "mb_subclonal_fp": 0.0
+        },
+        {
+          "type": "gain",
+          "ccf": 0.5,
+          "depth": 60,
+          "purity": 0.4,
+          "rep": 1,
+          "seed": 1333445601,
+          "purity_hat": 0.249861,
+          "ploidy_hat": 4.49327,
+          "true_ploidy": 2.24684,
+          "fit_class": "doubled",
+          "fit_flags": "alt_lower_ploidy_subclonal",
+          "mb_subclonal_fp": 0.0
+        },
+        {
+          "type": "gain",
+          "ccf": 0.5,
+          "depth": 60,
+          "purity": 0.7,
+          "rep": 0,
+          "seed": 976964910,
+          "purity_hat": 0.539584,
+          "ploidy_hat": 4.49385,
+          "true_ploidy": 2.24684,
+          "fit_class": "doubled",
+          "fit_flags": "alt_lower_ploidy_subclonal",
+          "mb_subclonal_fp": 0.0
+        },
+        {
+          "type": "gain",
+          "ccf": 0.5,
+          "depth": 60,
+          "purity": 0.7,
+          "rep": 1,
+          "seed": 1295809976,
+          "purity_hat": 0.539439,
+          "ploidy_hat": 4.49303,
+          "true_ploidy": 2.24684,
+          "fit_class": "doubled",
+          "fit_flags": "alt_lower_ploidy_subclonal",
+          "mb_subclonal_fp": 0.0
+        },
+        {
+          "type": "gain",
+          "ccf": 0.7,
+          "depth": 30,
+          "purity": 0.4,
+          "rep": 0,
+          "seed": 1952984366,
+          "purity_hat": 0.320951,
+          "ploidy_hat": 2.45983,
+          "true_ploidy": 2.31181,
+          "fit_class": "ploidy_ok_purity_off",
+          "fit_flags": "",
+          "mb_subclonal_fp": 79.92
+        },
+        {
+          "type": "gain",
+          "ccf": 0.7,
+          "depth": 30,
+          "purity": 0.4,
+          "rep": 1,
+          "seed": 57613752,
+          "purity_hat": 0.313608,
+          "ploidy_hat": 2.47557,
+          "true_ploidy": 2.31181,
+          "fit_class": "ploidy_ok_purity_off",
+          "fit_flags": "",
+          "mb_subclonal_fp": 80.0
+        },
+        {
+          "type": "gain",
+          "ccf": 0.7,
+          "depth": 60,
+          "purity": 0.4,
+          "rep": 0,
+          "seed": 1015554890,
+          "purity_hat": 0.52,
+          "ploidy_hat": 4.39174,
+          "true_ploidy": 2.31181,
+          "fit_class": "doubled",
+          "fit_flags": "",
+          "mb_subclonal_fp": 107.18
+        },
+        {
+          "type": "loss",
+          "ccf": 0.2,
+          "depth": 30,
+          "purity": 0.4,
+          "rep": 0,
+          "seed": 1970055861,
+          "purity_hat": 0.68,
+          "ploidy_hat": 4.03051,
+          "true_ploidy": 2.01941,
+          "fit_class": "doubled",
+          "fit_flags": "ambiguous",
+          "mb_subclonal_fp": 39.98
+        },
+        {
+          "type": "loss",
+          "ccf": 0.3,
+          "depth": 30,
+          "purity": 0.7,
+          "rep": 0,
+          "seed": 417890258,
+          "purity_hat": 0.76,
+          "ploidy_hat": 2.00164,
+          "true_ploidy": 1.98692,
+          "fit_class": "ploidy_ok_purity_off",
+          "fit_flags": "",
+          "mb_subclonal_fp": 60.79
+        },
+        {
+          "type": "loss",
+          "ccf": 0.3,
+          "depth": 30,
+          "purity": 0.7,
+          "rep": 1,
+          "seed": 1877954372,
+          "purity_hat": 0.77,
+          "ploidy_hat": 1.99837,
+          "true_ploidy": 1.98692,
+          "fit_class": "ploidy_ok_purity_off",
+          "fit_flags": "mostly_subclonal",
+          "mb_subclonal_fp": 86.12
+        },
+        {
+          "type": "loss",
+          "ccf": 0.3,
+          "depth": 60,
+          "purity": 0.4,
+          "rep": 0,
+          "seed": 1380896751,
+          "purity_hat": 0.78,
+          "ploidy_hat": 4.00002,
+          "true_ploidy": 1.98692,
+          "fit_class": "doubled",
+          "fit_flags": "",
+          "mb_subclonal_fp": 61.43
+        },
+        {
+          "type": "loss",
+          "ccf": 0.3,
+          "depth": 60,
+          "purity": 0.7,
+          "rep": 0,
+          "seed": 1342730678,
+          "purity_hat": 0.76,
+          "ploidy_hat": 1.99359,
+          "true_ploidy": 1.98692,
+          "fit_class": "ploidy_ok_purity_off",
+          "fit_flags": "",
+          "mb_subclonal_fp": 80.58
+        },
+        {
+          "type": "loss",
+          "ccf": 0.3,
+          "depth": 60,
+          "purity": 0.7,
+          "rep": 1,
+          "seed": 655311136,
+          "purity_hat": 0.76,
+          "ploidy_hat": 1.99311,
+          "true_ploidy": 1.98692,
+          "fit_class": "ploidy_ok_purity_off",
+          "fit_flags": "",
+          "mb_subclonal_fp": 83.02
+        },
+        {
+          "type": "loss",
+          "ccf": 0.5,
+          "depth": 30,
+          "purity": 0.4,
+          "rep": 0,
+          "seed": 397455820,
+          "purity_hat": 0.25143,
+          "ploidy_hat": 3.84411,
+          "true_ploidy": 1.92194,
+          "fit_class": "doubled",
+          "fit_flags": "alt_lower_ploidy_subclonal",
+          "mb_subclonal_fp": 0.0
+        },
+        {
+          "type": "loss",
+          "ccf": 0.5,
+          "depth": 30,
+          "purity": 0.4,
+          "rep": 1,
+          "seed": 1622638938,
+          "purity_hat": 0.251413,
+          "ploidy_hat": 3.84293,
+          "true_ploidy": 1.92194,
+          "fit_class": "doubled",
+          "fit_flags": "alt_lower_ploidy_subclonal",
+          "mb_subclonal_fp": 0.0
+        },
+        {
+          "type": "loss",
+          "ccf": 0.5,
+          "depth": 30,
+          "purity": 0.7,
+          "rep": 0,
+          "seed": 368447381,
+          "purity_hat": 0.538309,
+          "ploidy_hat": 3.84393,
+          "true_ploidy": 1.92194,
+          "fit_class": "doubled",
+          "fit_flags": "alt_lower_ploidy_subclonal",
+          "mb_subclonal_fp": 0.0
+        },
+        {
+          "type": "loss",
+          "ccf": 0.5,
+          "depth": 30,
+          "purity": 0.7,
+          "rep": 1,
+          "seed": 1659977475,
+          "purity_hat": 0.540038,
+          "ploidy_hat": 3.8448,
+          "true_ploidy": 1.92194,
+          "fit_class": "doubled",
+          "fit_flags": "alt_lower_ploidy_subclonal",
+          "mb_subclonal_fp": 0.0
+        },
+        {
+          "type": "loss",
+          "ccf": 0.5,
+          "depth": 60,
+          "purity": 0.4,
+          "rep": 0,
+          "seed": 1599127464,
+          "purity_hat": 0.249006,
+          "ploidy_hat": 3.84425,
+          "true_ploidy": 1.92194,
+          "fit_class": "doubled",
+          "fit_flags": "alt_lower_ploidy_subclonal",
+          "mb_subclonal_fp": 0.0
+        },
+        {
+          "type": "loss",
+          "ccf": 0.5,
+          "depth": 60,
+          "purity": 0.4,
+          "rep": 1,
+          "seed": 676826942,
+          "purity_hat": 0.251135,
+          "ploidy_hat": 3.8425,
+          "true_ploidy": 1.92194,
+          "fit_class": "doubled",
+          "fit_flags": "alt_lower_ploidy_subclonal",
+          "mb_subclonal_fp": 0.0
+        },
+        {
+          "type": "loss",
+          "ccf": 0.5,
+          "depth": 60,
+          "purity": 0.7,
+          "rep": 0,
+          "seed": 1561723377,
+          "purity_hat": 0.540774,
+          "ploidy_hat": 3.84481,
+          "true_ploidy": 1.92194,
+          "fit_class": "doubled",
+          "fit_flags": "alt_lower_ploidy_subclonal",
+          "mb_subclonal_fp": 0.0
+        },
+        {
+          "type": "loss",
+          "ccf": 0.5,
+          "depth": 60,
+          "purity": 0.7,
+          "rep": 1,
+          "seed": 705769831,
+          "purity_hat": 0.534102,
+          "ploidy_hat": 3.84443,
+          "true_ploidy": 1.92194,
+          "fit_class": "doubled",
+          "fit_flags": "alt_lower_ploidy_subclonal",
+          "mb_subclonal_fp": 0.0
+        },
+        {
+          "type": "loss",
+          "ccf": 0.7,
+          "depth": 30,
+          "purity": 0.7,
+          "rep": 0,
+          "seed": 285466536,
+          "purity_hat": 0.65,
+          "ploidy_hat": 1.85154,
+          "true_ploidy": 1.85696,
+          "fit_class": "ploidy_ok_purity_off",
+          "fit_flags": "alt_higher_ploidy_explains_subclonal",
+          "mb_subclonal_fp": 50.12
+        },
+        {
+          "type": "loss",
+          "ccf": 0.7,
+          "depth": 30,
+          "purity": 0.7,
+          "rep": 1,
+          "seed": 1711599422,
+          "purity_hat": 0.54,
+          "ploidy_hat": 1.85117,
+          "true_ploidy": 1.85696,
+          "fit_class": "ploidy_ok_purity_off",
+          "fit_flags": "alt_higher_ploidy_explains_subclonal",
+          "mb_subclonal_fp": 80.01
+        },
+        {
+          "type": "loss",
+          "ccf": 0.7,
+          "depth": 60,
+          "purity": 0.7,
+          "rep": 0,
+          "seed": 1508102604,
+          "purity_hat": 0.54,
+          "ploidy_hat": 1.84759,
+          "true_ploidy": 1.85696,
+          "fit_class": "ploidy_ok_purity_off",
+          "fit_flags": "alt_higher_ploidy_explains_subclonal",
+          "mb_subclonal_fp": 80.02
+        },
+        {
+          "type": "loss",
+          "ccf": 0.7,
+          "depth": 60,
+          "purity": 0.7,
+          "rep": 1,
+          "seed": 786751834,
+          "purity_hat": 0.65,
+          "ploidy_hat": 1.85387,
+          "true_ploidy": 1.85696,
+          "fit_class": "ploidy_ok_purity_off",
+          "fit_flags": "alt_higher_ploidy_explains_subclonal",
+          "mb_subclonal_fp": 51.22
+        },
+        {
+          "type": "cnloh",
+          "ccf": 0.3,
+          "depth": 30,
+          "purity": 0.4,
+          "rep": 0,
+          "seed": 392103694,
+          "purity_hat": 0.296258,
+          "ploidy_hat": 3.1177,
+          "true_ploidy": 2.08439,
+          "fit_class": "x1.5",
+          "fit_flags": "mostly_subclonal",
+          "mb_subclonal_fp": 269.21
+        },
+        {
+          "type": "cnloh",
+          "ccf": 0.3,
+          "depth": 30,
+          "purity": 0.4,
+          "rep": 1,
+          "seed": 1616394136,
+          "purity_hat": 0.29298,
+          "ploidy_hat": 3.09643,
+          "true_ploidy": 2.08439,
+          "fit_class": "x1.5",
+          "fit_flags": "alt_higher_ploidy_explains_subclonal;mostly_subclonal",
+          "mb_subclonal_fp": 267.5
+        },
+        {
+          "type": "cnloh",
+          "ccf": 0.3,
+          "depth": 30,
+          "purity": 0.7,
+          "rep": 0,
+          "seed": 354007383,
+          "purity_hat": 0.850038,
+          "ploidy_hat": 2.06869,
+          "true_ploidy": 2.08439,
+          "fit_class": "ploidy_ok_purity_off",
+          "fit_flags": "fewer_subclonal;ambiguous;mostly_subclonal",
+          "mb_subclonal_fp": 110.49
+        },
+        {
+          "type": "cnloh",
+          "ccf": 0.3,
+          "depth": 30,
+          "purity": 0.7,
+          "rep": 1,
+          "seed": 1646168513,
+          "purity_hat": 0.850173,
+          "ploidy_hat": 2.0688,
+          "true_ploidy": 2.08439,
+          "fit_class": "ploidy_ok_purity_off",
+          "fit_flags": "fewer_subclonal;ambiguous;mostly_subclonal",
+          "mb_subclonal_fp": 110.23
+        },
+        {
+          "type": "cnloh",
+          "ccf": 0.3,
+          "depth": 60,
+          "purity": 0.4,
+          "rep": 0,
+          "seed": 1606355306,
+          "purity_hat": 0.489744,
+          "ploidy_hat": 2.06894,
+          "true_ploidy": 2.08439,
+          "fit_class": "ploidy_ok_purity_off",
+          "fit_flags": "fewer_subclonal;ambiguous;mostly_subclonal",
+          "mb_subclonal_fp": 110.78
+        },
+        {
+          "type": "cnloh",
+          "ccf": 0.3,
+          "depth": 60,
+          "purity": 0.4,
+          "rep": 1,
+          "seed": 683162108,
+          "purity_hat": 0.29078,
+          "ploidy_hat": 3.11453,
+          "true_ploidy": 2.08439,
+          "fit_class": "x1.5",
+          "fit_flags": "mostly_subclonal",
+          "mb_subclonal_fp": 265.29
+        },
+        {
+          "type": "cnloh",
+          "ccf": 0.3,
+          "depth": 60,
+          "purity": 0.7,
+          "rep": 0,
+          "seed": 1576646451,
+          "purity_hat": 0.859708,
+          "ploidy_hat": 2.07017,
+          "true_ploidy": 2.08439,
+          "fit_class": "ploidy_ok_purity_off",
+          "fit_flags": "fewer_subclonal;ambiguous;alt_higher_ploidy_explains_subclonal;mostly_subclonal",
+          "mb_subclonal_fp": 110.32
+        },
+        {
+          "type": "cnloh",
+          "ccf": 0.3,
+          "depth": 60,
+          "purity": 0.7,
+          "rep": 1,
+          "seed": 721323941,
+          "purity_hat": 0.858337,
+          "ploidy_hat": 2.06883,
+          "true_ploidy": 2.08439,
+          "fit_class": "ploidy_ok_purity_off",
+          "fit_flags": "fewer_subclonal;ambiguous;alt_higher_ploidy_explains_subclonal;mostly_subclonal",
+          "mb_subclonal_fp": 110.03
+        },
+        {
+          "type": "cnloh",
+          "ccf": 0.5,
+          "depth": 30,
+          "purity": 0.4,
+          "rep": 0,
+          "seed": 440497993,
+          "purity_hat": 0.2525,
+          "ploidy_hat": 4.16881,
+          "true_ploidy": 2.08439,
+          "fit_class": "doubled",
+          "fit_flags": "alt_lower_ploidy_subclonal",
+          "mb_subclonal_fp": 0.0
+        },
+        {
+          "type": "cnloh",
+          "ccf": 0.5,
+          "depth": 30,
+          "purity": 0.4,
+          "rep": 1,
+          "seed": 1833322463,
+          "purity_hat": 0.253392,
+          "ploidy_hat": 4.17004,
+          "true_ploidy": 2.08439,
+          "fit_class": "doubled",
+          "fit_flags": "alt_lower_ploidy_subclonal",
+          "mb_subclonal_fp": 0.0
+        },
+        {
+          "type": "cnloh",
+          "ccf": 0.5,
+          "depth": 30,
+          "purity": 0.7,
+          "rep": 0,
+          "seed": 403163408,
+          "purity_hat": 0.537577,
+          "ploidy_hat": 4.16987,
+          "true_ploidy": 2.08439,
+          "fit_class": "doubled",
+          "fit_flags": "alt_lower_ploidy_subclonal",
+          "mb_subclonal_fp": 0.0
+        },
+        {
+          "type": "cnloh",
+          "ccf": 0.5,
+          "depth": 30,
+          "purity": 0.7,
+          "rep": 1,
+          "seed": 1862334854,
+          "purity_hat": 0.536268,
+          "ploidy_hat": 4.16627,
+          "true_ploidy": 2.08439,
+          "fit_class": "doubled",
+          "fit_flags": "alt_lower_ploidy_subclonal",
+          "mb_subclonal_fp": 0.0
+        },
+        {
+          "type": "cnloh",
+          "ccf": 0.5,
+          "depth": 60,
+          "purity": 0.4,
+          "rep": 0,
+          "seed": 1386314029,
+          "purity_hat": 0.252381,
+          "ploidy_hat": 4.16977,
+          "true_ploidy": 2.08439,
+          "fit_class": "doubled",
+          "fit_flags": "alt_lower_ploidy_subclonal",
+          "mb_subclonal_fp": 0.0
+        },
+        {
+          "type": "cnloh",
+          "ccf": 0.5,
+          "depth": 60,
+          "purity": 0.4,
+          "rep": 1,
+          "seed": 631654843,
+          "purity_hat": 0.248017,
+          "ploidy_hat": 4.16774,
+          "true_ploidy": 2.08439,
+          "fit_class": "doubled",
+          "fit_flags": "alt_lower_ploidy_subclonal",
+          "mb_subclonal_fp": 0.0
+        },
+        {
+          "type": "cnloh",
+          "ccf": 0.5,
+          "depth": 60,
+          "purity": 0.7,
+          "rep": 0,
+          "seed": 1357367156,
+          "purity_hat": 0.53779,
+          "ploidy_hat": 4.16918,
+          "true_ploidy": 2.08439,
+          "fit_class": "doubled",
+          "fit_flags": "alt_lower_ploidy_subclonal",
+          "mb_subclonal_fp": 0.0
+        },
+        {
+          "type": "cnloh",
+          "ccf": 0.5,
+          "depth": 60,
+          "purity": 0.7,
+          "rep": 1,
+          "seed": 669054946,
+          "purity_hat": 0.540031,
+          "ploidy_hat": 4.16824,
+          "true_ploidy": 2.08439,
+          "fit_class": "doubled",
+          "fit_flags": "alt_lower_ploidy_subclonal",
+          "mb_subclonal_fp": 0.0
+        },
+        {
+          "type": "cnloh",
+          "ccf": 0.7,
+          "depth": 30,
+          "purity": 0.4,
+          "rep": 0,
+          "seed": 515155828,
+          "purity_hat": 0.316001,
+          "ploidy_hat": 2.14536,
+          "true_ploidy": 2.08439,
+          "fit_class": "ploidy_ok_purity_off",
+          "fit_flags": "",
+          "mb_subclonal_fp": 80.21
+        },
+        {
+          "type": "cnloh",
+          "ccf": 0.7,
+          "depth": 30,
+          "purity": 0.4,
+          "rep": 1,
+          "seed": 1773377506,
+          "purity_hat": 0.298667,
+          "ploidy_hat": 2.15892,
+          "true_ploidy": 2.08439,
+          "fit_class": "ploidy_ok_purity_off",
+          "fit_flags": "",
+          "mb_subclonal_fp": 80.07
+        },
+        {
+          "type": "cnloh",
+          "ccf": 0.7,
+          "depth": 30,
+          "purity": 0.7,
+          "rep": 0,
+          "seed": 485628205,
+          "purity_hat": 0.61,
+          "ploidy_hat": 2.12126,
+          "true_ploidy": 2.08439,
+          "fit_class": "ploidy_ok_purity_off",
+          "fit_flags": "",
+          "mb_subclonal_fp": 80.01
+        },
+        {
+          "type": "cnloh",
+          "ccf": 0.7,
+          "depth": 30,
+          "purity": 0.7,
+          "rep": 1,
+          "seed": 1811229115,
+          "purity_hat": 0.62,
+          "ploidy_hat": 2.10068,
+          "true_ploidy": 2.08439,
+          "fit_class": "ploidy_ok_purity_off",
+          "fit_flags": "",
+          "mb_subclonal_fp": 77.53
+        },
+        {
+          "type": "cnloh",
+          "ccf": 0.7,
+          "depth": 60,
+          "purity": 0.7,
+          "rep": 0,
+          "seed": 1410471753,
+          "purity_hat": 0.61,
+          "ploidy_hat": 2.11366,
+          "true_ploidy": 2.08439,
+          "fit_class": "ploidy_ok_purity_off",
+          "fit_flags": "",
+          "mb_subclonal_fp": 77.97
+        },
+        {
+          "type": "cnloh",
+          "ccf": 0.7,
+          "depth": 60,
+          "purity": 0.7,
+          "rep": 1,
+          "seed": 588589023,
+          "purity_hat": 0.62,
+          "ploidy_hat": 2.11589,
+          "true_ploidy": 2.08439,
+          "fit_class": "ploidy_ok_purity_off",
+          "fit_flags": "",
+          "mb_subclonal_fp": 80.0
+        },
+        {
+          "type": "gain_imb",
+          "ccf": 0.1,
+          "depth": 30,
+          "purity": 0.4,
+          "rep": 0,
+          "seed": 915689432,
+          "purity_hat": 0.682831,
+          "ploidy_hat": 4.62098,
+          "true_ploidy": 2.65274,
+          "fit_class": "other",
+          "fit_flags": "ambiguous",
+          "mb_subclonal_fp": 0.0
+        },
+        {
+          "type": "gain_imb",
+          "ccf": 0.5,
+          "depth": 30,
+          "purity": 0.4,
+          "rep": 0,
+          "seed": 1065349026,
+          "purity_hat": 0.56,
+          "ploidy_hat": 4.82512,
+          "true_ploidy": 2.7827,
+          "fit_class": "other",
+          "fit_flags": "ambiguous",
+          "mb_subclonal_fp": 73.16
+        },
+        {
+          "type": "gain_imb",
+          "ccf": 0.5,
+          "depth": 30,
+          "purity": 0.7,
+          "rep": 0,
+          "seed": 1027166715,
+          "purity_hat": 0.91,
+          "ploidy_hat": 2.58757,
+          "true_ploidy": 2.7827,
+          "fit_class": "ploidy_ok_purity_off",
+          "fit_flags": "mostly_subclonal",
+          "mb_subclonal_fp": 209.99
+        },
+        {
+          "type": "gain_imb",
+          "ccf": 0.5,
+          "depth": 30,
+          "purity": 0.7,
+          "rep": 1,
+          "seed": 1245602157,
+          "purity_hat": 0.91,
+          "ploidy_hat": 2.58871,
+          "true_ploidy": 2.7827,
+          "fit_class": "ploidy_ok_purity_off",
+          "fit_flags": "alt_higher_ploidy_explains_subclonal;mostly_subclonal",
+          "mb_subclonal_fp": 210.04
+        },
+        {
+          "type": "gain_imb",
+          "ccf": 0.5,
+          "depth": 60,
+          "purity": 0.4,
+          "rep": 0,
+          "seed": 2006966726,
+          "purity_hat": 0.958308,
+          "ploidy_hat": 2.32734,
+          "true_ploidy": 2.7827,
+          "fit_class": "other",
+          "fit_flags": "div2;preferred_over_x2;ambiguous;alt_higher_ploidy_explains_subclonal;mostly_subclonal",
+          "mb_subclonal_fp": 209.99
+        },
+        {
+          "type": "gain_imb",
+          "ccf": 0.5,
+          "depth": 60,
+          "purity": 0.4,
+          "rep": 1,
+          "seed": 10015056,
+          "purity_hat": 0.606994,
+          "ploidy_hat": 2.51741,
+          "true_ploidy": 2.7827,
+          "fit_class": "other",
+          "fit_flags": "div2;preferred_over_x2;ambiguous;alt_higher_ploidy_explains_subclonal",
+          "mb_subclonal_fp": 209.15
+        },
+        {
+          "type": "gain_imb",
+          "ccf": 0.5,
+          "depth": 60,
+          "purity": 0.7,
+          "rep": 0,
+          "seed": 1977180063,
+          "purity_hat": 0.855621,
+          "ploidy_hat": 2.63241,
+          "true_ploidy": 2.7827,
+          "fit_class": "ploidy_ok_purity_off",
+          "fit_flags": "alt_higher_ploidy_explains_subclonal;mostly_subclonal",
+          "mb_subclonal_fp": 209.94
+        },
+        {
+          "type": "gain_imb",
+          "ccf": 0.5,
+          "depth": 60,
+          "purity": 0.7,
+          "rep": 1,
+          "seed": 48131849,
+          "purity_hat": 0.9,
+          "ploidy_hat": 2.59867,
+          "true_ploidy": 2.7827,
+          "fit_class": "ploidy_ok_purity_off",
+          "fit_flags": "mostly_subclonal",
+          "mb_subclonal_fp": 209.99
+        }
+      ],
+      "ok_fit_poor_calls": [
+        {
+          "type": "cnloh",
+          "ccf": 0.1,
+          "depth": 60,
+          "purity": 0.4,
+          "rep": 0,
+          "seed": 1531631959,
+          "purity_hat": 0.397348,
+          "psi_hat": 2.01374,
+          "true_psi": 2,
+          "ploidy_hat": 2.07842,
+          "true_ploidy": 2.08439,
+          "mb_subclonal_fp": 57.0,
+          "or_mb_subclonal_fp": 57.0
+        },
+        {
+          "type": "cnloh",
+          "ccf": 0.2,
+          "depth": 30,
+          "purity": 0.4,
+          "rep": 1,
+          "seed": 261774502,
+          "purity_hat": 0.430916,
+          "psi_hat": 2.02104,
+          "true_psi": 2,
+          "ploidy_hat": 2.08724,
+          "true_ploidy": 2.08439,
+          "mb_subclonal_fp": 77.14,
+          "or_mb_subclonal_fp": 23.63
+        },
+        {
+          "type": "gain_imb",
+          "ccf": 0.3,
+          "depth": 60,
+          "purity": 0.7,
+          "rep": 0,
+          "seed": 2026319832,
+          "purity_hat": 0.74,
+          "psi_hat": 2.83249,
+          "true_psi": 3,
+          "ploidy_hat": 2.71557,
+          "true_ploidy": 2.71772,
+          "mb_subclonal_fp": 58.47,
+          "or_mb_subclonal_fp": 0.61
+        },
+        {
+          "type": "gain_imb",
+          "ccf": 0.5,
+          "depth": 30,
+          "purity": 0.4,
+          "rep": 1,
+          "seed": 1215881012,
+          "purity_hat": 0.44,
+          "psi_hat": 2.78305,
+          "true_psi": 3,
+          "ploidy_hat": 2.7648,
+          "true_ploidy": 2.7827,
+          "mb_subclonal_fp": 61.4,
+          "or_mb_subclonal_fp": 1.37
+        },
+        {
+          "type": "gain_imb",
+          "ccf": 0.7,
+          "depth": 60,
+          "purity": 0.4,
+          "rep": 0,
+          "seed": 1936339451,
+          "purity_hat": 0.364503,
+          "psi_hat": 2.96553,
+          "true_psi": 3,
+          "ploidy_hat": 2.9605,
+          "true_ploidy": 2.84768,
+          "mb_subclonal_fp": 50.0,
+          "or_mb_subclonal_fp": 0.16
+        }
+      ],
+      "ok_fit_poor_calls_n": {
+        "k": 5,
+        "n": 99,
+        "p": 0.050505050505050504,
+        "lo": 0.021763234491416858,
+        "hi": 0.11282702686248859
+      }
+    },
+    "v4": {
+      "detected_by_n50": {
+        "10000": {
+          "k": 25,
+          "n": 36,
+          "p": 0.6944444444444444,
+          "lo": 0.5314372714948966,
+          "hi": 0.8199554840517008
+        },
+        "50000": {
+          "k": 35,
+          "n": 36,
+          "p": 0.9722222222222222,
+          "lo": 0.8583028134672614,
+          "hi": 0.9950795928601897
+        },
+        "150000": {
+          "k": 34,
+          "n": 36,
+          "p": 0.9444444444444444,
+          "lo": 0.8185534279135275,
+          "hi": 0.9846300133358382
+        },
+        "400000": {
+          "k": 34,
+          "n": 36,
+          "p": 0.9444444444444444,
+          "lo": 0.8185534279135275,
+          "hi": 0.9846300133358382
+        },
+        "1000000": {
+          "k": 36,
+          "n": 36,
+          "p": 1.0,
+          "lo": 0.9035813714055363,
+          "hi": 1.0
+        },
+        "5000000": {
+          "k": 34,
+          "n": 36,
+          "p": 0.9444444444444444,
+          "lo": 0.8185534279135275,
+          "hi": 0.9846300133358382
+        }
+      },
+      "detected_oracle_by_n50": {
+        "10000": {
+          "k": 25,
+          "n": 36,
+          "p": 0.6944444444444444,
+          "lo": 0.5314372714948966,
+          "hi": 0.8199554840517008
+        },
+        "50000": {
+          "k": 34,
+          "n": 36,
+          "p": 0.9444444444444444,
+          "lo": 0.8185534279135275,
+          "hi": 0.9846300133358382
+        },
+        "150000": {
+          "k": 34,
+          "n": 36,
+          "p": 0.9444444444444444,
+          "lo": 0.8185534279135275,
+          "hi": 0.9846300133358382
+        },
+        "400000": {
+          "k": 34,
+          "n": 36,
+          "p": 0.9444444444444444,
+          "lo": 0.8185534279135275,
+          "hi": 0.9846300133358382
+        },
+        "1000000": {
+          "k": 36,
+          "n": 36,
+          "p": 1.0,
+          "lo": 0.9035813714055363,
+          "hi": 1.0
+        },
+        "5000000": {
+          "k": 34,
+          "n": 36,
+          "p": 0.9444444444444444,
+          "lo": 0.8185534279135275,
+          "hi": 0.9846300133358382
+        }
+      },
+      "oracle_gain_ccf10_by_n50": {
+        "10000": {
+          "k": 1,
+          "n": 6,
+          "p": 0.16666666666666666,
+          "lo": 0.030053369748306635,
+          "hi": 0.5635028221864703
+        },
+        "50000": {
+          "k": 6,
+          "n": 6,
+          "p": 1.0,
+          "lo": 0.6096657120978346,
+          "hi": 1.0
+        },
+        "150000": {
+          "k": 4,
+          "n": 6,
+          "p": 0.6666666666666666,
+          "lo": 0.29999331513839184,
+          "hi": 0.9032285888942195
+        },
+        "400000": {
+          "k": 4,
+          "n": 6,
+          "p": 0.6666666666666666,
+          "lo": 0.29999331513839184,
+          "hi": 0.9032285888942195
+        },
+        "1000000": {
+          "k": 6,
+          "n": 6,
+          "p": 1.0,
+          "lo": 0.6096657120978346,
+          "hi": 1.0
+        },
+        "5000000": {
+          "k": 4,
+          "n": 6,
+          "p": 0.6666666666666666,
+          "lo": 0.29999331513839184,
+          "hi": 0.9032285888942195
+        }
+      },
+      "oracle_gain_ccf20_by_n50": {
+        "10000": {
+          "k": 6,
+          "n": 6,
+          "p": 1.0,
+          "lo": 0.6096657120978346,
+          "hi": 1.0
+        },
+        "50000": {
+          "k": 6,
+          "n": 6,
+          "p": 1.0,
+          "lo": 0.6096657120978346,
+          "hi": 1.0
+        },
+        "150000": {
+          "k": 6,
+          "n": 6,
+          "p": 1.0,
+          "lo": 0.6096657120978346,
+          "hi": 1.0
+        },
+        "400000": {
+          "k": 6,
+          "n": 6,
+          "p": 1.0,
+          "lo": 0.6096657120978346,
+          "hi": 1.0
+        },
+        "1000000": {
+          "k": 6,
+          "n": 6,
+          "p": 1.0,
+          "lo": 0.6096657120978346,
+          "hi": 1.0
+        },
+        "5000000": {
+          "k": 6,
+          "n": 6,
+          "p": 1.0,
+          "lo": 0.6096657120978346,
+          "hi": 1.0
+        }
+      },
+      "oracle_gain_ccf30_by_n50": {
+        "10000": {
+          "k": 6,
+          "n": 6,
+          "p": 1.0,
+          "lo": 0.6096657120978346,
+          "hi": 1.0
+        },
+        "50000": {
+          "k": 6,
+          "n": 6,
+          "p": 1.0,
+          "lo": 0.6096657120978346,
+          "hi": 1.0
+        },
+        "150000": {
+          "k": 6,
+          "n": 6,
+          "p": 1.0,
+          "lo": 0.6096657120978346,
+          "hi": 1.0
+        },
+        "400000": {
+          "k": 6,
+          "n": 6,
+          "p": 1.0,
+          "lo": 0.6096657120978346,
+          "hi": 1.0
+        },
+        "1000000": {
+          "k": 6,
+          "n": 6,
+          "p": 1.0,
+          "lo": 0.6096657120978346,
+          "hi": 1.0
+        },
+        "5000000": {
+          "k": 6,
+          "n": 6,
+          "p": 1.0,
+          "lo": 0.6096657120978346,
+          "hi": 1.0
+        }
+      },
+      "oracle_cnloh_ccf10_by_n50": {
+        "10000": {
+          "k": 0,
+          "n": 6,
+          "p": 0.0,
+          "lo": 0.0,
+          "hi": 0.39033428790216546
+        },
+        "50000": {
+          "k": 4,
+          "n": 6,
+          "p": 0.6666666666666666,
+          "lo": 0.29999331513839184,
+          "hi": 0.9032285888942195
+        },
+        "150000": {
+          "k": 6,
+          "n": 6,
+          "p": 1.0,
+          "lo": 0.6096657120978346,
+          "hi": 1.0
+        },
+        "400000": {
+          "k": 6,
+          "n": 6,
+          "p": 1.0,
+          "lo": 0.6096657120978346,
+          "hi": 1.0
+        },
+        "1000000": {
+          "k": 6,
+          "n": 6,
+          "p": 1.0,
+          "lo": 0.6096657120978346,
+          "hi": 1.0
+        },
+        "5000000": {
+          "k": 6,
+          "n": 6,
+          "p": 1.0,
+          "lo": 0.6096657120978346,
+          "hi": 1.0
+        }
+      },
+      "oracle_cnloh_ccf20_by_n50": {
+        "10000": {
+          "k": 6,
+          "n": 6,
+          "p": 1.0,
+          "lo": 0.6096657120978346,
+          "hi": 1.0
+        },
+        "50000": {
+          "k": 6,
+          "n": 6,
+          "p": 1.0,
+          "lo": 0.6096657120978346,
+          "hi": 1.0
+        },
+        "150000": {
+          "k": 6,
+          "n": 6,
+          "p": 1.0,
+          "lo": 0.6096657120978346,
+          "hi": 1.0
+        },
+        "400000": {
+          "k": 6,
+          "n": 6,
+          "p": 1.0,
+          "lo": 0.6096657120978346,
+          "hi": 1.0
+        },
+        "1000000": {
+          "k": 6,
+          "n": 6,
+          "p": 1.0,
+          "lo": 0.6096657120978346,
+          "hi": 1.0
+        },
+        "5000000": {
+          "k": 6,
+          "n": 6,
+          "p": 1.0,
+          "lo": 0.6096657120978346,
+          "hi": 1.0
+        }
+      },
+      "oracle_cnloh_ccf30_by_n50": {
+        "10000": {
+          "k": 6,
+          "n": 6,
+          "p": 1.0,
+          "lo": 0.6096657120978346,
+          "hi": 1.0
+        },
+        "50000": {
+          "k": 6,
+          "n": 6,
+          "p": 1.0,
+          "lo": 0.6096657120978346,
+          "hi": 1.0
+        },
+        "150000": {
+          "k": 6,
+          "n": 6,
+          "p": 1.0,
+          "lo": 0.6096657120978346,
+          "hi": 1.0
+        },
+        "400000": {
+          "k": 6,
+          "n": 6,
+          "p": 1.0,
+          "lo": 0.6096657120978346,
+          "hi": 1.0
+        },
+        "1000000": {
+          "k": 6,
+          "n": 6,
+          "p": 1.0,
+          "lo": 0.6096657120978346,
+          "hi": 1.0
+        },
+        "5000000": {
+          "k": 6,
+          "n": 6,
+          "p": 1.0,
+          "lo": 0.6096657120978346,
+          "hi": 1.0
+        }
+      },
+      "fit_ok": {
+        "k": 13,
+        "n": 24,
+        "p": 0.5416666666666666,
+        "lo": 0.3507486535891947,
+        "hi": 0.7210866626878901
+      },
+      "fit_ok_gain": {
+        "k": 12,
+        "n": 12,
+        "p": 1.0,
+        "lo": 0.7575059933447589,
+        "hi": 0.9999999999999999
+      },
+      "fit_ok_cnloh": {
+        "k": 1,
+        "n": 12,
+        "p": 0.08333333333333333,
+        "lo": 0.014865094404917095,
+        "hi": 0.35387991114111705
+      },
+      "cnloh_purity_hat_range": "0.74-0.81",
+      "cnloh_mostly_subclonal": {
+        "k": 9,
+        "n": 12,
+        "p": 0.75,
+        "lo": 0.46769466506643426,
+        "hi": 0.9110583316059453
+      }
+    },
+    "v5": {
+      "matched_0.5": {
+        "fit_ok": {
+          "k": 3,
+          "n": 3,
+          "p": 1.0,
+          "lo": 0.43850296824495444,
+          "hi": 1.0
+        },
+        "desert_frac": 0.0,
+        "total_frac": 0.9995072173913043,
+        "exact_frac": 0.9746087246376811
+      },
+      "tumour_only_0.5": {
+        "fit_ok": {
+          "k": 3,
+          "n": 3,
+          "p": 1.0,
+          "lo": 0.43850296824495444,
+          "hi": 1.0
+        },
+        "desert_frac": 0.007942028985507247,
+        "total_frac": 0.9997101739130435,
+        "exact_frac": 0.9996522028985508
+      },
+      "matched_0.7": {
+        "fit_ok": {
+          "k": 3,
+          "n": 3,
+          "p": 1.0,
+          "lo": 0.43850296824495444,
+          "hi": 1.0
+        },
+        "desert_frac": 0.0,
+        "total_frac": 0.9999130434782609,
+        "exact_frac": 0.9965797101449275
+      },
+      "tumour_only_0.7": {
+        "fit_ok": {
+          "k": 3,
+          "n": 3,
+          "p": 1.0,
+          "lo": 0.43850296824495444,
+          "hi": 1.0
+        },
+        "desert_frac": 0.18144927536231883,
+        "total_frac": 0.9999710434782608,
+        "exact_frac": 0.9999710434782608
+      },
+      "matched_0.95": {
+        "fit_ok": {
+          "k": 3,
+          "n": 3,
+          "p": 1.0,
+          "lo": 0.43850296824495444,
+          "hi": 1.0
+        },
+        "desert_frac": 0.0,
+        "total_frac": 0.9999420289855073,
+        "exact_frac": 0.9694782898550725
+      },
+      "tumour_only_0.95": {
+        "fit_ok": {
+          "k": 3,
+          "n": 3,
+          "p": 1.0,
+          "lo": 0.43850296824495444,
+          "hi": 1.0
+        },
+        "desert_frac": 1.0,
+        "total_frac": 1.0,
+        "exact_frac": 1.0
+      },
+      "exact_mb_matched_p50_s1_0": "116/120 Mb",
+      "desert_mb_matched_p50_s1_0": "0/120 Mb",
+      "exact_mb_matched_p50_s2_0": "161/165 Mb",
+      "desert_mb_matched_p50_s2_0": "0/165 Mb",
+      "exact_mb_matched_p50_s3_0": "59/60 Mb",
+      "desert_mb_matched_p50_s3_0": "0/60 Mb",
+      "exact_mb_tumour_only_p50_s1_0": "120/120 Mb",
+      "desert_mb_tumour_only_p50_s1_0": "0/120 Mb",
+      "exact_mb_tumour_only_p50_s2_0": "165/165 Mb",
+      "desert_mb_tumour_only_p50_s2_0": "1/165 Mb",
+      "exact_mb_tumour_only_p50_s3_0": "60/60 Mb",
+      "desert_mb_tumour_only_p50_s3_0": "2/60 Mb",
+      "exact_mb_matched_p70_s1_0": "120/120 Mb",
+      "desert_mb_matched_p70_s1_0": "0/120 Mb",
+      "exact_mb_matched_p70_s2_0": "164/165 Mb",
+      "desert_mb_matched_p70_s2_0": "0/165 Mb",
+      "exact_mb_matched_p70_s3_0": "60/60 Mb",
+      "desert_mb_matched_p70_s3_0": "0/60 Mb",
+      "exact_mb_tumour_only_p70_s1_0": "120/120 Mb",
+      "desert_mb_tumour_only_p70_s1_0": "0/120 Mb",
+      "exact_mb_tumour_only_p70_s2_0": "165/165 Mb",
+      "desert_mb_tumour_only_p70_s2_0": "3/165 Mb",
+      "exact_mb_tumour_only_p70_s3_0": "60/60 Mb",
+      "desert_mb_tumour_only_p70_s3_0": "60/60 Mb",
+      "exact_mb_matched_p95_s1_0": "117/120 Mb",
+      "desert_mb_matched_p95_s1_0": "0/120 Mb",
+      "exact_mb_matched_p95_s2_0": "158/165 Mb",
+      "desert_mb_matched_p95_s2_0": "0/165 Mb",
+      "exact_mb_matched_p95_s3_0": "60/60 Mb",
+      "desert_mb_matched_p95_s3_0": "0/60 Mb",
+      "exact_mb_tumour_only_p95_s1_0": "120/120 Mb",
+      "desert_mb_tumour_only_p95_s1_0": "120/120 Mb",
+      "exact_mb_tumour_only_p95_s2_0": "165/165 Mb",
+      "desert_mb_tumour_only_p95_s2_0": "165/165 Mb",
+      "exact_mb_tumour_only_p95_s3_0": "60/60 Mb",
+      "desert_mb_tumour_only_p95_s3_0": "60/60 Mb",
+      "to_roh_minor0_mb_per_genome": 3.16,
+      "to_roh_flag_mb_per_genome": 3.16,
+      "to_roh_minor0_mb_per_genome_by_purity": {
+        "0.5": 3.7000000000000006,
+        "0.7": 3.9599999999999995,
+        "0.95": 1.82
+      }
+    },
+    "v6": {
+      "baseline": {
+        "detected": {
+          "k": 18,
+          "n": 18,
+          "p": 1.0,
+          "lo": 0.8241207763533424,
+          "hi": 1.0
+        },
+        "detected_oracle": {
+          "k": 18,
+          "n": 18,
+          "p": 1.0,
+          "lo": 0.8241207763533424,
+          "hi": 1.0
+        },
+        "event_fp_mb": 1.3,
+        "clonal_any_sub": {
+          "k": 0,
+          "n": 3,
+          "p": 0.0,
+          "lo": 0.0,
+          "hi": 0.5614970317550455
+        }
+      },
+      "switch_x10": {
+        "detected": {
+          "k": 18,
+          "n": 18,
+          "p": 1.0,
+          "lo": 0.8241207763533424,
+          "hi": 1.0
+        },
+        "detected_oracle": {
+          "k": 18,
+          "n": 18,
+          "p": 1.0,
+          "lo": 0.8241207763533424,
+          "hi": 1.0
+        },
+        "event_fp_mb": 116.1,
+        "clonal_any_sub": {
+          "k": 1,
+          "n": 3,
+          "p": 0.3333333333333333,
+          "lo": 0.06149194472039626,
+          "hi": 0.7923403991979523
+        }
+      },
+      "fixed_x3": {
+        "detected": {
+          "k": 18,
+          "n": 18,
+          "p": 1.0,
+          "lo": 0.8241207763533424,
+          "hi": 1.0
+        },
+        "detected_oracle": {
+          "k": 18,
+          "n": 18,
+          "p": 1.0,
+          "lo": 0.8241207763533424,
+          "hi": 1.0
+        },
+        "event_fp_mb": 2.0,
+        "clonal_any_sub": {
+          "k": 0,
+          "n": 3,
+          "p": 0.0,
+          "lo": 0.0,
+          "hi": 0.5614970317550455
+        }
+      },
+      "wave_x3": {
+        "detected": {
+          "k": 18,
+          "n": 18,
+          "p": 1.0,
+          "lo": 0.8241207763533424,
+          "hi": 1.0
+        },
+        "detected_oracle": {
+          "k": 18,
+          "n": 18,
+          "p": 1.0,
+          "lo": 0.8241207763533424,
+          "hi": 1.0
+        },
+        "event_fp_mb": 6.8,
+        "clonal_any_sub": {
+          "k": 1,
+          "n": 3,
+          "p": 0.3333333333333333,
+          "lo": 0.06149194472039626,
+          "hi": 0.7923403991979523
+        }
+      },
+      "wave_x5": {
+        "detected": {
+          "k": 18,
+          "n": 18,
+          "p": 1.0,
+          "lo": 0.8241207763533424,
+          "hi": 1.0
+        },
+        "detected_oracle": {
+          "k": 18,
+          "n": 18,
+          "p": 1.0,
+          "lo": 0.8241207763533424,
+          "hi": 1.0
+        },
+        "event_fp_mb": 9.8,
+        "clonal_any_sub": {
+          "k": 0,
+          "n": 3,
+          "p": 0.0,
+          "lo": 0.0,
+          "hi": 0.5614970317550455
+        }
+      },
+      "overdisp": {
+        "detected": {
+          "k": 18,
+          "n": 18,
+          "p": 1.0,
+          "lo": 0.8241207763533424,
+          "hi": 1.0
+        },
+        "detected_oracle": {
+          "k": 18,
+          "n": 18,
+          "p": 1.0,
+          "lo": 0.8241207763533424,
+          "hi": 1.0
+        },
+        "event_fp_mb": 4.9,
+        "clonal_any_sub": {
+          "k": 0,
+          "n": 3,
+          "p": 0.0,
+          "lo": 0.0,
+          "hi": 0.5614970317550455
+        }
+      },
+      "depth10": {
+        "detected": {
+          "k": 18,
+          "n": 18,
+          "p": 1.0,
+          "lo": 0.8241207763533424,
+          "hi": 1.0
+        },
+        "detected_oracle": {
+          "k": 18,
+          "n": 18,
+          "p": 1.0,
+          "lo": 0.8241207763533424,
+          "hi": 1.0
+        },
+        "event_fp_mb": 154.2,
+        "clonal_any_sub": {
+          "k": 0,
+          "n": 3,
+          "p": 0.0,
+          "lo": 0.0,
+          "hi": 0.5614970317550455
+        }
+      },
+      "tag2pct": {
+        "detected": {
+          "k": 18,
+          "n": 18,
+          "p": 1.0,
+          "lo": 0.8241207763533424,
+          "hi": 1.0
+        },
+        "detected_oracle": {
+          "k": 18,
+          "n": 18,
+          "p": 1.0,
+          "lo": 0.8241207763533424,
+          "hi": 1.0
+        },
+        "event_fp_mb": 1.6,
+        "clonal_any_sub": {
+          "k": 0,
+          "n": 3,
+          "p": 0.0,
+          "lo": 0.0,
+          "hi": 0.5614970317550455
+        }
+      },
+      "fit_ok_all": {
+        "k": 46,
+        "n": 48,
+        "p": 0.9583333333333334,
+        "lo": 0.8602434412954455,
+        "hi": 0.9884981065106134
+      },
+      "clonal_fp_segments": "2 segments in 2/24 clonal genomes"
+    },
+    "v7": {},
+    "v8": {
+      "zero_default_1_1": {
+        "k": 262,
+        "n": 396,
+        "p": 0.6616161616161617,
+        "lo": 0.6136594542691629,
+        "hi": 0.7064674289648258
+      },
+      "zero_default_1_0": {
+        "k": 200,
+        "n": 396,
+        "p": 0.5050505050505051,
+        "lo": 0.4559956458172699,
+        "hi": 0.5540083192837922
+      },
+      "zero_default": {
+        "k": 462,
+        "n": 792,
+        "p": 0.5833333333333334,
+        "lo": 0.54867659835019,
+        "hi": 0.6171855825364432
+      },
+      "zero_breakpoints_1_1": {
+        "k": 316,
+        "n": 396,
+        "p": 0.797979797979798,
+        "lo": 0.7556581974345901,
+        "hi": 0.8345757435280764
+      },
+      "zero_breakpoints_1_0": {
+        "k": 250,
+        "n": 396,
+        "p": 0.6313131313131313,
+        "lo": 0.5827462329891543,
+        "hi": 0.6773568596384613
+      },
+      "zero_breakpoints": {
+        "k": 566,
+        "n": 792,
+        "p": 0.7146464646464646,
+        "lo": 0.6822191247629701,
+        "hi": 0.7450016441874487
+      },
+      "zero_baf_decides_1_1": {
+        "k": 0,
+        "n": 396,
+        "p": 0.0,
+        "lo": 0.0,
+        "hi": 0.009607454994847846
+      },
+      "zero_baf_decides_1_0": {
+        "k": 145,
+        "n": 396,
+        "p": 0.3661616161616162,
+        "lo": 0.3202095373356604,
+        "hi": 0.4146853874861929
+      },
+      "zero_baf_decides": {
+        "k": 145,
+        "n": 792,
+        "p": 0.1830808080808081,
+        "lo": 0.1576983926245088,
+        "hi": 0.21152270733693168
+      },
+      "n_genomes": 24,
+      "false_homdel_mb_default": 4.66,
+      "isolated_false_homdel_default": 1,
+      "fit_ok_default": {
+        "k": 24,
+        "n": 24,
+        "p": 1.0,
+        "lo": 0.8620237953250198,
+        "hi": 1.0
+      },
+      "true_frac_homdel_max": 0.0109685
+    }
+  },
+  "tables": {
+    "run_info": [
+      {
+        "experiment": "v1",
+        "finished": "2026-12-21T14:13:06",
+        "simulated genomes": 72,
+        "CPU seconds (sum over tasks)": 108.6,
+        "workers": 2,
+        "quick": false
+      },
+      {
+        "experiment": "v2",
+        "finished": "2026-12-21T14:13:06",
+        "simulated genomes": 60,
+        "CPU seconds (sum over tasks)": 943.5,
+        "workers": 2,
+        "quick": false
+      },
+      {
+        "experiment": "v3",
+        "finished": "2026-12-21T14:13:06",
+        "simulated genomes": 160,
+        "CPU seconds (sum over tasks)": 536.6,
+        "workers": 2,
+        "quick": false
+      },
+      {
+        "experiment": "v4",
+        "finished": "2026-12-21T14:13:06",
+        "simulated genomes": 24,
+        "CPU seconds (sum over tasks)": 225.1,
+        "workers": 2,
+        "quick": false
+      },
+      {
+        "experiment": "v5",
+        "finished": "2026-12-21T14:13:06",
+        "simulated genomes": 18,
+        "CPU seconds (sum over tasks)": 43.7,
+        "workers": 2,
+        "quick": false
+      },
+      {
+        "experiment": "v6",
+        "finished": "2026-12-21T14:13:06",
+        "simulated genomes": 48,
+        "CPU seconds (sum over tasks)": 115.2,
+        "workers": 2,
+        "quick": false
+      },
+      {
+        "experiment": "v7",
+        "finished": "2026-12-21T14:13:06",
+        "simulated genomes": 6,
+        "CPU seconds (sum over tasks)": 30.3,
+        "workers": 2,
+        "quick": false
+      },
+      {
+        "experiment": "v8",
+        "finished": "2026-12-21T14:13:06",
+        "simulated genomes": 24,
+        "CPU seconds (sum over tasks)": 350.3,
+        "workers": 2,
+        "quick": false
+      }
+    ],
+    "crashes": [
+      {
+        "experiment": "v1",
+        "simulated genomes (tasks)": 72,
+        "crashed": "0/72 (0%, 0-5)"
+      },
+      {
+        "experiment": "v2",
+        "simulated genomes (tasks)": 60,
+        "crashed": "0/60 (0%, 0-6)"
+      },
+      {
+        "experiment": "v3",
+        "simulated genomes (tasks)": 160,
+        "crashed": "0/160 (0%, 0-2)"
+      },
+      {
+        "experiment": "v4",
+        "simulated genomes (tasks)": 24,
+        "crashed": "0/24 (0%, 0-14)"
+      },
+      {
+        "experiment": "v5",
+        "simulated genomes (tasks)": 18,
+        "crashed": "0/18 (0%, 0-18)"
+      },
+      {
+        "experiment": "v6",
+        "simulated genomes (tasks)": 48,
+        "crashed": "0/48 (0%, 0-7)"
+      },
+      {
+        "experiment": "v7",
+        "simulated genomes (tasks)": 6,
+        "crashed": "0/6 (0%, 0-39)"
+      },
+      {
+        "experiment": "v8",
+        "simulated genomes (tasks)": 24,
+        "crashed": "0/24 (0%, 0-14)"
+      }
+    ],
+    "v1_table": [
+      {
+        "profile": "aberrant",
+        "mode": "matched",
+        "purity": 0.3,
+        "depth": 30,
+        "genomes": 4,
+        "errors": 0,
+        "nonaberrant": "0/4",
+        "genomes with any subclonal call": "1/4",
+        "subclonal segments (Mb)": "1 (1.9)",
+        "false / called breakpoints": "2/41",
+        "het-desert edges without a true boundary": 2,
+        "true breakpoints found": "40/52",
+        "correct clonal state, median (min)": "0.989 (0.972)",
+        "fit ok": "4/4",
+        "truth homdel > 2%": 0,
+        "median abs purity / ploidy error": "0.004 / 0.002"
+      },
+      {
+        "profile": "aberrant",
+        "mode": "matched",
+        "purity": 0.3,
+        "depth": 60,
+        "genomes": 4,
+        "errors": 0,
+        "nonaberrant": "0/4",
+        "genomes with any subclonal call": "0/4",
+        "subclonal segments (Mb)": "0 (0.0)",
+        "false / called breakpoints": "0/64",
+        "het-desert edges without a true boundary": 6,
+        "true breakpoints found": "57/62",
+        "correct clonal state, median (min)": "0.992 (0.987)",
+        "fit ok": "4/4",
+        "truth homdel > 2%": 0,
+        "median abs purity / ploidy error": "0.001 / 0.002"
+      },
+      {
+        "profile": "aberrant",
+        "mode": "matched",
+        "purity": 0.6,
+        "depth": 30,
+        "genomes": 4,
+        "errors": 0,
+        "nonaberrant": "0/4",
+        "genomes with any subclonal call": "0/4",
+        "subclonal segments (Mb)": "0 (0.0)",
+        "false / called breakpoints": "0/48",
+        "het-desert edges without a true boundary": 2,
+        "true breakpoints found": "47/50",
+        "correct clonal state, median (min)": "1.000 (0.973)",
+        "fit ok": "4/4",
+        "truth homdel > 2%": 0,
+        "median abs purity / ploidy error": "0.001 / 0.001"
+      },
+      {
+        "profile": "aberrant",
+        "mode": "matched",
+        "purity": 0.6,
+        "depth": 60,
+        "genomes": 4,
+        "errors": 0,
+        "nonaberrant": "0/4",
+        "genomes with any subclonal call": "0/4",
+        "subclonal segments (Mb)": "0 (0.0)",
+        "false / called breakpoints": "0/64",
+        "het-desert edges without a true boundary": 2,
+        "true breakpoints found": "62/62",
+        "correct clonal state, median (min)": "0.999 (0.995)",
+        "fit ok": "4/4",
+        "truth homdel > 2%": 0,
+        "median abs purity / ploidy error": "0.001 / 0.000"
+      },
+      {
+        "profile": "aberrant",
+        "mode": "matched",
+        "purity": 0.9,
+        "depth": 30,
+        "genomes": 4,
+        "errors": 0,
+        "nonaberrant": "0/4",
+        "genomes with any subclonal call": "0/4",
+        "subclonal segments (Mb)": "0 (0.0)",
+        "false / called breakpoints": "0/47",
+        "het-desert edges without a true boundary": 8,
+        "true breakpoints found": "38/40",
+        "correct clonal state, median (min)": "0.991 (0.952)",
+        "fit ok": "4/4",
+        "truth homdel > 2%": 0,
+        "median abs purity / ploidy error": "0.001 / 0.000"
+      },
+      {
+        "profile": "aberrant",
+        "mode": "matched",
+        "purity": 0.9,
+        "depth": 60,
+        "genomes": 4,
+        "errors": 0,
+        "nonaberrant": "0/4",
+        "genomes with any subclonal call": "0/4",
+        "subclonal segments (Mb)": "0 (0.0)",
+        "false / called breakpoints": "0/67",
+        "het-desert edges without a true boundary": 13,
+        "true breakpoints found": "54/56",
+        "correct clonal state, median (min)": "0.996 (0.973)",
+        "fit ok": "4/4",
+        "truth homdel > 2%": 0,
+        "median abs purity / ploidy error": "0.001 / 0.000"
+      },
+      {
+        "profile": "aberrant",
+        "mode": "tumour_only",
+        "purity": 0.3,
+        "depth": 30,
+        "genomes": 4,
+        "errors": 0,
+        "nonaberrant": "0/4",
+        "genomes with any subclonal call": "0/4",
+        "subclonal segments (Mb)": "0 (0.0)",
+        "false / called breakpoints": "0/60",
+        "het-desert edges without a true boundary": 12,
+        "true breakpoints found": "47/50",
+        "correct clonal state, median (min)": "0.989 (0.968)",
+        "fit ok": "4/4",
+        "truth homdel > 2%": 0,
+        "median abs purity / ploidy error": "0.002 / 0.002"
+      },
+      {
+        "profile": "aberrant",
+        "mode": "tumour_only",
+        "purity": 0.3,
+        "depth": 60,
+        "genomes": 4,
+        "errors": 0,
+        "nonaberrant": "0/4",
+        "genomes with any subclonal call": "0/4",
+        "subclonal segments (Mb)": "0 (0.0)",
+        "false / called breakpoints": "0/64",
+        "het-desert edges without a true boundary": 7,
+        "true breakpoints found": "57/58",
+        "correct clonal state, median (min)": "0.966 (0.000)",
+        "fit ok": "3/4",
+        "truth homdel > 2%": 0,
+        "median abs purity / ploidy error": "0.001 / 0.003"
+      },
+      {
+        "profile": "aberrant",
+        "mode": "tumour_only",
+        "purity": 0.6,
+        "depth": 30,
+        "genomes": 4,
+        "errors": 0,
+        "nonaberrant": "0/4",
+        "genomes with any subclonal call": "0/4",
+        "subclonal segments (Mb)": "0 (0.0)",
+        "false / called breakpoints": "0/66",
+        "het-desert edges without a true boundary": 5,
+        "true breakpoints found": "62/62",
+        "correct clonal state, median (min)": "0.996 (0.975)",
+        "fit ok": "4/4",
+        "truth homdel > 2%": 0,
+        "median abs purity / ploidy error": "0.001 / 0.001"
+      },
+      {
+        "profile": "aberrant",
+        "mode": "tumour_only",
+        "purity": 0.6,
+        "depth": 60,
+        "genomes": 4,
+        "errors": 0,
+        "nonaberrant": "0/4",
+        "genomes with any subclonal call": "0/4",
+        "subclonal segments (Mb)": "0 (0.0)",
+        "false / called breakpoints": "0/62",
+        "het-desert edges without a true boundary": 3,
+        "true breakpoints found": "58/58",
+        "correct clonal state, median (min)": "0.996 (0.988)",
+        "fit ok": "4/4",
+        "truth homdel > 2%": 0,
+        "median abs purity / ploidy error": "0.002 / 0.001"
+      },
+      {
+        "profile": "aberrant",
+        "mode": "tumour_only",
+        "purity": 0.9,
+        "depth": 30,
+        "genomes": 4,
+        "errors": 0,
+        "nonaberrant": "0/4",
+        "genomes with any subclonal call": "1/4",
+        "subclonal segments (Mb)": "1 (0.3)",
+        "false / called breakpoints": "0/60",
+        "het-desert edges without a true boundary": 2,
+        "true breakpoints found": "58/60",
+        "correct clonal state, median (min)": "0.990 (0.983)",
+        "fit ok": "4/4",
+        "truth homdel > 2%": 0,
+        "median abs purity / ploidy error": "0.005 / 0.001"
+      },
+      {
+        "profile": "aberrant",
+        "mode": "tumour_only",
+        "purity": 0.9,
+        "depth": 60,
+        "genomes": 4,
+        "errors": 0,
+        "nonaberrant": "0/4",
+        "genomes with any subclonal call": "1/4",
+        "subclonal segments (Mb)": "1 (3.4)",
+        "false / called breakpoints": "0/54",
+        "het-desert edges without a true boundary": 6,
+        "true breakpoints found": "48/52",
+        "correct clonal state, median (min)": "0.988 (0.983)",
+        "fit ok": "4/4",
+        "truth homdel > 2%": 0,
+        "median abs purity / ploidy error": "0.003 / 0.001"
+      },
+      {
+        "profile": "flat",
+        "mode": "matched",
+        "purity": 0.3,
+        "depth": 30,
+        "genomes": 2,
+        "errors": 0,
+        "nonaberrant": "2/2",
+        "genomes with any subclonal call": "0/2",
+        "subclonal segments (Mb)": "0 (0.0)",
+        "false / called breakpoints": "0/4",
+        "het-desert edges without a true boundary": 4,
+        "true breakpoints found": "0/0",
+        "correct clonal state, median (min)": "NA",
+        "fit ok": "NA",
+        "truth homdel > 2%": 0,
+        "median abs purity / ploidy error": "NA"
+      },
+      {
+        "profile": "flat",
+        "mode": "matched",
+        "purity": 0.3,
+        "depth": 60,
+        "genomes": 2,
+        "errors": 0,
+        "nonaberrant": "2/2",
+        "genomes with any subclonal call": "0/2",
+        "subclonal segments (Mb)": "0 (0.0)",
+        "false / called breakpoints": "0/6",
+        "het-desert edges without a true boundary": 6,
+        "true breakpoints found": "0/0",
+        "correct clonal state, median (min)": "NA",
+        "fit ok": "NA",
+        "truth homdel > 2%": 0,
+        "median abs purity / ploidy error": "NA"
+      },
+      {
+        "profile": "flat",
+        "mode": "matched",
+        "purity": 0.6,
+        "depth": 30,
+        "genomes": 2,
+        "errors": 0,
+        "nonaberrant": "2/2",
+        "genomes with any subclonal call": "0/2",
+        "subclonal segments (Mb)": "0 (0.0)",
+        "false / called breakpoints": "0/3",
+        "het-desert edges without a true boundary": 3,
+        "true breakpoints found": "0/0",
+        "correct clonal state, median (min)": "NA",
+        "fit ok": "NA",
+        "truth homdel > 2%": 0,
+        "median abs purity / ploidy error": "NA"
+      },
+      {
+        "profile": "flat",
+        "mode": "matched",
+        "purity": 0.6,
+        "depth": 60,
+        "genomes": 2,
+        "errors": 0,
+        "nonaberrant": "2/2",
+        "genomes with any subclonal call": "0/2",
+        "subclonal segments (Mb)": "0 (0.0)",
+        "false / called breakpoints": "0/2",
+        "het-desert edges without a true boundary": 2,
+        "true breakpoints found": "0/0",
+        "correct clonal state, median (min)": "NA",
+        "fit ok": "NA",
+        "truth homdel > 2%": 0,
+        "median abs purity / ploidy error": "NA"
+      },
+      {
+        "profile": "flat",
+        "mode": "matched",
+        "purity": 0.9,
+        "depth": 30,
+        "genomes": 2,
+        "errors": 0,
+        "nonaberrant": "2/2",
+        "genomes with any subclonal call": "0/2",
+        "subclonal segments (Mb)": "0 (0.0)",
+        "false / called breakpoints": "1/3",
+        "het-desert edges without a true boundary": 2,
+        "true breakpoints found": "0/0",
+        "correct clonal state, median (min)": "NA",
+        "fit ok": "NA",
+        "truth homdel > 2%": 0,
+        "median abs purity / ploidy error": "NA"
+      },
+      {
+        "profile": "flat",
+        "mode": "matched",
+        "purity": 0.9,
+        "depth": 60,
+        "genomes": 2,
+        "errors": 0,
+        "nonaberrant": "2/2",
+        "genomes with any subclonal call": "0/2",
+        "subclonal segments (Mb)": "0 (0.0)",
+        "false / called breakpoints": "0/2",
+        "het-desert edges without a true boundary": 2,
+        "true breakpoints found": "0/0",
+        "correct clonal state, median (min)": "NA",
+        "fit ok": "NA",
+        "truth homdel > 2%": 0,
+        "median abs purity / ploidy error": "NA"
+      },
+      {
+        "profile": "flat",
+        "mode": "tumour_only",
+        "purity": 0.3,
+        "depth": 30,
+        "genomes": 2,
+        "errors": 0,
+        "nonaberrant": "2/2",
+        "genomes with any subclonal call": "0/2",
+        "subclonal segments (Mb)": "0 (0.0)",
+        "false / called breakpoints": "0/2",
+        "het-desert edges without a true boundary": 2,
+        "true breakpoints found": "0/0",
+        "correct clonal state, median (min)": "NA",
+        "fit ok": "NA",
+        "truth homdel > 2%": 0,
+        "median abs purity / ploidy error": "NA"
+      },
+      {
+        "profile": "flat",
+        "mode": "tumour_only",
+        "purity": 0.3,
+        "depth": 60,
+        "genomes": 2,
+        "errors": 0,
+        "nonaberrant": "2/2",
+        "genomes with any subclonal call": "0/2",
+        "subclonal segments (Mb)": "0 (0.0)",
+        "false / called breakpoints": "0/8",
+        "het-desert edges without a true boundary": 8,
+        "true breakpoints found": "0/0",
+        "correct clonal state, median (min)": "NA",
+        "fit ok": "NA",
+        "truth homdel > 2%": 0,
+        "median abs purity / ploidy error": "NA"
+      },
+      {
+        "profile": "flat",
+        "mode": "tumour_only",
+        "purity": 0.6,
+        "depth": 30,
+        "genomes": 2,
+        "errors": 0,
+        "nonaberrant": "2/2",
+        "genomes with any subclonal call": "0/2",
+        "subclonal segments (Mb)": "0 (0.0)",
+        "false / called breakpoints": "0/2",
+        "het-desert edges without a true boundary": 2,
+        "true breakpoints found": "0/0",
+        "correct clonal state, median (min)": "NA",
+        "fit ok": "NA",
+        "truth homdel > 2%": 0,
+        "median abs purity / ploidy error": "NA"
+      },
+      {
+        "profile": "flat",
+        "mode": "tumour_only",
+        "purity": 0.6,
+        "depth": 60,
+        "genomes": 2,
+        "errors": 0,
+        "nonaberrant": "2/2",
+        "genomes with any subclonal call": "0/2",
+        "subclonal segments (Mb)": "0 (0.0)",
+        "false / called breakpoints": "1/3",
+        "het-desert edges without a true boundary": 2,
+        "true breakpoints found": "0/0",
+        "correct clonal state, median (min)": "NA",
+        "fit ok": "NA",
+        "truth homdel > 2%": 0,
+        "median abs purity / ploidy error": "NA"
+      },
+      {
+        "profile": "flat",
+        "mode": "tumour_only",
+        "purity": 0.9,
+        "depth": 30,
+        "genomes": 2,
+        "errors": 0,
+        "nonaberrant": "1/2",
+        "genomes with any subclonal call": "0/2",
+        "subclonal segments (Mb)": "0 (0.0)",
+        "false / called breakpoints": "0/4",
+        "het-desert edges without a true boundary": 4,
+        "true breakpoints found": "0/0",
+        "correct clonal state, median (min)": "NA",
+        "fit ok": "NA",
+        "truth homdel > 2%": 0,
+        "median abs purity / ploidy error": "NA"
+      },
+      {
+        "profile": "flat",
+        "mode": "tumour_only",
+        "purity": 0.9,
+        "depth": 60,
+        "genomes": 2,
+        "errors": 0,
+        "nonaberrant": "2/2",
+        "genomes with any subclonal call": "0/2",
+        "subclonal segments (Mb)": "0 (0.0)",
+        "false / called breakpoints": "0/2",
+        "het-desert edges without a true boundary": 2,
+        "true breakpoints found": "0/0",
+        "correct clonal state, median (min)": "NA",
+        "fit ok": "NA",
+        "truth homdel > 2%": 0,
+        "median abs purity / ploidy error": "NA"
+      }
+    ],
+    "v2_by_purity": [
+      {
+        "purity": 0.2,
+        "runs": 12,
+        "errors": 0,
+        "rank 1 correct": "10/12 (83%, 55-95)",
+        "truth at rank <= 2": "12/12 (100%, 76-100)",
+        "median abs purity error": "0.00185",
+        "median abs ploidy error": "0.00138"
+      },
+      {
+        "purity": 0.4,
+        "runs": 12,
+        "errors": 0,
+        "rank 1 correct": "11/12 (92%, 65-99)",
+        "truth at rank <= 2": "12/12 (100%, 76-100)",
+        "median abs purity error": "0.00108",
+        "median abs ploidy error": "0.000883"
+      },
+      {
+        "purity": 0.6,
+        "runs": 12,
+        "errors": 0,
+        "rank 1 correct": "10/12 (83%, 55-95)",
+        "truth at rank <= 2": "12/12 (100%, 76-100)",
+        "median abs purity error": "0.00254",
+        "median abs ploidy error": "0.000341"
+      },
+      {
+        "purity": 0.8,
+        "runs": 12,
+        "errors": 0,
+        "rank 1 correct": "10/12 (83%, 55-95)",
+        "truth at rank <= 2": "12/12 (100%, 76-100)",
+        "median abs purity error": "0.000974",
+        "median abs ploidy error": "0.000184"
+      },
+      {
+        "purity": 0.95,
+        "runs": 12,
+        "errors": 0,
+        "rank 1 correct": "12/12 (100%, 76-100)",
+        "truth at rank <= 2": "12/12 (100%, 76-100)",
+        "median abs purity error": "0.00407",
+        "median abs ploidy error": "0.00014"
+      }
+    ],
+    "v2_by_depth": [
+      {
+        "depth": 15,
+        "runs": 20,
+        "errors": 0,
+        "rank 1 correct": "19/20 (95%, 76-99)",
+        "truth at rank <= 2": "20/20 (100%, 84-100)",
+        "median abs purity error": "0.00214",
+        "median abs ploidy error": "0.000325"
+      },
+      {
+        "depth": 30,
+        "runs": 20,
+        "errors": 0,
+        "rank 1 correct": "18/20 (90%, 70-97)",
+        "truth at rank <= 2": "20/20 (100%, 84-100)",
+        "median abs purity error": "0.00212",
+        "median abs ploidy error": "0.000465"
+      },
+      {
+        "depth": 60,
+        "runs": 20,
+        "errors": 0,
+        "rank 1 correct": "16/20 (80%, 58-92)",
+        "truth at rank <= 2": "20/20 (100%, 84-100)",
+        "median abs purity error": "0.00137",
+        "median abs ploidy error": "0.000239"
+      }
+    ],
+    "v2_by_wgd": [
+      {
+        "wgd": false,
+        "runs": 30,
+        "errors": 0,
+        "rank 1 correct": "29/30 (97%, 83-99)",
+        "truth at rank <= 2": "30/30 (100%, 89-100)",
+        "median abs purity error": "0.00139",
+        "median abs ploidy error": "0.00022"
+      },
+      {
+        "wgd": true,
+        "runs": 30,
+        "errors": 0,
+        "rank 1 correct": "24/30 (80%, 63-90)",
+        "truth at rank <= 2": "30/30 (100%, 89-100)",
+        "median abs purity error": "0.00333",
+        "median abs ploidy error": "0.000487"
+      }
+    ],
+    "v2_by_burden": [
+      {
+        "burden": "moderate",
+        "runs": 30,
+        "errors": 0,
+        "rank 1 correct": "27/30 (90%, 74-97)",
+        "truth at rank <= 2": "30/30 (100%, 89-100)",
+        "median abs purity error": "0.00175",
+        "median abs ploidy error": "0.000487"
+      },
+      {
+        "burden": "none",
+        "runs": 30,
+        "errors": 0,
+        "rank 1 correct": "26/30 (87%, 70-95)",
+        "truth at rank <= 2": "30/30 (100%, 89-100)",
+        "median abs purity error": "0.00183",
+        "median abs ploidy error": "0.000225"
+      }
+    ],
+    "v2_classes": [
+      {
+        "true WGD": "no",
+        "subclonal burden": "moderate",
+        "runs": 15,
+        "ok": 14,
+        "ploidy_ok_purity_off": 0,
+        "doubled": 1,
+        "halved": 0,
+        "halved_unidentifiable": 0,
+        "tripled": 0,
+        "x1.5": 0,
+        "other": 0,
+        "nonaberrant": 0,
+        "error": 0,
+        "truth homdel > 2%": 0,
+        "truth < 5% odd": 0
+      },
+      {
+        "true WGD": "no",
+        "subclonal burden": "none",
+        "runs": 15,
+        "ok": 15,
+        "ploidy_ok_purity_off": 0,
+        "doubled": 0,
+        "halved": 0,
+        "halved_unidentifiable": 0,
+        "tripled": 0,
+        "x1.5": 0,
+        "other": 0,
+        "nonaberrant": 0,
+        "error": 0,
+        "truth homdel > 2%": 0,
+        "truth < 5% odd": 0
+      },
+      {
+        "true WGD": "yes",
+        "subclonal burden": "moderate",
+        "runs": 15,
+        "ok": 13,
+        "ploidy_ok_purity_off": 0,
+        "doubled": 0,
+        "halved": 0,
+        "halved_unidentifiable": 2,
+        "tripled": 0,
+        "x1.5": 0,
+        "other": 0,
+        "nonaberrant": 0,
+        "error": 0,
+        "truth homdel > 2%": 0,
+        "truth < 5% odd": 2
+      },
+      {
+        "true WGD": "yes",
+        "subclonal burden": "none",
+        "runs": 15,
+        "ok": 11,
+        "ploidy_ok_purity_off": 0,
+        "doubled": 0,
+        "halved": 0,
+        "halved_unidentifiable": 4,
+        "tripled": 0,
+        "x1.5": 0,
+        "other": 0,
+        "nonaberrant": 0,
+        "error": 0,
+        "truth homdel > 2%": 0,
+        "truth < 5% odd": 4
+      }
+    ],
+    "v2_flags": [
+      {
+        "flag on chosen solution": "alt_lower_ploidy_subclonal",
+        "runs": 25,
+        "of": 60,
+        "runs with wrong fit carrying it": 1,
+        "wrong fits": 7
+      },
+      {
+        "flag on chosen solution": "preferred_over_x2",
+        "runs": 8,
+        "of": 60,
+        "runs with wrong fit carrying it": 6,
+        "wrong fits": 7
+      },
+      {
+        "flag on chosen solution": "ambiguous",
+        "runs": 3,
+        "of": 60,
+        "runs with wrong fit carrying it": 2,
+        "wrong fits": 7
+      },
+      {
+        "flag on chosen solution": "alt_higher_ploidy_explains_subclonal",
+        "runs": 1,
+        "of": 60,
+        "runs with wrong fit carrying it": 1,
+        "wrong fits": 7
+      }
+    ],
+    "v3_detect_grid": [
+      {
+        "event": "cnloh",
+        "CCF": 0.1,
+        "2 Mb": "1/16",
+        "5 Mb": "4/16",
+        "10 Mb": "11/16",
+        "20 Mb": "14/16",
+        "40 Mb": "16/16"
+      },
+      {
+        "event": "cnloh",
+        "CCF": 0.2,
+        "2 Mb": "8/16",
+        "5 Mb": "14/16",
+        "10 Mb": "16/16",
+        "20 Mb": "16/16",
+        "40 Mb": "16/16"
+      },
+      {
+        "event": "cnloh",
+        "CCF": 0.3,
+        "2 Mb": "10/16",
+        "5 Mb": "10/16",
+        "10 Mb": "10/16",
+        "20 Mb": "10/16",
+        "40 Mb": "10/16"
+      },
+      {
+        "event": "cnloh",
+        "CCF": 0.5,
+        "2 Mb": "0/16",
+        "5 Mb": "0/16",
+        "10 Mb": "0/16",
+        "20 Mb": "0/16",
+        "40 Mb": "0/16"
+      },
+      {
+        "event": "cnloh",
+        "CCF": 0.7,
+        "2 Mb": "12/16",
+        "5 Mb": "12/16",
+        "10 Mb": "14/16",
+        "20 Mb": "15/16",
+        "40 Mb": "14/16"
+      },
+      {
+        "event": "gain",
+        "CCF": 0.1,
+        "2 Mb": "0/16",
+        "5 Mb": "1/16",
+        "10 Mb": "6/16",
+        "20 Mb": "6/16",
+        "40 Mb": "9/16"
+      },
+      {
+        "event": "gain",
+        "CCF": 0.2,
+        "2 Mb": "4/16",
+        "5 Mb": "10/16",
+        "10 Mb": "13/16",
+        "20 Mb": "16/16",
+        "40 Mb": "16/16"
+      },
+      {
+        "event": "gain",
+        "CCF": 0.3,
+        "2 Mb": "11/16",
+        "5 Mb": "15/16",
+        "10 Mb": "16/16",
+        "20 Mb": "16/16",
+        "40 Mb": "16/16"
+      },
+      {
+        "event": "gain",
+        "CCF": 0.5,
+        "2 Mb": "0/16",
+        "5 Mb": "0/16",
+        "10 Mb": "0/16",
+        "20 Mb": "0/16",
+        "40 Mb": "0/16"
+      },
+      {
+        "event": "gain",
+        "CCF": 0.7,
+        "2 Mb": "9/16",
+        "5 Mb": "10/16",
+        "10 Mb": "12/16",
+        "20 Mb": "10/16",
+        "40 Mb": "12/16"
+      },
+      {
+        "event": "gain_imb",
+        "CCF": 0.1,
+        "2 Mb": "0/16",
+        "5 Mb": "0/16",
+        "10 Mb": "1/16",
+        "20 Mb": "2/16",
+        "40 Mb": "3/16"
+      },
+      {
+        "event": "gain_imb",
+        "CCF": 0.2,
+        "2 Mb": "3/16",
+        "5 Mb": "8/16",
+        "10 Mb": "12/16",
+        "20 Mb": "13/16",
+        "40 Mb": "14/16"
+      },
+      {
+        "event": "gain_imb",
+        "CCF": 0.3,
+        "2 Mb": "8/16",
+        "5 Mb": "13/16",
+        "10 Mb": "16/16",
+        "20 Mb": "16/16",
+        "40 Mb": "16/16"
+      },
+      {
+        "event": "gain_imb",
+        "CCF": 0.5,
+        "2 Mb": "11/16",
+        "5 Mb": "13/16",
+        "10 Mb": "14/16",
+        "20 Mb": "14/16",
+        "40 Mb": "14/16"
+      },
+      {
+        "event": "gain_imb",
+        "CCF": 0.7,
+        "2 Mb": "10/16",
+        "5 Mb": "12/16",
+        "10 Mb": "13/16",
+        "20 Mb": "12/16",
+        "40 Mb": "12/16"
+      },
+      {
+        "event": "loss",
+        "CCF": 0.1,
+        "2 Mb": "0/16",
+        "5 Mb": "1/16",
+        "10 Mb": "4/16",
+        "20 Mb": "7/16",
+        "40 Mb": "8/16"
+      },
+      {
+        "event": "loss",
+        "CCF": 0.2,
+        "2 Mb": "4/16",
+        "5 Mb": "11/16",
+        "10 Mb": "15/16",
+        "20 Mb": "16/16",
+        "40 Mb": "16/16"
+      },
+      {
+        "event": "loss",
+        "CCF": 0.3,
+        "2 Mb": "11/16",
+        "5 Mb": "16/16",
+        "10 Mb": "16/16",
+        "20 Mb": "16/16",
+        "40 Mb": "16/16"
+      },
+      {
+        "event": "loss",
+        "CCF": 0.5,
+        "2 Mb": "0/16",
+        "5 Mb": "0/16",
+        "10 Mb": "0/16",
+        "20 Mb": "0/16",
+        "40 Mb": "0/16"
+      },
+      {
+        "event": "loss",
+        "CCF": 0.7,
+        "2 Mb": "15/16",
+        "5 Mb": "16/16",
+        "10 Mb": "16/16",
+        "20 Mb": "16/16",
+        "40 Mb": "16/16"
+      }
+    ],
+    "v3_detect_grid_oracle": [
+      {
+        "event": "cnloh",
+        "CCF": 0.1,
+        "2 Mb": "1/16",
+        "5 Mb": "4/16",
+        "10 Mb": "11/16",
+        "20 Mb": "14/16",
+        "40 Mb": "16/16"
+      },
+      {
+        "event": "cnloh",
+        "CCF": 0.2,
+        "2 Mb": "8/16",
+        "5 Mb": "14/16",
+        "10 Mb": "16/16",
+        "20 Mb": "16/16",
+        "40 Mb": "16/16"
+      },
+      {
+        "event": "cnloh",
+        "CCF": 0.3,
+        "2 Mb": "14/16",
+        "5 Mb": "16/16",
+        "10 Mb": "16/16",
+        "20 Mb": "16/16",
+        "40 Mb": "16/16"
+      },
+      {
+        "event": "cnloh",
+        "CCF": 0.5,
+        "2 Mb": "16/16",
+        "5 Mb": "16/16",
+        "10 Mb": "16/16",
+        "20 Mb": "16/16",
+        "40 Mb": "16/16"
+      },
+      {
+        "event": "cnloh",
+        "CCF": 0.7,
+        "2 Mb": "16/16",
+        "5 Mb": "16/16",
+        "10 Mb": "16/16",
+        "20 Mb": "16/16",
+        "40 Mb": "16/16"
+      },
+      {
+        "event": "gain",
+        "CCF": 0.1,
+        "2 Mb": "0/16",
+        "5 Mb": "1/16",
+        "10 Mb": "7/16",
+        "20 Mb": "7/16",
+        "40 Mb": "10/16"
+      },
+      {
+        "event": "gain",
+        "CCF": 0.2,
+        "2 Mb": "4/16",
+        "5 Mb": "11/16",
+        "10 Mb": "15/16",
+        "20 Mb": "16/16",
+        "40 Mb": "16/16"
+      },
+      {
+        "event": "gain",
+        "CCF": 0.3,
+        "2 Mb": "11/16",
+        "5 Mb": "15/16",
+        "10 Mb": "16/16",
+        "20 Mb": "16/16",
+        "40 Mb": "16/16"
+      },
+      {
+        "event": "gain",
+        "CCF": 0.5,
+        "2 Mb": "15/16",
+        "5 Mb": "16/16",
+        "10 Mb": "16/16",
+        "20 Mb": "16/16",
+        "40 Mb": "16/16"
+      },
+      {
+        "event": "gain",
+        "CCF": 0.7,
+        "2 Mb": "13/16",
+        "5 Mb": "16/16",
+        "10 Mb": "16/16",
+        "20 Mb": "16/16",
+        "40 Mb": "16/16"
+      },
+      {
+        "event": "gain_imb",
+        "CCF": 0.1,
+        "2 Mb": "0/16",
+        "5 Mb": "1/16",
+        "10 Mb": "1/16",
+        "20 Mb": "3/16",
+        "40 Mb": "3/16"
+      },
+      {
+        "event": "gain_imb",
+        "CCF": 0.2,
+        "2 Mb": "3/16",
+        "5 Mb": "8/16",
+        "10 Mb": "13/16",
+        "20 Mb": "14/16",
+        "40 Mb": "16/16"
+      },
+      {
+        "event": "gain_imb",
+        "CCF": 0.3,
+        "2 Mb": "8/16",
+        "5 Mb": "13/16",
+        "10 Mb": "16/16",
+        "20 Mb": "16/16",
+        "40 Mb": "16/16"
+      },
+      {
+        "event": "gain_imb",
+        "CCF": 0.5,
+        "2 Mb": "16/16",
+        "5 Mb": "16/16",
+        "10 Mb": "16/16",
+        "20 Mb": "16/16",
+        "40 Mb": "16/16"
+      },
+      {
+        "event": "gain_imb",
+        "CCF": 0.7,
+        "2 Mb": "11/16",
+        "5 Mb": "16/16",
+        "10 Mb": "16/16",
+        "20 Mb": "16/16",
+        "40 Mb": "16/16"
+      },
+      {
+        "event": "loss",
+        "CCF": 0.1,
+        "2 Mb": "0/16",
+        "5 Mb": "1/16",
+        "10 Mb": "5/16",
+        "20 Mb": "7/16",
+        "40 Mb": "8/16"
+      },
+      {
+        "event": "loss",
+        "CCF": 0.2,
+        "2 Mb": "4/16",
+        "5 Mb": "11/16",
+        "10 Mb": "15/16",
+        "20 Mb": "16/16",
+        "40 Mb": "16/16"
+      },
+      {
+        "event": "loss",
+        "CCF": 0.3,
+        "2 Mb": "11/16",
+        "5 Mb": "16/16",
+        "10 Mb": "16/16",
+        "20 Mb": "16/16",
+        "40 Mb": "16/16"
+      },
+      {
+        "event": "loss",
+        "CCF": 0.5,
+        "2 Mb": "16/16",
+        "5 Mb": "16/16",
+        "10 Mb": "16/16",
+        "20 Mb": "16/16",
+        "40 Mb": "16/16"
+      },
+      {
+        "event": "loss",
+        "CCF": 0.7,
+        "2 Mb": "16/16",
+        "5 Mb": "16/16",
+        "10 Mb": "16/16",
+        "20 Mb": "16/16",
+        "40 Mb": "16/16"
+      }
+    ],
+    "v3_by_type_depth_purity": [
+      {
+        "event": "cnloh",
+        "depth": 30,
+        "purity": 0.4,
+        "purity/ploidy": "fitted",
+        "events": 100,
+        "detected": "29/100 (29%, 21-39)",
+        "pair exact (of detected)": "27/29",
+        "equivalent pair": "0/29",
+        "wrong pair": "2/29",
+        "median fraction error": "+0.002",
+        "95% interval coverage": "13/27 (48%, 31-66)",
+        "median boundary error (kb)": "360"
+      },
+      {
+        "event": "cnloh",
+        "depth": 30,
+        "purity": 0.4,
+        "purity/ploidy": "true purity/ploidy",
+        "events": 100,
+        "detected": "80/100 (80%, 71-87)",
+        "pair exact (of detected)": "69/80",
+        "equivalent pair": "11/80",
+        "wrong pair": "0/80",
+        "median fraction error": "+0.002",
+        "95% interval coverage": "58/69 (84%, 74-91)",
+        "median boundary error (kb)": "85"
+      },
+      {
+        "event": "cnloh",
+        "depth": 30,
+        "purity": 0.7,
+        "purity/ploidy": "fitted",
+        "events": 100,
+        "detected": "72/100 (72%, 63-80)",
+        "pair exact (of detected)": "71/72",
+        "equivalent pair": "0/72",
+        "wrong pair": "1/72",
+        "median fraction error": "-0.007",
+        "95% interval coverage": "24/71 (34%, 24-45)",
+        "median boundary error (kb)": "65"
+      },
+      {
+        "event": "cnloh",
+        "depth": 30,
+        "purity": 0.7,
+        "purity/ploidy": "true purity/ploidy",
+        "events": 100,
+        "detected": "92/100 (92%, 85-96)",
+        "pair exact (of detected)": "84/92",
+        "equivalent pair": "8/92",
+        "wrong pair": "0/92",
+        "median fraction error": "-0.001",
+        "95% interval coverage": "69/84 (82%, 73-89)",
+        "median boundary error (kb)": "28"
+      },
+      {
+        "event": "cnloh",
+        "depth": 60,
+        "purity": 0.4,
+        "purity/ploidy": "fitted",
+        "events": 100,
+        "detected": "57/100 (57%, 47-66)",
+        "pair exact (of detected)": "54/57",
+        "equivalent pair": "0/57",
+        "wrong pair": "3/57",
+        "median fraction error": "+0.007",
+        "95% interval coverage": "23/54 (43%, 30-56)",
+        "median boundary error (kb)": "45"
+      },
+      {
+        "event": "cnloh",
+        "depth": 60,
+        "purity": 0.4,
+        "purity/ploidy": "true purity/ploidy",
+        "events": 100,
+        "detected": "87/100 (87%, 79-92)",
+        "pair exact (of detected)": "71/87",
+        "equivalent pair": "14/87",
+        "wrong pair": "2/87",
+        "median fraction error": "-0.002",
+        "95% interval coverage": "62/71 (87%, 78-93)",
+        "median boundary error (kb)": "25"
+      },
+      {
+        "event": "cnloh",
+        "depth": 60,
+        "purity": 0.7,
+        "purity/ploidy": "fitted",
+        "events": 100,
+        "detected": "75/100 (75%, 66-82)",
+        "pair exact (of detected)": "75/75",
+        "equivalent pair": "0/75",
+        "wrong pair": "0/75",
+        "median fraction error": "-0.002",
+        "95% interval coverage": "34/75 (45%, 35-57)",
+        "median boundary error (kb)": "25"
+      },
+      {
+        "event": "cnloh",
+        "depth": 60,
+        "purity": 0.7,
+        "purity/ploidy": "true purity/ploidy",
+        "events": 100,
+        "detected": "95/100 (95%, 89-98)",
+        "pair exact (of detected)": "84/95",
+        "equivalent pair": "11/95",
+        "wrong pair": "0/95",
+        "median fraction error": "-0.000",
+        "95% interval coverage": "82/84 (98%, 92-99)",
+        "median boundary error (kb)": "15"
+      },
+      {
+        "event": "gain",
+        "depth": 30,
+        "purity": 0.4,
+        "purity/ploidy": "fitted",
+        "events": 100,
+        "detected": "28/100 (28%, 20-37)",
+        "pair exact (of detected)": "22/28",
+        "equivalent pair": "0/28",
+        "wrong pair": "6/28",
+        "median fraction error": "-0.014",
+        "95% interval coverage": "17/22 (77%, 57-90)",
+        "median boundary error (kb)": "1082"
+      },
+      {
+        "event": "gain",
+        "depth": 30,
+        "purity": 0.4,
+        "purity/ploidy": "true purity/ploidy",
+        "events": 100,
+        "detected": "68/100 (68%, 58-76)",
+        "pair exact (of detected)": "66/68",
+        "equivalent pair": "0/68",
+        "wrong pair": "2/68",
+        "median fraction error": "-0.005",
+        "95% interval coverage": "59/66 (89%, 80-95)",
+        "median boundary error (kb)": "308"
+      },
+      {
+        "event": "gain",
+        "depth": 30,
+        "purity": 0.7,
+        "purity/ploidy": "fitted",
+        "events": 100,
+        "detected": "64/100 (64%, 54-73)",
+        "pair exact (of detected)": "63/64",
+        "equivalent pair": "0/64",
+        "wrong pair": "1/64",
+        "median fraction error": "+0.001",
+        "95% interval coverage": "50/63 (79%, 68-88)",
+        "median boundary error (kb)": "108"
+      },
+      {
+        "event": "gain",
+        "depth": 30,
+        "purity": 0.7,
+        "purity/ploidy": "true purity/ploidy",
+        "events": 100,
+        "detected": "86/100 (86%, 78-91)",
+        "pair exact (of detected)": "84/86",
+        "equivalent pair": "0/86",
+        "wrong pair": "2/86",
+        "median fraction error": "-0.001",
+        "95% interval coverage": "68/84 (81%, 71-88)",
+        "median boundary error (kb)": "52"
+      },
+      {
+        "event": "gain",
+        "depth": 60,
+        "purity": 0.4,
+        "purity/ploidy": "fitted",
+        "events": 100,
+        "detected": "44/100 (44%, 35-54)",
+        "pair exact (of detected)": "33/44",
+        "equivalent pair": "0/44",
+        "wrong pair": "11/44",
+        "median fraction error": "+0.017",
+        "95% interval coverage": "22/33 (67%, 50-80)",
+        "median boundary error (kb)": "172"
+      },
+      {
+        "event": "gain",
+        "depth": 60,
+        "purity": 0.4,
+        "purity/ploidy": "true purity/ploidy",
+        "events": 100,
+        "detected": "71/100 (71%, 61-79)",
+        "pair exact (of detected)": "70/71",
+        "equivalent pair": "0/71",
+        "wrong pair": "1/71",
+        "median fraction error": "+0.007",
+        "95% interval coverage": "63/70 (90%, 81-95)",
+        "median boundary error (kb)": "75"
+      },
+      {
+        "event": "gain",
+        "depth": 60,
+        "purity": 0.7,
+        "purity/ploidy": "fitted",
+        "events": 100,
+        "detected": "72/100 (72%, 63-80)",
+        "pair exact (of detected)": "72/72",
+        "equivalent pair": "0/72",
+        "wrong pair": "0/72",
+        "median fraction error": "+0.002",
+        "95% interval coverage": "65/72 (90%, 81-95)",
+        "median boundary error (kb)": "52"
+      },
+      {
+        "event": "gain",
+        "depth": 60,
+        "purity": 0.7,
+        "purity/ploidy": "true purity/ploidy",
+        "events": 100,
+        "detected": "92/100 (92%, 85-96)",
+        "pair exact (of detected)": "92/92",
+        "equivalent pair": "0/92",
+        "wrong pair": "0/92",
+        "median fraction error": "-0.000",
+        "95% interval coverage": "85/92 (92%, 85-96)",
+        "median boundary error (kb)": "30"
+      },
+      {
+        "event": "gain_imb",
+        "depth": 30,
+        "purity": 0.4,
+        "purity/ploidy": "fitted",
+        "events": 100,
+        "detected": "48/100 (48%, 38-58)",
+        "pair exact (of detected)": "39/48",
+        "equivalent pair": "0/48",
+        "wrong pair": "9/48",
+        "median fraction error": "-0.017",
+        "95% interval coverage": "29/39 (74%, 59-85)",
+        "median boundary error (kb)": "105"
+      },
+      {
+        "event": "gain_imb",
+        "depth": 30,
+        "purity": 0.4,
+        "purity/ploidy": "true purity/ploidy",
+        "events": 100,
+        "detected": "60/100 (60%, 50-69)",
+        "pair exact (of detected)": "60/60",
+        "equivalent pair": "0/60",
+        "wrong pair": "0/60",
+        "median fraction error": "-0.005",
+        "95% interval coverage": "54/60 (90%, 80-95)",
+        "median boundary error (kb)": "105"
+      },
+      {
+        "event": "gain_imb",
+        "depth": 30,
+        "purity": 0.7,
+        "purity/ploidy": "fitted",
+        "events": 100,
+        "detected": "72/100 (72%, 63-80)",
+        "pair exact (of detected)": "69/72",
+        "equivalent pair": "0/72",
+        "wrong pair": "3/72",
+        "median fraction error": "-0.015",
+        "95% interval coverage": "39/69 (57%, 45-68)",
+        "median boundary error (kb)": "108"
+      },
+      {
+        "event": "gain_imb",
+        "depth": 30,
+        "purity": 0.7,
+        "purity/ploidy": "true purity/ploidy",
+        "events": 100,
+        "detected": "75/100 (75%, 66-82)",
+        "pair exact (of detected)": "72/75",
+        "equivalent pair": "0/75",
+        "wrong pair": "3/75",
+        "median fraction error": "+0.006",
+        "95% interval coverage": "64/72 (89%, 80-94)",
+        "median boundary error (kb)": "60"
+      },
+      {
+        "event": "gain_imb",
+        "depth": 60,
+        "purity": 0.4,
+        "purity/ploidy": "fitted",
+        "events": 100,
+        "detected": "50/100 (50%, 40-60)",
+        "pair exact (of detected)": "40/50",
+        "equivalent pair": "0/50",
+        "wrong pair": "10/50",
+        "median fraction error": "+0.007",
+        "95% interval coverage": "32/40 (80%, 65-90)",
+        "median boundary error (kb)": "172"
+      },
+      {
+        "event": "gain_imb",
+        "depth": 60,
+        "purity": 0.4,
+        "purity/ploidy": "true purity/ploidy",
+        "events": 100,
+        "detected": "70/100 (70%, 60-78)",
+        "pair exact (of detected)": "70/70",
+        "equivalent pair": "0/70",
+        "wrong pair": "0/70",
+        "median fraction error": "+0.007",
+        "95% interval coverage": "65/70 (93%, 84-97)",
+        "median boundary error (kb)": "105"
+      },
+      {
+        "event": "gain_imb",
+        "depth": 60,
+        "purity": 0.7,
+        "purity/ploidy": "fitted",
+        "events": 100,
+        "detected": "80/100 (80%, 71-87)",
+        "pair exact (of detected)": "80/80",
+        "equivalent pair": "0/80",
+        "wrong pair": "0/80",
+        "median fraction error": "-0.017",
+        "95% interval coverage": "35/80 (44%, 33-55)",
+        "median boundary error (kb)": "68"
+      },
+      {
+        "event": "gain_imb",
+        "depth": 60,
+        "purity": 0.7,
+        "purity/ploidy": "true purity/ploidy",
+        "events": 100,
+        "detected": "81/100 (81%, 72-87)",
+        "pair exact (of detected)": "81/81",
+        "equivalent pair": "0/81",
+        "wrong pair": "0/81",
+        "median fraction error": "+0.002",
+        "95% interval coverage": "74/81 (91%, 83-96)",
+        "median boundary error (kb)": "45"
+      },
+      {
+        "event": "loss",
+        "depth": 30,
+        "purity": 0.4,
+        "purity/ploidy": "fitted",
+        "events": 100,
+        "detected": "49/100 (49%, 39-59)",
+        "pair exact (of detected)": "44/49",
+        "equivalent pair": "0/49",
+        "wrong pair": "5/49",
+        "median fraction error": "+0.003",
+        "95% interval coverage": "41/44 (93%, 82-98)",
+        "median boundary error (kb)": "120"
+      },
+      {
+        "event": "loss",
+        "depth": 30,
+        "purity": 0.4,
+        "purity/ploidy": "true purity/ploidy",
+        "events": 100,
+        "detected": "69/100 (69%, 59-77)",
+        "pair exact (of detected)": "69/69",
+        "equivalent pair": "0/69",
+        "wrong pair": "0/69",
+        "median fraction error": "+0.004",
+        "95% interval coverage": "60/69 (87%, 77-93)",
+        "median boundary error (kb)": "90"
+      },
+      {
+        "event": "loss",
+        "depth": 30,
+        "purity": 0.7,
+        "purity/ploidy": "fitted",
+        "events": 100,
+        "detected": "63/100 (63%, 53-72)",
+        "pair exact (of detected)": "63/63",
+        "equivalent pair": "0/63",
+        "wrong pair": "0/63",
+        "median fraction error": "-0.004",
+        "95% interval coverage": "29/63 (46%, 34-58)",
+        "median boundary error (kb)": "65"
+      },
+      {
+        "event": "loss",
+        "depth": 30,
+        "purity": 0.7,
+        "purity/ploidy": "true purity/ploidy",
+        "events": 100,
+        "detected": "85/100 (85%, 77-91)",
+        "pair exact (of detected)": "85/85",
+        "equivalent pair": "0/85",
+        "wrong pair": "0/85",
+        "median fraction error": "-0.001",
+        "95% interval coverage": "75/85 (88%, 80-93)",
+        "median boundary error (kb)": "30"
+      },
+      {
+        "event": "loss",
+        "depth": 60,
+        "purity": 0.4,
+        "purity/ploidy": "fitted",
+        "events": 100,
+        "detected": "52/100 (52%, 42-62)",
+        "pair exact (of detected)": "43/52",
+        "equivalent pair": "0/52",
+        "wrong pair": "9/52",
+        "median fraction error": "+0.001",
+        "95% interval coverage": "39/43 (91%, 78-96)",
+        "median boundary error (kb)": "85"
+      },
+      {
+        "event": "loss",
+        "depth": 60,
+        "purity": 0.4,
+        "purity/ploidy": "true purity/ploidy",
+        "events": 100,
+        "detected": "72/100 (72%, 63-80)",
+        "pair exact (of detected)": "71/72",
+        "equivalent pair": "0/72",
+        "wrong pair": "1/72",
+        "median fraction error": "+0.002",
+        "95% interval coverage": "66/71 (93%, 85-97)",
+        "median boundary error (kb)": "58"
+      },
+      {
+        "event": "loss",
+        "depth": 60,
+        "purity": 0.7,
+        "purity/ploidy": "fitted",
+        "events": 100,
+        "detected": "72/100 (72%, 63-80)",
+        "pair exact (of detected)": "72/72",
+        "equivalent pair": "0/72",
+        "wrong pair": "0/72",
+        "median fraction error": "-0.001",
+        "95% interval coverage": "31/72 (43%, 32-55)",
+        "median boundary error (kb)": "40"
+      },
+      {
+        "event": "loss",
+        "depth": 60,
+        "purity": 0.7,
+        "purity/ploidy": "true purity/ploidy",
+        "events": 100,
+        "detected": "92/100 (92%, 85-96)",
+        "pair exact (of detected)": "92/92",
+        "equivalent pair": "0/92",
+        "wrong pair": "0/92",
+        "median fraction error": "-0.002",
+        "95% interval coverage": "87/92 (95%, 88-98)",
+        "median boundary error (kb)": "15"
+      }
+    ],
+    "v3_fraction": [
+      {
+        "event": "cnloh",
+        "CCF": 0.1,
+        "events (>= 10 Mb)": 48,
+        "detected": "41/48",
+        "median fraction error": "-0.013",
+        "median abs error": "0.015",
+        "median 95% width": "0.031",
+        "coverage": "22/38 (58%, 42-72)",
+        "coverage (true purity/ploidy)": "24/39 (62%, 46-75)",
+        "equivalent pair": "0/41"
+      },
+      {
+        "event": "cnloh",
+        "CCF": 0.2,
+        "events (>= 10 Mb)": 48,
+        "detected": "48/48",
+        "median fraction error": "-0.003",
+        "median abs error": "0.006",
+        "median 95% width": "0.034",
+        "coverage": "43/48 (90%, 78-95)",
+        "coverage (true purity/ploidy)": "45/48 (94%, 83-98)",
+        "equivalent pair": "0/48"
+      },
+      {
+        "event": "cnloh",
+        "CCF": 0.3,
+        "events (>= 10 Mb)": 48,
+        "detected": "30/48",
+        "median fraction error": "-0.055",
+        "median abs error": "0.055",
+        "median 95% width": "0.024",
+        "coverage": "0/30 (0%, 0-11)",
+        "coverage (true purity/ploidy)": "44/48 (92%, 80-97)",
+        "equivalent pair": "0/30"
+      },
+      {
+        "event": "cnloh",
+        "CCF": 0.5,
+        "events (>= 10 Mb)": 48,
+        "detected": "0/48",
+        "median fraction error": "NA",
+        "median abs error": "NA",
+        "median 95% width": "NA",
+        "coverage": "0/0",
+        "coverage (true purity/ploidy)": "23/24 (96%, 80-99)",
+        "equivalent pair": "0/0"
+      },
+      {
+        "event": "cnloh",
+        "CCF": 0.7,
+        "events (>= 10 Mb)": 48,
+        "detected": "43/48",
+        "median fraction error": "+0.095",
+        "median abs error": "0.095",
+        "median 95% width": "0.032",
+        "coverage": "1/43 (2%, 0-12)",
+        "coverage (true purity/ploidy)": "47/48 (98%, 89-100)",
+        "equivalent pair": "0/43"
+      },
+      {
+        "event": "gain",
+        "CCF": 0.1,
+        "events (>= 10 Mb)": 48,
+        "detected": "21/48",
+        "median fraction error": "-0.018",
+        "median abs error": "0.019",
+        "median 95% width": "0.037",
+        "coverage": "10/21 (48%, 28-68)",
+        "coverage (true purity/ploidy)": "11/24 (46%, 28-65)",
+        "equivalent pair": "0/21"
+      },
+      {
+        "event": "gain",
+        "CCF": 0.2,
+        "events (>= 10 Mb)": 48,
+        "detected": "45/48",
+        "median fraction error": "+0.001",
+        "median abs error": "0.008",
+        "median 95% width": "0.048",
+        "coverage": "29/34 (85%, 70-94)",
+        "coverage (true purity/ploidy)": "41/47 (87%, 75-94)",
+        "equivalent pair": "0/45"
+      },
+      {
+        "event": "gain",
+        "CCF": 0.3,
+        "events (>= 10 Mb)": 48,
+        "detected": "48/48",
+        "median fraction error": "-0.001",
+        "median abs error": "0.010",
+        "median 95% width": "0.057",
+        "coverage": "45/48 (94%, 83-98)",
+        "coverage (true purity/ploidy)": "45/48 (94%, 83-98)",
+        "equivalent pair": "0/48"
+      },
+      {
+        "event": "gain",
+        "CCF": 0.5,
+        "events (>= 10 Mb)": 48,
+        "detected": "0/48",
+        "median fraction error": "NA",
+        "median abs error": "NA",
+        "median 95% width": "NA",
+        "coverage": "0/0",
+        "coverage (true purity/ploidy)": "47/48 (98%, 89-100)",
+        "equivalent pair": "0/0"
+      },
+      {
+        "event": "gain",
+        "CCF": 0.7,
+        "events (>= 10 Mb)": 48,
+        "detected": "34/48",
+        "median fraction error": "+0.004",
+        "median abs error": "0.008",
+        "median 95% width": "0.055",
+        "coverage": "23/30 (77%, 59-88)",
+        "coverage (true purity/ploidy)": "45/48 (94%, 83-98)",
+        "equivalent pair": "0/34"
+      },
+      {
+        "event": "gain_imb",
+        "CCF": 0.1,
+        "events (>= 10 Mb)": 48,
+        "detected": "6/48",
+        "median fraction error": "+0.003",
+        "median abs error": "0.011",
+        "median 95% width": "0.047",
+        "coverage": "5/6 (83%, 44-97)",
+        "coverage (true purity/ploidy)": "5/7 (71%, 36-92)",
+        "equivalent pair": "0/6"
+      },
+      {
+        "event": "gain_imb",
+        "CCF": 0.2,
+        "events (>= 10 Mb)": 48,
+        "detected": "39/48",
+        "median fraction error": "-0.003",
+        "median abs error": "0.010",
+        "median 95% width": "0.066",
+        "coverage": "35/39 (90%, 76-96)",
+        "coverage (true purity/ploidy)": "40/43 (93%, 81-98)",
+        "equivalent pair": "0/39"
+      },
+      {
+        "event": "gain_imb",
+        "CCF": 0.3,
+        "events (>= 10 Mb)": 48,
+        "detected": "48/48",
+        "median fraction error": "-0.015",
+        "median abs error": "0.016",
+        "median 95% width": "0.066",
+        "coverage": "36/48 (75%, 61-85)",
+        "coverage (true purity/ploidy)": "46/48 (96%, 86-99)",
+        "equivalent pair": "0/48"
+      },
+      {
+        "event": "gain_imb",
+        "CCF": 0.5,
+        "events (>= 10 Mb)": 48,
+        "detected": "42/48",
+        "median fraction error": "-0.349",
+        "median abs error": "0.349",
+        "median 95% width": "0.052",
+        "coverage": "0/30 (0%, 0-11)",
+        "coverage (true purity/ploidy)": "44/48 (92%, 80-97)",
+        "equivalent pair": "0/42"
+      },
+      {
+        "event": "gain_imb",
+        "CCF": 0.7,
+        "events (>= 10 Mb)": 48,
+        "detected": "37/48",
+        "median fraction error": "+0.050",
+        "median abs error": "0.052",
+        "median 95% width": "0.072",
+        "coverage": "11/36 (31%, 18-47)",
+        "coverage (true purity/ploidy)": "44/47 (94%, 83-98)",
+        "equivalent pair": "0/37"
+      },
+      {
+        "event": "loss",
+        "CCF": 0.1,
+        "events (>= 10 Mb)": 48,
+        "detected": "19/48",
+        "median fraction error": "-0.006",
+        "median abs error": "0.008",
+        "median 95% width": "0.033",
+        "coverage": "14/19 (74%, 51-88)",
+        "coverage (true purity/ploidy)": "16/20 (80%, 58-92)",
+        "equivalent pair": "0/19"
+      },
+      {
+        "event": "loss",
+        "CCF": 0.2,
+        "events (>= 10 Mb)": 48,
+        "detected": "47/48",
+        "median fraction error": "-0.001",
+        "median abs error": "0.011",
+        "median 95% width": "0.041",
+        "coverage": "34/42 (81%, 67-90)",
+        "coverage (true purity/ploidy)": "35/47 (74%, 60-85)",
+        "equivalent pair": "0/47"
+      },
+      {
+        "event": "loss",
+        "CCF": 0.3,
+        "events (>= 10 Mb)": 48,
+        "detected": "48/48",
+        "median fraction error": "-0.023",
+        "median abs error": "0.023",
+        "median 95% width": "0.036",
+        "coverage": "19/42 (45%, 31-60)",
+        "coverage (true purity/ploidy)": "46/48 (96%, 86-99)",
+        "equivalent pair": "0/48"
+      },
+      {
+        "event": "loss",
+        "CCF": 0.5,
+        "events (>= 10 Mb)": 48,
+        "detected": "0/48",
+        "median fraction error": "NA",
+        "median abs error": "NA",
+        "median 95% width": "NA",
+        "coverage": "0/0",
+        "coverage (true purity/ploidy)": "47/48 (98%, 89-100)",
+        "equivalent pair": "0/0"
+      },
+      {
+        "event": "loss",
+        "CCF": 0.7,
+        "events (>= 10 Mb)": 48,
+        "detected": "48/48",
+        "median fraction error": "+0.042",
+        "median abs error": "0.042",
+        "median 95% width": "0.043",
+        "coverage": "24/48 (50%, 36-64)",
+        "coverage (true purity/ploidy)": "46/48 (96%, 86-99)",
+        "equivalent pair": "0/48"
+      }
+    ],
+    "v3_genomes": [
+      {
+        "event": "cnloh",
+        "depth": 30,
+        "purity": 0.4,
+        "genomes": 10,
+        "errors": 0,
+        "fit ok": "4/10",
+        "fit classes": "ok 4, x1.5 2, doubled 2, ploidy_ok_purity_off 2",
+        "false subclonal Mb (fitted)": "836.9",
+        "false subclonal Mb (true p/p)": "90.8",
+        "genome Mb": "4740"
+      },
+      {
+        "event": "cnloh",
+        "depth": 30,
+        "purity": 0.7,
+        "genomes": 10,
+        "errors": 0,
+        "fit ok": "4/10",
+        "fit classes": "ok 4, ploidy_ok_purity_off 4, doubled 2",
+        "false subclonal Mb (fitted)": "447.6",
+        "false subclonal Mb (true p/p)": "70.2",
+        "genome Mb": "4740"
+      },
+      {
+        "event": "cnloh",
+        "depth": 60,
+        "purity": 0.4,
+        "genomes": 10,
+        "errors": 0,
+        "fit ok": "6/10",
+        "fit classes": "ok 6, doubled 2, ploidy_ok_purity_off 1, x1.5 1",
+        "false subclonal Mb (fitted)": "541.7",
+        "false subclonal Mb (true p/p)": "107.7",
+        "genome Mb": "4740"
+      },
+      {
+        "event": "cnloh",
+        "depth": 60,
+        "purity": 0.7,
+        "genomes": 10,
+        "errors": 0,
+        "fit ok": "4/10",
+        "fit classes": "ok 4, ploidy_ok_purity_off 4, doubled 2",
+        "false subclonal Mb (fitted)": "391.7",
+        "false subclonal Mb (true p/p)": "13.9",
+        "genome Mb": "4740"
+      },
+      {
+        "event": "gain",
+        "depth": 30,
+        "purity": 0.4,
+        "genomes": 10,
+        "errors": 0,
+        "fit ok": "5/10",
+        "fit classes": "ok 5, doubled 3, ploidy_ok_purity_off 2",
+        "false subclonal Mb (fitted)": "243.3",
+        "false subclonal Mb (true p/p)": "124.4",
+        "genome Mb": "4740"
+      },
+      {
+        "event": "gain",
+        "depth": 30,
+        "purity": 0.7,
+        "genomes": 10,
+        "errors": 0,
+        "fit ok": "8/10",
+        "fit classes": "ok 8, doubled 2",
+        "false subclonal Mb (fitted)": "73.8",
+        "false subclonal Mb (true p/p)": "94.0",
+        "genome Mb": "4740"
+      },
+      {
+        "event": "gain",
+        "depth": 60,
+        "purity": 0.4,
+        "genomes": 10,
+        "errors": 0,
+        "fit ok": "6/10",
+        "fit classes": "ok 6, doubled 4",
+        "false subclonal Mb (fitted)": "157.5",
+        "false subclonal Mb (true p/p)": "27.8",
+        "genome Mb": "4740"
+      },
+      {
+        "event": "gain",
+        "depth": 60,
+        "purity": 0.7,
+        "genomes": 10,
+        "errors": 0,
+        "fit ok": "8/10",
+        "fit classes": "ok 8, doubled 2",
+        "false subclonal Mb (fitted)": "40.0",
+        "false subclonal Mb (true p/p)": "40.3",
+        "genome Mb": "4740"
+      },
+      {
+        "event": "gain_imb",
+        "depth": 30,
+        "purity": 0.4,
+        "genomes": 10,
+        "errors": 0,
+        "fit ok": "8/10",
+        "fit classes": "ok 8, other 2",
+        "false subclonal Mb (fitted)": "229.9",
+        "false subclonal Mb (true p/p)": "43.0",
+        "genome Mb": "4740"
+      },
+      {
+        "event": "gain_imb",
+        "depth": 30,
+        "purity": 0.7,
+        "genomes": 10,
+        "errors": 0,
+        "fit ok": "8/10",
+        "fit classes": "ok 8, ploidy_ok_purity_off 2",
+        "false subclonal Mb (fitted)": "481.8",
+        "false subclonal Mb (true p/p)": "19.4",
+        "genome Mb": "4740"
+      },
+      {
+        "event": "gain_imb",
+        "depth": 60,
+        "purity": 0.4,
+        "genomes": 10,
+        "errors": 0,
+        "fit ok": "8/10",
+        "fit classes": "ok 8, other 2",
+        "false subclonal Mb (fitted)": "481.0",
+        "false subclonal Mb (true p/p)": "13.5",
+        "genome Mb": "4740"
+      },
+      {
+        "event": "gain_imb",
+        "depth": 60,
+        "purity": 0.7,
+        "genomes": 10,
+        "errors": 0,
+        "fit ok": "8/10",
+        "fit classes": "ok 8, ploidy_ok_purity_off 2",
+        "false subclonal Mb (fitted)": "487.6",
+        "false subclonal Mb (true p/p)": "10.8",
+        "genome Mb": "4740"
+      },
+      {
+        "event": "loss",
+        "depth": 30,
+        "purity": 0.4,
+        "genomes": 10,
+        "errors": 0,
+        "fit ok": "7/10",
+        "fit classes": "ok 7, doubled 3",
+        "false subclonal Mb (fitted)": "57.8",
+        "false subclonal Mb (true p/p)": "59.2",
+        "genome Mb": "4740"
+      },
+      {
+        "event": "loss",
+        "depth": 30,
+        "purity": 0.7,
+        "genomes": 10,
+        "errors": 0,
+        "fit ok": "4/10",
+        "fit classes": "ok 4, ploidy_ok_purity_off 4, doubled 2",
+        "false subclonal Mb (fitted)": "306.6",
+        "false subclonal Mb (true p/p)": "41.5",
+        "genome Mb": "4740"
+      },
+      {
+        "event": "loss",
+        "depth": 60,
+        "purity": 0.4,
+        "genomes": 10,
+        "errors": 0,
+        "fit ok": "7/10",
+        "fit classes": "ok 7, doubled 3",
+        "false subclonal Mb (fitted)": "81.3",
+        "false subclonal Mb (true p/p)": "22.7",
+        "genome Mb": "4740"
+      },
+      {
+        "event": "loss",
+        "depth": 60,
+        "purity": 0.7,
+        "genomes": 10,
+        "errors": 0,
+        "fit ok": "4/10",
+        "fit classes": "ok 4, ploidy_ok_purity_off 4, doubled 2",
+        "false subclonal Mb (fitted)": "328.1",
+        "false subclonal Mb (true p/p)": "36.0",
+        "genome Mb": "4740"
+      }
+    ],
+    "v3_fit_by_ccf": [
+      {
+        "event": "cnloh",
+        "CCF": 0.1,
+        "genomes": 8,
+        "errors": 0,
+        "fit ok": "8/8",
+        "fit classes": "ok 8",
+        "median fitted ploidy (true)": "2.08 (2.08)"
+      },
+      {
+        "event": "cnloh",
+        "CCF": 0.2,
+        "genomes": 8,
+        "errors": 0,
+        "fit ok": "8/8",
+        "fit classes": "ok 8",
+        "median fitted ploidy (true)": "2.08 (2.08)"
+      },
+      {
+        "event": "cnloh",
+        "CCF": 0.3,
+        "genomes": 8,
+        "errors": 0,
+        "fit ok": "0/8",
+        "fit classes": "ploidy_ok_purity_off 5, x1.5 3",
+        "median fitted ploidy (true)": "2.07 (2.08)"
+      },
+      {
+        "event": "cnloh",
+        "CCF": 0.5,
+        "genomes": 8,
+        "errors": 0,
+        "fit ok": "0/8",
+        "fit classes": "doubled 8",
+        "median fitted ploidy (true)": "4.17 (2.08)"
+      },
+      {
+        "event": "cnloh",
+        "CCF": 0.7,
+        "genomes": 8,
+        "errors": 0,
+        "fit ok": "2/8",
+        "fit classes": "ploidy_ok_purity_off 6, ok 2",
+        "median fitted ploidy (true)": "2.11 (2.08)"
+      },
+      {
+        "event": "gain",
+        "CCF": 0.1,
+        "genomes": 8,
+        "errors": 0,
+        "fit ok": "8/8",
+        "fit classes": "ok 8",
+        "median fitted ploidy (true)": "2.10 (2.12)"
+      },
+      {
+        "event": "gain",
+        "CCF": 0.2,
+        "genomes": 8,
+        "errors": 0,
+        "fit ok": "6/8",
+        "fit classes": "ok 6, doubled 2",
+        "median fitted ploidy (true)": "2.15 (2.15)"
+      },
+      {
+        "event": "gain",
+        "CCF": 0.3,
+        "genomes": 8,
+        "errors": 0,
+        "fit ok": "8/8",
+        "fit classes": "ok 8",
+        "median fitted ploidy (true)": "2.18 (2.18)"
+      },
+      {
+        "event": "gain",
+        "CCF": 0.5,
+        "genomes": 8,
+        "errors": 0,
+        "fit ok": "0/8",
+        "fit classes": "doubled 8",
+        "median fitted ploidy (true)": "4.49 (2.25)"
+      },
+      {
+        "event": "gain",
+        "CCF": 0.7,
+        "genomes": 8,
+        "errors": 0,
+        "fit ok": "5/8",
+        "fit classes": "ok 5, ploidy_ok_purity_off 2, doubled 1",
+        "median fitted ploidy (true)": "2.32 (2.31)"
+      },
+      {
+        "event": "gain_imb",
+        "CCF": 0.1,
+        "genomes": 8,
+        "errors": 0,
+        "fit ok": "7/8",
+        "fit classes": "ok 7, other 1",
+        "median fitted ploidy (true)": "2.63 (2.65)"
+      },
+      {
+        "event": "gain_imb",
+        "CCF": 0.2,
+        "genomes": 8,
+        "errors": 0,
+        "fit ok": "8/8",
+        "fit classes": "ok 8",
+        "median fitted ploidy (true)": "2.68 (2.69)"
+      },
+      {
+        "event": "gain_imb",
+        "CCF": 0.3,
+        "genomes": 8,
+        "errors": 0,
+        "fit ok": "8/8",
+        "fit classes": "ok 8",
+        "median fitted ploidy (true)": "2.71 (2.72)"
+      },
+      {
+        "event": "gain_imb",
+        "CCF": 0.5,
+        "genomes": 8,
+        "errors": 0,
+        "fit ok": "1/8",
+        "fit classes": "ploidy_ok_purity_off 4, other 3, ok 1",
+        "median fitted ploidy (true)": "2.59 (2.78)"
+      },
+      {
+        "event": "gain_imb",
+        "CCF": 0.7,
+        "genomes": 8,
+        "errors": 0,
+        "fit ok": "8/8",
+        "fit classes": "ok 8",
+        "median fitted ploidy (true)": "2.87 (2.85)"
+      },
+      {
+        "event": "loss",
+        "CCF": 0.1,
+        "genomes": 8,
+        "errors": 0,
+        "fit ok": "8/8",
+        "fit classes": "ok 8",
+        "median fitted ploidy (true)": "2.07 (2.05)"
+      },
+      {
+        "event": "loss",
+        "CCF": 0.2,
+        "genomes": 8,
+        "errors": 0,
+        "fit ok": "7/8",
+        "fit classes": "ok 7, doubled 1",
+        "median fitted ploidy (true)": "2.02 (2.02)"
+      },
+      {
+        "event": "loss",
+        "CCF": 0.3,
+        "genomes": 8,
+        "errors": 0,
+        "fit ok": "3/8",
+        "fit classes": "ploidy_ok_purity_off 4, ok 3, doubled 1",
+        "median fitted ploidy (true)": "1.99 (1.99)"
+      },
+      {
+        "event": "loss",
+        "CCF": 0.5,
+        "genomes": 8,
+        "errors": 0,
+        "fit ok": "0/8",
+        "fit classes": "doubled 8",
+        "median fitted ploidy (true)": "3.84 (1.92)"
+      },
+      {
+        "event": "loss",
+        "CCF": 0.7,
+        "genomes": 8,
+        "errors": 0,
+        "fit ok": "4/8",
+        "fit classes": "ok 4, ploidy_ok_purity_off 4",
+        "median fitted ploidy (true)": "1.85 (1.86)"
+      }
+    ],
+    "v4_table": [
+      {
+        "phaselet N50 (kb)": 10,
+        "event": "cnloh",
+        "CCF": 0.1,
+        "observed N50 (kb)": "10",
+        "detected (fitted)": "0/6 (0%, 0-39)",
+        "detected (true p/p)": "0/6 (0%, 0-39)",
+        "pair exact (true p/p)": "0/0",
+        "median SE": "NA",
+        "median 95% width": "NA",
+        "median fraction error": "NA"
+      },
+      {
+        "phaselet N50 (kb)": 10,
+        "event": "cnloh",
+        "CCF": 0.2,
+        "observed N50 (kb)": "10",
+        "detected (fitted)": "6/6 (100%, 61-100)",
+        "detected (true p/p)": "6/6 (100%, 61-100)",
+        "pair exact (true p/p)": "6/6",
+        "median SE": "0.013",
+        "median 95% width": "0.053",
+        "median fraction error": "-0.065"
+      },
+      {
+        "phaselet N50 (kb)": 10,
+        "event": "cnloh",
+        "CCF": 0.3,
+        "observed N50 (kb)": "10",
+        "detected (fitted)": "6/6 (100%, 61-100)",
+        "detected (true p/p)": "6/6 (100%, 61-100)",
+        "pair exact (true p/p)": "6/6",
+        "median SE": "0.010",
+        "median 95% width": "0.037",
+        "median fraction error": "-0.011"
+      },
+      {
+        "phaselet N50 (kb)": 10,
+        "event": "gain",
+        "CCF": 0.1,
+        "observed N50 (kb)": "10",
+        "detected (fitted)": "1/6 (17%, 3-56)",
+        "detected (true p/p)": "1/6 (17%, 3-56)",
+        "pair exact (true p/p)": "1/1",
+        "median SE": "0.014",
+        "median 95% width": "0.054",
+        "median fraction error": "-0.007"
+      },
+      {
+        "phaselet N50 (kb)": 10,
+        "event": "gain",
+        "CCF": 0.2,
+        "observed N50 (kb)": "10",
+        "detected (fitted)": "6/6 (100%, 61-100)",
+        "detected (true p/p)": "6/6 (100%, 61-100)",
+        "pair exact (true p/p)": "2/6",
+        "median SE": "0.015",
+        "median 95% width": "0.059",
+        "median fraction error": "+0.018"
+      },
+      {
+        "phaselet N50 (kb)": 10,
+        "event": "gain",
+        "CCF": 0.3,
+        "observed N50 (kb)": "10",
+        "detected (fitted)": "6/6 (100%, 61-100)",
+        "detected (true p/p)": "6/6 (100%, 61-100)",
+        "pair exact (true p/p)": "3/6",
+        "median SE": "0.015",
+        "median 95% width": "0.057",
+        "median fraction error": "+0.011"
+      },
+      {
+        "phaselet N50 (kb)": 50,
+        "event": "cnloh",
+        "CCF": 0.1,
+        "observed N50 (kb)": "50",
+        "detected (fitted)": "5/6 (83%, 44-97)",
+        "detected (true p/p)": "4/6 (67%, 30-90)",
+        "pair exact (true p/p)": "4/4",
+        "median SE": "0.010",
+        "median 95% width": "0.040",
+        "median fraction error": "-0.018"
+      },
+      {
+        "phaselet N50 (kb)": 50,
+        "event": "cnloh",
+        "CCF": 0.2,
+        "observed N50 (kb)": "50",
+        "detected (fitted)": "6/6 (100%, 61-100)",
+        "detected (true p/p)": "6/6 (100%, 61-100)",
+        "pair exact (true p/p)": "6/6",
+        "median SE": "0.008",
+        "median 95% width": "0.032",
+        "median fraction error": "+0.002"
+      },
+      {
+        "phaselet N50 (kb)": 50,
+        "event": "cnloh",
+        "CCF": 0.3,
+        "observed N50 (kb)": "50",
+        "detected (fitted)": "6/6 (100%, 61-100)",
+        "detected (true p/p)": "6/6 (100%, 61-100)",
+        "pair exact (true p/p)": "6/6",
+        "median SE": "0.007",
+        "median 95% width": "0.029",
+        "median fraction error": "-0.001"
+      },
+      {
+        "phaselet N50 (kb)": 50,
+        "event": "gain",
+        "CCF": 0.1,
+        "observed N50 (kb)": "50",
+        "detected (fitted)": "6/6 (100%, 61-100)",
+        "detected (true p/p)": "6/6 (100%, 61-100)",
+        "pair exact (true p/p)": "5/6",
+        "median SE": "0.012",
+        "median 95% width": "0.048",
+        "median fraction error": "-0.035"
+      },
+      {
+        "phaselet N50 (kb)": 50,
+        "event": "gain",
+        "CCF": 0.2,
+        "observed N50 (kb)": "50",
+        "detected (fitted)": "6/6 (100%, 61-100)",
+        "detected (true p/p)": "6/6 (100%, 61-100)",
+        "pair exact (true p/p)": "6/6",
+        "median SE": "0.013",
+        "median 95% width": "0.053",
+        "median fraction error": "+0.007"
+      },
+      {
+        "phaselet N50 (kb)": 50,
+        "event": "gain",
+        "CCF": 0.3,
+        "observed N50 (kb)": "50",
+        "detected (fitted)": "6/6 (100%, 61-100)",
+        "detected (true p/p)": "6/6 (100%, 61-100)",
+        "pair exact (true p/p)": "6/6",
+        "median SE": "0.013",
+        "median 95% width": "0.051",
+        "median fraction error": "-0.008"
+      },
+      {
+        "phaselet N50 (kb)": 150,
+        "event": "cnloh",
+        "CCF": 0.1,
+        "observed N50 (kb)": "150",
+        "detected (fitted)": "6/6 (100%, 61-100)",
+        "detected (true p/p)": "6/6 (100%, 61-100)",
+        "pair exact (true p/p)": "6/6",
+        "median SE": "0.008",
+        "median 95% width": "0.032",
+        "median fraction error": "-0.020"
+      },
+      {
+        "phaselet N50 (kb)": 150,
+        "event": "cnloh",
+        "CCF": 0.2,
+        "observed N50 (kb)": "150",
+        "detected (fitted)": "6/6 (100%, 61-100)",
+        "detected (true p/p)": "6/6 (100%, 61-100)",
+        "pair exact (true p/p)": "6/6",
+        "median SE": "0.008",
+        "median 95% width": "0.030",
+        "median fraction error": "-0.003"
+      },
+      {
+        "phaselet N50 (kb)": 150,
+        "event": "cnloh",
+        "CCF": 0.3,
+        "observed N50 (kb)": "150",
+        "detected (fitted)": "6/6 (100%, 61-100)",
+        "detected (true p/p)": "6/6 (100%, 61-100)",
+        "pair exact (true p/p)": "6/6",
+        "median SE": "0.008",
+        "median 95% width": "0.029",
+        "median fraction error": "-0.005"
+      },
+      {
+        "phaselet N50 (kb)": 150,
+        "event": "gain",
+        "CCF": 0.1,
+        "observed N50 (kb)": "146",
+        "detected (fitted)": "4/6 (67%, 30-90)",
+        "detected (true p/p)": "4/6 (67%, 30-90)",
+        "pair exact (true p/p)": "4/4",
+        "median SE": "0.012",
+        "median 95% width": "0.046",
+        "median fraction error": "-0.033"
+      },
+      {
+        "phaselet N50 (kb)": 150,
+        "event": "gain",
+        "CCF": 0.2,
+        "observed N50 (kb)": "146",
+        "detected (fitted)": "6/6 (100%, 61-100)",
+        "detected (true p/p)": "6/6 (100%, 61-100)",
+        "pair exact (true p/p)": "6/6",
+        "median SE": "0.013",
+        "median 95% width": "0.049",
+        "median fraction error": "+0.002"
+      },
+      {
+        "phaselet N50 (kb)": 150,
+        "event": "gain",
+        "CCF": 0.3,
+        "observed N50 (kb)": "146",
+        "detected (fitted)": "6/6 (100%, 61-100)",
+        "detected (true p/p)": "6/6 (100%, 61-100)",
+        "pair exact (true p/p)": "6/6",
+        "median SE": "0.013",
+        "median 95% width": "0.049",
+        "median fraction error": "-0.000"
+      },
+      {
+        "phaselet N50 (kb)": 400,
+        "event": "cnloh",
+        "CCF": 0.1,
+        "observed N50 (kb)": "384",
+        "detected (fitted)": "6/6 (100%, 61-100)",
+        "detected (true p/p)": "6/6 (100%, 61-100)",
+        "pair exact (true p/p)": "6/6",
+        "median SE": "0.008",
+        "median 95% width": "0.030",
+        "median fraction error": "-0.017"
+      },
+      {
+        "phaselet N50 (kb)": 400,
+        "event": "cnloh",
+        "CCF": 0.2,
+        "observed N50 (kb)": "384",
+        "detected (fitted)": "6/6 (100%, 61-100)",
+        "detected (true p/p)": "6/6 (100%, 61-100)",
+        "pair exact (true p/p)": "6/6",
+        "median SE": "0.008",
+        "median 95% width": "0.031",
+        "median fraction error": "+0.005"
+      },
+      {
+        "phaselet N50 (kb)": 400,
+        "event": "cnloh",
+        "CCF": 0.3,
+        "observed N50 (kb)": "384",
+        "detected (fitted)": "6/6 (100%, 61-100)",
+        "detected (true p/p)": "6/6 (100%, 61-100)",
+        "pair exact (true p/p)": "6/6",
+        "median SE": "0.008",
+        "median 95% width": "0.030",
+        "median fraction error": "+0.003"
+      },
+      {
+        "phaselet N50 (kb)": 400,
+        "event": "gain",
+        "CCF": 0.1,
+        "observed N50 (kb)": "401",
+        "detected (fitted)": "4/6 (67%, 30-90)",
+        "detected (true p/p)": "4/6 (67%, 30-90)",
+        "pair exact (true p/p)": "4/4",
+        "median SE": "0.011",
+        "median 95% width": "0.045",
+        "median fraction error": "-0.005"
+      },
+      {
+        "phaselet N50 (kb)": 400,
+        "event": "gain",
+        "CCF": 0.2,
+        "observed N50 (kb)": "401",
+        "detected (fitted)": "6/6 (100%, 61-100)",
+        "detected (true p/p)": "6/6 (100%, 61-100)",
+        "pair exact (true p/p)": "6/6",
+        "median SE": "0.012",
+        "median 95% width": "0.047",
+        "median fraction error": "+0.001"
+      },
+      {
+        "phaselet N50 (kb)": 400,
+        "event": "gain",
+        "CCF": 0.3,
+        "observed N50 (kb)": "401",
+        "detected (fitted)": "6/6 (100%, 61-100)",
+        "detected (true p/p)": "6/6 (100%, 61-100)",
+        "pair exact (true p/p)": "6/6",
+        "median SE": "0.012",
+        "median 95% width": "0.048",
+        "median fraction error": "+0.012"
+      },
+      {
+        "phaselet N50 (kb)": 1000,
+        "event": "cnloh",
+        "CCF": 0.1,
+        "observed N50 (kb)": "943",
+        "detected (fitted)": "6/6 (100%, 61-100)",
+        "detected (true p/p)": "6/6 (100%, 61-100)",
+        "pair exact (true p/p)": "6/6",
+        "median SE": "0.008",
+        "median 95% width": "0.033",
+        "median fraction error": "-0.012"
+      },
+      {
+        "phaselet N50 (kb)": 1000,
+        "event": "cnloh",
+        "CCF": 0.2,
+        "observed N50 (kb)": "943",
+        "detected (fitted)": "6/6 (100%, 61-100)",
+        "detected (true p/p)": "6/6 (100%, 61-100)",
+        "pair exact (true p/p)": "6/6",
+        "median SE": "0.008",
+        "median 95% width": "0.032",
+        "median fraction error": "-0.001"
+      },
+      {
+        "phaselet N50 (kb)": 1000,
+        "event": "cnloh",
+        "CCF": 0.3,
+        "observed N50 (kb)": "943",
+        "detected (fitted)": "6/6 (100%, 61-100)",
+        "detected (true p/p)": "6/6 (100%, 61-100)",
+        "pair exact (true p/p)": "6/6",
+        "median SE": "0.008",
+        "median 95% width": "0.031",
+        "median fraction error": "+0.003"
+      },
+      {
+        "phaselet N50 (kb)": 1000,
+        "event": "gain",
+        "CCF": 0.1,
+        "observed N50 (kb)": "940",
+        "detected (fitted)": "6/6 (100%, 61-100)",
+        "detected (true p/p)": "6/6 (100%, 61-100)",
+        "pair exact (true p/p)": "6/6",
+        "median SE": "0.010",
+        "median 95% width": "0.041",
+        "median fraction error": "-0.020"
+      },
+      {
+        "phaselet N50 (kb)": 1000,
+        "event": "gain",
+        "CCF": 0.2,
+        "observed N50 (kb)": "940",
+        "detected (fitted)": "6/6 (100%, 61-100)",
+        "detected (true p/p)": "6/6 (100%, 61-100)",
+        "pair exact (true p/p)": "6/6",
+        "median SE": "0.012",
+        "median 95% width": "0.049",
+        "median fraction error": "+0.000"
+      },
+      {
+        "phaselet N50 (kb)": 1000,
+        "event": "gain",
+        "CCF": 0.3,
+        "observed N50 (kb)": "940",
+        "detected (fitted)": "6/6 (100%, 61-100)",
+        "detected (true p/p)": "6/6 (100%, 61-100)",
+        "pair exact (true p/p)": "6/6",
+        "median SE": "0.013",
+        "median 95% width": "0.049",
+        "median fraction error": "-0.012"
+      },
+      {
+        "phaselet N50 (kb)": 5000,
+        "event": "cnloh",
+        "CCF": 0.1,
+        "observed N50 (kb)": "4089",
+        "detected (fitted)": "6/6 (100%, 61-100)",
+        "detected (true p/p)": "6/6 (100%, 61-100)",
+        "pair exact (true p/p)": "6/6",
+        "median SE": "0.009",
+        "median 95% width": "0.035",
+        "median fraction error": "-0.020"
+      },
+      {
+        "phaselet N50 (kb)": 5000,
+        "event": "cnloh",
+        "CCF": 0.2,
+        "observed N50 (kb)": "4089",
+        "detected (fitted)": "6/6 (100%, 61-100)",
+        "detected (true p/p)": "6/6 (100%, 61-100)",
+        "pair exact (true p/p)": "6/6",
+        "median SE": "0.009",
+        "median 95% width": "0.037",
+        "median fraction error": "+0.003"
+      },
+      {
+        "phaselet N50 (kb)": 5000,
+        "event": "cnloh",
+        "CCF": 0.3,
+        "observed N50 (kb)": "4089",
+        "detected (fitted)": "6/6 (100%, 61-100)",
+        "detected (true p/p)": "6/6 (100%, 61-100)",
+        "pair exact (true p/p)": "6/6",
+        "median SE": "0.010",
+        "median 95% width": "0.038",
+        "median fraction error": "-0.005"
+      },
+      {
+        "phaselet N50 (kb)": 5000,
+        "event": "gain",
+        "CCF": 0.1,
+        "observed N50 (kb)": "4490",
+        "detected (fitted)": "4/6 (67%, 30-90)",
+        "detected (true p/p)": "4/6 (67%, 30-90)",
+        "pair exact (true p/p)": "4/4",
+        "median SE": "0.012",
+        "median 95% width": "0.048",
+        "median fraction error": "-0.005"
+      },
+      {
+        "phaselet N50 (kb)": 5000,
+        "event": "gain",
+        "CCF": 0.2,
+        "observed N50 (kb)": "4490",
+        "detected (fitted)": "6/6 (100%, 61-100)",
+        "detected (true p/p)": "6/6 (100%, 61-100)",
+        "pair exact (true p/p)": "6/6",
+        "median SE": "0.013",
+        "median 95% width": "0.052",
+        "median fraction error": "+0.004"
+      },
+      {
+        "phaselet N50 (kb)": 5000,
+        "event": "gain",
+        "CCF": 0.3,
+        "observed N50 (kb)": "4490",
+        "detected (fitted)": "6/6 (100%, 61-100)",
+        "detected (true p/p)": "6/6 (100%, 61-100)",
+        "pair exact (true p/p)": "6/6",
+        "median SE": "0.014",
+        "median 95% width": "0.053",
+        "median fraction error": "+0.004"
+      }
+    ],
+    "v4_genomes": [
+      {
+        "phaselet N50 (kb)": 10,
+        "genomes": 4,
+        "fit ok": "2/4",
+        "false subclonal Mb": "275.8",
+        "errors": 0
+      },
+      {
+        "phaselet N50 (kb)": 50,
+        "genomes": 4,
+        "fit ok": "2/4",
+        "false subclonal Mb": "259.8",
+        "errors": 0
+      },
+      {
+        "phaselet N50 (kb)": 150,
+        "genomes": 4,
+        "fit ok": "2/4",
+        "false subclonal Mb": "303.5",
+        "errors": 0
+      },
+      {
+        "phaselet N50 (kb)": 400,
+        "genomes": 4,
+        "fit ok": "2/4",
+        "false subclonal Mb": "294.1",
+        "errors": 0
+      },
+      {
+        "phaselet N50 (kb)": 1000,
+        "genomes": 4,
+        "fit ok": "2/4",
+        "false subclonal Mb": "278.2",
+        "errors": 0
+      },
+      {
+        "phaselet N50 (kb)": 5000,
+        "genomes": 4,
+        "fit ok": "3/4",
+        "false subclonal Mb": "226.8",
+        "errors": 0
+      }
+    ],
+    "v5_table": [
+      {
+        "purity": 0.5,
+        "mode": "matched",
+        "genomes": 3,
+        "errors": 0,
+        "fit ok": "3/3",
+        "median abs purity / ploidy error": "0.000 / 0.000",
+        "LOH regions": 18,
+        "LOH Mb flagged het_desert": "0/345",
+        "LOH Mb total CN correct": "345/345",
+        "LOH Mb exact (n, 0)": "336/345",
+        "LOH Mb called subclonal": "0/345",
+        "non-LOH Mb flagged het_desert (of which n_min = 0)": "0.0 (0.0) / 855",
+        "non-LOH Mb flagged roh": "2.7"
+      },
+      {
+        "purity": 0.5,
+        "mode": "tumour_only",
+        "genomes": 3,
+        "errors": 0,
+        "fit ok": "3/3",
+        "median abs purity / ploidy error": "0.003 / 0.001",
+        "LOH regions": 18,
+        "LOH Mb flagged het_desert": "3/345",
+        "LOH Mb total CN correct": "345/345",
+        "LOH Mb exact (n, 0)": "345/345",
+        "LOH Mb called subclonal": "0/345",
+        "non-LOH Mb flagged het_desert (of which n_min = 0)": "11.1 (11.1) / 855",
+        "non-LOH Mb flagged roh": "0.0"
+      },
+      {
+        "purity": 0.7,
+        "mode": "matched",
+        "genomes": 3,
+        "errors": 0,
+        "fit ok": "3/3",
+        "median abs purity / ploidy error": "0.001 / 0.000",
+        "LOH regions": 18,
+        "LOH Mb flagged het_desert": "0/345",
+        "LOH Mb total CN correct": "345/345",
+        "LOH Mb exact (n, 0)": "344/345",
+        "LOH Mb called subclonal": "0/345",
+        "non-LOH Mb flagged het_desert (of which n_min = 0)": "0.0 (0.0) / 855",
+        "non-LOH Mb flagged roh": "0.9"
+      },
+      {
+        "purity": 0.7,
+        "mode": "tumour_only",
+        "genomes": 3,
+        "errors": 0,
+        "fit ok": "3/3",
+        "median abs purity / ploidy error": "0.001 / 0.000",
+        "LOH regions": 18,
+        "LOH Mb flagged het_desert": "63/345",
+        "LOH Mb total CN correct": "345/345",
+        "LOH Mb exact (n, 0)": "345/345",
+        "LOH Mb called subclonal": "0/345",
+        "non-LOH Mb flagged het_desert (of which n_min = 0)": "11.9 (11.9) / 855",
+        "non-LOH Mb flagged roh": "0.0"
+      },
+      {
+        "purity": 0.95,
+        "mode": "matched",
+        "genomes": 3,
+        "errors": 0,
+        "fit ok": "3/3",
+        "median abs purity / ploidy error": "0.001 / 0.001",
+        "LOH regions": 18,
+        "LOH Mb flagged het_desert": "0/345",
+        "LOH Mb total CN correct": "345/345",
+        "LOH Mb exact (n, 0)": "334/345",
+        "LOH Mb called subclonal": "0/345",
+        "non-LOH Mb flagged het_desert (of which n_min = 0)": "0.0 (0.0) / 855",
+        "non-LOH Mb flagged roh": "15.3"
+      },
+      {
+        "purity": 0.95,
+        "mode": "tumour_only",
+        "genomes": 3,
+        "errors": 0,
+        "fit ok": "3/3",
+        "median abs purity / ploidy error": "0.002 / 0.000",
+        "LOH regions": 18,
+        "LOH Mb flagged het_desert": "345/345",
+        "LOH Mb total CN correct": "345/345",
+        "LOH Mb exact (n, 0)": "345/345",
+        "LOH Mb called subclonal": "0/345",
+        "non-LOH Mb flagged het_desert (of which n_min = 0)": "5.5 (5.5) / 855",
+        "non-LOH Mb flagged roh": "0.0"
+      }
+    ],
+    "v5_by_state": [
+      {
+        "purity": 0.5,
+        "mode": "matched",
+        "true state": "1+0",
+        "regions": 6,
+        "Mb het_desert": "0/120",
+        "Mb roh (total only)": "4/120",
+        "Mb total correct": "120/120",
+        "Mb exact": "116/120"
+      },
+      {
+        "purity": 0.5,
+        "mode": "matched",
+        "true state": "2+0",
+        "regions": 9,
+        "Mb het_desert": "0/165",
+        "Mb roh (total only)": "4/165",
+        "Mb total correct": "165/165",
+        "Mb exact": "161/165"
+      },
+      {
+        "purity": 0.5,
+        "mode": "matched",
+        "true state": "3+0",
+        "regions": 3,
+        "Mb het_desert": "0/60",
+        "Mb roh (total only)": "1/60",
+        "Mb total correct": "60/60",
+        "Mb exact": "59/60"
+      },
+      {
+        "purity": 0.5,
+        "mode": "tumour_only",
+        "true state": "1+0",
+        "regions": 6,
+        "Mb het_desert": "0/120",
+        "Mb roh (total only)": "0/120",
+        "Mb total correct": "120/120",
+        "Mb exact": "120/120"
+      },
+      {
+        "purity": 0.5,
+        "mode": "tumour_only",
+        "true state": "2+0",
+        "regions": 9,
+        "Mb het_desert": "1/165",
+        "Mb roh (total only)": "0/165",
+        "Mb total correct": "165/165",
+        "Mb exact": "165/165"
+      },
+      {
+        "purity": 0.5,
+        "mode": "tumour_only",
+        "true state": "3+0",
+        "regions": 3,
+        "Mb het_desert": "2/60",
+        "Mb roh (total only)": "0/60",
+        "Mb total correct": "60/60",
+        "Mb exact": "60/60"
+      },
+      {
+        "purity": 0.7,
+        "mode": "matched",
+        "true state": "1+0",
+        "regions": 6,
+        "Mb het_desert": "0/120",
+        "Mb roh (total only)": "0/120",
+        "Mb total correct": "120/120",
+        "Mb exact": "120/120"
+      },
+      {
+        "purity": 0.7,
+        "mode": "matched",
+        "true state": "2+0",
+        "regions": 9,
+        "Mb het_desert": "0/165",
+        "Mb roh (total only)": "1/165",
+        "Mb total correct": "165/165",
+        "Mb exact": "164/165"
+      },
+      {
+        "purity": 0.7,
+        "mode": "matched",
+        "true state": "3+0",
+        "regions": 3,
+        "Mb het_desert": "0/60",
+        "Mb roh (total only)": "0/60",
+        "Mb total correct": "60/60",
+        "Mb exact": "60/60"
+      },
+      {
+        "purity": 0.7,
+        "mode": "tumour_only",
+        "true state": "1+0",
+        "regions": 6,
+        "Mb het_desert": "0/120",
+        "Mb roh (total only)": "0/120",
+        "Mb total correct": "120/120",
+        "Mb exact": "120/120"
+      },
+      {
+        "purity": 0.7,
+        "mode": "tumour_only",
+        "true state": "2+0",
+        "regions": 9,
+        "Mb het_desert": "3/165",
+        "Mb roh (total only)": "0/165",
+        "Mb total correct": "165/165",
+        "Mb exact": "165/165"
+      },
+      {
+        "purity": 0.7,
+        "mode": "tumour_only",
+        "true state": "3+0",
+        "regions": 3,
+        "Mb het_desert": "60/60",
+        "Mb roh (total only)": "0/60",
+        "Mb total correct": "60/60",
+        "Mb exact": "60/60"
+      },
+      {
+        "purity": 0.95,
+        "mode": "matched",
+        "true state": "1+0",
+        "regions": 6,
+        "Mb het_desert": "0/120",
+        "Mb roh (total only)": "3/120",
+        "Mb total correct": "120/120",
+        "Mb exact": "117/120"
+      },
+      {
+        "purity": 0.95,
+        "mode": "matched",
+        "true state": "2+0",
+        "regions": 9,
+        "Mb het_desert": "0/165",
+        "Mb roh (total only)": "7/165",
+        "Mb total correct": "165/165",
+        "Mb exact": "158/165"
+      },
+      {
+        "purity": 0.95,
+        "mode": "matched",
+        "true state": "3+0",
+        "regions": 3,
+        "Mb het_desert": "0/60",
+        "Mb roh (total only)": "0/60",
+        "Mb total correct": "60/60",
+        "Mb exact": "60/60"
+      },
+      {
+        "purity": 0.95,
+        "mode": "tumour_only",
+        "true state": "1+0",
+        "regions": 6,
+        "Mb het_desert": "120/120",
+        "Mb roh (total only)": "0/120",
+        "Mb total correct": "120/120",
+        "Mb exact": "120/120"
+      },
+      {
+        "purity": 0.95,
+        "mode": "tumour_only",
+        "true state": "2+0",
+        "regions": 9,
+        "Mb het_desert": "165/165",
+        "Mb roh (total only)": "0/165",
+        "Mb total correct": "165/165",
+        "Mb exact": "165/165"
+      },
+      {
+        "purity": 0.95,
+        "mode": "tumour_only",
+        "true state": "3+0",
+        "regions": 3,
+        "Mb het_desert": "60/60",
+        "Mb roh (total only)": "0/60",
+        "Mb total correct": "60/60",
+        "Mb exact": "60/60"
+      }
+    ],
+    "v6_table": [
+      {
+        "condition": "simulator defaults",
+        "clonal genomes: any subclonal call": "0/3",
+        "subclonal segments (Mb)": "0 (0.0)",
+        "false / called bp (+ desert edges)": "0/49 (+0)",
+        "fit ok (all genomes)": "6/6",
+        "event genomes: false subclonal Mb": "1.3",
+        "events detected (fitted)": "18/18 (100%, 82-100)",
+        "events detected (true p/p)": "18/18 (100%, 82-100)",
+        "pair exact (true p/p)": "18/18",
+        "kappa / rho_bb (median)": "1.04 / 0.0001",
+        "errors": 0
+      },
+      {
+        "condition": "phase switch errors x10 (0.2 per Mb)",
+        "clonal genomes: any subclonal call": "1/3",
+        "subclonal segments (Mb)": "1 (0.4)",
+        "false / called bp (+ desert edges)": "1/51 (+1)",
+        "fit ok (all genomes)": "5/6",
+        "event genomes: false subclonal Mb": "116.1",
+        "events detected (fitted)": "18/18 (100%, 82-100)",
+        "events detected (true p/p)": "18/18 (100%, 82-100)",
+        "pair exact (true p/p)": "18/18",
+        "kappa / rho_bb (median)": "1.07 / 0.0001",
+        "errors": 0
+      },
+      {
+        "condition": "fixed-pattern depth noise x3 (log-sd 0.09)",
+        "clonal genomes: any subclonal call": "0/3",
+        "subclonal segments (Mb)": "0 (0.0)",
+        "false / called bp (+ desert edges)": "0/53 (+2)",
+        "fit ok (all genomes)": "6/6",
+        "event genomes: false subclonal Mb": "2.0",
+        "events detected (fitted)": "18/18 (100%, 82-100)",
+        "events detected (true p/p)": "18/18 (100%, 82-100)",
+        "pair exact (true p/p)": "18/18",
+        "kappa / rho_bb (median)": "1.26 / 0.0001",
+        "errors": 0
+      },
+      {
+        "condition": "depth wave amplitude x3 (0.03)",
+        "clonal genomes: any subclonal call": "1/3",
+        "subclonal segments (Mb)": "1 (1.8)",
+        "false / called bp (+ desert edges)": "2/53 (+1)",
+        "fit ok (all genomes)": "6/6",
+        "event genomes: false subclonal Mb": "6.8",
+        "events detected (fitted)": "18/18 (100%, 82-100)",
+        "events detected (true p/p)": "18/18 (100%, 82-100)",
+        "pair exact (true p/p)": "18/18",
+        "kappa / rho_bb (median)": "1.10 / 0.0001",
+        "errors": 0
+      },
+      {
+        "condition": "depth wave amplitude x5 (0.05)",
+        "clonal genomes: any subclonal call": "0/3",
+        "subclonal segments (Mb)": "0 (0.0)",
+        "false / called bp (+ desert edges)": "0/55 (+5)",
+        "fit ok (all genomes)": "6/6",
+        "event genomes: false subclonal Mb": "9.8",
+        "events detected (fitted)": "18/18 (100%, 82-100)",
+        "events detected (true p/p)": "18/18 (100%, 82-100)",
+        "pair exact (true p/p)": "18/18",
+        "kappa / rho_bb (median)": "1.11 / 0.0001",
+        "errors": 0
+      },
+      {
+        "condition": "extra per-bin gamma depth noise (variance 0.05)",
+        "clonal genomes: any subclonal call": "0/3",
+        "subclonal segments (Mb)": "0 (0.0)",
+        "false / called bp (+ desert edges)": "0/51 (+2)",
+        "fit ok (all genomes)": "6/6",
+        "event genomes: false subclonal Mb": "4.9",
+        "events detected (fitted)": "18/18 (100%, 82-100)",
+        "events detected (true p/p)": "18/18 (100%, 82-100)",
+        "pair exact (true p/p)": "18/18",
+        "kappa / rho_bb (median)": "2.04 / 0.0001",
+        "errors": 0
+      },
+      {
+        "condition": "tumour depth 10x",
+        "clonal genomes: any subclonal call": "0/3",
+        "subclonal segments (Mb)": "0 (0.0)",
+        "false / called bp (+ desert edges)": "0/47 (+0)",
+        "fit ok (all genomes)": "5/6",
+        "event genomes: false subclonal Mb": "154.2",
+        "events detected (fitted)": "18/18 (100%, 82-100)",
+        "events detected (true p/p)": "18/18 (100%, 82-100)",
+        "pair exact (true p/p)": "18/18",
+        "kappa / rho_bb (median)": "1.08 / 0.0001",
+        "errors": 0
+      },
+      {
+        "condition": "haplotag error 2% (caller assumes 0.5%)",
+        "clonal genomes: any subclonal call": "0/3",
+        "subclonal segments (Mb)": "0 (0.0)",
+        "false / called bp (+ desert edges)": "0/49 (+0)",
+        "fit ok (all genomes)": "6/6",
+        "event genomes: false subclonal Mb": "1.6",
+        "events detected (fitted)": "18/18 (100%, 82-100)",
+        "events detected (true p/p)": "18/18 (100%, 82-100)",
+        "pair exact (true p/p)": "18/18",
+        "kappa / rho_bb (median)": "1.04 / 0.0001",
+        "errors": 0
+      }
+    ],
+    "v7_table": [
+      {
+        "metric": "clonal genomes: false / called bp",
+        "seg_penalty 0.5": "0/62",
+        "seg_penalty 0.75": "0/62",
+        "seg_penalty 1": "0/62"
+      },
+      {
+        "metric": "clonal genomes: desert edges without a true boundary",
+        "seg_penalty 0.5": 11,
+        "seg_penalty 0.75": 11,
+        "seg_penalty 1": 11
+      },
+      {
+        "metric": "clonal genomes: subclonal segments (Mb)",
+        "seg_penalty 0.5": "0 (0.0)",
+        "seg_penalty 0.75": "0 (0.0)",
+        "seg_penalty 1": "0 (0.0)"
+      },
+      {
+        "metric": "event genomes: false bp",
+        "seg_penalty 0.5": "3/42",
+        "seg_penalty 0.75": "0/36",
+        "seg_penalty 1": "0/35"
+      },
+      {
+        "metric": "event genomes: false subclonal Mb",
+        "seg_penalty 0.5": "10.8",
+        "seg_penalty 0.75": "40.5",
+        "seg_penalty 1": "40.5"
+      },
+      {
+        "metric": "cnloh CCF 0.1: detected (true p/p)",
+        "seg_penalty 0.5": "2/2",
+        "seg_penalty 0.75": "2/2",
+        "seg_penalty 1": "2/2"
+      },
+      {
+        "metric": "cnloh CCF 0.1: edges found",
+        "seg_penalty 0.5": "3/4",
+        "seg_penalty 0.75": "0/4",
+        "seg_penalty 1": "0/4"
+      },
+      {
+        "metric": "cnloh CCF 0.2: detected (true p/p)",
+        "seg_penalty 0.5": "2/2",
+        "seg_penalty 0.75": "2/2",
+        "seg_penalty 1": "2/2"
+      },
+      {
+        "metric": "cnloh CCF 0.2: edges found",
+        "seg_penalty 0.5": "4/4",
+        "seg_penalty 0.75": "4/4",
+        "seg_penalty 1": "4/4"
+      },
+      {
+        "metric": "cnloh CCF 0.3: detected (true p/p)",
+        "seg_penalty 0.5": "2/2",
+        "seg_penalty 0.75": "2/2",
+        "seg_penalty 1": "2/2"
+      },
+      {
+        "metric": "cnloh CCF 0.3: edges found",
+        "seg_penalty 0.5": "4/4",
+        "seg_penalty 0.75": "4/4",
+        "seg_penalty 1": "4/4"
+      },
+      {
+        "metric": "gain CCF 0.1: detected (true p/p)",
+        "seg_penalty 0.5": "1/2",
+        "seg_penalty 0.75": "2/2",
+        "seg_penalty 1": "2/2"
+      },
+      {
+        "metric": "gain CCF 0.1: edges found",
+        "seg_penalty 0.5": "0/4",
+        "seg_penalty 0.75": "0/4",
+        "seg_penalty 1": "0/4"
+      },
+      {
+        "metric": "gain CCF 0.2: detected (true p/p)",
+        "seg_penalty 0.5": "2/2",
+        "seg_penalty 0.75": "2/2",
+        "seg_penalty 1": "2/2"
+      },
+      {
+        "metric": "gain CCF 0.2: edges found",
+        "seg_penalty 0.5": "4/4",
+        "seg_penalty 0.75": "4/4",
+        "seg_penalty 1": "4/4"
+      },
+      {
+        "metric": "gain CCF 0.3: detected (true p/p)",
+        "seg_penalty 0.5": "2/2",
+        "seg_penalty 0.75": "2/2",
+        "seg_penalty 1": "2/2"
+      },
+      {
+        "metric": "gain CCF 0.3: edges found",
+        "seg_penalty 0.5": "4/4",
+        "seg_penalty 0.75": "4/4",
+        "seg_penalty 1": "4/4"
+      }
+    ],
+    "v8_zero_by_size": [
+      {
+        "segmentation": "default",
+        "background": "1+1",
+        "30 kb": "23/72",
+        "50 kb": "34/72",
+        "100 kb": "43/72",
+        "250 kb": "56/72",
+        "500 kb": "70/72",
+        "1000 kb": "24/24",
+        "3000 kb": "12/12"
+      },
+      {
+        "segmentation": "default",
+        "background": "1+0",
+        "30 kb": "12/72",
+        "50 kb": "16/72",
+        "100 kb": "32/72",
+        "250 kb": "49/72",
+        "500 kb": "55/72",
+        "1000 kb": "24/24",
+        "3000 kb": "12/12"
+      },
+      {
+        "segmentation": "breakpoints",
+        "background": "1+1",
+        "30 kb": "40/72",
+        "50 kb": "48/72",
+        "100 kb": "54/72",
+        "250 kb": "66/72",
+        "500 kb": "72/72",
+        "1000 kb": "24/24",
+        "3000 kb": "12/12"
+      },
+      {
+        "segmentation": "breakpoints",
+        "background": "1+0",
+        "30 kb": "27/72",
+        "50 kb": "31/72",
+        "100 kb": "47/72",
+        "250 kb": "50/72",
+        "500 kb": "59/72",
+        "1000 kb": "24/24",
+        "3000 kb": "12/12"
+      },
+      {
+        "segmentation": "baf_decides",
+        "background": "1+1",
+        "30 kb": "0/72",
+        "50 kb": "0/72",
+        "100 kb": "0/72",
+        "250 kb": "0/72",
+        "500 kb": "0/72",
+        "1000 kb": "0/24",
+        "3000 kb": "0/12"
+      },
+      {
+        "segmentation": "baf_decides",
+        "background": "1+0",
+        "30 kb": "10/72",
+        "50 kb": "12/72",
+        "100 kb": "12/72",
+        "250 kb": "32/72",
+        "500 kb": "46/72",
+        "1000 kb": "21/24",
+        "3000 kb": "12/12"
+      }
+    ],
+    "v8_default_by_condition": [
+      {
+        "background": "1+0",
+        "purity": 0.3,
+        "mode": "matched",
+        "30 kb": "0/12",
+        "50 kb": "0/12",
+        "100 kb": "0/12",
+        "250 kb": "0/12",
+        "500 kb": "0/12",
+        "1000 kb": "4/4",
+        "3000 kb": "2/2"
+      },
+      {
+        "background": "1+0",
+        "purity": 0.3,
+        "mode": "tumour_only",
+        "30 kb": "0/12",
+        "50 kb": "0/12",
+        "100 kb": "0/12",
+        "250 kb": "1/12",
+        "500 kb": "7/12",
+        "1000 kb": "4/4",
+        "3000 kb": "2/2"
+      },
+      {
+        "background": "1+0",
+        "purity": 0.6,
+        "mode": "matched",
+        "30 kb": "0/12",
+        "50 kb": "1/12",
+        "100 kb": "2/12",
+        "250 kb": "12/12",
+        "500 kb": "12/12",
+        "1000 kb": "4/4",
+        "3000 kb": "2/2"
+      },
+      {
+        "background": "1+0",
+        "purity": 0.6,
+        "mode": "tumour_only",
+        "30 kb": "0/12",
+        "50 kb": "1/12",
+        "100 kb": "6/12",
+        "250 kb": "12/12",
+        "500 kb": "12/12",
+        "1000 kb": "4/4",
+        "3000 kb": "2/2"
+      },
+      {
+        "background": "1+0",
+        "purity": 0.9,
+        "mode": "matched",
+        "30 kb": "1/12",
+        "50 kb": "2/12",
+        "100 kb": "12/12",
+        "250 kb": "12/12",
+        "500 kb": "12/12",
+        "1000 kb": "4/4",
+        "3000 kb": "2/2"
+      },
+      {
+        "background": "1+0",
+        "purity": 0.9,
+        "mode": "tumour_only",
+        "30 kb": "11/12",
+        "50 kb": "12/12",
+        "100 kb": "12/12",
+        "250 kb": "12/12",
+        "500 kb": "12/12",
+        "1000 kb": "4/4",
+        "3000 kb": "2/2"
+      },
+      {
+        "background": "1+1",
+        "purity": 0.3,
+        "mode": "matched",
+        "30 kb": "0/12",
+        "50 kb": "0/12",
+        "100 kb": "0/12",
+        "250 kb": "0/12",
+        "500 kb": "10/12",
+        "1000 kb": "4/4",
+        "3000 kb": "2/2"
+      },
+      {
+        "background": "1+1",
+        "purity": 0.3,
+        "mode": "tumour_only",
+        "30 kb": "0/12",
+        "50 kb": "0/12",
+        "100 kb": "0/12",
+        "250 kb": "8/12",
+        "500 kb": "12/12",
+        "1000 kb": "4/4",
+        "3000 kb": "2/2"
+      },
+      {
+        "background": "1+1",
+        "purity": 0.6,
+        "mode": "matched",
+        "30 kb": "0/12",
+        "50 kb": "0/12",
+        "100 kb": "7/12",
+        "250 kb": "12/12",
+        "500 kb": "12/12",
+        "1000 kb": "4/4",
+        "3000 kb": "2/2"
+      },
+      {
+        "background": "1+1",
+        "purity": 0.6,
+        "mode": "tumour_only",
+        "30 kb": "1/12",
+        "50 kb": "10/12",
+        "100 kb": "12/12",
+        "250 kb": "12/12",
+        "500 kb": "12/12",
+        "1000 kb": "4/4",
+        "3000 kb": "2/2"
+      },
+      {
+        "background": "1+1",
+        "purity": 0.9,
+        "mode": "matched",
+        "30 kb": "10/12",
+        "50 kb": "12/12",
+        "100 kb": "12/12",
+        "250 kb": "12/12",
+        "500 kb": "12/12",
+        "1000 kb": "4/4",
+        "3000 kb": "2/2"
+      },
+      {
+        "background": "1+1",
+        "purity": 0.9,
+        "mode": "tumour_only",
+        "30 kb": "12/12",
+        "50 kb": "12/12",
+        "100 kb": "12/12",
+        "250 kb": "12/12",
+        "500 kb": "12/12",
+        "1000 kb": "4/4",
+        "3000 kb": "2/2"
+      }
+    ],
+    "v8_variants": [
+      {
+        "segmentation": "defaults",
+        "deletions": 792,
+        "found as 0 copies (fitted)": "462/792 (58%, 55-62)",
+        "found as 0 copies (true p/p)": "462/792 (58%, 55-62)",
+        "found as a loss, not 0": "1/792",
+        "missed": "329/792",
+        "median (max) edge error, kb": "0 (255)",
+        "fit ok": "24/24",
+        "0-copy Mb outside true deletions (genomes with any)": "4.66 (18/24)",
+        "isolated false 0-copy calls (Mb)": "1 (0.06)",
+        "false / called bp": "2/1207",
+        "errors": 0
+      },
+      {
+        "segmentation": "true deletion edges supplied as candidate breakpoints",
+        "deletions": 792,
+        "found as 0 copies (fitted)": "566/792 (71%, 68-75)",
+        "found as 0 copies (true p/p)": "566/792 (71%, 68-75)",
+        "found as a loss, not 0": "0/792",
+        "missed": "226/792",
+        "median (max) edge error, kb": "0 (240)",
+        "fit ok": "24/24",
+        "0-copy Mb outside true deletions (genomes with any)": "2.96 (14/24)",
+        "isolated false 0-copy calls (Mb)": "1 (0.06)",
+        "false / called bp": "2/1416",
+        "errors": 0
+      },
+      {
+        "segmentation": "BAF-decides partition (emulation inside wafel, not Battenberg)",
+        "deletions": 792,
+        "found as 0 copies (fitted)": "145/792 (18%, 16-21)",
+        "found as 0 copies (true p/p)": "145/792 (18%, 16-21)",
+        "found as a loss, not 0": "16/792",
+        "missed": "631/792",
+        "median (max) edge error, kb": "0 (535)",
+        "fit ok": "24/24",
+        "0-copy Mb outside true deletions (genomes with any)": "2.15 (13/24)",
+        "isolated false 0-copy calls (Mb)": "0 (0.00)",
+        "false / called bp": "0/483",
+        "errors": 0
+      }
+    ],
+    "v8_subclonal": [
+      {
+        "segmentation": "baf_decides",
+        "size (Mb)": 1.0,
+        "CCF": 0.3,
+        "detected (fitted)": "0/12",
+        "detected (true p/p)": "0/12",
+        "exact pair (true p/p)": "0/0",
+        "median fraction error": "NA",
+        "interval coverage": "0/0"
+      },
+      {
+        "segmentation": "baf_decides",
+        "size (Mb)": 1.0,
+        "CCF": 0.6,
+        "detected (fitted)": "5/12",
+        "detected (true p/p)": "5/12",
+        "exact pair (true p/p)": "5/5",
+        "median fraction error": "+0.020",
+        "interval coverage": "5/5"
+      },
+      {
+        "segmentation": "baf_decides",
+        "size (Mb)": 3.0,
+        "CCF": 0.3,
+        "detected (fitted)": "8/12",
+        "detected (true p/p)": "8/12",
+        "exact pair (true p/p)": "8/8",
+        "median fraction error": "-0.233",
+        "interval coverage": "2/8"
+      },
+      {
+        "segmentation": "baf_decides",
+        "size (Mb)": 3.0,
+        "CCF": 0.6,
+        "detected (fitted)": "9/12",
+        "detected (true p/p)": "9/12",
+        "exact pair (true p/p)": "9/9",
+        "median fraction error": "-0.006",
+        "interval coverage": "7/9"
+      },
+      {
+        "segmentation": "breakpoints",
+        "size (Mb)": 1.0,
+        "CCF": 0.3,
+        "detected (fitted)": "6/12",
+        "detected (true p/p)": "6/12",
+        "exact pair (true p/p)": "6/6",
+        "median fraction error": "+0.033",
+        "interval coverage": "6/6"
+      },
+      {
+        "segmentation": "breakpoints",
+        "size (Mb)": 1.0,
+        "CCF": 0.6,
+        "detected (fitted)": "8/12",
+        "detected (true p/p)": "8/12",
+        "exact pair (true p/p)": "8/8",
+        "median fraction error": "+0.009",
+        "interval coverage": "8/8"
+      },
+      {
+        "segmentation": "breakpoints",
+        "size (Mb)": 3.0,
+        "CCF": 0.3,
+        "detected (fitted)": "9/12",
+        "detected (true p/p)": "9/12",
+        "exact pair (true p/p)": "9/9",
+        "median fraction error": "+0.011",
+        "interval coverage": "9/9"
+      },
+      {
+        "segmentation": "breakpoints",
+        "size (Mb)": 3.0,
+        "CCF": 0.6,
+        "detected (fitted)": "11/12",
+        "detected (true p/p)": "11/12",
+        "exact pair (true p/p)": "11/11",
+        "median fraction error": "-0.013",
+        "interval coverage": "9/11"
+      },
+      {
+        "segmentation": "default",
+        "size (Mb)": 1.0,
+        "CCF": 0.3,
+        "detected (fitted)": "6/12",
+        "detected (true p/p)": "6/12",
+        "exact pair (true p/p)": "6/6",
+        "median fraction error": "+0.024",
+        "interval coverage": "6/6"
+      },
+      {
+        "segmentation": "default",
+        "size (Mb)": 1.0,
+        "CCF": 0.6,
+        "detected (fitted)": "9/12",
+        "detected (true p/p)": "8/12",
+        "exact pair (true p/p)": "8/8",
+        "median fraction error": "+0.009",
+        "interval coverage": "8/8"
+      },
+      {
+        "segmentation": "default",
+        "size (Mb)": 3.0,
+        "CCF": 0.3,
+        "detected (fitted)": "9/12",
+        "detected (true p/p)": "9/12",
+        "exact pair (true p/p)": "9/9",
+        "median fraction error": "+0.011",
+        "interval coverage": "9/9"
+      },
+      {
+        "segmentation": "default",
+        "size (Mb)": 3.0,
+        "CCF": 0.6,
+        "detected (fitted)": "10/12",
+        "detected (true p/p)": "10/12",
+        "exact pair (true p/p)": "10/10",
+        "median fraction error": "-0.010",
+        "interval coverage": "8/10"
+      }
+    ]
+  },
+  "run_info": {
+    "finished": "2026-12-21T14:13:06",
+    "quick": false,
+    "jobs": 2,
+    "experiments": [
+      "v1",
+      "v2",
+      "v3",
+      "v4",
+      "v5",
+      "v6",
+      "v7",
+      "v8"
+    ],
+    "n_tasks": 412,
+    "wall_seconds": 1177.2,
+    "error_rows": 0,
+    "tables": [
+      "v1.tsv",
+      "v2.tsv",
+      "v3_events.tsv",
+      "v3_genomes.tsv",
+      "v4_events.tsv",
+      "v4_genomes.tsv",
+      "v5_genomes.tsv",
+      "v5_regions.tsv",
+      "v6_events.tsv",
+      "v6_genomes.tsv",
+      "v7_events.tsv",
+      "v7_genomes.tsv",
+      "v8_genomes.tsv",
+      "v8_homdels.tsv",
+      "v8_subclonal.tsv"
+    ],
+    "python": "3.13.18",
+    "machine": "x86_64",
+    "wafel_version": "0.2.0",
+    "by_experiment": {
+      "v1": {
+        "finished": "2026-12-21T14:13:06",
+        "n_tasks": 72,
+        "jobs": 2,
+        "quick": false,
+        "cpu_seconds": 108.6
+      },
+      "v2": {
+        "finished": "2026-12-21T14:13:06",
+        "n_tasks": 60,
+        "jobs": 2,
+        "quick": false,
+        "cpu_seconds": 943.5
+      },
+      "v3": {
+        "finished": "2026-12-21T14:13:06",
+        "n_tasks": 160,
+        "jobs": 2,
+        "quick": false,
+        "cpu_seconds": 536.6
+      },
+      "v4": {
+        "finished": "2026-12-21T14:13:06",
+        "n_tasks": 24,
+        "jobs": 2,
+        "quick": false,
+        "cpu_seconds": 225.1
+      },
+      "v5": {
+        "finished": "2026-12-21T14:13:06",
+        "n_tasks": 18,
+        "jobs": 2,
+        "quick": false,
+        "cpu_seconds": 43.7
+      },
+      "v6": {
+        "finished": "2026-12-21T14:13:06",
+        "n_tasks": 48,
+        "jobs": 2,
+        "quick": false,
+        "cpu_seconds": 115.2
+      },
+      "v7": {
+        "finished": "2026-12-21T14:13:06",
+        "n_tasks": 6,
+        "jobs": 2,
+        "quick": false,
+        "cpu_seconds": 30.3
+      },
+      "v8": {
+        "finished": "2026-12-21T14:13:06",
+        "n_tasks": 24,
+        "jobs": 2,
+        "quick": false,
+        "cpu_seconds": 350.3
+      }
+    },
+    "n_tasks_all": 412,
+    "cpu_seconds_all": 2353.3
+  }
+}

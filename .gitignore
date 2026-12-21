@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+*.nbi
+*.nbc
+.DS_Store
+benchmarks/results_quick/
+benchmarks/figures_quick/

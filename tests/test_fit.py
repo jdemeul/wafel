@@ -2,11 +2,12 @@
 from __future__ import annotations
 
 import time
+from dataclasses import replace
 
 import numpy as np
 import pytest
 
-from wafel import fit
+from wafel import fit, subclonal
 from wafel.schema import CALL_COLUMNS, SEGMENT_COLUMNS, SOLUTION_COLUMNS, Config
 
 import _synth
@@ -318,3 +319,68 @@ def test_parsimony_tiebreak():
     sols = [a, b, c]
     fit._parsimony_tiebreak(sols)
     assert sols[0] is b and "fewer_subclonal" in b["flags"] and sols[2] is c
+
+
+MB = 1_000_000
+
+
+def _cnloh_burden_genome(seed: int, purity: float = 0.7):
+    """Clonal anchors (1+0, 2+1, 2+0, 2+2 among 1+1) plus nine 20 Mb regions of subclonal
+    copy-neutral LOH at 10, 20 and 30% of cells: a third of the genome subclonal. ASCAT's
+    squared distance is then smallest near purity 0.8, where those regions look more
+    nearly integer."""
+    rng = np.random.default_rng(seed)
+    spec = [SegSpec(60 * MB, [(1, 1)], [1.0], chrom="a1"), SegSpec(30 * MB, [(1, 0)], [1.0], chrom="a1"),
+            SegSpec(30 * MB, [(2, 1)], [1.0], chrom="a2"), SegSpec(40 * MB, [(1, 1)], [1.0], chrom="a2"),
+            SegSpec(20 * MB, [(2, 0)], [1.0], chrom="a3"), SegSpec(20 * MB, [(2, 2)], [1.0], chrom="a3"),
+            SegSpec(20 * MB, [(1, 1)], [1.0], chrom="a3")]
+    for k, tau in enumerate((0.1, 0.2, 0.3) * 3):
+        spec += [SegSpec(5 * MB, [(1, 1)], [1.0], chrom=f"e{k}"),
+                 SegSpec(20 * MB, [(1, 1), (2, 0)], [1 - tau, tau], chrom=f"e{k}"),
+                 SegSpec(5 * MB, [(1, 1)], [1.0], chrom=f"e{k}")]
+    return synth_genome(rng, purity, None, spec)
+
+
+def test_refinement_restarts_escape_a_biased_purity():
+    """From purity 0.79 (truth 0.70) the clonal anchors fail the clonality test, are left
+    out of the refit, and the plain refinement stays put. Restarted from shifted purities
+    it reaches the truth, where far less of the genome is off the lattice."""
+    seg, pcs, noise, truth = _cnloh_burden_genome(41)
+    cfg = Config()
+    prep = subclonal.prepare(seg, pcs, noise, cfg)
+    inp = fit._grid_input(prep.seg, cfg)
+    start = (0.79, fit._psi_for_ploidy(inp, 0.79, fit._raw_ploidy(inp, 0.7, truth.attrs["psi"])))
+    plain = fit._refine_prepared(prep, *start, cfg)
+    rho, psi, rho_first, psi_first, restarted = fit._refine_with_restarts(prep, inp, *start, cfg)
+    f_plain = fit._off_lattice(prep, *plain, cfg)[0]
+    f_restart = fit._off_lattice(prep, rho, psi, cfg)[0]
+    print(f"plain refit {plain[0]:.3f} (off lattice {f_plain:.2f}); with restarts {rho:.3f} "
+          f"(off lattice {f_restart:.2f}); truth 0.70")
+    assert abs(plain[0] - 0.7) > 0.05
+    assert restarted and abs(rho - 0.7) <= 0.02
+    assert (rho_first, psi_first) == plain
+    assert f_restart <= f_plain - cfg.restart_min_gain
+    # disabled: identical to the plain refinement
+    off = fit._refine_with_restarts(prep, inp, *start, replace(cfg, purity_restarts=()))
+    assert off == (plain[0], plain[1], plain[0], plain[1], False)
+
+
+def test_fit_with_heavy_subclonal_burden_recovers_purity():
+    seg, pcs, noise, truth = _cnloh_burden_genome(42)
+    res = fit.fit_and_call(seg, pcs, noise)
+    old = fit.fit_and_call(seg, pcs, noise, replace(Config(), purity_restarts=()))
+    print(f"with restarts {res.rho:.3f} {res.flags}; without {old.rho:.3f} {old.flags}; truth 0.70")
+    assert abs(res.rho - 0.7) <= 0.03
+    assert "purity_restart" in res.flags
+    assert abs(old.rho - 0.7) > 0.05          # what the restarts repair
+    assert res.solutions["frac_subclonal"].iloc[0] < old.solutions["frac_subclonal"].iloc[0]
+
+
+def test_restarts_leave_a_clonal_genome_alone():
+    rng = np.random.default_rng(5)
+    seg, pcs, noise, truth = synth_realistic(rng, 0.7, n_segments=150)
+    cfg = Config()
+    prep = subclonal.prepare(seg, pcs, noise, cfg)
+    inp = fit._grid_input(prep.seg, cfg)
+    plain = fit._refine_prepared(prep, 0.72, truth.attrs["psi"], cfg)
+    assert fit._refine_with_restarts(prep, inp, 0.72, truth.attrs["psi"], cfg) == (plain[0], plain[1], plain[0], plain[1], False)

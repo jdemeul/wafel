@@ -95,6 +95,15 @@ MIN_ABERRANT_REGION = 0.005
 than 0.5% of the genome."""
 WGD_INTERCEPT, WGD_SLOPE = 2.9, 2.0
 """PCAWG whole-genome-doubling rule: ploidy > 2.9 - 2 x fraction of genome with LOH."""
+RESTART_TIE = 0.01
+"""Restarts whose non-clonal genome fraction is within 1% of the smallest are treated as
+equally parsimonious; the one with the smallest ASCAT distance is taken."""
+RESTART_ROUNDS = 3
+"""Restarts are repeated from the end point they kept at most three times: one refinement
+moves purity by at most REFINE_MAX_DRHO, and the unbiased purity can be further away."""
+RESTART_MAX_INFEASIBLE = 0.01
+"""A restart may not put more than 1% more of the genome beyond what non-negative copy
+numbers can produce than the first refinement did."""
 REFINE_SE_FLOOR_REL = 0.5
 """In the refinement, each residual's SE is combined in quadrature with half the
 equivalence margin: systematic error of the margin's size should not let a few very
@@ -361,6 +370,93 @@ def _refine_prepared(prep: Prepared, rho0: float, psi0: float, cfg: Config) -> t
     return rho, psi
 
 
+def _off_lattice(prep: Prepared, rho: float, psi: float, cfg: Config) -> tuple[float, float]:
+    """n_bins-weighted genome fractions (off the lattice, infeasible) at (rho, psi).
+
+    Off the lattice: segments significantly different from their best clonal state, or
+    infeasible. The minimum deviations of the subclonal call are deliberately not applied
+    here: a purity at which weak subclonal segments merely slip inside those margins is
+    not a better lattice. Infeasible: segments whose data lie significantly, and by at
+    least a margin, beyond what non-negative copy numbers can produce (for example more
+    allelic imbalance than complete LOH gives at this purity).
+    """
+    ct = clonal_test(prep, rho, psi, cfg)
+    w = prep.n_bins
+    return (float(np.sum(w[ct.significant | ct.infeasible]) / w.sum()),
+            float(np.sum(w[ct.infeasible]) / w.sum()))
+
+
+def _raw_ploidy(inp: _GridInput, rho: float, psi: float) -> float:
+    """n_bins-weighted mean continuous total copy number at (rho, psi); the inverse of
+    :func:`_psi_for_ploidy`."""
+    w = inp.n_bins
+    return float(((psi * rho + 2.0 * (1.0 - rho)) * np.sum(w * inp.r)
+                  - (1.0 - rho) * np.sum(w * inp.normal_cn)) / (rho * w.sum()))
+
+
+def _refine_with_restarts(prep: Prepared, inp: _GridInput, rho0: float, psi0: float, cfg: Config,
+                          refined: bool = False) -> tuple[float, float, float, float, bool]:
+    """Refine a grid candidate, then again from shifted purities at the same ploidy.
+
+    ``refined``: (rho0, psi0) is already the result of a first refinement.
+
+    Returns (rho, psi, rho_first, psi_first, restarted), the last two being the result of
+    the first refinement. ASCAT's squared distance is lowered by any purity at which
+    subclonal segments look more nearly integer, so with a large subclonal burden the
+    grid minimum sits at a biased purity. There the true clonal segments (the ones that
+    carry the purity) fail the clonality test, are left out of the least-squares refit,
+    and the refit stays where it started. Restarting the same refit from purities around
+    the result (cfg.purity_restarts, psi set to keep the mean copy number) finds the
+    other fixed points. Which one is kept:
+
+    1. Feasibility first. A subclone is a possible reading of a segment; negative copy
+       numbers are not. End points that leave more than RESTART_MAX_INFEASIBLE of the
+       genome more infeasible than the best end point are discarded, the first
+       refinement included (a purity too low for the clonal LOH segments is never kept).
+    2. Among the rest, the one with the least genome off the lattice, provided the first
+       refinement was discarded or the gain over it is at least cfg.restart_min_gain.
+    3. Among end points within RESTART_TIE of that fraction, the smallest ASCAT distance.
+
+    One refinement moves purity by at most REFINE_MAX_DRHO, so the procedure is repeated
+    from the end point it kept, up to RESTART_ROUNDS times, until nothing better is found.
+    """
+    rho_1, psi_1 = (float(rho0), float(psi0)) if refined else _refine_prepared(prep, rho0, psi0, cfg)
+    rho_c, psi_c, restarted = rho_1, psi_1, False
+    if not cfg.purity_restarts:
+        return rho_c, psi_c, rho_1, psi_1, False
+    for _ in range(RESTART_ROUNDS):
+        f_c, inf_c = _off_lattice(prep, rho_c, psi_c, cfg)
+        if f_c < cfg.restart_min_gain:
+            break
+        ploidy = _raw_ploidy(inp, rho_c, psi_c)
+        ends = []
+        for delta in cfg.purity_restarts:
+            rho_s = rho_c + float(delta)
+            if not (cfg.purity_range[0] <= rho_s <= cfg.purity_range[1]):
+                continue
+            psi_s = _psi_for_ploidy(inp, rho_s, ploidy)
+            if not psi_s > PSI_MIN:
+                continue
+            rho_e, psi_e = _refine_prepared(prep, rho_s, psi_s, cfg)
+            if abs(rho_e - rho_c) < REFINE_TOL_RHO and abs(psi_e - psi_c) < REFINE_TOL_PSI:
+                continue  # back where it came from
+            f_e, inf_e = _off_lattice(prep, rho_e, psi_e, cfg)
+            ends.append((f_e, inf_e, rho_e, psi_e))
+        if not ends:
+            break
+        inf_ok = min(min(e[1] for e in ends), inf_c) + RESTART_MAX_INFEASIBLE
+        ends = [e for e in ends if e[1] <= inf_ok]
+        if not ends:
+            break
+        f_min = min(e[0] for e in ends)
+        if inf_c <= inf_ok and f_c - f_min < cfg.restart_min_gain:
+            break
+        near = [e for e in ends if e[0] <= f_min + RESTART_TIE]
+        _, _, rho_c, psi_c = min(near, key=lambda e: float(_distance(inp, np.asarray(e[2]), np.asarray(e[3]), cfg)))
+        restarted = True
+    return rho_c, psi_c, rho_1, psi_1, restarted
+
+
 def refine(segments: pd.DataFrame, pieces: pd.DataFrame, rho: float, psi: float, noise: dict,
            cfg: Config | None = None) -> tuple[float, float]:
     """Refine (rho, psi) on segments that are consistent with a clonal integer state.
@@ -458,15 +554,38 @@ def _nonaberrant_calls(prep: Prepared) -> pd.DataFrame:
 # driver
 # --------------------------------------------------------------------------- #
 def _evaluate(prep: Prepared, inp: _GridInput, rho: float, psi: float, cfg: Config, noise: dict,
-              do_refine: bool) -> dict:
-    if do_refine:
+              do_refine: bool, restarts: bool = True, refined: bool = False) -> dict:
+    """Refine (rho, psi), call, and summarise one solution. ``restarts`` False: the first
+    refinement only. ``refined``: (rho, psi) already is a first refinement."""
+    restarted, rank_dist = False, None
+    if do_refine and restarts:
+        rho, psi, rho_first, psi_first, restarted = _refine_with_restarts(prep, inp, rho, psi, cfg, refined)
+        if restarted:
+            rank_dist = float(_distance(inp, np.asarray(rho_first), np.asarray(psi_first), cfg))
+    elif do_refine:
         rho, psi = _refine_prepared(prep, rho, psi, cfg)
     calls, pcs, alts = call_prepared(prep, rho, psi, cfg, noise)
     dist = float(_distance(inp, np.asarray(rho), np.asarray(psi), cfg))
-    m = dict(purity=rho, psi=psi, distance=dist, goodness_of_fit=100.0 * (1.0 - dist / 0.25))
+    # ASCAT's distance chooses between lattices; within a lattice it is biased by subclonal
+    # segments, which is what a restart corrects. A restarted solution is therefore ranked
+    # and accepted on the distance of its first refinement, and reported with its own.
+    m = dict(purity=rho, psi=psi, distance=dist, goodness_of_fit=100.0 * (1.0 - dist / 0.25),
+             restarted=restarted, rank_distance=dist if rank_dist is None else rank_dist)
     m.update(_call_metrics(calls))
     m.update(calls=calls, pieces=pcs, alternatives=alts)
     return m
+
+
+def _rank_distance(s: dict) -> float:
+    """Distance on which a solution is ranked and accepted: that of its first refinement
+    when a restart replaced it, else its own (see _evaluate)."""
+    return float(s.get("rank_distance", s["distance"]))
+
+
+def _origin_flags(s: dict, tag: str) -> str:
+    """Flags that say where a solution came from: the search stage or counterpart tag,
+    and ``purity_restart`` when a restarted refinement replaced the first one."""
+    return ";".join(f for f in (tag, "purity_restart" if s.get("restarted") else "") if f)
 
 
 def _solutions_table(sols: list[dict]) -> pd.DataFrame:
@@ -535,17 +654,19 @@ def fit_and_call(segments: pd.DataFrame, pieces: pd.DataFrame, noise: dict, cfg:
 
     sols: list[dict] = []
     for rr, pp, tag in starts:
-        s = _evaluate(prep, inp, rr, pp, cfg, noise, do_refine=True)
-        s["flags"] = tag
+        s = _evaluate(prep, inp, rr, pp, cfg, noise, do_refine=True, restarts=False)
+        s["flags"] = _origin_flags(s, tag)
         _add_solution(sols, s, inp, cfg, pred)
     # ASCAT ranking: accepted (same stage rules, on the refined metrics) by distance
-    sols.sort(key=lambda s: (not s["accepted"], s["distance"]))
+    sols.sort(key=lambda s: (not s["accepted"], _rank_distance(s)))
+    _restart_leaders(sols, prep, inp, cfg, noise, pred)
+    sols.sort(key=lambda s: (not s["accepted"], _rank_distance(s)))
     _parsimony_tiebreak(sols)
     demoted = _lattice_rule(sols, prep, inp, cfg, noise, pred, rho_axis, psi_axis)
     best = sols[0]
     flags = []
     acc = [s for s in sols if s["accepted"] and id(s) not in demoted]
-    if len(acc) > 1 and acc[1]["distance"] <= acc[0]["distance"] * (1.0 + AMBIGUOUS_REL):
+    if len(acc) > 1 and _rank_distance(acc[1]) <= _rank_distance(acc[0]) * (1.0 + AMBIGUOUS_REL):
         flags.append("ambiguous")
     if best["frac_subclonal"] >= ALT_MIN_SUBCLONAL:
         for s in sols[1:]:
@@ -572,11 +693,40 @@ def _add_solution(sols: list[dict], s: dict, inp: _GridInput, cfg: Config, pred)
         if abs(s["purity"] - o["purity"]) < DEDUP_RHO and abs(s["psi"] - o["psi"]) < DEDUP_PSI:
             return o
     rm = _rounded_metrics(inp, s["purity"], s["psi"], cfg)
-    s["accepted"] = bool(pred({**s, "frac_zero": rm["frac_zero"]}))
+    s["accepted"] = bool(pred({**s, "frac_zero": rm["frac_zero"],
+                               "goodness_of_fit": 100.0 * (1.0 - _rank_distance(s) / 0.25)}))
     if not s["accepted"]:
         s["flags"] = ";".join([f for f in (s["flags"], "not_accepted") if f])
     sols.append(s)
     return s
+
+
+def _restart_leaders(sols: list[dict], prep: Prepared, inp: _GridInput, cfg: Config, noise: dict,
+                     pred) -> None:
+    """Restart the purity refinement (:func:`_refine_with_restarts`) of the solutions that
+    can end up leading: the best one and the accepted ones within AMBIGUOUS_REL of its
+    distance, which the parsimony tie-break may move forward. In place.
+
+    A restarted solution replaces the one it started from, and any listed solution it
+    lands on; it keeps the rank distance of its first refinement.
+    """
+    if not cfg.purity_restarts or not sols:
+        return
+    acc = [s for s in sols if s["accepted"]] or sols[:1]
+    near = [s for s in acc if _rank_distance(s) <= _rank_distance(acc[0]) * (1.0 + AMBIGUOUS_REL)]
+    for s in near:
+        if not any(o is s for o in sols):  # replaced by an earlier restart that landed on it
+            continue
+        rho, psi, _, _, restarted = _refine_with_restarts(prep, inp, s["purity"], s["psi"], cfg, refined=True)
+        if not restarted:
+            continue
+        t = _evaluate(prep, inp, rho, psi, cfg, noise, do_refine=False)
+        t["restarted"], t["rank_distance"] = True, _rank_distance(s)
+        origin = [f for f in s["flags"].split(";") if f and f not in ("not_accepted", "purity_restart")]
+        t["flags"] = _origin_flags(t, ";".join(origin))
+        sols[:] = [o for o in sols if o is not s and not (abs(t["purity"] - o["purity"]) < DEDUP_RHO
+                                                          and abs(t["psi"] - o["psi"]) < DEDUP_PSI)]
+        _add_solution(sols, t, inp, cfg, pred)
 
 
 def _parsimony_tiebreak(sols: list[dict]) -> None:
@@ -590,8 +740,8 @@ def _parsimony_tiebreak(sols: list[dict]) -> None:
     acc = [s for s in sols if s["accepted"]]
     if len(acc) < 2:
         return
-    near = [s for s in acc if s["distance"] <= acc[0]["distance"] * (1.0 + AMBIGUOUS_REL)]
-    pick = min(near, key=lambda s: (s["frac_subclonal"], s["distance"]))
+    near = [s for s in acc if _rank_distance(s) <= _rank_distance(acc[0]) * (1.0 + AMBIGUOUS_REL)]
+    pick = min(near, key=lambda s: (s["frac_subclonal"], _rank_distance(s)))
     if pick is not acc[0] and acc[0]["frac_subclonal"] - pick["frac_subclonal"] > PARSIMONY_MIN_DIFF:
         sols.remove(pick)
         sols.insert(0, pick)
@@ -664,7 +814,7 @@ def _lattice_rule(sols: list[dict], prep: Prepared, inp: _GridInput, cfg: Config
                 rr, pp = _divided_of(best["purity"], best["psi"], k)
                 if rho_axis[0] <= rr <= rho_axis[-1] and psi_axis[0] <= pp <= psi_axis[-1]:
                     h = _evaluate(prep, inp, rr, pp, cfg, noise, do_refine=True)
-                    h["flags"] = f"div{k}"
+                    h["flags"] = _origin_flags(h, f"div{k}")
                     h = _add_solution(sols, h, inp, cfg, pred)
             if h is not None and h is not best:
                 partners[k] = h

@@ -4,26 +4,26 @@
      python3 benchmarks/make_report.py ; every number below comes from the TSVs in
      benchmarks/results via benchmarks/wbench/summarise.py. -->
 
-Results of the following runs (412 simulated genomes, 2353
+Results of the following runs (412 simulated genomes, 2952
 CPU seconds in total):
 
 | experiment | finished | simulated genomes | CPU seconds (sum over tasks) | workers | quick |
 |---|---|---|---|---|---|
-| v1 | 2026-12-21T14:13:06 | 72 | 109 | 2 | False |
-| v2 | 2026-12-21T14:13:06 | 60 | 944 | 2 | False |
-| v3 | 2026-12-21T14:13:06 | 160 | 537 | 2 | False |
-| v4 | 2026-12-21T14:13:06 | 24 | 225 | 2 | False |
-| v5 | 2026-12-21T14:13:06 | 18 | 43.7 | 2 | False |
-| v6 | 2026-12-21T14:13:06 | 48 | 115 | 2 | False |
-| v7 | 2026-12-21T14:13:06 | 6 | 30.3 | 2 | False |
-| v8 | 2026-12-21T14:13:06 | 24 | 350 | 2 | False |
+| v1 | 2026-12-21T16:18:27 | 72 | 107 | 2 | False |
+| v2 | 2026-12-21T16:18:27 | 60 | 1295 | 2 | False |
+| v3 | 2026-12-21T16:18:27 | 160 | 656 | 2 | False |
+| v4 | 2026-12-21T16:18:27 | 24 | 226 | 2 | False |
+| v5 | 2026-12-21T16:18:27 | 18 | 42.5 | 2 | False |
+| v6 | 2026-12-21T16:18:27 | 48 | 102 | 2 | False |
+| v7 | 2026-12-21T16:18:27 | 6 | 44 | 2 | False |
+| v8 | 2026-12-21T16:18:27 | 24 | 480 | 2 | False |
 
 Regenerate everything with
 
     python3 benchmarks/run_benchmarks.py [--jobs N] [--quick] [--only v1,v3] --report
 
 Rates are given as k/n (percentage, Wilson 95% interval). The prose was written against
-the fourth run (21 December 2026, wafel 0.2.0); tables and quoted numbers are regenerated
+the fifth run (21 December 2026, wafel 0.2.0 with purity restarts); tables and quoted numbers are regenerated
 with every run, but after any code change the qualitative statements must be re-read
 against the new tables.
 
@@ -48,16 +48,21 @@ assumptions the simulator shares with the caller.
    segments in 8/24 genomes), against 1 under 0.1.0, and 10 false subclonal segments in
    correct V2 fits.
 4. A look-elsewhere correction was added (each clonality p-value multiplied by tested
-   genome length / segment length before Benjamini-Hochberg). Run 4, this report, uses all
-   three changes (wafel 0.2.0).
+   genome length / segment length before Benjamini-Hochberg). Run 4 used all three changes
+   (wafel 0.2.0). It showed that the purity/ploidy fit stayed at a biased purity when a
+   large share of the genome is subclonal (V4 copy-neutral LOH genomes: 0.74-0.81 for a
+   true 0.70; V3: 59/160 genomes with a purity error above 0.05).
+5. The refinement of the leading solutions was given restarts from purity offsets (list
+   (c)). Run 5, this report, is wafel 0.2.0 with the restarts.
 
 Two caveats follow from this history:
 
 - The look-elsewhere correction, and the choice between its variants, were selected on
   exactly the V1 and V6 clonal genomes and the V3 events. The run-4 V1, V3 and V6 numbers
   are therefore optimistic for that choice. V2, V4, V5, V7 and V8 were not used to choose
-  it. The fixes of run 1 were likewise made to pass these designs. Real data remain the
-  only independent test.
+  it. The fixes of run 1 were likewise made to pass these designs, and the restart rule and
+  its two constants were chosen on V1, V2, V3, V4 and V6 genomes (section 9). Real data
+  remain the only independent test.
 - The factor uses the tested length of the sample. The simulated genomes of V1/V6 (228 Mb)
   and V3 (474 Mb) are smaller than a human genome. In the follow-up experiment
   (`benchmarks/followup/`), using the factor for 2.9 Gb instead found 1261 instead of 1275
@@ -66,32 +71,41 @@ Two caveats follow from this history:
 
 ### (a) What still fails or is weak, most serious first
 
-1. **Purity/ploidy under a large subclonal burden at one CCF** (V3 stress design: about a
-   third of each genome subclonal at a single CCF). Fits correct: 99/160 (62%, 95% CI 54-69%). Events
-   detected with the fitted purity/ploidy 927/1600 (58%, 95% CI 56-60%), with the true values supplied
-   1275/1600 (80%, 95% CI 78-82%). Three mechanisms (table "fit by CCF", section 5):
-   - CCF 0.5: the doubled solution is exactly equivalent; it is chosen and flagged
-     `alt_lower_ploidy_subclonal`, truth at rank 2 or lower. Unidentifiable by design. On
-     the 2+1 background the doubled solution exceeds the ploidy cap of 5.5 and the fit lands
-     on purity-shifted or other wrong solutions instead.
-   - CCF 0.3 and 0.7 (`ploidy_ok_purity_off`, `x1.5`): purity moves so that the dominant
-     subclonal block reads as a clonal state and the smaller clonal anchors absorb the
-     misfit. Absent from V2 (realistic burden), so a property of the stress design; mostly
-     unflagged.
-   - Fits counted correct by the tolerances whose calls still put more than 10% of the
-     genome in false subclonal calls: 5/99 (5%, 95% CI 2-11%).
-2. **Purity over-estimated on the V4 copy-neutral LOH genomes.** These 12 genomes share
-   one profile (purity 0.7, 20 Mb CN-LOH events at CCF 0.1-0.3, one third of the genome
-   subclonal). Correct fits: 1/12 (8%, 95% CI 1-35%); fitted purity
-   0.74-0.81; flagged `mostly_subclonal`:
-   9/12 (75%, 95% CI 47-91%). The grid search lands near 0.79-0.80 under every
-   version; a refinement started at the truth stays at the truth. Under 0.1.0 the
-   refinement pulled the grid's value back by its maximum step to about 0.74-0.75, just
-   inside the 0.05 tolerance; under 0.2.0 it no longer moves. The bias was there before and
-   is not fixed; only its count crossed the tolerance.
+1. **Doubled solutions in the CCF 0.5 designs.** In V3 about a third of each genome is
+   subclonal at a single CCF (a stress design). Fits correct: 124/160 (78%, 95% CI 70-83%); of the wrong
+   fits, 27/36 (75%, 95% CI 59-86%) are in the CCF 0.5 designs. A subclone in exactly half of
+   the cells gives the same depth and haplotype fractions as a doubled genome with those
+   segments clonal, so copy number alone cannot tell the two apart; wafel reports the
+   doubled one and flags it. For gain, loss and CN-LOH (24 genomes) the doubled solution is
+   chosen (for example gain, purity 0.4: fitted purity 0.25, ploidy 4.49, against 0.40 and
+   2.25), flagged `alt_lower_ploidy_subclonal`, with the truth listed at rank 2 (all 8
+   CN-LOH genomes) or 4-6 (gain, loss). This is a known ambiguity of copy-number data, not
+   a bug. The events of those genomes are then called clonal: fitted detection at
+   CCF 0.5 by type cnloh: 0/80 (0%, 95% CI 0-5%), gain: 0/80 (0%, 95% CI 0-5%), gain_imb: 80/80 (100%, 95% CI 95-100%), loss: 0/80 (0%, 95% CI 0-5%). The gain on a 2+1 background escapes,
+   because its doubled solution lies above the ploidy cap of 5.5; 3 of its 8 genomes (all at
+   purity 0.4) are still fitted wrongly (purity 0.66, ploidy 4.79 against 2.78, flagged
+   `purity_restart`), but its events are detected. The 5 correct fits at CCF 0.5 are all of
+   this type. Overall detection with
+   the fitted purity/ploidy 999/1600 (62%, 95% CI 60-65%), with the true values supplied
+   1275/1600 (80%, 95% CI 78-82%); in correctly fitted genomes 938/1240 (76%, 95% CI 73-78%)
+   against 947/1240 (76%, 95% CI 74-79%) with the true values. The other wrong
+   V3 fits, all at purity 0.4, are scattered: five doubled fits at CCF 0.2-0.7 and a gain on a
+   2+1 background at CCF 0.1 fitted at ploidy 4.6 (flagged `ambiguous` or `purity_restart`),
+   two CN-LOH genomes at CCF 0.3 fitted at ploidy x1.5 (flagged `mostly_subclonal`), and task
+   261 (item 2).
+   Rank-1 flags of all wrong fits: alt_lower_ploidy_subclonal: 24, ambiguous: 4, purity_restart: 4, purity_restart;alt_higher_ploidy_explains_subclonal: 2, mostly_subclonal: 1, purity_restart;mostly_subclonal: 1.
+   Rank of the truth among the listed solutions, all wrong fits: 2: 15, 3: 3, 4: 11, 5: 2, 6: 4, missing: 1.
+2. **One fit made worse by the restarts** (V3 task 261: gain on a 2+1 background, CCF 0.2,
+   30x, purity 0.4): purity 0.416 before, 0.466 after a restart (flags `purity_restart`,
+   `alt_higher_ploidy_explains_subclonal`), now outside the 0.05 tolerance. The restarts
+   fixed 26 V3 fits and broke this one. In V4 one event fewer is detected with the fitted
+   purity/ploidy (CN-LOH, CCF 0.1, N50 50 kb), so the fitted result there now equals the
+   true-purity one. Fit time grew: median per hg38-size genome (V2) 3.3 s,
+   maximum 12.7 s, against 1.9 and 6.4 s in run 4; this run shared its two
+   cores with a test suite for about six minutes, so these times are upper bounds.
 3. **False subclonal calls on clonal genomes.** V1: 3 segment(s)
    (5.66 Mb) in 3/48 (6%, 95% CI 2-17%) genomes; V6: 2 segments in 2/24 clonal genomes;
-   V2 (random hg38, correct fits only): 3 segments in 3/53 correct fits. In this run two
+   V2 (random hg38, correct fits only): 2 segments in 2/53 correct fits. In this run two
    of the three V1 segments (0.3 and 1.9 Mb) straddle a true breakpoint that the
    segmentation did not place, so they mix two adjacent clonal states. The third (3.4 Mb,
    tumour-only, purity 0.9, 60x) is a correctly delimited clonal 2+0 segment whose depth
@@ -107,13 +121,15 @@ Two caveats follow from this history:
    gains and losses in about half of 40 Mb events; a gain on a 2+1 background rarely.
 5. **Fraction intervals are too narrow.** Coverage of the 95% interval with the true
    purity/ploidy: 1091/1220 (89%, 95% CI 88-91%); at CCF 0.1 it is well below 95% (section 5).
-   With the fitted purity/ploidy: 523/867 (60%, 95% CI 57-64%).
+   With the fitted purity/ploidy: 803/929 (86%, 95% CI 84-88%).
 6. **Homozygous deletions (V8):** found as zero copies 462/792 (58%, 95% CI 55-62%) overall; at
    purity 0.3 only from about 500 kb (balanced background) or 1 Mb (LOH background); a
    matched normal does worse than tumour-only for small deletions (section 8b).
-7. **Robustness**: with switch errors x10 detection holds (18/18 (100%, 95% CI 82-100%)),
-   but the event genomes carry 116 Mb of false subclonal calls
-   (7.4 Mb in run 2); at depth 10x 154 Mb (127 Mb in run 2).
+7. **Robustness**: detection held under every perturbation of V6
+   (18/18 (100%, 95% CI 82-100%) under switch errors x10). False subclonal sequence in the
+   event genomes is now small under switch errors x10 (6.2 Mb;
+   116 Mb in run 4) and lower at depth 10x (44.2 Mb; 154 Mb in
+   run 4), because those fits are no longer purity-shifted.
 8. **Tumour-only: germline runs of homozygosity are reported as copy-neutral LOH** (2+0,
    flag `het_desert`), 3.16 Mb per 400 Mb genome on average
    (the simulator places 1% of the genome in ROH). Documented limitation; the flag is the
@@ -126,31 +142,38 @@ Two caveats follow from this history:
 ### (b) Before and after
 
 First-run values were copied from the first run's report (those TSVs were overwritten);
-second-run values are constants computed from the run-2 TSVs; this-run values are
+run-2 and run-4 values are constants computed from their TSVs; this-run values are
 generated. `random_profile` changed between runs 1 and 2, so the V1 and V2 genomes of
 run 1 differ; the designed genomes are identical throughout. A dash means not measured in
 that run.
 
-| metric | run 1 (pre-fix) | run 2 (0.1.0) | this run (0.2.0) |
-|---|---|---|---|
-| crashed genomes (all experiments) | 7/388 | 0/388 | 0/412 (0%, 95% CI 0-1%) |
-| V1 fits correct | 43/48 | 46/48 | 47/48 (98%, 95% CI 89-100%) |
-| V1 subclonal segments on clonal genomes | 1 | 1 | 3 |
-| V1 false / called breakpoints (desert edges separate from run 2) | 1/600 | 0/678 | 2/697 |
-| V2 rank 1 correct | 39/60 | 54/60 | 53/60 (88%, 95% CI 78-94%) |
-| V2 truth at rank <= 2 | 45/60 | 60/60 | 60/60 (100%, 95% CI 94-100%) |
-| V2 wrong fits carrying any flag | 14/21 | 6/6 | 7/7 (100%, 95% CI 65-100%) |
-| V2 false subclonal segments in correct fits | - | 0 in 0/54 | 3 segments in 3/53 correct fits |
-| V3 genome fits correct | - | 102/160 | 99/160 (62%, 95% CI 54-69%) |
-| V3 detected, fitted purity/ploidy | 412/1600 | 597/1600 | 927/1600 (58%, 95% CI 56-60%) |
-| V3 detected, true purity/ploidy | 1001/1600 | 1045/1600 | 1275/1600 (80%, 95% CI 78-82%) |
-| V3 at CCF 0.1, true purity/ploidy | - | 36/320 | 100/320 (31%, 95% CI 26-37%) |
-| V3 exact pair (of detected), fitted / true | 404/412 / 941/1001 | 579/597 / 998/1045 | 867/927 (94%, 95% CI 92-95%) / 1220/1275 (96%, 95% CI 94-97%) |
-| V3 interval coverage, fitted / true | 203/404 / 836/941 | 298/579 / 892/998 | 523/867 (60%, 95% CI 57-64%) / 1091/1220 (89%, 95% CI 88-91%) |
-| V4 genome fits correct | - | 18/24 | 13/24 (54%, 95% CI 35-72%) |
-| V5 tumour-only, purity 0.95, CN-LOH exact (2+0) | 0/165 Mb | 165/165 Mb | 165/165 Mb |
-| V6 genome fits correct | - | 47/48 | 46/48 (96%, 95% CI 86-99%) |
-| V6 false subclonal segments, clonal genomes | - | 0 in 0/24 | 2 segments in 2/24 clonal genomes |
+| metric | run 1 (pre-fix) | run 2 (0.1.0) | run 4 (0.2.0) | this run (0.2.0 + restarts) |
+|---|---|---|---|---|
+| crashed genomes (all experiments) | 7/388 | 0/388 | 0/412 | 0/412 (0%, 95% CI 0-1%) |
+| V1 fits correct | 43/48 | 46/48 | 47/48 | 47/48 (98%, 95% CI 89-100%) |
+| V1 subclonal segments on clonal genomes | 1 | 1 | 3 | 3 |
+| V1 false / called breakpoints (desert edges separate from run 2) | 1/600 | 0/678 | 2/697 | 2/697 |
+| V2 rank 1 correct | 39/60 | 54/60 | 53/60 | 53/60 (88%, 95% CI 78-94%) |
+| V2 truth at rank <= 2 | 45/60 | 60/60 | 60/60 | 60/60 (100%, 95% CI 94-100%) |
+| V2 wrong fits carrying any flag | 14/21 | 6/6 | 7/7 | 7/7 (100%, 95% CI 65-100%) |
+| V2 false subclonal segments in correct fits | - | 0 in 0/54 | 3 in 3/53 | 2 segments in 2/53 correct fits |
+| V3 genome fits correct | - | 102/160 | 99/160 | 124/160 (78%, 95% CI 70-83%) |
+| V3 genomes with purity error > 0.05 | - | - | 59/160 | 35/160 (22%, 95% CI 16-29%) |
+| V3 detected, fitted purity/ploidy | 412/1600 | 597/1600 | 927/1600 | 999/1600 (62%, 95% CI 60-65%) |
+| V3 detected, true purity/ploidy | 1001/1600 | 1045/1600 | 1275/1600 | 1275/1600 (80%, 95% CI 78-82%) |
+| V3 at CCF 0.1, true purity/ploidy | - | 36/320 | 100/320 | 100/320 (31%, 95% CI 26-37%) |
+| V3 exact pair (of detected), fitted / true | 404/412 / 941/1001 | 579/597 / 998/1045 | 867/927 / 1220/1275 | 929/999 (93%, 95% CI 91-94%) / 1220/1275 (96%, 95% CI 94-97%) |
+| V3 interval coverage, fitted / true | 203/404 / 836/941 | 298/579 / 892/998 | 523/867 / 1091/1220 | 803/929 (86%, 95% CI 84-88%) / 1091/1220 (89%, 95% CI 88-91%) |
+| V3 false subclonal Mb, fitted purity/ploidy | - | - | 5187 | 1523 |
+| V4 genome fits correct | - | 18/24 | 13/24 | 24/24 (100%, 95% CI 86-100%) |
+| V5 tumour-only, purity 0.95, CN-LOH exact (2+0) | 0/165 Mb | 165/165 Mb | 165/165 Mb | 165/165 Mb |
+| V6 genome fits correct | - | 47/48 | 46/48 | 48/48 (100%, 95% CI 93-100%) |
+| V6 false subclonal segments, clonal genomes | - | 0 in 0/24 | 2 in 2/24 | 2 segments in 2/24 clonal genomes |
+
+Run 3 (rule and penalty without the look-elsewhere factor, not kept) had 7/48 V1 genomes
+with a false subclonal segment, 14 false segments in 8/24 V6 clonal genomes and 1298/1600
+V3 events detected with the true purity/ploidy. V5, V7 and V8 tables are identical in runs
+4 and 5; V1 differs only in run times and the number of solutions listed.
 
 ### (c) What was changed
 
@@ -182,6 +205,20 @@ After run 2 (wafel 0.2.0):
   segment length) on each clonality p-value before Benjamini-Hochberg; new field
   `scan_genome_length`.
 - Harness: experiment V8 (homozygous deletions).
+
+After run 4:
+
+- `fit`: the refinement of the leading solutions is restarted from purity offsets
+  (`Config.purity_restarts`, -0.15 to +0.15 in steps of 0.05, same raw ploidy; up to 3
+  rounds). Selection: feasibility first (no end point needing more negative copy number
+  than the best by more than 1% of the genome), then least genome significantly off the
+  lattice if the gain is at least `Config.restart_min_gain` (0.05), ties by ASCAT
+  distance. A restarted solution carries flag `purity_restart` and is ranked and accepted
+  on the distance of its first refinement. Reason: ASCAT's distance is lowest at a biased
+  purity when a large share of the genome is subclonal, and the single local refit could
+  not leave it.
+- `subclonal`: `ClonalTest` reports `significant` and `infeasible`; the subclonal call
+  itself is unchanged.
 
 ## 1. How truth is matched to calls
 
@@ -406,6 +443,7 @@ Flags on the chosen solution and how often they accompany a wrong fit:
 | alt_lower_ploidy_subclonal | 25 | 60 | 1 | 7 |
 | preferred_over_x2 | 8 | 60 | 6 | 7 |
 | ambiguous | 3 | 60 | 2 | 7 |
+| purity_restart | 1 | 60 | 0 | 7 |
 | alt_higher_ploidy_explains_subclonal | 1 | 60 | 1 | 7 |
 
 Wrong fits (seed and design factors to reproduce; the harness's `_run_v2` builds the
@@ -426,9 +464,9 @@ wrong only against the simulator's truth. The one other wrong fit is a near-dipl
 with moderate subclonal burden fitted at double ploidy at 60x, flagged
 `alt_lower_ploidy_subclonal`, truth at rank 2. Every wrong fit carries a flag;
 `preferred_over_x2` also fires on correct fits, so it marks the WGD ambiguity, not an
-error. Among correct fits, false subclonal segments: 3 segments in 3/53 correct fits;
+error. Among correct fits, false subclonal segments: 2 segments in 2/53 correct fits;
 correct fits with more than 5 Mb of subclonal calls on truth-clonal sequence:
-5/53 (9%, 95% CI 4-20%) (this counts any subclonal call on truth-clonal sequence,
+4/53 (8%, 95% CI 3-18%) (this counts any subclonal call on truth-clonal sequence,
 including calls that extend past a true subclonal event).
 These are 60 tumours, one per cell: the rates per factor level rest on 12 or 20 runs.
 
@@ -444,24 +482,24 @@ Detection with the fitted purity/ploidy (pooled over depth and purity; k/n event
 |---|---|---|---|---|---|---|
 | cnloh | 0.1 | 1/16 | 4/16 | 11/16 | 14/16 | 16/16 |
 | cnloh | 0.2 | 8/16 | 14/16 | 16/16 | 16/16 | 16/16 |
-| cnloh | 0.3 | 10/16 | 10/16 | 10/16 | 10/16 | 10/16 |
+| cnloh | 0.3 | 10/16 | 13/16 | 13/16 | 14/16 | 14/16 |
 | cnloh | 0.5 | 0/16 | 0/16 | 0/16 | 0/16 | 0/16 |
-| cnloh | 0.7 | 12/16 | 12/16 | 14/16 | 15/16 | 14/16 |
+| cnloh | 0.7 | 16/16 | 16/16 | 16/16 | 16/16 | 16/16 |
 | gain | 0.1 | 0/16 | 1/16 | 6/16 | 6/16 | 9/16 |
 | gain | 0.2 | 4/16 | 10/16 | 13/16 | 16/16 | 16/16 |
 | gain | 0.3 | 11/16 | 15/16 | 16/16 | 16/16 | 16/16 |
 | gain | 0.5 | 0/16 | 0/16 | 0/16 | 0/16 | 0/16 |
-| gain | 0.7 | 9/16 | 10/16 | 12/16 | 10/16 | 12/16 |
+| gain | 0.7 | 11/16 | 14/16 | 14/16 | 14/16 | 14/16 |
 | gain_imb | 0.1 | 0/16 | 0/16 | 1/16 | 2/16 | 3/16 |
 | gain_imb | 0.2 | 3/16 | 8/16 | 12/16 | 13/16 | 14/16 |
 | gain_imb | 0.3 | 8/16 | 13/16 | 16/16 | 16/16 | 16/16 |
-| gain_imb | 0.5 | 11/16 | 13/16 | 14/16 | 14/16 | 14/16 |
-| gain_imb | 0.7 | 10/16 | 12/16 | 13/16 | 12/16 | 12/16 |
+| gain_imb | 0.5 | 16/16 | 16/16 | 16/16 | 16/16 | 16/16 |
+| gain_imb | 0.7 | 11/16 | 16/16 | 16/16 | 16/16 | 16/16 |
 | loss | 0.1 | 0/16 | 1/16 | 4/16 | 7/16 | 8/16 |
 | loss | 0.2 | 4/16 | 11/16 | 15/16 | 16/16 | 16/16 |
 | loss | 0.3 | 11/16 | 16/16 | 16/16 | 16/16 | 16/16 |
 | loss | 0.5 | 0/16 | 0/16 | 0/16 | 0/16 | 0/16 |
-| loss | 0.7 | 15/16 | 16/16 | 16/16 | 16/16 | 16/16 |
+| loss | 0.7 | 16/16 | 16/16 | 16/16 | 16/16 | 16/16 |
 
 Detection with the true purity and ploidy supplied:
 
@@ -488,10 +526,10 @@ Detection with the true purity and ploidy supplied:
 | loss | 0.5 | 16/16 | 16/16 | 16/16 | 16/16 | 16/16 |
 | loss | 0.7 | 16/16 | 16/16 | 16/16 | 16/16 | 16/16 |
 
-Overall detection: fitted 927/1600 (58%, 95% CI 56-60%); true p/p 1275/1600 (80%, 95% CI 78-82%). Of
-detected events, exact state pair: fitted 867/927 (94%, 95% CI 92-95%), true p/p
-1220/1275 (96%, 95% CI 94-97%); equivalent pair (fitted) 0/927 (0%, 95% CI 0-0%). Coverage of the
-95% interval: fitted 523/867 (60%, 95% CI 57-64%), true p/p 1091/1220 (89%, 95% CI 88-91%).
+Overall detection: fitted 999/1600 (62%, 95% CI 60-65%); true p/p 1275/1600 (80%, 95% CI 78-82%). Of
+detected events, exact state pair: fitted 929/999 (93%, 95% CI 91-94%), true p/p
+1220/1275 (96%, 95% CI 94-97%); equivalent pair (fitted) 0/999 (0%, 95% CI 0-0%). Coverage of the
+95% interval: fitted 803/929 (86%, 95% CI 84-88%), true p/p 1091/1220 (89%, 95% CI 88-91%).
 
 Fit outcome by event type and CCF (each genome carries ten events at that CCF):
 
@@ -499,60 +537,60 @@ Fit outcome by event type and CCF (each genome carries ten events at that CCF):
 |---|---|---|---|---|---|---|
 | cnloh | 0.1 | 8 | 0 | 8/8 | ok 8 | 2.08 (2.08) |
 | cnloh | 0.2 | 8 | 0 | 8/8 | ok 8 | 2.08 (2.08) |
-| cnloh | 0.3 | 8 | 0 | 0/8 | ploidy_ok_purity_off 5, x1.5 3 | 2.07 (2.08) |
+| cnloh | 0.3 | 8 | 0 | 6/8 | ok 6, x1.5 2 | 2.08 (2.08) |
 | cnloh | 0.5 | 8 | 0 | 0/8 | doubled 8 | 4.17 (2.08) |
-| cnloh | 0.7 | 8 | 0 | 2/8 | ploidy_ok_purity_off 6, ok 2 | 2.11 (2.08) |
+| cnloh | 0.7 | 8 | 0 | 8/8 | ok 8 | 2.08 (2.08) |
 | gain | 0.1 | 8 | 0 | 8/8 | ok 8 | 2.10 (2.12) |
 | gain | 0.2 | 8 | 0 | 6/8 | ok 6, doubled 2 | 2.15 (2.15) |
 | gain | 0.3 | 8 | 0 | 8/8 | ok 8 | 2.18 (2.18) |
 | gain | 0.5 | 8 | 0 | 0/8 | doubled 8 | 4.49 (2.25) |
-| gain | 0.7 | 8 | 0 | 5/8 | ok 5, ploidy_ok_purity_off 2, doubled 1 | 2.32 (2.31) |
+| gain | 0.7 | 8 | 0 | 7/8 | ok 7, doubled 1 | 2.31 (2.31) |
 | gain_imb | 0.1 | 8 | 0 | 7/8 | ok 7, other 1 | 2.63 (2.65) |
-| gain_imb | 0.2 | 8 | 0 | 8/8 | ok 8 | 2.68 (2.69) |
-| gain_imb | 0.3 | 8 | 0 | 8/8 | ok 8 | 2.71 (2.72) |
-| gain_imb | 0.5 | 8 | 0 | 1/8 | ploidy_ok_purity_off 4, other 3, ok 1 | 2.59 (2.78) |
-| gain_imb | 0.7 | 8 | 0 | 8/8 | ok 8 | 2.87 (2.85) |
+| gain_imb | 0.2 | 8 | 0 | 7/8 | ok 7, ploidy_ok_purity_off 1 | 2.68 (2.69) |
+| gain_imb | 0.3 | 8 | 0 | 8/8 | ok 8 | 2.72 (2.72) |
+| gain_imb | 0.5 | 8 | 0 | 5/8 | ok 5, other 3 | 2.79 (2.78) |
+| gain_imb | 0.7 | 8 | 0 | 8/8 | ok 8 | 2.85 (2.85) |
 | loss | 0.1 | 8 | 0 | 8/8 | ok 8 | 2.07 (2.05) |
 | loss | 0.2 | 8 | 0 | 7/8 | ok 7, doubled 1 | 2.02 (2.02) |
-| loss | 0.3 | 8 | 0 | 3/8 | ploidy_ok_purity_off 4, ok 3, doubled 1 | 1.99 (1.99) |
+| loss | 0.3 | 8 | 0 | 7/8 | ok 7, doubled 1 | 1.99 (1.99) |
 | loss | 0.5 | 8 | 0 | 0/8 | doubled 8 | 3.84 (1.92) |
-| loss | 0.7 | 8 | 0 | 4/8 | ok 4, ploidy_ok_purity_off 4 | 1.85 (1.86) |
+| loss | 0.7 | 8 | 0 | 8/8 | ok 8 | 1.86 (1.86) |
 
 Per type, depth and purity, with both fits:
 
 | event | depth | purity | purity/ploidy | events | detected | pair exact (of detected) | equivalent pair | wrong pair | median fraction error | 95% interval coverage | median boundary error (kb) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| cnloh | 30 | 0.4 | fitted | 100 | 29/100 (29%, 21-39) | 27/29 | 0/29 | 2/29 | +0.002 | 13/27 (48%, 31-66) | 360 |
+| cnloh | 30 | 0.4 | fitted | 100 | 50/100 (50%, 40-60) | 49/50 | 0/50 | 1/50 | -0.004 | 40/49 (82%, 69-90) | 112 |
 | cnloh | 30 | 0.4 | true purity/ploidy | 100 | 80/100 (80%, 71-87) | 69/80 | 11/80 | 0/80 | +0.002 | 58/69 (84%, 74-91) | 85 |
-| cnloh | 30 | 0.7 | fitted | 100 | 72/100 (72%, 63-80) | 71/72 | 0/72 | 1/72 | -0.007 | 24/71 (34%, 24-45) | 65 |
+| cnloh | 30 | 0.7 | fitted | 100 | 72/100 (72%, 63-80) | 72/72 | 0/72 | 0/72 | -0.001 | 59/72 (82%, 72-89) | 65 |
 | cnloh | 30 | 0.7 | true purity/ploidy | 100 | 92/100 (92%, 85-96) | 84/92 | 8/92 | 0/92 | -0.001 | 69/84 (82%, 73-89) | 28 |
-| cnloh | 60 | 0.4 | fitted | 100 | 57/100 (57%, 47-66) | 54/57 | 0/57 | 3/57 | +0.007 | 23/54 (43%, 30-56) | 45 |
+| cnloh | 60 | 0.4 | fitted | 100 | 63/100 (63%, 53-72) | 55/63 | 0/63 | 8/63 | -0.003 | 47/55 (85%, 74-92) | 110 |
 | cnloh | 60 | 0.4 | true purity/ploidy | 100 | 87/100 (87%, 79-92) | 71/87 | 14/87 | 2/87 | -0.002 | 62/71 (87%, 78-93) | 25 |
-| cnloh | 60 | 0.7 | fitted | 100 | 75/100 (75%, 66-82) | 75/75 | 0/75 | 0/75 | -0.002 | 34/75 (45%, 35-57) | 25 |
+| cnloh | 60 | 0.7 | fitted | 100 | 75/100 (75%, 66-82) | 75/75 | 0/75 | 0/75 | -0.001 | 72/75 (96%, 89-99) | 25 |
 | cnloh | 60 | 0.7 | true purity/ploidy | 100 | 95/100 (95%, 89-98) | 84/95 | 11/95 | 0/95 | -0.000 | 82/84 (98%, 92-99) | 15 |
-| gain | 30 | 0.4 | fitted | 100 | 28/100 (28%, 20-37) | 22/28 | 0/28 | 6/28 | -0.014 | 17/22 (77%, 57-90) | 1082 |
+| gain | 30 | 0.4 | fitted | 100 | 45/100 (45%, 36-55) | 39/45 | 0/45 | 6/45 | +0.007 | 27/39 (69%, 54-81) | 455 |
 | gain | 30 | 0.4 | true purity/ploidy | 100 | 68/100 (68%, 58-76) | 66/68 | 0/68 | 2/68 | -0.005 | 59/66 (89%, 80-95) | 308 |
 | gain | 30 | 0.7 | fitted | 100 | 64/100 (64%, 54-73) | 63/64 | 0/64 | 1/64 | +0.001 | 50/63 (79%, 68-88) | 108 |
 | gain | 30 | 0.7 | true purity/ploidy | 100 | 86/100 (86%, 78-91) | 84/86 | 0/86 | 2/86 | -0.001 | 68/84 (81%, 71-88) | 52 |
-| gain | 60 | 0.4 | fitted | 100 | 44/100 (44%, 35-54) | 33/44 | 0/44 | 11/44 | +0.017 | 22/33 (67%, 50-80) | 172 |
+| gain | 60 | 0.4 | fitted | 100 | 41/100 (41%, 32-51) | 34/41 | 0/41 | 7/41 | +0.010 | 29/34 (85%, 70-94) | 195 |
 | gain | 60 | 0.4 | true purity/ploidy | 100 | 71/100 (71%, 61-79) | 70/71 | 0/71 | 1/71 | +0.007 | 63/70 (90%, 81-95) | 75 |
 | gain | 60 | 0.7 | fitted | 100 | 72/100 (72%, 63-80) | 72/72 | 0/72 | 0/72 | +0.002 | 65/72 (90%, 81-95) | 52 |
 | gain | 60 | 0.7 | true purity/ploidy | 100 | 92/100 (92%, 85-96) | 92/92 | 0/92 | 0/92 | -0.000 | 85/92 (92%, 85-96) | 30 |
-| gain_imb | 30 | 0.4 | fitted | 100 | 48/100 (48%, 38-58) | 39/48 | 0/48 | 9/48 | -0.017 | 29/39 (74%, 59-85) | 105 |
+| gain_imb | 30 | 0.4 | fitted | 100 | 56/100 (56%, 46-65) | 46/56 | 0/56 | 10/56 | +0.001 | 40/46 (87%, 74-94) | 98 |
 | gain_imb | 30 | 0.4 | true purity/ploidy | 100 | 60/100 (60%, 50-69) | 60/60 | 0/60 | 0/60 | -0.005 | 54/60 (90%, 80-95) | 105 |
-| gain_imb | 30 | 0.7 | fitted | 100 | 72/100 (72%, 63-80) | 69/72 | 0/72 | 3/72 | -0.015 | 39/69 (57%, 45-68) | 108 |
+| gain_imb | 30 | 0.7 | fitted | 100 | 75/100 (75%, 66-82) | 72/75 | 0/75 | 3/75 | -0.001 | 65/72 (90%, 81-95) | 60 |
 | gain_imb | 30 | 0.7 | true purity/ploidy | 100 | 75/100 (75%, 66-82) | 72/75 | 0/75 | 3/75 | +0.006 | 64/72 (89%, 80-94) | 60 |
-| gain_imb | 60 | 0.4 | fitted | 100 | 50/100 (50%, 40-60) | 40/50 | 0/50 | 10/50 | +0.007 | 32/40 (80%, 65-90) | 172 |
+| gain_imb | 60 | 0.4 | fitted | 100 | 69/100 (69%, 59-77) | 49/69 | 0/69 | 20/69 | +0.009 | 40/49 (82%, 69-90) | 105 |
 | gain_imb | 60 | 0.4 | true purity/ploidy | 100 | 70/100 (70%, 60-78) | 70/70 | 0/70 | 0/70 | +0.007 | 65/70 (93%, 84-97) | 105 |
-| gain_imb | 60 | 0.7 | fitted | 100 | 80/100 (80%, 71-87) | 80/80 | 0/80 | 0/80 | -0.017 | 35/80 (44%, 33-55) | 68 |
+| gain_imb | 60 | 0.7 | fitted | 100 | 80/100 (80%, 71-87) | 80/80 | 0/80 | 0/80 | +0.004 | 68/80 (85%, 76-91) | 45 |
 | gain_imb | 60 | 0.7 | true purity/ploidy | 100 | 81/100 (81%, 72-87) | 81/81 | 0/81 | 0/81 | +0.002 | 74/81 (91%, 83-96) | 45 |
 | loss | 30 | 0.4 | fitted | 100 | 49/100 (49%, 39-59) | 44/49 | 0/49 | 5/49 | +0.003 | 41/44 (93%, 82-98) | 120 |
 | loss | 30 | 0.4 | true purity/ploidy | 100 | 69/100 (69%, 59-77) | 69/69 | 0/69 | 0/69 | +0.004 | 60/69 (87%, 77-93) | 90 |
-| loss | 30 | 0.7 | fitted | 100 | 63/100 (63%, 53-72) | 63/63 | 0/63 | 0/63 | -0.004 | 29/63 (46%, 34-58) | 65 |
+| loss | 30 | 0.7 | fitted | 100 | 64/100 (64%, 54-73) | 64/64 | 0/64 | 0/64 | +0.001 | 57/64 (89%, 79-95) | 62 |
 | loss | 30 | 0.7 | true purity/ploidy | 100 | 85/100 (85%, 77-91) | 85/85 | 0/85 | 0/85 | -0.001 | 75/85 (88%, 80-93) | 30 |
 | loss | 60 | 0.4 | fitted | 100 | 52/100 (52%, 42-62) | 43/52 | 0/52 | 9/52 | +0.001 | 39/43 (91%, 78-96) | 85 |
 | loss | 60 | 0.4 | true purity/ploidy | 100 | 72/100 (72%, 63-80) | 71/72 | 0/72 | 1/72 | +0.002 | 66/71 (93%, 85-97) | 58 |
-| loss | 60 | 0.7 | fitted | 100 | 72/100 (72%, 63-80) | 72/72 | 0/72 | 0/72 | -0.001 | 31/72 (43%, 32-55) | 40 |
+| loss | 60 | 0.7 | fitted | 100 | 72/100 (72%, 63-80) | 72/72 | 0/72 | 0/72 | -0.000 | 64/72 (89%, 80-94) | 38 |
 | loss | 60 | 0.7 | true purity/ploidy | 100 | 92/100 (92%, 85-96) | 92/92 | 0/92 | 0/92 | -0.002 | 87/92 (95%, 88-98) | 15 |
 
 Fraction accuracy for events of 10 Mb or more:
@@ -564,55 +602,51 @@ Fraction accuracy for events of 10 Mb or more:
 | event | CCF | events (>= 10 Mb) | detected | median fraction error | median abs error | median 95% width | coverage | coverage (true purity/ploidy) | equivalent pair |
 |---|---|---|---|---|---|---|---|---|---|
 | cnloh | 0.1 | 48 | 41/48 | -0.013 | 0.015 | 0.031 | 22/38 (58%, 42-72) | 24/39 (62%, 46-75) | 0/41 |
-| cnloh | 0.2 | 48 | 48/48 | -0.003 | 0.006 | 0.034 | 43/48 (90%, 78-95) | 45/48 (94%, 83-98) | 0/48 |
-| cnloh | 0.3 | 48 | 30/48 | -0.055 | 0.055 | 0.024 | 0/30 (0%, 0-11) | 44/48 (92%, 80-97) | 0/30 |
+| cnloh | 0.2 | 48 | 48/48 | +0.003 | 0.005 | 0.036 | 45/48 (94%, 83-98) | 45/48 (94%, 83-98) | 0/48 |
+| cnloh | 0.3 | 48 | 41/48 | -0.003 | 0.006 | 0.031 | 33/36 (92%, 78-97) | 44/48 (92%, 80-97) | 0/41 |
 | cnloh | 0.5 | 48 | 0/48 | NA | NA | NA | 0/0 | 23/24 (96%, 80-99) | 0/0 |
-| cnloh | 0.7 | 48 | 43/48 | +0.095 | 0.095 | 0.032 | 1/43 (2%, 0-12) | 47/48 (98%, 89-100) | 0/43 |
+| cnloh | 0.7 | 48 | 48/48 | -0.001 | 0.006 | 0.032 | 45/48 (94%, 83-98) | 47/48 (98%, 89-100) | 0/48 |
 | gain | 0.1 | 48 | 21/48 | -0.018 | 0.019 | 0.037 | 10/21 (48%, 28-68) | 11/24 (46%, 28-65) | 0/21 |
 | gain | 0.2 | 48 | 45/48 | +0.001 | 0.008 | 0.048 | 29/34 (85%, 70-94) | 41/47 (87%, 75-94) | 0/45 |
 | gain | 0.3 | 48 | 48/48 | -0.001 | 0.010 | 0.057 | 45/48 (94%, 83-98) | 45/48 (94%, 83-98) | 0/48 |
 | gain | 0.5 | 48 | 0/48 | NA | NA | NA | 0/0 | 47/48 (98%, 89-100) | 0/0 |
-| gain | 0.7 | 48 | 34/48 | +0.004 | 0.008 | 0.055 | 23/30 (77%, 59-88) | 45/48 (94%, 83-98) | 0/34 |
-| gain_imb | 0.1 | 48 | 6/48 | +0.003 | 0.011 | 0.047 | 5/6 (83%, 44-97) | 5/7 (71%, 36-92) | 0/6 |
+| gain | 0.7 | 48 | 42/48 | +0.007 | 0.011 | 0.056 | 33/42 (79%, 64-88) | 45/48 (94%, 83-98) | 0/42 |
+| gain_imb | 0.1 | 48 | 6/48 | +0.003 | 0.009 | 0.047 | 6/6 (100%, 61-100) | 5/7 (71%, 36-92) | 0/6 |
 | gain_imb | 0.2 | 48 | 39/48 | -0.003 | 0.010 | 0.066 | 35/39 (90%, 76-96) | 40/43 (93%, 81-98) | 0/39 |
-| gain_imb | 0.3 | 48 | 48/48 | -0.015 | 0.016 | 0.066 | 36/48 (75%, 61-85) | 46/48 (96%, 86-99) | 0/48 |
-| gain_imb | 0.5 | 48 | 42/48 | -0.349 | 0.349 | 0.052 | 0/30 (0%, 0-11) | 44/48 (92%, 80-97) | 0/42 |
-| gain_imb | 0.7 | 48 | 37/48 | +0.050 | 0.052 | 0.072 | 11/36 (31%, 18-47) | 44/47 (94%, 83-98) | 0/37 |
+| gain_imb | 0.3 | 48 | 48/48 | +0.003 | 0.008 | 0.067 | 46/48 (96%, 86-99) | 46/48 (96%, 86-99) | 0/48 |
+| gain_imb | 0.5 | 48 | 48/48 | +0.002 | 0.016 | 0.068 | 23/30 (77%, 59-88) | 44/48 (92%, 80-97) | 0/48 |
+| gain_imb | 0.7 | 48 | 48/48 | +0.016 | 0.019 | 0.074 | 33/47 (70%, 56-81) | 44/47 (94%, 83-98) | 0/48 |
 | loss | 0.1 | 48 | 19/48 | -0.006 | 0.008 | 0.033 | 14/19 (74%, 51-88) | 16/20 (80%, 58-92) | 0/19 |
 | loss | 0.2 | 48 | 47/48 | -0.001 | 0.011 | 0.041 | 34/42 (81%, 67-90) | 35/47 (74%, 60-85) | 0/47 |
-| loss | 0.3 | 48 | 48/48 | -0.023 | 0.023 | 0.036 | 19/42 (45%, 31-60) | 46/48 (96%, 86-99) | 0/48 |
+| loss | 0.3 | 48 | 48/48 | -0.001 | 0.007 | 0.039 | 40/42 (95%, 84-99) | 46/48 (96%, 86-99) | 0/48 |
 | loss | 0.5 | 48 | 0/48 | NA | NA | NA | 0/0 | 47/48 (98%, 89-100) | 0/0 |
-| loss | 0.7 | 48 | 48/48 | +0.042 | 0.042 | 0.043 | 24/48 (50%, 36-64) | 46/48 (96%, 86-99) | 0/48 |
+| loss | 0.7 | 48 | 48/48 | +0.002 | 0.006 | 0.041 | 45/48 (94%, 83-98) | 46/48 (96%, 86-99) | 0/48 |
 
 Genome-level fit and false subclonal Mb (outside the designed events):
 
 | event | depth | purity | genomes | errors | fit ok | fit classes | false subclonal Mb (fitted) | false subclonal Mb (true p/p) | genome Mb |
 |---|---|---|---|---|---|---|---|---|---|
-| cnloh | 30 | 0.4 | 10 | 0 | 4/10 | ok 4, x1.5 2, doubled 2, ploidy_ok_purity_off 2 | 836.9 | 90.8 | 4740 |
-| cnloh | 30 | 0.7 | 10 | 0 | 4/10 | ok 4, ploidy_ok_purity_off 4, doubled 2 | 447.6 | 70.2 | 4740 |
-| cnloh | 60 | 0.4 | 10 | 0 | 6/10 | ok 6, doubled 2, ploidy_ok_purity_off 1, x1.5 1 | 541.7 | 107.7 | 4740 |
-| cnloh | 60 | 0.7 | 10 | 0 | 4/10 | ok 4, ploidy_ok_purity_off 4, doubled 2 | 391.7 | 13.9 | 4740 |
-| gain | 30 | 0.4 | 10 | 0 | 5/10 | ok 5, doubled 3, ploidy_ok_purity_off 2 | 243.3 | 124.4 | 4740 |
+| cnloh | 30 | 0.4 | 10 | 0 | 7/10 | ok 7, doubled 2, x1.5 1 | 358.4 | 90.8 | 4740 |
+| cnloh | 30 | 0.7 | 10 | 0 | 8/10 | ok 8, doubled 2 | 70.1 | 70.2 | 4740 |
+| cnloh | 60 | 0.4 | 10 | 0 | 7/10 | ok 7, doubled 2, x1.5 1 | 402.2 | 107.7 | 4740 |
+| cnloh | 60 | 0.7 | 10 | 0 | 8/10 | ok 8, doubled 2 | 13.8 | 13.9 | 4740 |
+| gain | 30 | 0.4 | 10 | 0 | 7/10 | ok 7, doubled 3 | 84.0 | 124.4 | 4740 |
 | gain | 30 | 0.7 | 10 | 0 | 8/10 | ok 8, doubled 2 | 73.8 | 94.0 | 4740 |
-| gain | 60 | 0.4 | 10 | 0 | 6/10 | ok 6, doubled 4 | 157.5 | 27.8 | 4740 |
+| gain | 60 | 0.4 | 10 | 0 | 6/10 | ok 6, doubled 4 | 133.2 | 27.8 | 4740 |
 | gain | 60 | 0.7 | 10 | 0 | 8/10 | ok 8, doubled 2 | 40.0 | 40.3 | 4740 |
-| gain_imb | 30 | 0.4 | 10 | 0 | 8/10 | ok 8, other 2 | 229.9 | 43.0 | 4740 |
-| gain_imb | 30 | 0.7 | 10 | 0 | 8/10 | ok 8, ploidy_ok_purity_off 2 | 481.8 | 19.4 | 4740 |
-| gain_imb | 60 | 0.4 | 10 | 0 | 8/10 | ok 8, other 2 | 481.0 | 13.5 | 4740 |
-| gain_imb | 60 | 0.7 | 10 | 0 | 8/10 | ok 8, ploidy_ok_purity_off 2 | 487.6 | 10.8 | 4740 |
+| gain_imb | 30 | 0.4 | 10 | 0 | 7/10 | ok 7, other 2, ploidy_ok_purity_off 1 | 157.9 | 43.0 | 4740 |
+| gain_imb | 30 | 0.7 | 10 | 0 | 10/10 | ok 10 | 19.4 | 19.4 | 4740 |
+| gain_imb | 60 | 0.4 | 10 | 0 | 8/10 | ok 8, other 2 | 13.5 | 13.5 | 4740 |
+| gain_imb | 60 | 0.7 | 10 | 0 | 10/10 | ok 10 | 10.7 | 10.8 | 4740 |
 | loss | 30 | 0.4 | 10 | 0 | 7/10 | ok 7, doubled 3 | 57.8 | 59.2 | 4740 |
-| loss | 30 | 0.7 | 10 | 0 | 4/10 | ok 4, ploidy_ok_purity_off 4, doubled 2 | 306.6 | 41.5 | 4740 |
-| loss | 60 | 0.4 | 10 | 0 | 7/10 | ok 7, doubled 3 | 81.3 | 22.7 | 4740 |
-| loss | 60 | 0.7 | 10 | 0 | 4/10 | ok 4, ploidy_ok_purity_off 4, doubled 2 | 328.1 | 36.0 | 4740 |
+| loss | 30 | 0.7 | 10 | 0 | 8/10 | ok 8, doubled 2 | 31.1 | 41.5 | 4740 |
+| loss | 60 | 0.4 | 10 | 0 | 7/10 | ok 7, doubled 3 | 21.3 | 22.7 | 4740 |
+| loss | 60 | 0.7 | 10 | 0 | 8/10 | ok 8, doubled 2 | 35.8 | 36.0 | 4740 |
 
 Fits counted correct by the tolerances whose calls nonetheless put more than 10% of the
-genome in false subclonal calls (failure 5): 5/99 (5%, 95% CI 2-11%).
+genome in false subclonal calls (failure 5): 1/124 (1%, 95% CI 0-4%).
 
 - type cnloh; ccf 0.1; depth 60; purity 0.4; rep 0; seed 1531631959; purity_hat 0.397; psi_hat 2.01; true_psi 2; ploidy_hat 2.08; true_ploidy 2.08; mb_subclonal_fp 57; or_mb_subclonal_fp 57
-- type cnloh; ccf 0.2; depth 30; purity 0.4; rep 1; seed 261774502; purity_hat 0.431; psi_hat 2.02; true_psi 2; ploidy_hat 2.09; true_ploidy 2.08; mb_subclonal_fp 77.1; or_mb_subclonal_fp 23.6
-- type gain_imb; ccf 0.3; depth 60; purity 0.7; rep 0; seed 2026319832; purity_hat 0.74; psi_hat 2.83; true_psi 3; ploidy_hat 2.72; true_ploidy 2.72; mb_subclonal_fp 58.5; or_mb_subclonal_fp 0.61
-- type gain_imb; ccf 0.5; depth 30; purity 0.4; rep 1; seed 1215881012; purity_hat 0.44; psi_hat 2.78; true_psi 3; ploidy_hat 2.76; true_ploidy 2.78; mb_subclonal_fp 61.4; or_mb_subclonal_fp 1.37
-- type gain_imb; ccf 0.7; depth 60; purity 0.4; rep 0; seed 1936339451; purity_hat 0.365; psi_hat 2.97; true_psi 3; ploidy_hat 2.96; true_ploidy 2.85; mb_subclonal_fp 50; or_mb_subclonal_fp 0.16
 
 Reading:
 
@@ -620,14 +654,19 @@ Reading:
   from 5 Mb; CCF 0.2 from about 10 Mb; at CCF 0.1 copy-neutral LOH (the largest BAF shift)
   is found from about 10 Mb, single-copy gains and losses in about half of the 20-40 Mb
   events, gains on a 2+1 background rarely (their BAF and depth shifts are the smallest).
-- With the fitted purity/ploidy whole rows collapse: gain, loss and CN-LOH at CCF 0.5
-  (exactly unidentifiable from a doubled genome, flagged), CN-LOH at 0.3 and, partly, gains
-  and CN-LOH at 0.7 (purity shifted towards making the subclonal block clonal; see 0(a)1).
-  The gain on a 2+1 background at CCF 0.5 is detected but with the wrong fraction, because
-  its fit is purity-shifted. The fit table shows these are genome-level fit failures, not
-  lost power: the same events are found with the true purity/ploidy.
-- The 95% interval of the fraction covers the truth slightly less often than nominal with
-  the true purity/ploidy at CCF 0.2 and above, and much less often at CCF 0.1 (CN-LOH and
+- With the fitted purity/ploidy the CCF 0.5 rows of gain, loss and CN-LOH collapse to
+  zero: their genomes are fitted as doubled (exactly unidentifiable, flagged; section
+  0(a)1), and the events become clonal. Elsewhere fitted detection is close to the
+  true-purity result. In run 4 the CN-LOH rows at CCF 0.3 and 0.7 and the gain rows at 0.7
+  also lost events, because purity had been shifted to make the dominant subclonal block
+  read as clonal; the purity restarts removed most of that (55/160 (34%, 95% CI 27-42%) genomes
+  restarted, 48/55 (87%, 95% CI 76-94%) of them now correct; genomes with purity error above
+  0.05: 35/160 (22%, 95% CI 16-29%), median error 0.00214).
+- False subclonal sequence outside the events, fitted purity/ploidy: 1523
+  Mb (5187 Mb in run 4); with the true purity/ploidy 815 Mb.
+- With the fitted purity/ploidy, coverage of the 95% interval rose from 523/867 in run 4
+  to 803/929 (86%, 95% CI 84-88%), because fewer fits are purity-shifted. The interval covers the
+  truth slightly less often than nominal with the true purity/ploidy at CCF 0.2 and above, and much less often at CCF 0.1 (CN-LOH and
   single-copy gains around one half; table above).
 - Events at CCF 0.1 that are detected are poorly localised: the median boundary error is
   of the order of 1-3 Mb, often because the call extends into the 5 Mb flanks; their
@@ -645,7 +684,7 @@ Reading:
 | 10 | gain | 0.1 | 10 | 1/6 (17%, 3-56) | 1/6 (17%, 3-56) | 1/1 | 0.014 | 0.054 | -0.007 |
 | 10 | gain | 0.2 | 10 | 6/6 (100%, 61-100) | 6/6 (100%, 61-100) | 2/6 | 0.015 | 0.059 | +0.018 |
 | 10 | gain | 0.3 | 10 | 6/6 (100%, 61-100) | 6/6 (100%, 61-100) | 3/6 | 0.015 | 0.057 | +0.011 |
-| 50 | cnloh | 0.1 | 50 | 5/6 (83%, 44-97) | 4/6 (67%, 30-90) | 4/4 | 0.010 | 0.040 | -0.018 |
+| 50 | cnloh | 0.1 | 50 | 4/6 (67%, 30-90) | 4/6 (67%, 30-90) | 4/4 | 0.010 | 0.040 | -0.018 |
 | 50 | cnloh | 0.2 | 50 | 6/6 (100%, 61-100) | 6/6 (100%, 61-100) | 6/6 | 0.008 | 0.032 | +0.002 |
 | 50 | cnloh | 0.3 | 50 | 6/6 (100%, 61-100) | 6/6 (100%, 61-100) | 6/6 | 0.007 | 0.029 | -0.001 |
 | 50 | gain | 0.1 | 50 | 6/6 (100%, 61-100) | 6/6 (100%, 61-100) | 5/6 | 0.012 | 0.048 | -0.035 |
@@ -678,12 +717,12 @@ Reading:
 
 | phaselet N50 (kb) | genomes | fit ok | false subclonal Mb | errors |
 |---|---|---|---|---|
-| 10 | 4 | 2/4 | 275.8 | 0 |
-| 50 | 4 | 2/4 | 259.8 | 0 |
-| 150 | 4 | 2/4 | 303.5 | 0 |
-| 400 | 4 | 2/4 | 294.1 | 0 |
-| 1000 | 4 | 2/4 | 278.2 | 0 |
-| 5000 | 4 | 3/4 | 226.8 | 0 |
+| 10 | 4 | 4/4 | 55.7 | 0 |
+| 50 | 4 | 4/4 | 79.8 | 0 |
+| 150 | 4 | 4/4 | 83.5 | 0 |
+| 400 | 4 | 4/4 | 74.2 | 0 |
+| 1000 | 4 | 4/4 | 58.3 | 0 |
+| 5000 | 4 | 4/4 | 58.8 | 0 |
 
 Detection with true p/p by N50, CN-LOH at CCF 0.1: 10000: 0/6 (0%, 95% CI 0-39%), 50000: 4/6 (67%, 95% CI 30-90%), 150000: 6/6 (100%, 95% CI 61-100%), 400000: 6/6 (100%, 95% CI 61-100%), 1000000: 6/6 (100%, 95% CI 61-100%), 5000000: 6/6 (100%, 95% CI 61-100%);
 gain at CCF 0.1: 10000: 1/6 (17%, 95% CI 3-56%), 50000: 6/6 (100%, 95% CI 61-100%), 150000: 4/6 (67%, 95% CI 30-90%), 400000: 4/6 (67%, 95% CI 30-90%), 1000000: 6/6 (100%, 95% CI 61-100%), 5000000: 4/6 (67%, 95% CI 30-90%); CN-LOH at CCF 0.2:
@@ -703,9 +742,16 @@ that long phase sets are what make wafel sensitive is therefore only partly supp
 phase sets longer than a few reads are essential, very long ones add little at 30x for
 events of this size.
 
-Genome-level fits: the gain genomes are fitted correctly at every N50; the copy-neutral
-LOH genomes are not (1/12 (8%, 95% CI 1-35%) correct, purity 0.74-0.81
-against 0.7; section 0(a)2). Their detection numbers above are with the true purity/ploidy.
+Genome-level fits: all genomes are now fitted correctly (24/24 (100%, 95% CI 86-100%); copy-neutral LOH
+genomes 12/12 (100%, 95% CI 76-100%), purity 0.70-0.71 against 0.7, flagged
+`mostly_subclonal` 0/12 (0%, 95% CI 0-24%)). In run 4 these 12 genomes were fitted
+at purity 0.74-0.81 (1/12 correct, 9/12 flagged `mostly_subclonal`): ASCAT's distance is
+lowest at a biased purity when a third of the genome is subclonal, and the single local
+refinement could not leave it. The purity restarts did (12/24 (50%, 95% CI 31-69%) genomes
+restarted). False subclonal Mb in these genomes 410 (1638 in run 4).
+Events detected with the fitted purity/ploidy 197/216 (91%, 95% CI 87-94%) (198/216 in run 4):
+one CN-LOH event at CCF 0.1, N50 50 kb, is no longer detected, so the fitted result now
+equals the true-purity one there.
 
 ## 7. V5: tumour-only versus matched normal, and LOH
 
@@ -764,20 +810,21 @@ a matched normal the same regions are reported total-only (`roh`), which is corr
 | condition | clonal genomes: any subclonal call | subclonal segments (Mb) | false / called bp (+ desert edges) | fit ok (all genomes) | event genomes: false subclonal Mb | events detected (fitted) | events detected (true p/p) | pair exact (true p/p) | kappa / rho_bb (median) | errors |
 |---|---|---|---|---|---|---|---|---|---|---|
 | simulator defaults | 0/3 | 0 (0.0) | 0/49 (+0) | 6/6 | 1.3 | 18/18 (100%, 82-100) | 18/18 (100%, 82-100) | 18/18 | 1.04 / 0.0001 | 0 |
-| phase switch errors x10 (0.2 per Mb) | 1/3 | 1 (0.4) | 1/51 (+1) | 5/6 | 116.1 | 18/18 (100%, 82-100) | 18/18 (100%, 82-100) | 18/18 | 1.07 / 0.0001 | 0 |
+| phase switch errors x10 (0.2 per Mb) | 1/3 | 1 (0.4) | 1/51 (+1) | 6/6 | 6.2 | 18/18 (100%, 82-100) | 18/18 (100%, 82-100) | 18/18 | 1.07 / 0.0001 | 0 |
 | fixed-pattern depth noise x3 (log-sd 0.09) | 0/3 | 0 (0.0) | 0/53 (+2) | 6/6 | 2.0 | 18/18 (100%, 82-100) | 18/18 (100%, 82-100) | 18/18 | 1.26 / 0.0001 | 0 |
 | depth wave amplitude x3 (0.03) | 1/3 | 1 (1.8) | 2/53 (+1) | 6/6 | 6.8 | 18/18 (100%, 82-100) | 18/18 (100%, 82-100) | 18/18 | 1.10 / 0.0001 | 0 |
 | depth wave amplitude x5 (0.05) | 0/3 | 0 (0.0) | 0/55 (+5) | 6/6 | 9.8 | 18/18 (100%, 82-100) | 18/18 (100%, 82-100) | 18/18 | 1.11 / 0.0001 | 0 |
 | extra per-bin gamma depth noise (variance 0.05) | 0/3 | 0 (0.0) | 0/51 (+2) | 6/6 | 4.9 | 18/18 (100%, 82-100) | 18/18 (100%, 82-100) | 18/18 | 2.04 / 0.0001 | 0 |
-| tumour depth 10x | 0/3 | 0 (0.0) | 0/47 (+0) | 5/6 | 154.2 | 18/18 (100%, 82-100) | 18/18 (100%, 82-100) | 18/18 | 1.08 / 0.0001 | 0 |
+| tumour depth 10x | 0/3 | 0 (0.0) | 0/47 (+0) | 6/6 | 44.2 | 18/18 (100%, 82-100) | 18/18 (100%, 82-100) | 18/18 | 1.08 / 0.0001 | 0 |
 | haplotag error 2% (caller assumes 0.5%) | 0/3 | 0 (0.0) | 0/49 (+0) | 6/6 | 1.6 | 18/18 (100%, 82-100) | 18/18 (100%, 82-100) | 18/18 | 1.04 / 0.0001 | 0 |
 
 Reading: no condition cost sensitivity on these 20 Mb events (all 18/18). On the clonal
 genomes, switch errors x10 and depth waves x3 each produced one false subclonal segment
 (a 0.4 Mb segment at a chromosome end and a 1.8 Mb balanced depth-only call; the larger
 waves x5 produced none, so this is chance at this sample size, not a dose response). In the
-event genomes, switch errors x10 and depth 10x leave large amounts of false subclonal
-sequence (mostly calls extending past the events), and each cost one wrong fit. Fixed-pattern
+event genomes all fits are now correct (48/48 (100%, 95% CI 93-100%) over all V6 genomes); in run 4
+switch errors x10 and depth 10x each cost one wrong fit and left 116 and 154 Mb of false
+subclonal sequence, now 6.2 and 44.2 Mb. Fixed-pattern
 noise, extra per-bin depth noise and a 2% tag error (the caller assumes 0.5%) were benign.
 With 3 + 3 genomes per condition these are coarse checks only.
 
@@ -981,6 +1028,12 @@ What the simulator does not model here, and why some cells are optimistic:
   12 or 20 runs and their intervals are wide.
 - The fixes listed in 0(c) were made in response to the first run on these same designs
   and seeds, so their success here is not independent evidence.
+- The purity-restart rule and its two constants (`purity_restarts`, `restart_min_gain`)
+  were chosen on V1, V2, V3, V4 and V6 genomes themselves, so this benchmark cannot show that
+  the rule holds on other genomes. A held-out check on 208 other simulated genomes (same
+  simulator; new seeds, and two other purities with three other cell fractions) is
+  reported in `benchmarks/followup/README.md`: the restarts fixed 56 fits there and
+  broke 2 (constants from `purity_restarts_holdout.csv`).
 - V3 genomes place about a third of the genome at one CCF. That stresses the fit beyond
   what most tumours do; the true-p/p columns are the measure of caller power, the fitted
   columns a worst case for fit robustness.

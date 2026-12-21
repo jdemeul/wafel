@@ -161,6 +161,20 @@ class Config:
     least 5% of the genome sits at clonal states where an allele copy number is not a
     multiple of k (for k = 2 this is ASCAT's MINPERCODDEVEN). Otherwise the
     lower-ploidy solution with subclones at 1/k steps is chosen."""
+    purity_restarts: tuple = (-0.15, -0.10, -0.05, 0.0, 0.05, 0.10, 0.15)
+    """Purity offsets from which the refinement of the leading solutions is restarted, at
+    the same ploidy. The refinement is a local search from the grid minimum, and ASCAT's
+    squared distance is pulled towards purities at which subclonal segments look more
+    nearly integer; from such a start the true clonal segments fail the clonality test,
+    are left out of the refit, and the refit cannot move. Every restart is refined in the
+    same way; end points that need negative copy numbers are discarded and the one that
+    leaves the least genome off the lattice is kept (see restart_min_gain). Each
+    refinement may move purity by 0.05, so these starts cover +/- 0.20 with overlap;
+    0 refines again from the first end point. An empty tuple disables restarts."""
+    restart_min_gain: float = 0.05
+    """A restart replaces the first refinement only if it lowers the fraction of the
+    genome that differs significantly from its clonal state by at least this much (or if
+    the first refinement needed negative copy numbers)."""
 
     # ---- subclonal calling ------------------------------------------------
     clonal_rule: str = "min_deviation"

@@ -79,9 +79,16 @@ wafel plot  --outdir results/ --prefix T1          # re-draw the figures
 Simulated data, to try it out in seconds (the `mini` genome is 4 x 60 Mb):
 
 ```bash
-wafel simulate --genome mini --purity 0.6 --n-subclonal 2 --ccfs 0.4 --prefix sim --outdir sim/
+wafel simulate --genome mini --purity 0.6 --n-subclonal 2 --ccfs 0.3 --seed 2 --prefix sim --outdir sim/
 wafel fit --bins sim/sim.bins.tsv.gz --hap sim/sim.hap.tsv.gz --genome mini --prefix sim --outdir sim/
 ```
+
+This genome has purity 0.60 and ploidy 2.37; wafel reports 0.600 and 2.37 and calls both
+subclonal events (compare `sim/sim.segments.tsv` with `sim/sim.truth_segments.tsv`). For
+a failure to look at, drop `--seed 2` and use `--ccfs 0.4`: a subclone in 40% of cells
+over 18% of that small genome is reported as a tripled genome (purity 0.33, ploidy 5.29
+for 0.60 and 1.78), flagged `alt_lower_ploidy_subclonal_x3`, with the truth at rank 3 of
+`sim.solutions.tsv` (see Limitations).
 
 From Python:
 
@@ -222,6 +229,7 @@ Solution flags, and what to do about them:
 | `preferred_over_x2`, `preferred_over_x3` | this solution replaced its x2 (x3) counterpart, because under that counterpart fewer than `min_odd_frac` of the genome had clonal copy numbers not divisible by 2 (3) (ASCAT's odd/even rule) | usually right; override if you know the tumour is genome-doubled |
 | `demoted;odd_frac=x` | on the counterpart that lost by that rule, with its fraction | none (informative) |
 | `fewer_subclonal` | among near-equal fits, this one calls the least genome subclonal and was moved forward | none; if it carries other ambiguity flags, see above |
+| `purity_restart` | the purity refinement was restarted from a shifted purity and ended on a lattice that explains more of the genome, or avoids negative copy numbers (see docs/DESIGN.md 4.5); the solution is ranked on the distance of its first refinement, so its `distance` can exceed that of a lower rank | none; `--config` with `purity_restarts: []` disables it |
 | `mostly_subclonal` | more than half of the genome is called subclonal | usually a wrong lattice rather than biology: inspect the sunrise plot and consider an override |
 | `nonaberrant` | no copy-number signal to estimate purity from; purity is `NaN` | give purity/ploidy if known, else treat the sample as diploid/normal-like |
 | `manual` | purity/ploidy given by the user | - |
@@ -379,6 +387,8 @@ print(config_markdown())"`) and a test checks that it matches the code.
 | `min_zero_frac` | `0.02` | ASCAT's MINPERCZERO: the preferred solution has at least 2% of the genome with zero copies of an allele (LOH). Below purity 0.5 the solution with purity rho / (1 - rho) and one more copy of every allele is otherwise exactly equivalent. |
 | `alpha_balanced` | `0.01` | Significance level at which a segment is called allelically imbalanced. |
 | `min_odd_frac` | `0.05` | A solution is only preferred over its ploidy / k counterpart (k = 2, 3) if at least 5% of the genome sits at clonal states where an allele copy number is not a multiple of k (for k = 2 this is ASCAT's MINPERCODDEVEN). Otherwise the lower-ploidy solution with subclones at 1/k steps is chosen. |
+| `purity_restarts` | `(-0.15, -0.1, -0.05, 0.0, 0.05, 0.1, 0.15)` | Purity offsets from which the refinement of the leading solutions is restarted, at the same ploidy. The refinement is a local search from the grid minimum, and ASCAT's squared distance is pulled towards purities at which subclonal segments look more nearly integer; from such a start the true clonal segments fail the clonality test, are left out of the refit, and the refit cannot move. Every restart is refined in the same way; end points that need negative copy numbers are discarded and the one that leaves the least genome off the lattice is kept (see restart_min_gain). Each refinement may move purity by 0.05, so these starts cover +/- 0.20 with overlap; 0 refines again from the first end point. An empty tuple disables restarts. |
+| `restart_min_gain` | `0.05` | A restart replaces the first refinement only if it lowers the fraction of the genome that differs significantly from its clonal state by at least this much (or if the first refinement needed negative copy numbers). |
 | `clonal_rule` | `'min_deviation'` | How the margins below enter the clonality test. "min_deviation" (default; Battenberg's rule): a segment is subclonal when it differs significantly from its best clonal state AND its estimate lies at least a margin away from that state (b by margin_baf, or the depth ratio by margin_r). "interval" (wafel 0.1.0): the clonal state may move within the margins and the segment must be significantly beyond them. Much less sensitive: in simulation a one-copy gain in 10% of cells at purity 0.7 was found in 4/30 events against 19/30. |
 | `margin_baf` | `0.01` | Minimum deviation of the major-haplotype fraction from the clonal state's value. Same value and role as Battenberg's `maxdist`. |
 | `margin_r` | `0.03` | Minimum relative deviation of the depth ratio. Absorbs low-frequency depth waviness (replication timing, residual GC) that averaging cannot remove. |
@@ -399,7 +409,8 @@ print(config_markdown())"`) and a test checks that it matches the code.
 Measured on simulated data on one core of the development machine:
 
 - everything after counting (normalise, segment, fit, call, rephase) on a 3.1 Gb
-  genome at 10 kb bins: about 10-15 s (segmentation about 6 s, fitting about 2 s);
+  genome at 10 kb bins: about 10-20 s (segmentation about 6 s, fitting about 3 s and at
+  most 13 s over 60 simulated genomes);
   writing tables about 1 s, plots about 1 s;
 - counting synthetic BAMs: roughly 15,000 alignments or 250 Mb of aligned bases per
   second per process with either haplotagging path. Extrapolated, a 30x HiFi genome
@@ -432,12 +443,27 @@ Memory is dominated by the bins table (about 310,000 rows at 10 kb).
   (0.3 to 3.4 Mb; a segment straddling an unplaced breakpoint, or depth alone), and
   with depth waves of 3 to 5% 1 of 6. Real data have depth structure the simulator
   lacks. For a conservative run use `--config` with `clonal_rule: "interval"`.
-- **Purity is over-estimated when much of the genome is subclonal.** With 37% of a
-  simulated genome in subclonal copy-neutral LOH the fit gave purity 0.79 for a true
-  0.70 (flag `mostly_subclonal`). Supplying `--purity` and `--ploidy` avoids it.
-- **Purity/ploidy ambiguity is reported, not resolved.** The whole-genome-doubling
-  versus subclonal ambiguity is inherent to copy-number data; wafel flags it (see above)
-  but cannot settle it without outside evidence.
+- **A subclone in half of the cells is reported as a doubled genome.** It gives the same
+  depth and haplotype fractions as a doubled genome in which those segments are clonal.
+  In simulation, with such a subclone over a third of the genome, wafel reported the
+  doubled genome in 24 of 32 genomes (flag `alt_lower_ploidy_subclonal`; the true
+  solution was listed at rank 2 to 6) and called the events clonal. For the same reason
+  doubled tumours without odd copy numbers are reported halved (`preferred_over_x2`),
+  and a subclone in about a third of the cells can be reported as a tripled genome
+  (`alt_lower_ploidy_subclonal_x3`; the second simulated example under Quick start).
+  Copy number alone cannot settle these cases: read `solutions.tsv` whenever a solution
+  flag is set, and override with `--purity`/`--ploidy` when outside evidence (SNV allele
+  fractions, a karyotype) says so.
+- **Purity under a heavy subclonal burden.** With a third of the genome subclonal,
+  ASCAT's distance is smallest at a biased purity (0.74 to 0.81 for a true 0.70 in
+  simulation) and a single refit cannot leave it. The refit is therefore restarted from
+  other purities (flag `purity_restart`), which brought those fits to 0.70-0.71.
+  The rule was chosen on the benchmark genomes; on 208 held-out simulated genomes it
+  fixed 56 fits and broke 2 (benchmarks/followup/README.md). A restart can shift a
+  good fit by 0.05 or make a doubled candidate look more parsimonious, so compare with
+  `purity_restarts: []` when a `purity_restart` solution looks wrong. Low purity
+  remains the weak spot: outside the half-of-cells design, all nine wrong fits of the
+  subclonal benchmark were at purity 0.4.
 - **At most two populations per segment**; more are only flagged (`complex`).
   Subclonal fractions are not clustered into clones.
 - **Depth:** below about 20x the purity/ploidy fit is unreliable and segmentation makes

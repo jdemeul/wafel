@@ -14,7 +14,7 @@ Regenerate everything with
     python3 benchmarks/run_benchmarks.py [--jobs N] [--quick] [--only v1,v3] --report
 
 Rates are given as k/n (percentage, Wilson 95% interval). The prose was written against
-the fourth run (21 December 2026, wafel 0.2.0); tables and quoted numbers are regenerated
+the fifth run (21 December 2026, wafel 0.2.0 with purity restarts); tables and quoted numbers are regenerated
 with every run, but after any code change the qualitative statements must be re-read
 against the new tables.
 
@@ -39,16 +39,21 @@ assumptions the simulator shares with the caller.
    segments in 8/24 genomes), against 1 under 0.1.0, and 10 false subclonal segments in
    correct V2 fits.
 4. A look-elsewhere correction was added (each clonality p-value multiplied by tested
-   genome length / segment length before Benjamini-Hochberg). Run 4, this report, uses all
-   three changes (wafel 0.2.0).
+   genome length / segment length before Benjamini-Hochberg). Run 4 used all three changes
+   (wafel 0.2.0). It showed that the purity/ploidy fit stayed at a biased purity when a
+   large share of the genome is subclonal (V4 copy-neutral LOH genomes: 0.74-0.81 for a
+   true 0.70; V3: 59/160 genomes with a purity error above 0.05).
+5. The refinement of the leading solutions was given restarts from purity offsets (list
+   (c)). Run 5, this report, is wafel 0.2.0 with the restarts.
 
 Two caveats follow from this history:
 
 - The look-elsewhere correction, and the choice between its variants, were selected on
   exactly the V1 and V6 clonal genomes and the V3 events. The run-4 V1, V3 and V6 numbers
   are therefore optimistic for that choice. V2, V4, V5, V7 and V8 were not used to choose
-  it. The fixes of run 1 were likewise made to pass these designs. Real data remain the
-  only independent test.
+  it. The fixes of run 1 were likewise made to pass these designs, and the restart rule and
+  its two constants were chosen on V1, V2, V3, V4 and V6 genomes (section 9). Real data
+  remain the only independent test.
 - The factor uses the tested length of the sample. The simulated genomes of V1/V6 (228 Mb)
   and V3 (474 Mb) are smaller than a human genome. In the follow-up experiment
   (`benchmarks/followup/`), using the factor for 2.9 Gb instead found 1261 instead of 1275
@@ -57,29 +62,38 @@ Two caveats follow from this history:
 
 ### (a) What still fails or is weak, most serious first
 
-1. **Purity/ploidy under a large subclonal burden at one CCF** (V3 stress design: about a
-   third of each genome subclonal at a single CCF). Fits correct: {{val:v3.fit_ok}}. Events
-   detected with the fitted purity/ploidy {{val:v3.detected}}, with the true values supplied
-   {{val:v3.detected_oracle}}. Three mechanisms (table "fit by CCF", section 5):
-   - CCF 0.5: the doubled solution is exactly equivalent; it is chosen and flagged
-     `alt_lower_ploidy_subclonal`, truth at rank 2 or lower. Unidentifiable by design. On
-     the 2+1 background the doubled solution exceeds the ploidy cap of 5.5 and the fit lands
-     on purity-shifted or other wrong solutions instead.
-   - CCF 0.3 and 0.7 (`ploidy_ok_purity_off`, `x1.5`): purity moves so that the dominant
-     subclonal block reads as a clonal state and the smaller clonal anchors absorb the
-     misfit. Absent from V2 (realistic burden), so a property of the stress design; mostly
-     unflagged.
-   - Fits counted correct by the tolerances whose calls still put more than 10% of the
-     genome in false subclonal calls: {{val:v3.ok_fit_poor_calls_n}}.
-2. **Purity over-estimated on the V4 copy-neutral LOH genomes.** These 12 genomes share
-   one profile (purity 0.7, 20 Mb CN-LOH events at CCF 0.1-0.3, one third of the genome
-   subclonal). Correct fits: {{val:v4.fit_ok_cnloh}}; fitted purity
-   {{val:v4.cnloh_purity_hat_range}}; flagged `mostly_subclonal`:
-   {{val:v4.cnloh_mostly_subclonal}}. The grid search lands near 0.79-0.80 under every
-   version; a refinement started at the truth stays at the truth. Under 0.1.0 the
-   refinement pulled the grid's value back by its maximum step to about 0.74-0.75, just
-   inside the 0.05 tolerance; under 0.2.0 it no longer moves. The bias was there before and
-   is not fixed; only its count crossed the tolerance.
+1. **Doubled solutions in the CCF 0.5 designs.** In V3 about a third of each genome is
+   subclonal at a single CCF (a stress design). Fits correct: {{val:v3.fit_ok}}; of the wrong
+   fits, {{val:v3.wrong_at_ccf05}} are in the CCF 0.5 designs. A subclone in exactly half of
+   the cells gives the same depth and haplotype fractions as a doubled genome with those
+   segments clonal, so copy number alone cannot tell the two apart; wafel reports the
+   doubled one and flags it. For gain, loss and CN-LOH (24 genomes) the doubled solution is
+   chosen (for example gain, purity 0.4: fitted purity 0.25, ploidy 4.49, against 0.40 and
+   2.25), flagged `alt_lower_ploidy_subclonal`, with the truth listed at rank 2 (all 8
+   CN-LOH genomes) or 4-6 (gain, loss). This is a known ambiguity of copy-number data, not
+   a bug. The events of those genomes are then called clonal: fitted detection at
+   CCF 0.5 by type {{val:v3.ccf05_fitted_by_type}}. The gain on a 2+1 background escapes,
+   because its doubled solution lies above the ploidy cap of 5.5; 3 of its 8 genomes (all at
+   purity 0.4) are still fitted wrongly (purity 0.66, ploidy 4.79 against 2.78, flagged
+   `purity_restart`), but its events are detected. The 5 correct fits at CCF 0.5 are all of
+   this type. Overall detection with
+   the fitted purity/ploidy {{val:v3.detected}}, with the true values supplied
+   {{val:v3.detected_oracle}}; in correctly fitted genomes {{val:v3.detected_in_correct_fits}}
+   against {{val:v3.detected_oracle_in_correct_fits}} with the true values. The other wrong
+   V3 fits, all at purity 0.4, are scattered: five doubled fits at CCF 0.2-0.7 and a gain on a
+   2+1 background at CCF 0.1 fitted at ploidy 4.6 (flagged `ambiguous` or `purity_restart`),
+   two CN-LOH genomes at CCF 0.3 fitted at ploidy x1.5 (flagged `mostly_subclonal`), and task
+   261 (item 2).
+   Rank-1 flags of all wrong fits: {{val:v3.wrong_flags}}.
+   Rank of the truth among the listed solutions, all wrong fits: {{val:v3.wrong_truth_rank}}.
+2. **One fit made worse by the restarts** (V3 task 261: gain on a 2+1 background, CCF 0.2,
+   30x, purity 0.4): purity 0.416 before, 0.466 after a restart (flags `purity_restart`,
+   `alt_higher_ploidy_explains_subclonal`), now outside the 0.05 tolerance. The restarts
+   fixed 26 V3 fits and broke this one. In V4 one event fewer is detected with the fitted
+   purity/ploidy (CN-LOH, CCF 0.1, N50 50 kb), so the fitted result there now equals the
+   true-purity one. Fit time grew: median per hg38-size genome (V2) {{val:v2.t_fit_median}} s,
+   maximum {{val:v2.t_fit_max}} s, against 1.9 and 6.4 s in run 4; this run shared its two
+   cores with a test suite for about six minutes, so these times are upper bounds.
 3. **False subclonal calls on clonal genomes.** V1: {{val:v1.sub_segments}} segment(s)
    ({{val:v1.sub_mb}} Mb) in {{val:v1.any_sub}} genomes; V6: {{val:v6.clonal_fp_segments}};
    V2 (random hg38, correct fits only): {{val:v2.fp_segments_correct_fits}}. In this run two
@@ -102,9 +116,11 @@ Two caveats follow from this history:
 6. **Homozygous deletions (V8):** found as zero copies {{val:v8.zero_default}} overall; at
    purity 0.3 only from about 500 kb (balanced background) or 1 Mb (LOH background); a
    matched normal does worse than tumour-only for small deletions (section 8b).
-7. **Robustness**: with switch errors x10 detection holds ({{val:v6.switch_x10.detected}}),
-   but the event genomes carry {{val:v6.switch_x10.event_fp_mb}} Mb of false subclonal calls
-   (7.4 Mb in run 2); at depth 10x {{val:v6.depth10.event_fp_mb}} Mb (127 Mb in run 2).
+7. **Robustness**: detection held under every perturbation of V6
+   ({{val:v6.switch_x10.detected}} under switch errors x10). False subclonal sequence in the
+   event genomes is now small under switch errors x10 ({{val:v6.switch_x10.event_fp_mb}} Mb;
+   116 Mb in run 4) and lower at depth 10x ({{val:v6.depth10.event_fp_mb}} Mb; 154 Mb in
+   run 4), because those fits are no longer purity-shifted.
 8. **Tumour-only: germline runs of homozygosity are reported as copy-neutral LOH** (2+0,
    flag `het_desert`), {{val:v5.to_roh_minor0_mb_per_genome}} Mb per 400 Mb genome on average
    (the simulator places 1% of the genome in ROH). Documented limitation; the flag is the
@@ -117,31 +133,38 @@ Two caveats follow from this history:
 ### (b) Before and after
 
 First-run values were copied from the first run's report (those TSVs were overwritten);
-second-run values are constants computed from the run-2 TSVs; this-run values are
+run-2 and run-4 values are constants computed from their TSVs; this-run values are
 generated. `random_profile` changed between runs 1 and 2, so the V1 and V2 genomes of
 run 1 differ; the designed genomes are identical throughout. A dash means not measured in
 that run.
 
-| metric | run 1 (pre-fix) | run 2 (0.1.0) | this run (0.2.0) |
-|---|---|---|---|
-| crashed genomes (all experiments) | 7/388 | 0/388 | {{val:all.crashed}} |
-| V1 fits correct | 43/48 | 46/48 | {{val:v1.fit_ok}} |
-| V1 subclonal segments on clonal genomes | 1 | 1 | {{val:v1.sub_segments}} |
-| V1 false / called breakpoints (desert edges separate from run 2) | 1/600 | 0/678 | {{val:v1.false_bp}}/{{val:v1.called_bp}} |
-| V2 rank 1 correct | 39/60 | 54/60 | {{val:v2.ok}} |
-| V2 truth at rank <= 2 | 45/60 | 60/60 | {{val:v2.rank_le2}} |
-| V2 wrong fits carrying any flag | 14/21 | 6/6 | {{val:v2.wrong_flagged}} |
-| V2 false subclonal segments in correct fits | - | 0 in 0/54 | {{val:v2.fp_segments_correct_fits}} |
-| V3 genome fits correct | - | 102/160 | {{val:v3.fit_ok}} |
-| V3 detected, fitted purity/ploidy | 412/1600 | 597/1600 | {{val:v3.detected}} |
-| V3 detected, true purity/ploidy | 1001/1600 | 1045/1600 | {{val:v3.detected_oracle}} |
-| V3 at CCF 0.1, true purity/ploidy | - | 36/320 | {{val:v3.ccf01_all_oracle}} |
-| V3 exact pair (of detected), fitted / true | 404/412 / 941/1001 | 579/597 / 998/1045 | {{val:v3.exact}} / {{val:v3.exact_oracle}} |
-| V3 interval coverage, fitted / true | 203/404 / 836/941 | 298/579 / 892/998 | {{val:v3.coverage}} / {{val:v3.coverage_oracle}} |
-| V4 genome fits correct | - | 18/24 | {{val:v4.fit_ok}} |
-| V5 tumour-only, purity 0.95, CN-LOH exact (2+0) | 0/165 Mb | 165/165 Mb | {{val:v5.exact_mb_tumour_only_p95_s2_0}} |
-| V6 genome fits correct | - | 47/48 | {{val:v6.fit_ok_all}} |
-| V6 false subclonal segments, clonal genomes | - | 0 in 0/24 | {{val:v6.clonal_fp_segments}} |
+| metric | run 1 (pre-fix) | run 2 (0.1.0) | run 4 (0.2.0) | this run (0.2.0 + restarts) |
+|---|---|---|---|---|
+| crashed genomes (all experiments) | 7/388 | 0/388 | 0/412 | {{val:all.crashed}} |
+| V1 fits correct | 43/48 | 46/48 | 47/48 | {{val:v1.fit_ok}} |
+| V1 subclonal segments on clonal genomes | 1 | 1 | 3 | {{val:v1.sub_segments}} |
+| V1 false / called breakpoints (desert edges separate from run 2) | 1/600 | 0/678 | 2/697 | {{val:v1.false_bp}}/{{val:v1.called_bp}} |
+| V2 rank 1 correct | 39/60 | 54/60 | 53/60 | {{val:v2.ok}} |
+| V2 truth at rank <= 2 | 45/60 | 60/60 | 60/60 | {{val:v2.rank_le2}} |
+| V2 wrong fits carrying any flag | 14/21 | 6/6 | 7/7 | {{val:v2.wrong_flagged}} |
+| V2 false subclonal segments in correct fits | - | 0 in 0/54 | 3 in 3/53 | {{val:v2.fp_segments_correct_fits}} |
+| V3 genome fits correct | - | 102/160 | 99/160 | {{val:v3.fit_ok}} |
+| V3 genomes with purity error > 0.05 | - | - | 59/160 | {{val:v3.purity_err_gt05}} |
+| V3 detected, fitted purity/ploidy | 412/1600 | 597/1600 | 927/1600 | {{val:v3.detected}} |
+| V3 detected, true purity/ploidy | 1001/1600 | 1045/1600 | 1275/1600 | {{val:v3.detected_oracle}} |
+| V3 at CCF 0.1, true purity/ploidy | - | 36/320 | 100/320 | {{val:v3.ccf01_all_oracle}} |
+| V3 exact pair (of detected), fitted / true | 404/412 / 941/1001 | 579/597 / 998/1045 | 867/927 / 1220/1275 | {{val:v3.exact}} / {{val:v3.exact_oracle}} |
+| V3 interval coverage, fitted / true | 203/404 / 836/941 | 298/579 / 892/998 | 523/867 / 1091/1220 | {{val:v3.coverage}} / {{val:v3.coverage_oracle}} |
+| V3 false subclonal Mb, fitted purity/ploidy | - | - | 5187 | {{val:v3.fp_mb_fitted}} |
+| V4 genome fits correct | - | 18/24 | 13/24 | {{val:v4.fit_ok}} |
+| V5 tumour-only, purity 0.95, CN-LOH exact (2+0) | 0/165 Mb | 165/165 Mb | 165/165 Mb | {{val:v5.exact_mb_tumour_only_p95_s2_0}} |
+| V6 genome fits correct | - | 47/48 | 46/48 | {{val:v6.fit_ok_all}} |
+| V6 false subclonal segments, clonal genomes | - | 0 in 0/24 | 2 in 2/24 | {{val:v6.clonal_fp_segments}} |
+
+Run 3 (rule and penalty without the look-elsewhere factor, not kept) had 7/48 V1 genomes
+with a false subclonal segment, 14 false segments in 8/24 V6 clonal genomes and 1298/1600
+V3 events detected with the true purity/ploidy. V5, V7 and V8 tables are identical in runs
+4 and 5; V1 differs only in run times and the number of solutions listed.
 
 ### (c) What was changed
 
@@ -173,6 +196,20 @@ After run 2 (wafel 0.2.0):
   segment length) on each clonality p-value before Benjamini-Hochberg; new field
   `scan_genome_length`.
 - Harness: experiment V8 (homozygous deletions).
+
+After run 4:
+
+- `fit`: the refinement of the leading solutions is restarted from purity offsets
+  (`Config.purity_restarts`, -0.15 to +0.15 in steps of 0.05, same raw ploidy; up to 3
+  rounds). Selection: feasibility first (no end point needing more negative copy number
+  than the best by more than 1% of the genome), then least genome significantly off the
+  lattice if the gain is at least `Config.restart_min_gain` (0.05), ties by ASCAT
+  distance. A restarted solution carries flag `purity_restart` and is ranked and accepted
+  on the distance of its first refinement. Reason: ASCAT's distance is lowest at a biased
+  purity when a large share of the genome is subclonal, and the single local refit could
+  not leave it.
+- `subclonal`: `ClonalTest` reports `significant` and `infeasible`; the subclonal call
+  itself is unchanged.
 
 ## 1. How truth is matched to calls
 
@@ -405,14 +442,19 @@ Reading:
   from 5 Mb; CCF 0.2 from about 10 Mb; at CCF 0.1 copy-neutral LOH (the largest BAF shift)
   is found from about 10 Mb, single-copy gains and losses in about half of the 20-40 Mb
   events, gains on a 2+1 background rarely (their BAF and depth shifts are the smallest).
-- With the fitted purity/ploidy whole rows collapse: gain, loss and CN-LOH at CCF 0.5
-  (exactly unidentifiable from a doubled genome, flagged), CN-LOH at 0.3 and, partly, gains
-  and CN-LOH at 0.7 (purity shifted towards making the subclonal block clonal; see 0(a)1).
-  The gain on a 2+1 background at CCF 0.5 is detected but with the wrong fraction, because
-  its fit is purity-shifted. The fit table shows these are genome-level fit failures, not
-  lost power: the same events are found with the true purity/ploidy.
-- The 95% interval of the fraction covers the truth slightly less often than nominal with
-  the true purity/ploidy at CCF 0.2 and above, and much less often at CCF 0.1 (CN-LOH and
+- With the fitted purity/ploidy the CCF 0.5 rows of gain, loss and CN-LOH collapse to
+  zero: their genomes are fitted as doubled (exactly unidentifiable, flagged; section
+  0(a)1), and the events become clonal. Elsewhere fitted detection is close to the
+  true-purity result. In run 4 the CN-LOH rows at CCF 0.3 and 0.7 and the gain rows at 0.7
+  also lost events, because purity had been shifted to make the dominant subclonal block
+  read as clonal; the purity restarts removed most of that ({{val:v3.n_restarted}} genomes
+  restarted, {{val:v3.restarted_correct}} of them now correct; genomes with purity error above
+  0.05: {{val:v3.purity_err_gt05}}, median error {{val:v3.purity_err_median}}).
+- False subclonal sequence outside the events, fitted purity/ploidy: {{val:v3.fp_mb_fitted}}
+  Mb (5187 Mb in run 4); with the true purity/ploidy {{val:v3.fp_mb_oracle}} Mb.
+- With the fitted purity/ploidy, coverage of the 95% interval rose from 523/867 in run 4
+  to {{val:v3.coverage}}, because fewer fits are purity-shifted. The interval covers the
+  truth slightly less often than nominal with the true purity/ploidy at CCF 0.2 and above, and much less often at CCF 0.1 (CN-LOH and
   single-copy gains around one half; table above).
 - Events at CCF 0.1 that are detected are poorly localised: the median boundary error is
   of the order of 1-3 Mb, often because the call extends into the 5 Mb flanks; their
@@ -444,9 +486,16 @@ that long phase sets are what make wafel sensitive is therefore only partly supp
 phase sets longer than a few reads are essential, very long ones add little at 30x for
 events of this size.
 
-Genome-level fits: the gain genomes are fitted correctly at every N50; the copy-neutral
-LOH genomes are not ({{val:v4.fit_ok_cnloh}} correct, purity {{val:v4.cnloh_purity_hat_range}}
-against 0.7; section 0(a)2). Their detection numbers above are with the true purity/ploidy.
+Genome-level fits: all genomes are now fitted correctly ({{val:v4.fit_ok}}; copy-neutral LOH
+genomes {{val:v4.fit_ok_cnloh}}, purity {{val:v4.cnloh_purity_hat_range}} against 0.7, flagged
+`mostly_subclonal` {{val:v4.cnloh_mostly_subclonal}}). In run 4 these 12 genomes were fitted
+at purity 0.74-0.81 (1/12 correct, 9/12 flagged `mostly_subclonal`): ASCAT's distance is
+lowest at a biased purity when a third of the genome is subclonal, and the single local
+refinement could not leave it. The purity restarts did ({{val:v4.n_restarted}} genomes
+restarted). False subclonal Mb in these genomes {{val:v4.fp_mb_fitted}} (1638 in run 4).
+Events detected with the fitted purity/ploidy {{val:v4.detected_fitted}} (198/216 in run 4):
+one CN-LOH event at CCF 0.1, N50 50 kb, is no longer detected, so the fitted result now
+equals the true-purity one there.
 
 ## 7. V5: tumour-only versus matched normal, and LOH
 
@@ -482,8 +531,9 @@ Reading: no condition cost sensitivity on these 20 Mb events (all 18/18). On the
 genomes, switch errors x10 and depth waves x3 each produced one false subclonal segment
 (a 0.4 Mb segment at a chromosome end and a 1.8 Mb balanced depth-only call; the larger
 waves x5 produced none, so this is chance at this sample size, not a dose response). In the
-event genomes, switch errors x10 and depth 10x leave large amounts of false subclonal
-sequence (mostly calls extending past the events), and each cost one wrong fit. Fixed-pattern
+event genomes all fits are now correct ({{val:v6.fit_ok_all}} over all V6 genomes); in run 4
+switch errors x10 and depth 10x each cost one wrong fit and left 116 and 154 Mb of false
+subclonal sequence, now {{val:v6.switch_x10.event_fp_mb}} and {{val:v6.depth10.event_fp_mb}} Mb. Fixed-pattern
 noise, extra per-bin depth noise and a 2% tag error (the caller assumes 0.5%) were benign.
 With 3 + 3 genomes per condition these are coarse checks only.
 
@@ -632,6 +682,12 @@ What the simulator does not model here, and why some cells are optimistic:
   12 or 20 runs and their intervals are wide.
 - The fixes listed in 0(c) were made in response to the first run on these same designs
   and seeds, so their success here is not independent evidence.
+- The purity-restart rule and its two constants (`purity_restarts`, `restart_min_gain`)
+  were chosen on V1, V2, V3, V4 and V6 genomes themselves, so this benchmark cannot show that
+  the rule holds on other genomes. A held-out check on 208 other simulated genomes (same
+  simulator; new seeds, and two other purities with three other cell fractions) is
+  reported in `benchmarks/followup/README.md`: the restarts fixed 56 fits there and
+  broke 2 (constants from `purity_restarts_holdout.csv`).
 - V3 genomes place about a third of the genome at one CCF. That stresses the fit beyond
   what most tumours do; the true-p/p columns are the measure of caller power, the fitted
   columns a worst case for fit robustness.

@@ -3,7 +3,7 @@
 Subclonal allele-specific copy number from bulk long-read tumour sequencing.
 Working name (a Belgian waffle has Battenberg's grid); rename at will.
 
-Status: v0.1, built and validated on simulations only. Sections 1 to 10 are the design;
+Status: v0.2, built and validated on simulations only. Sections 1 to 10 are the design;
 section 11 records where the code departs from it and why. Results: docs/VALIDATION.md.
 
 ## 1. What it is, in one paragraph
@@ -221,7 +221,35 @@ is at clonal states not divisible by k (for k = 2 this is ASCAT's MINPERCODDEVEN
 solutions within 10% of the best distance the one with least subclonal genome wins. Because a subclonal segment pulls an ASCAT fit towards
 making it integer, the best candidates are then refined: segments that are
 significantly non-integer are down-weighted and (rho, psi) re-optimised on the rest by
-weighted least squares in (r, b) space; repeat once. Ranked candidates are returned
+weighted least squares in (r, b) space; repeat once.
+
+That refit is a local search (purity may move by 0.05), and it has a blind spot. With a
+large subclonal burden the grid minimum sits at a biased purity. There the truly clonal
+segments, the ones that carry the purity, fail the clonality test, are left out of the
+refit, and the refit stays where it started. So the refinement of the leading solutions
+(the best, and the accepted ones within 10% of its distance) is restarted from purities
+up to 0.15 away in steps of 0.05, at the same mean copy number, and one end point is
+kept (`fit._refine_with_restarts`); this is repeated from the kept point, at most three
+times, because one refinement moves purity by 0.05 at most:
+
+1. Feasibility first. `clonal_test` marks a segment infeasible when the unconstrained
+   fit beats the best non-negative copy numbers significantly and by at least a margin
+   (for example more allelic imbalance than complete LOH can give at that purity). A
+   subclone is a possible reading of a segment, negative copy numbers are not: end
+   points that leave over 1% more of the genome infeasible than the best one are
+   discarded, the first refinement included. This is the classical lower bound on
+   purity from the clonal LOH segments.
+2. Among the rest, the end point with the least genome significantly off the lattice,
+   if it gains at least 5% of the genome over the first refinement
+   (`restart_min_gain`) or the first refinement was discarded. The minimum deviations
+   of the subclonal call are not applied in this count: a purity at which weak
+   subclonal segments merely slip inside those margins is not a better lattice.
+3. Ties (within 1%) go to the smaller ASCAT distance.
+
+A restarted solution is flagged `purity_restart`. It is ranked and accepted on the
+distance of its first refinement: ASCAT's distance chooses between lattices, but within
+a lattice it is exactly what the subclonal segments bias, so the corrected purity
+usually has the larger distance. Ranked candidates are returned
 (`solutions`), with flags when the top two are close, and a `nonaberrant` outcome when
 there is no copy-number signal to estimate purity from. `--purity/--ploidy` override.
 
@@ -393,6 +421,29 @@ describes the corrected behaviour, and this section records what was wrong.
   1,298 without it and 1,045 for 0.1.0; with the factor of a whole human genome
   (2.9 Gb; the simulated genomes are 228 and 474 Mb) 1,261. Scripts and tables:
   `benchmarks/followup/`.
+- Purity was over-estimated when much of the genome was subclonal: 0.79 for a true 0.70
+  with a third of the genome in subclonal copy-neutral LOH. The grid search lands there
+  under every version (ASCAT's distance rewards any purity that makes subclonal segments
+  look more nearly integer); wafel 0.1.0 hid it, because its refit was pulled back by
+  its maximum step to 0.74, just inside the benchmark's tolerance. The refit itself is
+  sound (started at 0.74 it goes to 0.70) but local: at 0.79 the clonal anchors fail the
+  clonality test and are left out. Fix: restarts of the refinement, feasibility first
+  (section 4.5). On the cached segments of 364 benchmark genomes, fit only: correct
+  fits 13 to 24 of 24 in the phasing experiment, 99 to 124 of 160 in the stress design
+  with a third of the genome at one cell fraction, 46 to 48 of 48 under added noise,
+  unchanged in the clonal genomes (47 of 48 fitted) and the random hg38 tumours (53 of
+  60), where one restart happened in 132 genomes. One fit got worse (purity 0.42 to
+  0.47 for a true 0.40). Two earlier forms of the rule were rejected on the same
+  genomes: without the feasibility step it moved to purities too low for the clonal LOH
+  segments (a large subclone read as the clone), and counting segments by the subclonal
+  call (with its minimum deviations) rewarded purities at which weak events slip inside
+  the margins, which lost 185 of 927 detected events. On 208 held-out genomes (the
+  same designs with new seeds, and V4-type genomes at two other purities and three
+  other cell fractions) the restarts fixed 56 fits and broke 2: one good fit shifted
+  by 0.05 (as on the benchmark), and one doubled candidate that a restart made look
+  more parsimonious than the truth. A guard against restarts that raise the fraction
+  called subclonal has not been tried. Script and tables:
+  `benchmarks/followup/purity_restart_experiment.py`, `benchmarks/followup/README.md`.
 - The same experiment tested the alternatives: segmenting on the haplotype fraction
   alone (as Battenberg does) or on depth alone is clearly worse on long reads than the
   joint segmentation (4 and 15 of 30 against 26 at 15% of cells), and BAF-only merges

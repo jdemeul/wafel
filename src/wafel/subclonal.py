@@ -401,13 +401,28 @@ class ClonalTest:
     in_test: np.ndarray      # tested and not high_cn
     dev_b: np.ndarray        # |b_hat - b of the best clonal state| (NaN without BAF)
     dev_r: np.ndarray        # |r - r of the best clonal state| / r of that state
+    significant: np.ndarray  # tested and q <= fdr against the best clonal state
     subclonal: np.ndarray    # the decision: significant, and far enough from the clonal state
+    infeasible: np.ndarray   # the data lie significantly outside what any non-negative copy
+                             # numbers can produce at this (rho, psi), by at least a margin
 
 
 #: Floor of the expected depth ratio when the depth deviation is expressed relative to it.
 #: A homozygous deletion in a pure tumour expects a ratio near 0, where a relative
 #: deviation is meaningless; 0.05 is a twentieth of the diploid level.
 DEV_R_FLOOR = 0.05
+
+
+def _adjust(p: np.ndarray, in_test: np.ndarray, length: np.ndarray, cfg: Config) -> np.ndarray:
+    """Multiplicity-adjusted p-values of the tested segments (cfg.clonal_multiplicity)."""
+    p_adj = p
+    if cfg.clonal_multiplicity != "bh":
+        # look-elsewhere: a segment of length L is the most deviant of about G / L positions
+        total = float(np.sum(length[in_test])) if cfg.scan_genome_length is None else float(cfg.scan_genome_length)
+        p_adj = np.minimum(1.0, p * total / np.maximum(length, 1.0))
+    if cfg.clonal_multiplicity == "scan":
+        return np.where(in_test, p_adj, np.nan)
+    return benjamini_hochberg(np.where(in_test, p_adj, np.nan))
 
 
 def clonal_test(prep: Prepared, rho: float, psi: float, cfg: Config) -> ClonalTest:
@@ -430,6 +445,7 @@ def clonal_test(prep: Prepared, rho: float, psi: float, cfg: Config) -> ClonalTe
     state = np.zeros((n, 2))
     l_cl = np.full(n, np.nan)
     l_fr = np.full(n, np.nan)
+    l_un = np.full(n, np.nan)
     dev_b = np.full(n, np.nan)
     dev_r = np.full(n, np.nan)
     df = np.where(np.isin(prep.kind, BAF_KINDS), 2.0, 1.0)
@@ -444,6 +460,9 @@ def clonal_test(prep: Prepared, rho: float, psi: float, cfg: Config) -> ClonalTe
         state[i] = st[k]
         l_cl[i] = ll[k]
         l_fr[i] = _free_ll(prep, i, rho, psi, n_tot[i], n_maj[i], n_min[i])
+        # the same maximum without the constraint n_maj >= n_min >= 0
+        l_un[i] = float(lik.depth_loglik(prep.r[i], prep.se_r[i], prep.r[i])) \
+            + (prep.curves[i].ll_hat if prep.curves[i] is not None else 0.0)
         dev_r[i] = abs(prep.r[i] - r_e[k]) / max(float(r_e[k]), DEV_R_FLOOR)
         if prep.curves[i] is not None:
             dev_b[i] = abs(prep.curves[i].b_hat - float(_fold(np.atleast_1d(b_e[k]))[0]))
@@ -452,26 +471,21 @@ def clonal_test(prep: Prepared, rho: float, psi: float, cfg: Config) -> ClonalTe
     in_test = prep.tested & ~high
     if cfg.clonal_multiplicity not in ("bh", "scan_bh", "scan"):
         raise ValueError(f"unknown clonal_multiplicity {cfg.clonal_multiplicity!r}; use 'bh', 'scan_bh' or 'scan'")
-    p_adj = p
-    if cfg.clonal_multiplicity != "bh":
-        # look-elsewhere: a segment of length L is the most deviant of about G / L positions
-        length = (prep.seg["end"].to_numpy(float) - prep.seg["start"].to_numpy(float))
-        total = float(np.sum(length[in_test])) if cfg.scan_genome_length is None else float(cfg.scan_genome_length)
-        p_adj = np.minimum(1.0, p * total / np.maximum(length, 1.0))
-    if cfg.clonal_multiplicity == "scan":
-        q = np.where(in_test, p_adj, np.nan)
-    else:
-        q = benjamini_hochberg(np.where(in_test, p_adj, np.nan))
+    length = prep.seg["end"].to_numpy(float) - prep.seg["start"].to_numpy(float)
+    q = _adjust(p, in_test, length, cfg)
     significant = in_test & (q <= cfg.fdr)
-    if interval:
-        subclonal = significant
-    else:
-        far = (np.nan_to_num(dev_b, nan=0.0) >= cfg.margin_baf) | (np.nan_to_num(dev_r, nan=0.0) >= cfg.margin_r)
-        subclonal = significant & far
+    far = (np.nan_to_num(dev_b, nan=0.0) >= cfg.margin_baf) | (np.nan_to_num(dev_r, nan=0.0) >= cfg.margin_r)
+    subclonal = significant if interval else significant & far
+    # Infeasible: the unconstrained fit beats the best non-negative copy numbers. No mixture
+    # of states explains such a segment; it says that purity (or psi) is wrong.
+    lrt_inf = np.maximum(2.0 * (l_un - l_fr), 0.0)
+    q_inf = _adjust(chi2.sf(lrt_inf, df), in_test, length, cfg)
+    infeasible = in_test & (q_inf <= cfg.fdr) & far
     return ClonalTest(n_tot_raw=n_tot, n_maj_raw=n_maj, n_min_raw=n_min, state=state,
                       l_clonal=l_cl, l_free=l_fr, lrt=np.where(high, np.nan, lrt), df=df,
                       p=np.where(high, np.nan, p), q=q, high_cn=high, in_test=in_test,
-                      dev_b=dev_b, dev_r=dev_r, subclonal=subclonal)
+                      dev_b=dev_b, dev_r=dev_r, significant=significant, subclonal=subclonal,
+                      infeasible=infeasible)
 
 
 # --------------------------------------------------------------------------- #
@@ -479,10 +493,14 @@ def clonal_test(prep: Prepared, rho: float, psi: float, cfg: Config) -> ClonalTe
 # --------------------------------------------------------------------------- #
 def _candidate_pairs(kind: int, n_tot: float, n_maj: float, n_min: float) -> list[tuple[tuple, tuple]]:
     """Unordered pairs of distinct states differing by at most one copy per allele."""
+    # Raw copy numbers can be negative at a (rho, psi) that is wrong for the segment (for
+    # example a purity too low for its allelic imbalance); the neighbourhood is then
+    # centred on the nearest state that exists, so there is always a pair to fit.
     if kind not in BAF_KINDS:
-        t0 = int(np.round(n_tot))
+        t0 = max(int(np.round(n_tot)), 0)
         return [((t, 0), (t + 1, 0)) for t in (t0 - 1, t0) if t >= 0]
-    ci, cj = int(np.round(n_maj)), int(np.round(n_min))
+    cj = max(int(np.round(n_min)), 0)
+    ci = max(int(np.round(n_maj)), cj)
     pts = [(i, j) for i in range(ci - 1, ci + 2) for j in range(cj - 1, cj + 2) if i >= j >= 0]
     pairs = []
     for x in range(len(pts)):

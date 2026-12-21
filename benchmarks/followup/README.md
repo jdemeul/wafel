@@ -74,3 +74,83 @@ times the phase-switch rate, one 1.8 Mb segment under three times the depth-wave
 Caveat on genome size: the factor uses the tested length of the sample, and the simulated genomes are
 smaller than a human genome (228 Mb and 474 Mb). The last row applies the factor of 2.9 Gb instead:
 14 fewer events of 1,600. Benchmark V2 uses full-size genomes.
+
+## Purity under a heavy subclonal burden: restarts of the refinement
+
+With a third of the genome in subclonal copy-neutral LOH (benchmark V4), fitted purity was about 0.79 for a
+true 0.70. `purity_restart_experiment.py` simulates and segments the 364 genomes of benchmark V1, V2, V3, V4
+and V6 once, then runs the fit alone with and without restarts (`Config.purity_restarts`). Table:
+`purity_restarts.csv`, one row per genome and setting.
+
+What the genomes showed before any fix: the grid search lands at the biased purity under every version; a
+refit started at the truth stays at the truth; a refit started 0.05 below the biased purity goes to the
+truth. The refit is sound but local: at the biased purity the clonal anchors fail the clonality test and are
+left out of it.
+
+| experiment | genomes | fits correct, no restarts | fits correct, restarts | genomes restarted | false subclonal Mb, no restarts | false subclonal Mb, restarts |
+|---|---|---|---|---|---|---|
+| V1 clonal (48 aberrant, 24 flat) | 72 | 47 | 47 | 0 | 6 | 6 |
+| V2 random hg38 tumours | 60 | 53 | 53 | 1 | 619 | 594 |
+| V3 a third of the genome at one cell fraction | 160 | 99 | 124 | 55 | 5,187 | 1,523 |
+| V4 phasing experiment | 24 | 13 | 24 | 12 | 1,638 | 410 |
+| V6 added noise | 48 | 46 | 48 | 14 | 299 | 79 |
+
+Events detected with the fitted purity and ploidy: V3 927 to 999 of 1,600; V4 198 to 197 of 216; V6 144 of 144
+both ways. Fitted purity more than 0.05 from the truth: V3 61 to 35 genomes, V4 11 to 0, V6 2 to 0, V2 7 both
+ways (those are lattice jumps, not purity shifts; two of the 61 sit at 0.05 to rounding, and the benchmark
+report counts 59). One fit got worse: a gain on a 2+1 background in 20% of
+cells at purity 0.4, purity 0.42 to 0.47. Seven restarted fits are still wrong, all in V3 at true purity 0.4:
+six on a wrong lattice (fitted ploidy 1.5 to 2 times the truth) and the one just named.
+
+Two earlier forms of the rule were rejected on the same genomes:
+
+- Least subclonal genome, no feasibility step: 20 fits fixed, 6 broken. The broken ones moved to a lower
+  purity at which the large subclone reads as the clone; the clonal LOH segments then need negative copy
+  numbers. Hence "feasibility first".
+- Counting a segment as off the lattice only if it is called subclonal (significant and beyond the minimum
+  deviations): V3 detection fell from 927 to 742 events, because a small purity shift lets weak events slip
+  inside the margins and that counted as a gain. Hence the count on significance alone.
+
+Fit time over the 364 genomes rose from 241 to 328 s (two cores). The rule was developed on these genomes,
+which are also the benchmark's, so the benchmark is not an independent test of it.
+
+### Held-out genomes
+
+`purity_restart_experiment.py --holdout` repeats the comparison on 208 genomes that played no part in
+choosing the rule or its constants. Table: `purity_restarts_holdout.csv`.
+
+- `new_seeds`: the V3 and V4 designs with replicate numbers 2 and 3, hence new seeds (184 genomes).
+- `new_designs`: V4-type genomes (nine 20 Mb subclonal gains or copy-neutral LOH, six phase-set N50 values)
+  at purity 0.5 and 0.85 with cell fractions 0.15, 0.25 and 0.4 (24 genomes).
+
+| set | genomes | fits correct, no restarts | fits correct, restarts | genomes restarted | purity error > 0.05, no restarts | with restarts | false subclonal Mb, no restarts | with restarts |
+|---|---|---|---|---|---|---|---|---|
+| V3 designs, new seeds | 160 | 99 | 126 | 55 | 58 | 33 | 5,033 | 1,911 |
+| V4 designs, new seeds | 24 | 13 | 24 | 11 | 10 | 0 | 1,564 | 406 |
+| V4-type, new purities and cell fractions | 24 | 5 | 21 | 17 | 18 | 3 | 1,476 | 263 |
+
+Over the 208 genomes the restarts fixed 56 fits and broke 2; events detected with the fitted purity and
+ploidy went from 914 to 985 of 1,600 (V3 designs) and stayed at 199 and 199 to 198 of 216. The gain on the
+benchmark genomes (39 fixed, 1 broken of 364) therefore holds on genomes the rule had not seen, and on two
+purities and three cell fractions it was not tuned for. The simulator is the same, so this says nothing
+about real tumours.
+
+The two broken fits show two ways in which a restart can do harm:
+
+- **It can make a doubled candidate look more parsimonious** (gain in 70% of cells, purity 0.7, 30x). Without
+  restarts the doubled candidate had the smaller distance (0.027 against 0.029) but 54% of the genome
+  subclonal, and the tie-break for the less subclonal solution chose the truth. Restarted, that candidate
+  moved from purity 0.63 to 0.83, where 23% of the genome is subclonal against 32% for the truth, and it is
+  reported (ploidy 4.45 for a true 2.31; flags `purity_restart;ambiguous`).
+- **It can shift a good fit by one step** (gain on a 2+1 background in 10% of cells, purity 0.7, 30x): purity
+  0.716 to 0.766, after which 21% of the genome is called subclonal where none was. The fit broken on the
+  benchmark genomes is of the same kind (gain on 2+1, 20% of cells, 0.42 to 0.47). Fewer segments differ
+  significantly from the lattice at the new purity, which is what the rule counts, but more of them differ
+  by more than the minimum deviations. A guard that refuses a restart which raises the fraction called
+  subclonal is the obvious candidate; it has not been tried, so as to keep these genomes held out.
+
+Still wrong with restarts in the new designs: two gain genomes reported doubled (one unflagged, at N50
+10 kb and purity 0.85: purity 0.40, ploidy 4.55 for 0.85 and 2.18) and one copy-neutral LOH genome at N50
+10 kb fitted at purity 0.99 for 0.85. In the V3 designs, 24 of the 34 wrong fits are the doubled solutions
+of the half-of-cells design, as in the benchmark.
+

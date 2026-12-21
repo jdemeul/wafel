@@ -185,6 +185,9 @@ def v2_tables(d):
         vals["n_wgd_no_odd"] = int((df.wgd & (df.true_frac_odd < 0.05)).sum())
         vals["ok_by_depth_identifiable"] = {str(k): rate(g.fit_ok.sum(), len(g)) for k, g in ident.groupby("depth")}
         vals["ok_by_purity_identifiable"] = {str(k): rate(g.fit_ok.sum(), len(g)) for k, g in ident.groupby("purity")}
+    vals["n_restarted"] = int(df.fit_flags.fillna("").astype(str).str.contains("purity_restart").sum())
+    vals["t_fit_median"] = round(float(df.t_fit.median()), 1)
+    vals["t_fit_max"] = round(float(df.t_fit.max()), 1)
     okd = df[df.fit_ok]
     if "n_subclonal_fp" in okd:
         vals["fp_segments_correct_fits"] = f"{int(okd.n_subclonal_fp.sum())} segments in {int((okd.n_subclonal_fp > 0).sum())}/{len(okd)} correct fits"
@@ -302,6 +305,25 @@ def v3_tables(d):
     easy = ev[(ev.length_mb >= 10) & (ev.ccf >= 0.3)]
     vals["easy"] = {t: rate(_bool(g.detected).sum(), len(g)) for t, g in easy.groupby("type")}
     vals["easy_oracle"] = {t: rate(_bool(g.or_detected).sum(), len(g)) for t, g in easy.groupby("type")}
+    rs = gen.fit_flags.fillna("").astype(str).str.contains("purity_restart")
+    vals["n_restarted"] = rate(int(rs.sum()), len(gen))
+    vals["restarted_correct"] = rate(int((rs & gen.fit_ok).sum()), int(rs.sum()))
+    perr = (gen.purity_hat - gen.true_purity).abs()
+    vals["purity_err_gt05"] = rate(int((perr > 0.05).sum()), len(gen))
+    vals["purity_err_median"] = float(perr.median())
+    wrong = gen[~gen.fit_ok]
+    vals["wrong_truth_rank"] = {("missing" if pd.isna(k) else str(int(k))): int(v)
+                                for k, v in pd.to_numeric(wrong.truth_rank, errors="coerce").value_counts(dropna=False).sort_index().items()}
+    vals["wrong_at_ccf05"] = rate(int((wrong.ccf == 0.5).sum()), len(wrong))
+    vals["wrong_flags"] = {k: int(v) for k, v in wrong.fit_flags.fillna("(none)").astype(str).value_counts().items()}
+    vals["fp_mb_fitted"] = round(float(gen.mb_subclonal_fp.sum()), 1)
+    vals["fp_mb_oracle"] = round(float(gen.or_mb_subclonal_fp.sum()), 1)
+    okids = set(gen.loc[gen.fit_ok, "task_id"])
+    eo = ev[ev.task_id.isin(okids)]
+    vals["detected_in_correct_fits"] = rate(_bool(eo.detected).sum(), len(eo))
+    vals["detected_oracle_in_correct_fits"] = rate(_bool(eo.or_detected).sum(), len(eo))
+    c05 = ev[ev.ccf == 0.5]
+    vals["ccf05_fitted_by_type"] = {t: rate(_bool(g.detected).sum(), len(g)) for t, g in c05.groupby("type")}
     c01 = ev[ev.ccf == 0.1]
     vals["ccf01_all"] = rate(_bool(c01.detected).sum(), len(c01))
     vals["ccf01_all_oracle"] = rate(_bool(c01.or_detected).sum(), len(c01))
@@ -346,6 +368,9 @@ def v4_tables(d):
     gen["fit_ok"] = _bool(gen.fit_ok)
     cn = gen[gen.type == "cnloh"]
     vals0 = {"fit_ok": rate(gen.fit_ok.sum(), len(gen)),
+             "n_restarted": rate(int(gen.fit_flags.fillna("").astype(str).str.contains("purity_restart").sum()), len(gen)),
+             "fp_mb_fitted": round(float(gen.mb_subclonal_fp.sum()), 0),
+             "detected_fitted": rate(_bool(ev.detected).sum(), len(ev)),
              "fit_ok_gain": rate(gen[gen.type == "gain"].fit_ok.sum(), int((gen.type == "gain").sum())),
              "fit_ok_cnloh": rate(cn.fit_ok.sum(), len(cn)),
              "cnloh_purity_hat_range": f"{cn.purity_hat.min():.2f}-{cn.purity_hat.max():.2f}",

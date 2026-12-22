@@ -222,6 +222,17 @@ def test_auto_probe_not_fooled_by_untagged_start(tmp_path):
     assert not count._detect_tags(str(bam2), None, ["chr1", "chr2"])
 
 
+def test_somatic_haplotype_tags(tmp_path):
+    """String HP tags of LongPhase-S / LongPhase-TO: 1-1 and 2-1 count as their germline
+    haplotype, 3 is left untagged (int("1-1") used to stop the count)."""
+    reads = [dict(start=i * 100, cigar=[(0, 1000)], tags=[("HP", hp), ("PS", 7)])
+             for i, hp in enumerate(["1", "1-1", "2", "2-1", "2-1", "3", 1, 2])]
+    bins, hap, qc = _count(tmp_path, reads, tag_mode="tags")
+    assert hap["n_h1"].sum() == pytest.approx(3)
+    assert hap["n_h2"].sum() == pytest.approx(4)
+    assert set(hap["ps"]) == {7}
+
+
 # --------------------------------------------------------------------------- #
 # haplotype assignment on hand-built reads
 # --------------------------------------------------------------------------- #

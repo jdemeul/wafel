@@ -184,6 +184,19 @@ and `estimate_noise(bins, hap, cfg) -> dict(kappa, rho_bb)`.
   molecules enter the standardisation, so kappa is per sample and `lik.depth_se` adds the
   normal's term separately. phi_b (haplotype fraction) likewise from adjacent super-bins
   within a phase set. Both have floors of 1.
+- Covariates within segments (`covariate_refit`, since 0.3.0; `pipeline.segment_tables`
+  runs it between a first and a second segmentation). The GC curve above is fitted to
+  depth over a 1 Mb running median, which removes the copy-number level but also part of
+  any GC effect at the megabase scale, since GC content is itself correlated over that
+  distance. `covariate_refit` fits, on autosomal unmasked bins of segments of 3 Mb or
+  more, (a) the bin-scale GC curve again (medians in GC strata) to the residuals of log
+  depth ratio from the median of their segment, and (b) linear terms on the log scale in
+  GC averaged over a centred 1 Mb window and in each column of `--covariates`, by Huber
+  regression on 1 Mb window means weighted by molecules, window and covariates centred
+  per segment (a within-segment regression, so the segment levels, which carry copy
+  number, never enter). (a) and (b) alternate three times. The correction is applied to
+  all bins, linear terms around each covariate's genome-wide mean, and the ratio is
+  rescaled to an autosomal median of 1. Then noise and segmentation once more.
 
 ### 4.4 `segment.py`
 

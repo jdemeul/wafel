@@ -114,6 +114,14 @@ class Config:
     """Bins where more than a quarter of alignments fail MAPQ are masked."""
     min_valid_frac: float = 0.9
     """Bins with more than 10% N bases are masked."""
+    covariate_refit: bool = True
+    """After a first segmentation, refit the depth covariates to the residuals of log depth
+    ratio from the median of their segment (segments of 3 Mb or more): the bin-scale GC
+    curve, and linear terms in GC over 1 Mb and in the columns of --covariates (for example
+    replication timing), fitted robustly to 1 Mb windows; then segment and estimate the
+    noise again. The GC curve of normalise is fitted against a 1 Mb running median, which
+    takes megabase-scale GC effects with it: in the real HG008 counts, depth followed 1 Mb
+    GC within segments (r = 0.48). False restores wafel 0.2.0."""
     normal_mode: str = "ratio"
     """With a matched normal: 'ratio' divides tumour by normal depth per bin (the
     ASCAT/Battenberg convention); 'mask' only uses the normal to mask outlier bins

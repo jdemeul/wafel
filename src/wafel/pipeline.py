@@ -263,6 +263,49 @@ def run_warnings(fit_flags, noise: dict, cfg: Config) -> list[str]:
     return out
 
 
+def _as_covariates(x) -> tuple[pd.DataFrame | None, str | None]:
+    if x is None:
+        return None, None
+    if isinstance(x, pd.DataFrame):
+        return x, None
+    return io.read_covariates(x), str(x)
+
+
+def segment_tables(bins: pd.DataFrame, hap: pd.DataFrame, cfg: Config, *, normal_bins=None, pon=None,
+                   blacklist=None, breakpoints=None, sex: str = "XX", covariates=None,
+                   timer: "_Timer | None" = None) -> tuple[pd.DataFrame, dict, pd.DataFrame, pd.DataFrame]:
+    """Everything before the fit: (normalised bins, noise, segments, pieces).
+
+    normalise -> estimate_noise -> segment; with ``cfg.covariate_refit`` then
+    :func:`normalise.covariate_refit` on the first segments (GC over 1 Mb and the
+    columns of ``covariates``, a (chrom, start, end, ...) table), estimate_noise and
+    segment again. The benchmarks call this too, so that they fit what a run fits.
+    """
+    timer = timer or _Timer({})
+    with timer.step("normalise", "normalising depth"):
+        nbins = normalise.normalise(bins, normal_bins=normal_bins, pon=pon, cfg=cfg, blacklist=blacklist)
+    with timer.step("noise", "estimating noise"):
+        noise = normalise.estimate_noise(nbins, hap, cfg)
+    with timer.step("segment", "segmenting"):
+        segs, pieces = segment.segment(nbins, hap, cfg, breakpoints=breakpoints, noise=noise, sex=sex)
+    if cfg.covariate_refit:
+        cov_bins = normalise.bin_covariates(nbins, covariates) if covariates is not None else None
+        with timer.step("covariates", "refitting depth covariates within segments"):
+            nbins = normalise.covariate_refit(nbins, segs, cfg, cov_bins)
+        c = nbins.attrs["covariates"]
+        log.info("covariates within segments: %s (variance explained %s, %d windows)",
+                 ", ".join(f"{k} {c['slopes'][k]:+.3g} +/- {c['se'][k]:.2g}" for k in c["names"]) or "none",
+                 "n/a" if not math.isfinite(c["variance_explained"]) else f"{c['variance_explained']:.2f}",
+                 c["n_windows"])
+        with timer.step("noise", "estimating noise"):
+            noise = normalise.estimate_noise(nbins, hap, cfg)
+        with timer.step("segment", "segmenting"):
+            segs, pieces = segment.segment(nbins, hap, cfg, breakpoints=breakpoints, noise=noise, sex=sex)
+    elif covariates is not None:
+        warnings.warn("--covariates is ignored with covariate_refit off", UserWarning, stacklevel=2)
+    return nbins, noise, segs, pieces
+
+
 def _check_bam(path, reference) -> None:
     af = count._open_alignments(str(path), None if reference is None else str(reference))
     af.close()
@@ -272,8 +315,9 @@ def _check_bam(path, reference) -> None:
 # the table-level pipeline
 # --------------------------------------------------------------------------- #
 def _run_tables(bins, hap, *, normal_bins, cfg, breakpoints, pon, blacklist, purity, ploidy,
-                sex, qc, het_source, timer: _Timer, info: dict) -> RunResult:
+                sex, qc, het_source, timer: _Timer, info: dict, covariates=None) -> RunResult:
     bp_df, bp_src = _as_breakpoints(breakpoints)
+    cov_df, cov_src = _as_covariates(covariates)
     pon_df, pon_src = _as_pon(pon)
     bl_df, bl_src = _as_blacklist(blacklist)
     info["mode"] = "tumour_only" if normal_bins is None else "tumour_normal"
@@ -285,18 +329,14 @@ def _run_tables(bins, hap, *, normal_bins, cfg, breakpoints, pon, blacklist, pur
     log.info("phased hets taken as called in the %s (%s)", hs,
              "given" if hs_src == "argument" else "from the mode")
 
-    with timer.step("normalise", "normalising depth"):
-        nbins = normalise.normalise(bins, normal_bins=normal_bins, pon=pon_df, cfg=cfg,
-                                    blacklist=bl_df)
     with timer.step("sex", "determining sex"):
         sex_val, sex_src = _resolve_sex(sex, cfg, bins, normal_bins)
     log.info("sex: %s (%s)", sex_val, sex_src.replace("_", " "))
-    with timer.step("noise", "estimating noise"):
-        noise = normalise.estimate_noise(nbins, hap, cfg)
-    log.info("noise: kappa = %.3g, phi_b = %.3g (rho_bb prior %.3g)", noise["kappa"],
-             noise.get("phi_b", float("nan")), noise["rho_bb"])
-    with timer.step("segment", "segmenting"):
-        segs, pieces = segment.segment(nbins, hap, cfg, breakpoints=bp_df, noise=noise, sex=sex_val)
+    nbins, noise, segs, pieces = segment_tables(bins, hap, cfg, normal_bins=normal_bins, pon=pon_df,
+                                                blacklist=bl_df, breakpoints=bp_df, sex=sex_val,
+                                                covariates=cov_df, timer=timer)
+    log.info("noise: kappa = %.3g, phi_b = %.3g (rho_bb prior %.3g)%s", noise["kappa"],
+             noise.get("phi_b", float("nan")), noise["rho_bb"], "")
     log.info("%d segments, %d pieces", len(segs), len(pieces))
     with timer.step("fit", "fitting purity/ploidy and calling"):
         res = fit.fit_and_call(segs, pieces, noise, cfg, purity=purity, ploidy=ploidy)
@@ -342,7 +382,8 @@ def _run_tables(bins, hap, *, normal_bins, cfg, breakpoints, pon, blacklist, pur
         inputs_used=dict(breakpoints=bp_src or (None if bp_df is None else "<table>"),
                          n_breakpoints=None if bp_df is None else int(len(bp_df)),
                          pon=pon_src or (None if pon_df is None else "<table>"),
-                         blacklist=bl_src or (None if bl_df is None else "<table>")),
+                         blacklist=bl_src or (None if bl_df is None else "<table>"),
+                         covariates=cov_src or (None if cov_df is None else "<table>")),
         normalisation=dict(nbins.attrs),
     )
     return RunResult(bins=nbins, hap=hap, normal_bins=normal_bins, calls=calls.reset_index(drop=True),
@@ -363,7 +404,7 @@ def run_from_tables(bins: pd.DataFrame, hap: pd.DataFrame, *, normal_bins: pd.Da
                     cfg: Config | None = None, breakpoints=None, pon=None, blacklist=None,
                     purity: float | None = None, ploidy: float | None = None,
                     sex: str | None = None, qc: dict | None = None,
-                    het_source: str | None = None,
+                    het_source: str | None = None, covariates=None,
                     command_line: list[str] | str | None = None) -> RunResult:
     """Everything after counting: normalise, segment, fit and call, rephase.
 
@@ -382,6 +423,9 @@ def run_from_tables(bins: pd.DataFrame, hap: pd.DataFrame, *, normal_bins: pd.Da
     het_source : "tumour" | "normal": where the phased hets were called (sets
         ``cfg.het_source``). Default from the mode: "tumour" without a normal, "normal"
         with one (LRSomatic phases the normal's germline calls).
+    covariates : a (chrom, start, end, values...) table or a TSV path of depth covariates
+        (for example replication timing), fitted within segments with
+        ``cfg.covariate_refit`` (see :func:`segment_tables`).
     command_line : recorded in run.json (default ``sys.argv``).
     """
     cfg = cfg or Config()
@@ -391,7 +435,7 @@ def run_from_tables(bins: pd.DataFrame, hap: pd.DataFrame, *, normal_bins: pd.Da
     with _capture_warnings(info["warnings"]):
         out = _run_tables(bins, hap, normal_bins=normal_bins, cfg=cfg, breakpoints=breakpoints,
                           pon=pon, blacklist=blacklist, purity=purity, ploidy=ploidy, sex=sex,
-                          qc=qc, het_source=het_source, timer=timer, info=info)
+                          qc=qc, het_source=het_source, timer=timer, info=info, covariates=covariates)
     info["timings"]["total"] = round(time.perf_counter() - t0, 3)
     return out
 
@@ -399,7 +443,7 @@ def run_from_tables(bins: pd.DataFrame, hap: pd.DataFrame, *, normal_bins: pd.Da
 def run(tumour_bam, *, reference=None, vcf=None, normal_bam=None, breakpoints=None, outdir=".",
         prefix="sample", threads=1, cfg=None, purity=None, ploidy=None, sex=None, pon=None,
         blacklist=None, plots=True, contigs=None, tag_mode="auto", het_source=None,
-        vcf_pass_only=True, command_line: list[str] | str | None = None) -> RunResult:
+        vcf_pass_only=True, covariates=None, command_line: list[str] | str | None = None) -> RunResult:
     """Count BAM(s), run the table pipeline and write all outputs to ``outdir``.
 
     ``normal_bam=None`` is tumour-only mode. ``vcf`` is the phased VCF used to haplotag
@@ -417,7 +461,7 @@ def run(tumour_bam, *, reference=None, vcf=None, normal_bam=None, breakpoints=No
     if (purity is None) != (ploidy is None):
         log.info("only one of purity/ploidy given; the other is fitted")
     for name, p in (("reference", reference), ("VCF", vcf), ("breakpoints", breakpoints),
-                    ("panel of normals", pon), ("blacklist", blacklist)):
+                    ("panel of normals", pon), ("blacklist", blacklist), ("covariate table", covariates)):
         if p is not None and not isinstance(p, pd.DataFrame) and not Path(p).exists():
             raise FileNotFoundError(f"{name} not found: {p}")
     if reference is not None and not Path(str(reference) + ".fai").exists():
@@ -459,7 +503,7 @@ def run(tumour_bam, *, reference=None, vcf=None, normal_bam=None, breakpoints=No
             qc["normal"] = qc_n
         out = _run_tables(bins, hap, normal_bins=normal_bins, cfg=cfg, breakpoints=breakpoints,
                           pon=pon, blacklist=blacklist, purity=purity, ploidy=ploidy, sex=sex,
-                          qc=qc, het_source=het_source, timer=timer, info=info)
+                          qc=qc, het_source=het_source, timer=timer, info=info, covariates=covariates)
     info["timings"]["total_before_writing"] = round(time.perf_counter() - t0, 3)
     # outside the capture: the warnings above are in info["warnings"] before run.json is
     # written (write_outputs captures the warnings of the plots itself)

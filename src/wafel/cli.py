@@ -187,7 +187,7 @@ def cmd_run(args: argparse.Namespace, argv: list[str]) -> int:
     for p, what in ((args.tumour_bam, "tumour BAM"), (args.normal_bam, "normal BAM"),
                     (args.vcf, "VCF"), (args.reference, "reference"),
                     (args.breakpoints, "breakpoints file"), (args.pon, "panel of normals"),
-                    (args.blacklist, "blacklist")):
+                    (args.blacklist, "blacklist"), (args.covariates, "covariate table")):
         _need_file(p, what)
     if args.tag_mode == "vcf" and args.vcf is None:
         raise UserError("--tag-mode vcf needs --vcf")
@@ -197,7 +197,7 @@ def cmd_run(args: argparse.Namespace, argv: list[str]) -> int:
                        ploidy=ploidy, sex=_sex_arg(args), pon=args.pon, blacklist=args.blacklist,
                        plots=not args.no_plots, contigs=args.contigs, tag_mode=args.tag_mode,
                        het_source=_het_source_arg(args, cfg), vcf_pass_only=not args.vcf_all_filters,
-                       command_line=["wafel"] + argv)
+                       covariates=args.covariates, command_line=["wafel"] + argv)
     _summary(res)
     return 0
 
@@ -230,7 +230,8 @@ def cmd_fit(args: argparse.Namespace, argv: list[str]) -> int:
     for p, what in ((args.bins, "bins table"), (args.hap, "hap table"),
                     (args.normal_bins, "normal bins table"), (args.qc, "count QC file"),
                     (args.normal_qc, "normal count QC file"), (args.breakpoints, "breakpoints file"),
-                    (args.pon, "panel of normals"), (args.blacklist, "blacklist")):
+                    (args.pon, "panel of normals"), (args.blacklist, "blacklist"),
+                    (args.covariates, "covariate table")):
         _need_file(p, what)
     bins = io.read_table(args.bins)
     hap = io.read_table(args.hap)
@@ -244,11 +245,11 @@ def cmd_fit(args: argparse.Namespace, argv: list[str]) -> int:
                                    breakpoints=args.breakpoints, pon=args.pon,
                                    blacklist=args.blacklist, purity=purity, ploidy=ploidy,
                                    sex=_sex_arg(args), qc=qc, het_source=_het_source_arg(args, cfg),
-                                   command_line=["wafel"] + argv)
+                                   covariates=args.covariates, command_line=["wafel"] + argv)
     res.info["inputs"] = {k: pipeline._file_info(v) for k, v in dict(
         bins=args.bins, hap=args.hap, normal_bins=args.normal_bins, qc=args.qc,
         normal_qc=args.normal_qc, breakpoints=args.breakpoints, pon=args.pon,
-        blacklist=args.blacklist).items()}
+        blacklist=args.blacklist, covariates=args.covariates).items()}
     pipeline.write_outputs(res, args.outdir, args.prefix, plots=not args.no_plots)
     _summary(res)
     return 0
@@ -367,6 +368,10 @@ def _add_fit_options(p: argparse.ArgumentParser) -> None:
     g.add_argument("--ploidy", type=float, help="fix ploidy (requires --purity)")
     g.add_argument("--pon", metavar="FILE", help="panel of normals: TSV with chrom, start, end, expected")
     g.add_argument("--blacklist", metavar="BED", help="regions to mask")
+    g.add_argument("--covariates", metavar="FILE",
+                   help="depth covariates (for example replication timing): TSV with a header, "
+                        "chrom, start, end, then one column per covariate; fitted within "
+                        "segments next to GC (Config.covariate_refit)")
     g.add_argument("--het-source", dest="het_source", choices=("tumour", "normal"), default=None,
                    help="sample in which the phased hets were called; decides whether a het "
                         "desert is read as LOH (tumour) or germline homozygosity (normal). "

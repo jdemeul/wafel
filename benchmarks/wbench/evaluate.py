@@ -36,9 +36,11 @@ def run_chain(res, cfg: Config, sex: str = "XX", seg_cache=None):
     # het desert is a germline run of homozygosity and not tumour LOH.
     cfg = replace(cfg, het_source="normal" if res.normal_bins is not None else "tumour")
     if seg_cache is None:
-        bins = nz.normalise(res.bins, normal_bins=res.normal_bins, cfg=cfg)
-        noise = nz.estimate_noise(bins, res.hap, cfg)
-        segs, pieces = sg.segment(bins, res.hap, cfg, noise=noise, sex=sex)
+        # as pipeline.py does, including the covariate refit and the depth-wave estimate
+        # of 0.3.0 (Config.covariate_refit, Config.systematic_allowance)
+        from wafel import pipeline
+        bins, noise, segs, pieces = pipeline.segment_tables(res.bins, res.hap, cfg,
+                                                            normal_bins=res.normal_bins, sex=sex)
     else:
         bins, noise, segs, pieces = seg_cache
     t1 = time.perf_counter()

@@ -35,6 +35,29 @@ _FALSE = {"false", "0", "f", "no"}
 # --------------------------------------------------------------------------- #
 # tables
 # --------------------------------------------------------------------------- #
+def read_covariates(path: str | Path) -> pd.DataFrame:
+    """A covariate table: tab-separated with a header, columns chrom, start, end, then
+    one numeric column per covariate (for example replication timing); plain or gzipped.
+    Lines starting with '#' other than the header are ignored."""
+    path = Path(path)
+    if not path.exists():
+        raise FileNotFoundError(f"covariate table not found: {path}")
+    compression = "gzip" if path.suffix == ".gz" else None
+    df = pd.read_csv(path, sep="\t", compression=compression, dtype={"chrom": str})
+    df.columns = [str(c).lstrip("#").strip() for c in df.columns]
+    for c in ("chrom", "start", "end"):
+        if c not in df.columns:
+            raise ValueError(f"{path}: covariate table lacks column {c!r} (header: chrom, start, end, ...)")
+    if len(df.columns) < 4:
+        raise ValueError(f"{path}: covariate table has no value columns")
+    df["start"] = df["start"].astype("int64")
+    df["end"] = df["end"].astype("int64")
+    for c in df.columns[3:]:
+        df[c] = pd.to_numeric(df[c], errors="coerce")
+    return df
+
+
+
 def write_table(df: pd.DataFrame, path: str | Path) -> None:
     """Write a table as TSV (gzip if ``path`` ends in .gz), keeping column order."""
     path = Path(path)

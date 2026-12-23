@@ -113,6 +113,7 @@ that calls `pipeline.run` must protect its entry point with `if __name__ == "__m
 | SV breakpoints | no | Severus/SAVANA/Sniffles VCF (POS, END, BND mates) or BED (start and end). Offered as candidate segment boundaries; a boundary is kept only if copy number changes there. |
 | panel of normals | no | TSV with `chrom start end expected` on the same bins; depth is divided by its relative expected depth. |
 | blacklist | no | BED of regions to mask. |
+| covariates | no | `--covariates FILE` (`wafel run`, `wafel fit`): tab-separated with a header, `chrom start end` and one numeric column per covariate (for example replication timing), mapped to the bins by overlap. Fitted next to GC within segments (below, `covariate_refit`). |
 
 Contigs default to chr1-22, X and Y (either naming); `--contigs` overrides. `--genome`
 (hg38, hs1, hg19) only sets the pseudo-autosomal regions used for male X/Y.
@@ -282,7 +283,9 @@ whether VCF records were FILTER-restricted (`vcf_pass_only`), the noise estimate
 with the estimate before the floor in `kappa_raw`; `phi_b`: dispersion of the
 haplotype fraction relative to binomial sampling; `rho_bb`: the fixed per-piece prior), the counting QC (reads,
 tagged fraction, read length, depth per contig, X/Y depth), the chosen purity, ploidy,
-psi and solution flags, segmentation and phasing statistics, **every manual override**
+psi and solution flags, segmentation and phasing statistics, the covariates fitted within
+segments under `normalisation.covariates` (names, slopes with SE on the log scale,
+variance explained between 1 Mb windows, number of windows), **every manual override**
 under `overrides` (purity, ploidy, sex, het_source when given, and each configuration
 value that differs from the default, with the default), the wall time of each step, and every warning raised
 during the run. Two warnings come from wafel itself: a chosen solution flagged
@@ -312,6 +315,21 @@ at their total copy number (`n_tot1`/`n_tot2`); subclonal segments shaded green,
   depth axis ends at the 99.5th percentile of the segments' depth ratios (plus a margin),
   so that one extreme segment cannot squeeze the rest; the plot says how many segments
   lie beyond it.
+
+## Systematic error (since 0.3.0)
+
+wafel's error model is sampling noise plus two minimum effects, 3% on depth and 0.01 on
+the haplotype fraction. On real HiFi data (COLO829, HG008) systematic error exceeds both,
+and 0.2.0 called a sixth to a quarter of the clonal genome subclonal. Changes, each
+behind a `Config` field whose other value restores 0.2.0:
+
+- **Covariates within segments** (`covariate_refit`, default on). After a first
+  segmentation, the bin-scale GC curve, GC averaged over 1 Mb (`gc_1mb`) and the columns
+  of `--covariates` are fitted to the residuals of log depth ratio from the median of
+  their segment (segments of 3 Mb or more, 1 Mb windows, Huber regression weighted by
+  molecules), applied to all bins, and the genome is segmented again. The GC curve of the
+  first pass is fitted against a 1 Mb running median, which hides megabase-scale GC
+  effects; in the real HG008 counts depth followed 1 Mb GC within segments (r = 0.48).
 
 ## Choosing between purity/ploidy solutions
 
@@ -386,6 +404,7 @@ print(config_markdown())"`) and a test checks that it matches the code.
 | `kappa_min` | `1.0` | Floor for the depth overdispersion (1 = Poisson molecule sampling). |
 | `max_lowmapq_frac` | `0.25` | Bins where more than a quarter of alignments fail MAPQ are masked. |
 | `min_valid_frac` | `0.9` | Bins with more than 10% N bases are masked. |
+| `covariate_refit` | `True` | After a first segmentation, refit the depth covariates to the residuals of log depth ratio from the median of their segment (segments of 3 Mb or more): the bin-scale GC curve, and linear terms in GC over 1 Mb and in the columns of --covariates (for example replication timing), fitted robustly to 1 Mb windows; then segment and estimate the noise again. The GC curve of normalise is fitted against a 1 Mb running median, which takes megabase-scale GC effects with it: in the real HG008 counts, depth followed 1 Mb GC within segments (r = 0.48). False restores wafel 0.2.0. |
 | `normal_mode` | `'ratio'` | With a matched normal: 'ratio' divides tumour by normal depth per bin (the ASCAT/Battenberg convention); 'mask' only uses the normal to mask outlier bins and avoids adding the normal's sampling noise. |
 | `pcf_penalty` | `25.0` | Pass-1 penalty per breakpoint in chi-square units. Deliberately liberal: pass 1 only proposes candidates, pass 2 decides. |
 | `seg_penalty` | `0.5` | Multiplier on the pass-2 penalty beta = seg_penalty * 2 * 2 * log(n_atoms). At 1.0 (BIC-like, two parameters per segment) an interior event must gain about 70 chi-square units on a whole genome and weak subclonal events are never segmented; Battenberg's PCF at gamma = 10 charges about 20. 0.5 is the most liberal value that produced no false subclonal call in clonal simulations; 0.35 produced some. |

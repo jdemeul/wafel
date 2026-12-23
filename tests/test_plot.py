@@ -171,3 +171,29 @@ def test_profile_total_only_desert_segments_use_n_tot(data, tmp_path):
     with pytest.raises(ValueError, match="n_tot1"):
         plot.plot_profile(bins, hap, calls.drop(columns=["n_tot1"]), fr.pieces, purity=fr.rho,
                           ploidy=fr.ploidy)
+
+
+def _texts(fig):
+    return [t.get_text() for ax in fig.axes for t in ax.texts]
+
+
+def test_lattice_cut_at_extreme_depth_ratio(data, tmp_path):
+    """One segment at a depth ratio of 164 (seen on real tumour-only data) must not
+    stretch the depth axis; the plot says that it is not shown."""
+    _, _, fr = data
+    calls = fr.calls.copy()
+    ok = calls["r"].notna() & calls["b"].notna()
+    r_max = float(calls.loc[ok, "r"].max())
+    plain = plot.plot_lattice(calls, fr.rho, fr.psi)
+    hidden = [t for t in _texts(plain) if "beyond depth ratio" in t]
+    assert (plain.axes[0].get_xlim()[1] >= r_max) == (not hidden)
+    i = calls.index[ok][0]
+    calls.loc[i, "r"] = 164.0
+    out = tmp_path / "l.png"
+    fig = plot.plot_lattice(calls, fr.rho, fr.psi, path=out)
+    hi = fig.axes[0].get_xlim()[1]
+    assert hi < 2 * r_max
+    n_hidden = int((calls.loc[ok, "r"] > hi).sum())
+    assert n_hidden >= 1 and any(t.startswith(f"{n_hidden} segment{'s' if n_hidden > 1 else ''} beyond depth "
+                                              f"ratio") for t in _texts(fig)), _texts(fig)
+    _png_ok(out, 10_000)

@@ -52,6 +52,7 @@ CN_CAP = 8                    # copy number axis cap
 DEPTH_WINDOW_BP = 300_000     # aggregation window for the profile
 MIN_HAP_WINDOW = 20           # minimum molecules for a plotted haplotype-fraction window
 DPI = 150
+LATTICE_R_PERCENTILE = 99.5  # the lattice plot's depth axis ends here (plus a margin)
 
 
 @contextmanager
@@ -511,7 +512,13 @@ def plot_sunrise(distance, rho_axis, psi_axis, solutions, path=None) -> Figure:
 # plot_lattice
 # --------------------------------------------------------------------------- #
 def plot_lattice(calls, rho, psi, path=None) -> Figure:
-    """Phased segments in (depth ratio, major haplotype fraction) over the integer lattice."""
+    """Phased segments in (depth ratio, major haplotype fraction) over the integer lattice.
+
+    The depth axis ends LATTICE_R_PERCENTILE of the way through the phased segments'
+    depth ratios (plus a margin): one extreme segment (a ratio of 164 on real data)
+    otherwise squeezes all others into one column. Segments beyond the axis are counted
+    in the plot.
+    """
     calls = calls.reset_index(drop=True)
     have_model = rho is not None and np.isfinite(rho) and psi is not None and np.isfinite(psi)
     with _style(10):
@@ -529,11 +536,15 @@ def plot_lattice(calls, rho, psi, path=None) -> Figure:
         sizes = np.maximum(kscale * nb, 5.0)
 
         if len(d):
-            xmin, xmax = float(d["r"].min()), float(d["r"].max())
+            xmin = float(d["r"].min())
+            # "lower": an observed ratio, so that with fewer than 200 segments one outlier
+            # cannot pull the cut most of the way towards itself (linear interpolation)
+            xmax = float(np.percentile(d["r"].to_numpy(float), LATTICE_R_PERCENTILE, method="lower"))
         else:
             xmin, xmax = 0.5, 1.5
         span = max(xmax - xmin, 0.2)
         xlim = (max(0.0, xmin - 0.12 * span), xmax + 0.12 * span)
+        n_beyond = int((d["r"].to_numpy(float) > xlim[1]).sum())
         ylim = (0.47, 1.02)
         ax.set_xlim(*xlim)
         ax.set_ylim(*ylim)
@@ -609,8 +620,14 @@ def plot_lattice(calls, rho, psi, path=None) -> Figure:
             ax.legend(handles=sh, title="Unmasked bins", loc="upper right", bbox_to_anchor=(1.0, -0.13),
                       ncol=len(sh), columnspacing=1.0, handletextpad=0.2, borderaxespad=0,
                       title_fontsize=9, alignment="right")
+        notes = []
+        if n_beyond:
+            notes.append(f"{n_beyond} segment{'s' if n_beyond != 1 else ''} beyond depth ratio "
+                         f"{xlim[1]:.2f} not shown")
         if n_unphased:
-            ax.text(0.995, 0.015, f"{n_unphased} unphased segment{'s' if n_unphased != 1 else ''} not shown", transform=ax.transAxes,
+            notes.append(f"{n_unphased} unphased segment{'s' if n_unphased != 1 else ''} not shown")
+        if notes:
+            ax.text(0.995, 0.015, "\n".join(notes), transform=ax.transAxes,
                     ha="right", va="bottom", fontsize=8, color="#555555")
         _save(fig, path)
     return fig

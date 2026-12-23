@@ -308,7 +308,10 @@ at their total copy number (`n_tot1`/`n_tot2`); subclonal segments shaded green,
   size by number of bins, over the grid of integer states (major+minor) expected at the
   fitted purity and ploidy. Clonal segments sit on lattice points; subclonal ones lie on
   the green line between their two states, at a position set by the fraction. A cloud of
-  segments consistently off the lattice means the purity/ploidy solution is wrong.
+  segments consistently off the lattice means the purity/ploidy solution is wrong. The
+  depth axis ends at the 99.5th percentile of the segments' depth ratios (plus a margin),
+  so that one extreme segment cannot squeeze the rest; the plot says how many segments
+  lie beyond it.
 
 ## Choosing between purity/ploidy solutions
 

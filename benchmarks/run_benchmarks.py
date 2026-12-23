@@ -67,7 +67,26 @@ def main(argv=None) -> int:
     ap.add_argument("--cache-dir", default=None, help="cache of V9a, V9b, V10 (default benchmarks/cache/realike)")
     ap.add_argument("--build-only", action="store_true",
                     help="V9a, V9b, V10: simulate and cache the genomes, fit nothing")
+    ap.add_argument("--config", action="append", default=[],
+                    help="override a schema.Config default for every task, key=value (Python literal); "
+                         "fields an experiment varies itself (V7: seg_penalty) still vary")
     args = ap.parse_args(argv)
+    if args.config:
+        import ast
+        import functools
+
+        from wafel.schema import Config
+        over = {}
+        for kv in args.config:
+            k, v = kv.split("=", 1)
+            try:
+                over[k] = ast.literal_eval(v)
+            except (ValueError, SyntaxError):
+                over[k] = v
+        Config(**over)  # unknown fields fail here
+        X.Config = functools.partial(Config, **over)
+        RL.Config = functools.partial(Config, **over)
+        print(f"Config overrides: {over}", flush=True)
 
     exps = [e.strip() for e in args.only.split(",") if e.strip()] or list(X.GRIDS)
     for e in exps:
@@ -143,7 +162,7 @@ def main(argv=None) -> int:
     info = dict(
         finished=now, quick=args.quick, jobs=args.jobs, experiments=exps, n_tasks=len(tasks),
         wall_seconds=round(wall, 1), error_rows=n_err, tables=written, python=platform.python_version(),
-        machine=platform.machine(), wafel_version=_wafel_version(),
+        machine=platform.machine(), wafel_version=_wafel_version(), config_overrides=list(args.config),
         by_experiment={e: dict(finished=now, n_tasks=n_by_exp[e], jobs=args.jobs, quick=args.quick,
                                cpu_seconds=round(per_exp_time[e], 1)) for e in exps},
     )

@@ -258,6 +258,8 @@ def _run_v1(task):
                        normal_depth=30.0 if matched else None, seed=task["seed"])
     chain = ev.run_chain(res, cfg)
     row = _genome_rows(task, res, chain, cfg)
+    for k in ("sigma_wave", "sigma_wave_lag_chromosome", "sigma_wave_lag_segment", "sigma_wave_seg"):
+        row[k] = chain["noise"].get(k, float("nan"))
     return {"v1": [row]}
 
 

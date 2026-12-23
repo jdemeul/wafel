@@ -341,10 +341,11 @@ uncut pieces and 1.5 and 2.2% for pieces cut at 50 kb.
 
 `robust_pieces`: the haplotype log-likelihood of every segment is kept per phase set
 (per chain with the switch model). A subclonal call whose depth deviation is under its
-minimum must stay significant (same look-elsewhere factor, Benjamini-Hochberg cut-off
-k fdr / m of the test) and at least `margin_baf` from the allowed fractions when any one
-phase set is left out; otherwise, or with a single phase set, it is reported clonal with
-flag `one_phase_set`.
+minimum must keep its haplotype estimate at least `margin_baf` from the allowed fractions
+of its clonal state when any one phase set is left out; otherwise, or with a single phase
+set, it is reported clonal with flag `one_phase_set`. Significance is not tested again:
+leaving out the most supportive phase set always lowers the likelihood ratio, so a
+re-test vetoes every call near the cut-off, whole-chromosome events included.
 
 Whether a segment is allelically balanced is decided by a calibrated score test
 (`lik.balanced_pvalue`), not by the likelihood ratio, whose null is far from chi-square;

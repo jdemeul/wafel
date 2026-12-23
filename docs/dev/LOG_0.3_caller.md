@@ -173,3 +173,11 @@ calls. The plain call is a full call (two-state fits included), because a segmen
 fraction outside `tau_min` is reported clonal, which only the two-state fit can tell.
 On the three V3 genomes it was asked for it changes nothing: of the three, one was an
 exact distance tie (fixed in 4576acb) and two come from the covariate refit (above).
+
+**`robust_pieces`: the significance re-test is dropped (asked for by the lead, 24
+December).** In the V9b dev refit four whole-chromosome events (34 to 93 Mb, dozens of
+phase sets) were vetoed as `one_phase_set`: leaving out the most supportive phase set
+always lowers the likelihood ratio, so a call near the cut-off failed the re-test
+whatever its size. The rule is now the plan's: a call that rests on haplotypes fails
+only with a single phase set, or when leaving out one phase set brings the deviation of
+the haplotype estimate from the allowed fractions of its clonal state under `margin_baf`.

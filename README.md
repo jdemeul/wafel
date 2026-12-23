@@ -204,7 +204,7 @@ Segment flags:
 | `low_conf` | fewer than 100 molecules: not tested for subclonality |
 | `margin` | significantly non-clonal, but the best two-state fit has a fraction below `tau_min` (or above 1 - `tau_min`): reported clonal |
 | `below_min_deviation` | significantly different from the clonal state, but by less than the margins: reported clonal |
-| `one_phase_set` | the call rested on the haplotype fraction alone (depth within its minimum deviation) and did not survive leaving out one of its phase sets, or the segment has only one (`robust_pieces`): reported clonal |
+| `one_phase_set` | the call rested on the haplotype fraction alone (depth within its minimum deviation) and its haplotype deviation fell under `margin_baf` when one of its phase sets was left out, or the segment has only one (`robust_pieces`): reported clonal |
 | `complex` | even the best two-state fit is poor: probably more than two cell populations (or a segmentation error) |
 | `ambiguous_pair` | another pair of states fits as well (within 2 units of 2 x log-likelihood), e.g. 50% (1,1)+(2,0) equals 50% (1,0)+(2,1); see `alternatives.tsv` |
 | `high_cn` | total copy number above `max_cn`: clonal total only (`n_tot1`) |
@@ -348,8 +348,9 @@ behind a `Config` field whose other value restores 0.2.0:
   balanced state (b = 0.5) gets no allowance, so small subclones on 1+1 are found as
   before. A warning says when the diagnostic `flip_frac_est` is above twice `flip_frac`.
 - **One phase set is not enough** (`robust_pieces`, default on). A call that rests on the
-  haplotype fraction alone must stay subclonal when any one of its phase sets is left
-  out; otherwise it is reported clonal with the flag `one_phase_set`.
+  haplotype fraction alone must keep a haplotype deviation of at least `margin_baf` when
+  any one of its phase sets is left out; otherwise it is reported clonal with the flag
+  `one_phase_set`.
 
 ## Choosing between purity/ploidy solutions
 
@@ -451,7 +452,7 @@ print(config_markdown())"`) and a test checks that it matches the code.
 | `wave_lag_pairs` | `'chromosome'` | Which pairs of 1 Mb windows 5 Mb apart the lag estimate of sigma_wave uses: "chromosome" (default, as the plan defines it): any two on one chromosome, which a copy-number step between them inflates once many pairs straddle steps (0.029 on a simulated 240 Mb genome with five steps and no waves); "segment": only pairs inside one segment of the final segmentation. Under trial (gate F5). |
 | `flip_frac` | `None` | Share of the distance of a haplotype fraction from 0.5 that switched labels may remove (systematic_allowance). None (default): 0.03 with switch_rate > 0 and 0.06 without, the minority share of molecules in clonal LOH measured in the real COLO829 and HG008 counts for pieces cut at 50 kb (1.5 and 2.2%) and uncut (3.9 and 5.6%). A number overrides; 0 has no allowance. |
 | `rank_with_allowance` | `False` | Whether solutions are compared (parsimony tie-break, lattice rule, the alt_* flags) on calls made with the systematic allowances. False (default): on calls made as in 0.2.0, while the calls reported for the chosen solution keep the allowances. The allowances forgive a wrong lattice as much as the right one: with True three V3 genomes moved to a wrong lattice (124 to 121 right fits). |
-| `robust_pieces` | `True` | A subclonal call whose depth deviation is under its minimum (so it rests on the haplotype fraction) must survive leaving out any one phase set; otherwise, or with a single phase set, the segment is called clonal and flagged one_phase_set. False restores wafel 0.2.0. |
+| `robust_pieces` | `True` | A subclonal call whose depth deviation is under its minimum (so it rests on the haplotype fraction) must keep a haplotype deviation of at least margin_baf when any one phase set is left out; otherwise, or with a single phase set, the segment is called clonal and flagged one_phase_set. False restores wafel 0.2.0. |
 | `clonal_rule` | `'min_deviation'` | How the margins below enter the clonality test. "min_deviation" (default; Battenberg's rule): a segment is subclonal when it differs significantly from its best clonal state AND its estimate lies at least a margin away from that state (b by margin_baf, or the depth ratio by margin_r). "interval" (wafel 0.1.0): the clonal state may move within the margins and the segment must be significantly beyond them. Much less sensitive: in simulation a one-copy gain in 10% of cells at purity 0.7 was found in 4/30 events against 19/30. |
 | `margin_baf` | `0.01` | Minimum deviation of the major-haplotype fraction from the clonal state's value. Same value and role as Battenberg's `maxdist`. |
 | `margin_r` | `0.03` | Minimum relative deviation of the depth ratio. Absorbs low-frequency depth waviness (replication timing, residual GC) that averaging cannot remove. |

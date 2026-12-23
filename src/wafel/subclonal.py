@@ -774,16 +774,16 @@ def _robust_fail(prep: Prepared, rho: float, psi: float, ct: ClonalTest, cfg: Co
 
     Only calls whose depth deviation is under its minimum are checked: they rest on the
     haplotype fraction, and one phase set with switched or biased labels can make one.
-    For each phase set the segment's haplotype curve minus that phase set's stored row
-    is tested as the whole was: best clonal state, free fit, likelihood ratio, the same
-    look-elsewhere factor and the cut-off of this test (ClonalTest.p_cut), and the
-    deviation of the estimate against margin_baf. A segment with one phase set fails.
+    A call fails when the segment has a single phase set, or when leaving out any one
+    phase set (its stored row of the haplotype log-likelihood) brings the deviation of
+    the haplotype estimate from the allowed fractions of the clonal state under
+    margin_baf. Significance is not tested again: leaving out the most supportive phase
+    set always lowers the likelihood ratio, so a re-test would veto every call near the
+    cut-off whatever its size.
     """
     out = np.zeros(len(prep.seg), bool)
     if not getattr(cfg, "robust_pieces", False):
         return out
-    length = prep.seg["end"].to_numpy(float) - prep.seg["start"].to_numpy(float)
-    total = float(np.sum(length[ct.in_test])) if cfg.scan_genome_length is None else float(cfg.scan_genome_length)
     for i in np.flatnonzero(ct.subclonal):
         curve = prep.curves[i]
         if curve is None or prep.ps_rows[i] is None or not (ct.dev_r[i] < ct.margin_r):
@@ -792,21 +792,12 @@ def _robust_fail(prep: Prepared, rho: float, psi: float, ct: ClonalTest, cfg: Co
         if rows.shape[0] < 2:
             out[i] = True
             continue
+        b_state = float(_fold(np.atleast_1d(expected_rb(ct.state[i, 0], ct.state[i, 1], rho, psi,
+                                                         prep.normal_cn[i])[1]))[0])
         whole = rows.sum(axis=0)
-        factor = 1.0 if cfg.clonal_multiplicity == "bh" else total / max(length[i], 1.0)
         for j in range(rows.shape[0]):
             c = BafCurve.from_values(whole - rows[j])
-            n_maj, n_min = lik.raw_copy_numbers(prep.r[i], c.b_hat, min(float(rho), RHO_NUMERIC_MAX), psi)
-            n_maj, n_min = float(n_maj), float(n_min)
-            st = _clonal_states(int(prep.kind[i]), ct.n_tot_raw[i], n_maj, n_min)
-            r_e, b_e = expected_rb(st[:, 0], st[:, 1], rho, psi, prep.normal_cn[i])
-            ll = _ll_exact(prep, i, r_e, b_e, c)
-            k = int(np.argmax(ll))
-            l_fr = _free_ll(prep, i, rho, psi, ct.n_tot_raw[i], n_maj, n_min, c)
-            p = float(chi2.sf(max(2.0 * (l_fr - float(ll[k])), 0.0), ct.df[i]))
-            significant = min(1.0, p * factor) <= ct.p_cut
-            far = _dev_b(prep, c.b_hat, float(_fold(np.atleast_1d(b_e[k]))[0])) >= cfg.margin_baf
-            if not (significant and far):
+            if _dev_b(prep, c.b_hat, b_state) < cfg.margin_baf:
                 out[i] = True
                 break
     return out

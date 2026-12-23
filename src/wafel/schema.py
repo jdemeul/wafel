@@ -232,9 +232,9 @@ class Config:
     genomes moved to a wrong lattice (124 to 121 right fits)."""
     robust_pieces: bool = True
     """A subclonal call whose depth deviation is under its minimum (so it rests on the
-    haplotype fraction) must survive leaving out any one phase set; otherwise, or with a
-    single phase set, the segment is called clonal and flagged one_phase_set. False
-    restores wafel 0.2.0."""
+    haplotype fraction) must keep a haplotype deviation of at least margin_baf when any
+    one phase set is left out; otherwise, or with a single phase set, the segment is
+    called clonal and flagged one_phase_set. False restores wafel 0.2.0."""
     clonal_rule: str = "min_deviation"
     """How the margins below enter the clonality test.
     "min_deviation" (default; Battenberg's rule): a segment is subclonal when it differs

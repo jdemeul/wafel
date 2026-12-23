@@ -234,3 +234,29 @@ to fit the real counts again with 0.3.0, with the same gates stated on the real 
   and the length of the phase sets and should hold for LongPhase on 30x HiFi. The
   estimate is still computed and written to `run.json` as a diagnostic, with a warning
   when it is more than twice the setting.
+
+**23 December 2026, later, before any fit of real counts here and before any code of WP3
+or WP6.** Two things arrived: the branch `real-data` (5e77a4e, b527b40 and
+`validation/real`) and the count tables of the two undiluted lines, tumour and normal
+(BAM tags, 0.2.0 defaults).
+
+- The branch `real-data` is merged into the caller work before WP3. The rule of section
+  1 about HP tags and `switch_rate` falls away with it.
+- Check D1, real counts, reported and not tuned on: the matched fits of undiluted
+  COLO829 and HG008, without the SV file, once with 0.2.0 and once with the defaults of
+  0.3.0 at the end of each work package. Wanted: purity and ploidy still right; of the
+  megabases that `validation/real/results/stage1_subclonal_calls.tsv` lists as called
+  subclonal on clonal truth, at most half still called subclonal; the calls the report
+  judges real (COLO829: 1p, 10p, 18 and 8; HG008: 1q, 2q, 10 and Xp) still called
+  subclonal over most of their length. The truth tables are not here, so subclonal calls
+  outside the regions called before are counted but cannot be scored. No parameter is
+  chosen by looking at D1; if D1 fails, that is reported and goes back to the plan.
+- WP6, `switch_rate` again. It failed its gate on the cluster on three points: one right
+  fit lost (lost to the tie-break that WP2 changes), more false subclonal genome (which
+  the allowances of WP3 address), and the error in 2+0 not halved. Gate W1, with WP2 and
+  WP3 in place, `switch_rate` 0.15 against 0: right fits in each of V1, V2, V3, V4, V6,
+  V9a, V9b at most one fewer; megabases of clonal truth called subclonal in V9a and V3
+  at most 10% more; and on V9b either interval coverage at least 5 points higher or the
+  mean error of the fraction in 2+0 and 2+1 at least halved. If W1 holds here, 0.15 is
+  proposed as the default for the real mixtures to confirm; it is not made the default
+  on simulations alone, because the cluster's own gate failed.

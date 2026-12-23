@@ -1,0 +1,5 @@
+group	noise	genomes	right_fits
+doubled	default	12	10
+doubled	real_tags	12	10
+near_diploid	default	12	1
+near_diploid	real_tags	12	0

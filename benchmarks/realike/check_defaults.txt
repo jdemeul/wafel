@@ -1,0 +1,22 @@
+# Output of: PYTHONPATH=<worktree of 827e594>/src:<worktree>/benchmarks python benchmarks/realike/check_defaults.py dump REF; python benchmarks/realike/check_defaults.py dump NEW; ... compare REF NEW
+v1 task 5 (tumour_only): bins         rows   24000 identical=True
+v1 task 5 (tumour_only): hap          rows   23412 identical=True
+v1 task 5 (tumour_only): normal_bins  rows       0 identical=True
+v1 task 5 (tumour_only): truth        rows       8 identical=True
+v1 task 6 (matched): bins         rows   24000 identical=True
+v1 task 6 (matched): hap          rows   23651 identical=True
+v1 task 6 (matched): normal_bins  rows   24000 identical=True
+v1 task 6 (matched): truth        rows      20 identical=True
+v3 task 17 (tumour_only): bins         rows   47400 identical=True
+v3 task 17 (tumour_only): hap          rows   48576 identical=True
+v3 task 17 (tumour_only): normal_bins  rows       0 identical=True
+v3 task 17 (tumour_only): truth        rows      38 identical=True
+v8 task 4 (matched): bins         rows   96458 identical=True
+v8 task 4 (matched): hap          rows   99093 identical=True
+v8 task 4 (matched): normal_bins  rows   96458 identical=True
+v8 task 4 (matched): truth        rows     128 identical=True
+v2 task 7 (tumour_only): bins         rows  308837 identical=True
+v2 task 7 (tumour_only): hap          rows  294818 identical=True
+v2 task 7 (tumour_only): normal_bins  rows       0 identical=True
+v2 task 7 (tumour_only): truth        rows      79 identical=True
+all identical

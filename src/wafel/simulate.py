@@ -43,7 +43,8 @@ Optional systematic errors (all off by default, so that the default output is un
    exp(x) on the tumour only, x the sum of two independent stationary AR(1) components
    per chromosome with correlation lengths ``timing_corr_bp`` and variance
    ``timing_sd**2 / 2`` each. It stands for replication timing and other structure that
-   the matched normal does not share. The realised factor is returned per bin in
+   the matched normal does not share. With ``timing_gc_corr`` the field is correlated
+   with GC averaged over 1 Mb (its SD is kept). The realised factor is returned per bin in
    ``truth_bins.timing``; ``timing_covariate`` makes a covariate track from it.
 Both draw from their own random streams (derived from ``seed``). Bursts therefore change
 labels only. The timing field changes molecule rates, so the draws of the main stream
@@ -126,6 +127,9 @@ NOISE_PROFILES: dict[str, dict] = {
 }
 #: correlation lengths (bp) of the two timing components: a choice, not a measurement
 TIMING_CORR_BP = (1_500_000, 20_000_000)
+#: GC is averaged over this length before it is correlated with the timing field
+#: (``timing_gc_corr``), the scale at which the real depth follows GC
+_GC_SMOOTH_BP = 1_000_000
 
 
 # --------------------------------------------------------------------------- #
@@ -667,6 +671,37 @@ def _sample_tables(chrom, starts, ends, gc, n_valid, n_het, cs, ce, L, hap, fail
     return bins, hap_df
 
 
+def _gc_smooth(gc: np.ndarray, n: int) -> np.ndarray:
+    """Running mean of the bin GC over n bins (bins without valid sequence left out)."""
+    ok = np.isfinite(gc)
+    k = np.ones(n)
+    num = np.convolve(np.where(ok, gc, 0.0), k, mode="same")
+    den = np.convolve(ok.astype(float), k, mode="same")
+    with np.errstate(invalid="ignore", divide="ignore"):
+        return np.where(den > 0, num / den, np.nan)
+
+
+def _apply_timing(tracks, comps, timing_sd, gc_corr, bin_size):
+    """Turn the timing components into the field exp(x) and multiply it into the tumour's
+    rate factor (in place: ``comps[chrom]`` becomes the field). x is the sum of the
+    components; with ``gc_corr`` != 0 it becomes gc_corr * timing_sd * z +
+    sqrt(1 - gc_corr^2) * x, z the 1 Mb running mean of GC standardised over the genome's
+    valid bins, so the field keeps its SD and has correlation gc_corr with 1 Mb GC."""
+    if gc_corr != 0.0:
+        n = max(round(_GC_SMOOTH_BP / bin_size), 1)
+        sm = {c: _gc_smooth(t[3], n) for c, t in tracks.items()}
+        allv = np.concatenate([v[np.isfinite(v)] for v in sm.values()])
+        mu, sd = float(allv.mean()), float(allv.std())
+        for c, parts in comps.items():
+            z = np.nan_to_num((sm[c] - mu) / sd, nan=0.0)
+            comps[c] = [gc_corr * timing_sd * z + np.sqrt(1.0 - gc_corr**2) * sum(parts)]
+    for c in list(comps):
+        field_c = np.exp(sum(comps[c]))
+        comps[c] = field_c
+        st, en, nv, gc, f_t, fail_t, f_n = tracks[c]
+        tracks[c] = (st, en, nv, gc, f_t * field_c, fail_t, f_n)
+
+
 def _weighted_median(x, w):
     o = np.argsort(x)
     cw = np.cumsum(w[o])
@@ -701,6 +736,7 @@ def simulate(
     tag_burst_flip: float = 0.5,
     timing_sd: float = 0.0,
     timing_corr_bp: tuple[float, float] = TIMING_CORR_BP,
+    timing_gc_corr: float = 0.0,
 ) -> SimResult:
     """Simulate bins and hap tables of a tumour (and optionally its matched normal).
 
@@ -716,6 +752,8 @@ def simulate(
         raise ValueError("burst rate and timing_sd must be >= 0 and tag_burst_len > 0")
     if len(timing_corr_bp) != 2 or min(timing_corr_bp) <= 0:
         raise ValueError("timing_corr_bp must be two positive lengths")
+    if not -1.0 <= timing_gc_corr <= 1.0:
+        raise ValueError("timing_gc_corr must be in [-1, 1]")
     rng_t = np.random.default_rng([seed, _STREAM_TIMING]) if timing_sd > 0 else None
     rng_b = np.random.default_rng([seed, _STREAM_BURSTS]) if tag_burst_rate_per_mb > 0 else None
     if sex not in ("XX", "XY"):
@@ -771,10 +809,9 @@ def simulate(
         f_t, fail_t = _artefacts(rng, nb, bin_size, gc, fixed=fixed, wave_amp=wave_amp,
                                  gc_strength=gc_bias, gc_opt=_GC_OPTIMUM_TUMOUR,
                                  overdispersion=overdispersion, lowmap_frac=lowmap_frac)
-        if rng_t is not None:  # timing field: tumour only, after the default artefacts
-            x = sum(_ar1(rng_t, nb, timing_sd / np.sqrt(2.0), cl / bin_size) for cl in timing_corr_bp)
-            timing_by_chrom[chrom] = np.exp(x)
-            f_t = f_t * timing_by_chrom[chrom]
+        if rng_t is not None:  # timing field components (applied to f_t after this loop)
+            timing_by_chrom[chrom] = [_ar1(rng_t, nb, timing_sd / np.sqrt(2.0), cl / bin_size)
+                                      for cl in timing_corr_bp]
         f_n = None
         if normal_depth is not None:
             f_n, _ = _artefacts(rng, nb, bin_size, gc, fixed=fixed, wave_amp=0.0,
@@ -782,6 +819,8 @@ def simulate(
                                 overdispersion=overdispersion, lowmap_frac=0.0)
         tracks[chrom] = (starts, ends, n_valid, gc, f_t, fail_t, f_n)
         fixed_by_chrom[chrom] = fixed
+    if timing_by_chrom:
+        _apply_timing(tracks, timing_by_chrom, timing_sd, timing_gc_corr, bin_size)
     valid_f = np.concatenate([t[4][t[2] > 0] for t in tracks.values()])
     f_mean_t = float(valid_f.mean())
     f_mean_n = (float(np.concatenate([t[6][t[2] > 0] for t in tracks.values()]).mean())
@@ -912,6 +951,7 @@ def simulate(
         tag_burst_rate_per_mb=tag_burst_rate_per_mb, tag_burst_len=tag_burst_len,
         tag_burst_flip=tag_burst_flip, n_bursts=len(bursts_df),
         timing_sd=timing_sd, timing_corr_bp=tuple(float(x) for x in timing_corr_bp),
+        timing_gc_corr=timing_gc_corr,
         timing_sd_realised=timing_sd_realised,
     )
     return SimResult(bins=bins, hap=hap, normal_bins=normal_bins, truth_segments=truth,

@@ -13,6 +13,8 @@ Designs (docs/dev/PLAN_0.3.md, section 2):
   archetype's state on each arm, the rest 1+1; archetype x purity {0.4, 0.7} x f {0.1,
   0.2, 0.3, 0.5, 0.7} x depth {30, 20}: 40 genomes, real_tags, timing_sd 0.008 for
   ``tri`` and 0.027 for ``hypo``. The normal is 30x throughout.
+- The ``hypo`` genomes with timing_sd 0.027 (V9a and V9b) have a timing field
+  correlated with 1 Mb GC (timing_gc_corr = V9_GC_CORR, after HG008).
 - V10, ploidy ambiguity: genomes of 480 Mb (12 chromosomes of 40 Mb, about the size of a
   V3 genome), matched normal 30x, purity {0.4, 0.7} x noise {default, real_tags} x 2
   replicates; 24 near-diploid genomes with one subclone in 45 to 55% of the cells over
@@ -31,6 +33,7 @@ whatever ``wafel`` is on the import path on such a file and scores it.
 from __future__ import annotations
 
 import gzip
+import json
 import pickle
 import time
 from dataclasses import replace
@@ -66,6 +69,11 @@ V9B_PURITY = (0.4, 0.7)
 V9B_F = (0.1, 0.2, 0.3, 0.5, 0.7)
 V9B_DEPTH = (30, 20)
 V9B_TIMING = {"tri": 0.008, "hypo": 0.027}
+#: correlation of the timing field with 1 Mb GC: only where the field is HG008-like
+#: (hypo, timing_sd 0.027); 0.85 gives r = 0.445 and 0.447 between 1 Mb windows within
+#: segments (real HG008 0.48, target 0.38 to 0.58; calibration/gc_corr_sweep.tsv).
+#: COLO829 (tri) showed r = -0.15, taken as 0.
+V9_GC_CORR = 0.85
 NORMAL_DEPTH = 30.0
 #: covariate tracks cached with each V9 genome: correlation with the true timing field
 COVARIATE_CORR = (0.5, 0.9)
@@ -305,17 +313,26 @@ def v10_profile(rng, group: str, cover: float):
 # --------------------------------------------------------------------------- #
 # simulation and cache
 # --------------------------------------------------------------------------- #
+def sim_kwargs(task: dict) -> dict:
+    """Noise settings passed to simulate() for a task (profiles as they are now)."""
+    if task["exp"] in ("v9a", "v9b"):
+        kw = dict(_noise_kw(task["tags"]), timing_sd=task["timing_sd"])
+        if task["archetype"] == "hypo" and task["timing_sd"] == 0.027:
+            kw["timing_gc_corr"] = V9_GC_CORR
+        return kw
+    return _noise_kw(task["noise"])
+
+
 def simulate_task(task: dict):
     """(SimResult, events or None, extra dict) for one task."""
     rng = np.random.default_rng(task["seed"])
     extra = {}
+    kw = sim_kwargs(task)
     if task["exp"] in ("v9a", "v9b"):
         planted = PLANTED_CHROMS[task["archetype"]] if task["exp"] == "v9b" else ()
         g, prof, edf = archetype_profile(rng, task["archetype"], planted=planted, f=task.get("f", 1.0))
-        kw = dict(_noise_kw(task["tags"]), timing_sd=task["timing_sd"])
     else:
         g, prof, edf, f = v10_profile(rng, task["group"], task["cover"])
-        kw = _noise_kw(task["noise"])
         extra["frac_subclone"] = f
     res = sim.simulate(prof, g, purity=task["purity"], depth=task["depth"], tumour_only=False,
                        normal_depth=NORMAL_DEPTH, seed=task["seed"], **kw)
@@ -326,10 +343,19 @@ def cache_path(task: dict, cache_dir: Path | None = None) -> Path:
     return Path(cache_dir or CACHE_DIR) / task["set"] / f"{task['key']}.pkl.gz"
 
 
+def _stamp(task: dict) -> dict:
+    return dict(seed=int(task["seed"]), **{k: float(v) for k, v in sim_kwargs(task).items()})
+
+
 def build(task: dict, cache_dir: Path | None = None) -> Path:
-    """Simulate one genome and cache its tables; does nothing if the file exists."""
+    """Simulate one genome and cache its tables. An existing file is reused if the noise
+    settings it was simulated with (recorded beside it in <key>.json) are those of the
+    task now; otherwise it is stale and an error is raised (delete it to rebuild)."""
     path = cache_path(task, cache_dir)
+    stamp = path.with_name(path.name.replace(".pkl.gz", ".json"))
     if path.exists():
+        if stamp.exists() and json.loads(stamp.read_text()) != _stamp(task):
+            raise RuntimeError(f"stale cache {path}: simulated with {stamp.read_text()}, task needs {_stamp(task)}")
         return path
     path.parent.mkdir(parents=True, exist_ok=True)
     t0 = time.perf_counter()
@@ -346,6 +372,7 @@ def build(task: dict, cache_dir: Path | None = None) -> Path:
     with gzip.open(tmp, "wb", compresslevel=3) as fh:
         pickle.dump(keep, fh, protocol=pickle.HIGHEST_PROTOCOL)
     tmp.rename(path)
+    stamp.write_text(json.dumps(_stamp(task)))
     return path
 
 
@@ -448,6 +475,14 @@ def fit_cached(path, cfg: Config | None = None, oracle: bool = True, with_pieces
             row.update({f"sol{k + 1}_purity": s["purity"], f"sol{k + 1}_ploidy": s["ploidy"],
                         f"sol{k + 1}_distance": s["distance"], f"sol{k + 1}_frac_subclonal": s["frac_subclonal"],
                         f"sol{k + 1}_flags": s["flags"]})
+    from . import depth_stats as ds
+    from . import phasing_stats as ps
+    row.update(ds.gc_wave_corr(chain["bins"], chain["segs"]))
+    if task.get("purity") == 1.0:
+        row.update(ps.minority_by_cut(c["hap"], chain["segs"], c["truth"]))
+        row.update({f"{k}_10mb": v for k, v in
+                    ps.minority_by_cut(c["hap"], chain["segs"], c["truth"], min_seg=10_000_000).items()})
+        row.update({f"ph_{k}": v for k, v in ps.phasing_stats(c["hap"], c["truth"], chain["pieces"]).items()})
     out = {f"{task['exp']}_genomes": [row]}
     orc = None
     if oracle:

@@ -22,6 +22,11 @@ the other label is a phasing or tagging error. The statistics, fixed here once:
   n_h2 within the region; pooled over phase sets (sum of minors / sum of tagged).
 - **Minor share inside wafel's pieces**: the same on the ``pieces`` table of
   ``segment.segment`` (pieces wholly inside the region), pooled.
+- **Minority share by cut** (``minority_by_cut``, as measured on the real counts):
+  pieces are phase set by wafel segment, for segments wholly inside clonal LOH truth;
+  uncut, or cut into stretches of 500, 50 or 10 kb (by bin start); for each piece the
+  smaller of n_h1 and n_h2, pooled over pieces (sum of minorities / sum of tagged).
+  Reported for all such segments and for segments of 10 Mb or more.
 """
 from __future__ import annotations
 
@@ -99,3 +104,48 @@ def phasing_stats(hap: pd.DataFrame, truth: pd.DataFrame, pieces: pd.DataFrame |
         pm = np.minimum(p["n_h1"], p["n_h2"]).to_numpy(float)
         out.update(n_pieces=int(len(p)), minor_pieces_pct=100.0 * pm.sum() / max(pt.sum(), 1))
     return out
+
+
+CUTS = {"uncut": None, "500kb": 500_000, "50kb": 50_000, "10kb": 10_000}
+
+
+def minority_by_cut(hap: pd.DataFrame, segs: pd.DataFrame, truth: pd.DataFrame, min_seg: int = 0) -> dict:
+    reg = loh_regions(truth, min_len=0)
+    sg = segs[_inside(segs, reg) & ((segs["end"] - segs["start"]) >= min_seg)][["chrom", "start", "end"]]
+    sg = sg.reset_index(drop=True)
+    out = {}
+    h = hap.copy()
+    h["seg"] = -1
+    for chrom, g in sg.groupby("chrom", sort=False):
+        sel = np.flatnonzero(h["chrom"].to_numpy() == chrom)
+        if sel.size == 0:
+            continue
+        s = h["start"].to_numpy()[sel]
+        e = h["end"].to_numpy()[sel]
+        o = np.argsort(g["start"].to_numpy())
+        gs, ge, gi = g["start"].to_numpy()[o], g["end"].to_numpy()[o], g.index.to_numpy()[o]
+        k = np.searchsorted(gs, s, side="right") - 1
+        ok = (k >= 0) & (e <= ge[np.maximum(k, 0)])
+        h.loc[h.index[sel[ok]], "seg"] = gi[k[ok]]
+    h = h[h["seg"] >= 0]
+    out["n_segments"] = len(sg)
+    out["mb_segments"] = float((sg["end"] - sg["start"]).sum()) / 1e6
+    for name, cut in CUTS.items():
+        key = ["seg", "ps"] if cut is None else ["seg", "ps", h["start"] // cut]
+        a = h.groupby(key)[["n_h1", "n_h2"]].sum()
+        tot = float((a["n_h1"] + a["n_h2"]).sum())
+        out[f"minority_{name}_pct"] = 100.0 * float(np.minimum(a["n_h1"], a["n_h2"]).sum()) / max(tot, 1.0)
+    return out
+
+
+def phase_set_sizes(hap: pd.DataFrame, phaselets: pd.DataFrame) -> pd.DataFrame:
+    """Phase sets by tagged molecules (classes 200-1,000, 1,000-5,000, over 5,000): number
+    and median length (Mb), as reported for the real normals."""
+    n = hap.groupby(["chrom", "ps"])[["n_h1", "n_h2"]].sum().sum(axis=1).rename("n").reset_index()
+    ph = phaselets.assign(len_mb=(phaselets["end"] - phaselets["start"]) / 1e6)[["chrom", "ps", "len_mb"]]
+    m = n.merge(ph, on=["chrom", "ps"], how="left")
+    rows = []
+    for lo, hi in ((200, 1000), (1000, 5000), (5000, np.inf)):
+        x = m[(m["n"] >= lo) & (m["n"] < hi)]
+        rows.append(dict(cls=f"{lo}-{hi}", n_sets=len(x), median_len_mb=float(x["len_mb"].median()) if len(x) else np.nan))
+    return pd.DataFrame(rows)

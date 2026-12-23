@@ -18,6 +18,16 @@ Definitions of the targets, fixed here:
   to 80% of them.
 - T4: every matched genome of V9a and V9b: ``kappa`` in 1.05 to 1.3 and ``phi_b`` in 1.0
   to 1.4; met when at least 90% of the genomes have both in range.
+
+Two further targets (plan amendment of 23 December, night):
+
+- P1, phasing: V9a genomes at purity 1 with ``real_tags``: share of tagged molecules on
+  the minority side of their piece in clonal LOH (phasing_stats.minority_by_cut) for
+  uncut pieces in 3 to 6.5% and for 50 kb pieces in 1.2 to 2.8%; pooled over the
+  genomes as the mean weighted by the LOH segment Mb.
+- G1, GC: V9a ``hypo`` genomes at purity 1 with timing_sd 0.027: r between the log
+  depth ratio of 1 Mb windows and their GC, centred within segments of 5 Mb or more
+  (depth_stats.gc_wave_corr), in 0.38 to 0.58 in each.
 """
 from __future__ import annotations
 
@@ -33,6 +43,9 @@ T3_RANGE = (0.55, 0.80)
 T4_KAPPA = (1.05, 1.3)
 T4_PHI = (1.0, 1.4)
 T4_SHARE = 0.9
+P1_UNCUT = (3.0, 6.5)
+P1_50KB = (1.2, 2.8)
+G1_RANGE = (0.38, 0.58)
 
 
 def _bool(s) -> pd.Series:
@@ -156,6 +169,26 @@ def targets(d) -> pd.DataFrame:
         rows.append(dict(target="T3", condition="V9b, right fits: intervals cover the planted fraction in 55 to 80%",
                          achieved=f"{k} of {n} ({100 * p:.0f}%)", value=p,
                          met=bool(n and T3_RANGE[0] <= p <= T3_RANGE[1])))
+    if "v9a_genomes" in d and "minority_uncut_pct" in d["v9a_genomes"]:
+        g = d["v9a_genomes"]
+        x = g[(g["purity"] == 1.0) & (g["tags"] == "real_tags")]
+        w = x["mb_segments"]
+        vals = {}
+        for key, rng in (("minority_uncut_pct", P1_UNCUT), ("minority_50kb_pct", P1_50KB)):
+            vals[key] = (float(np.average(x[key], weights=w)), rng)
+        per = "; ".join(f"{a}/{t}: uncut {u:.2f}%, 500 kb {f5:.2f}%, 50 kb {f:.2f}%, 10 kb {k:.2f}% ({m:.0f} Mb)" for a, t, u, f5, f, k, m in
+                        zip(x["archetype"], x["timing_sd"], x["minority_uncut_pct"], x["minority_500kb_pct"],
+                            x["minority_50kb_pct"], x["minority_10kb_pct"], w))
+        rows.append(dict(target="P1", condition="V9a, purity 1, real_tags: minority share in clonal LOH, uncut pieces "
+                         "3 to 6.5%, 50 kb pieces 1.2 to 2.8% (mean weighted by LOH segment Mb)",
+                         achieved=f"uncut {vals['minority_uncut_pct'][0]:.2f}%, 50 kb {vals['minority_50kb_pct'][0]:.2f}%; " + per,
+                         value=np.nan, met=all(r[0] <= v <= r[1] for v, r in vals.values())))
+        y = g[(g["purity"] == 1.0) & (g["archetype"] == "hypo") & (g["timing_sd"] == 0.027)]
+        rows.append(dict(target="G1", condition="V9a, hypo, purity 1, timing 0.027: r of 1 Mb log depth ratio with "
+                         "1 Mb GC within segments of 5 Mb or more in 0.38 to 0.58",
+                         achieved="; ".join(f"{t}: r {r:.3f}, slope {sl:.2f} over {n} windows" for t, r, sl, n in
+                                            zip(y["tags"], y["gc_r"], y["gc_slope"], y["n_windows"])),
+                         value=float(y["gc_r"].mean()), met=bool(len(y) and y["gc_r"].between(*G1_RANGE).all())))
     gs = [d[k] for k in ("v9a_genomes", "v9b_genomes") if k in d]
     if gs:
         g = pd.concat(gs, ignore_index=True)

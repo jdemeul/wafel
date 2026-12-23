@@ -70,6 +70,17 @@ chr20  38430000  43440000  5.01   2+1 2.357 0.682       False  0.078  0.015  gai
    all (567 segments): uncut 3.92%; 2000 kb 3.42%; 1000 kb 3.29%; 500 kb 2.85%; 250 kb 2.37%; 100 kb 1.85%; 50 kb 1.53%; 10 kb 0.90%
    10 Mb or more (3 segments): uncut 1.79%; 2000 kb 1.57%; 1000 kb 1.56%; 500 kb 1.56%; 250 kb 1.44%; 100 kb 1.13%; 50 kb 0.89%; 10 kb 0.51%
    under 3 Mb (495 segments): uncut 3.89%; 2000 kb 3.57%; 1000 kb 3.49%; 500 kb 3.11%; 250 kb 2.76%; 100 kb 2.21%; 50 kb 1.85%; 10 kb 1.09%
+## 7. LOH, 1343 pieces of 200 molecules or more, 693 Mb: minority against the bin's own majority 0.77%; inverted stretches 730 (1.05 per Mb) holding 3.31% of the molecules; at the edge of their piece 22% (33% of their molecules)
+              n  share_of_stretches_%  per_Mb  share_of_all_molecules_%
+kb                                                                     
+10 kb       439                60.137   0.633                     0.449
+20-30 kb    147                20.137   0.212                     0.361
+40-100 kb    94                12.877   0.136                     0.723
+110-300 kb   38                 5.205   0.055                     0.950
+0.3-1 Mb     11                 1.507   0.016                     0.585
+>1 Mb         1                 0.137   0.001                     0.241
+   length quantiles 50/75/90/99% (kb): [10.0, 20.0, 80.0, 367.10000000000036]
+   pieces of 500 molecules or more: 893; minority share median 0.71%, 90% 6.49%; above 10%: 8.1% of pieces, holding 70% of the minority molecules
 ## 5. log depth ratio against 1 Mb GC: within segments of 5 Mb or more (1916 windows of 1 Mb) slope -0.160 per unit GC, r -0.15 (segments of 3 Mb or more: slope -0.154); between segments of 3 Mb or more with b within 0.01 of a clonal value (113 segments, 1485 Mb) r -0.16, SD of their depth deviation 0.0285
 ## 6. after a linear correction for 1 Mb GC: sigma_wave 0.0225 (5 Mb apart), 0.0151 (within segments)
 
@@ -85,6 +96,17 @@ chr20  38430000  43440000  5.01   2+1 2.357 0.682       False  0.078  0.015  gai
    all (1036 segments): uncut 5.58%; 2000 kb 5.12%; 1000 kb 4.57%; 500 kb 3.91%; 250 kb 3.33%; 100 kb 2.64%; 50 kb 2.17%; 10 kb 1.37%
    10 Mb or more (7 segments): uncut 5.82%; 2000 kb 5.34%; 1000 kb 4.72%; 500 kb 3.99%; 250 kb 3.64%; 100 kb 3.14%; 50 kb 2.80%; 10 kb 2.23%
    under 3 Mb (893 segments): uncut 6.53%; 2000 kb 6.15%; 1000 kb 5.63%; 500 kb 4.95%; 250 kb 4.32%; 100 kb 3.50%; 50 kb 2.96%; 10 kb 1.85%
+## 7. LOH, 2200 pieces of 200 molecules or more, 1124 Mb: minority against the bin's own majority 1.07%; inverted stretches 1176 (1.05 per Mb) holding 4.55% of the molecules; at the edge of their piece 25% (33% of their molecules)
+              n  share_of_stretches_%  per_Mb  share_of_all_molecules_%
+kb                                                                     
+10 kb       611                51.956   0.544                     0.456
+20-30 kb    277                23.554   0.246                     0.518
+40-100 kb   169                14.371   0.150                     0.878
+110-300 kb   87                 7.398   0.077                     1.290
+0.3-1 Mb     32                 2.721   0.028                     1.404
+>1 Mb         0                 0.000   0.000                     0.000
+   length quantiles 50/75/90/99% (kb): [10.0, 30.0, 110.0, 455.0]
+   pieces of 500 molecules or more: 1288; minority share median 0.73%, 90% 14.94%; above 10%: 11.8% of pieces, holding 78% of the minority molecules
 ## 5. log depth ratio against 1 Mb GC: within segments of 5 Mb or more (1493 windows of 1 Mb) slope 0.689 per unit GC, r 0.48 (segments of 3 Mb or more: slope 0.685); between segments of 3 Mb or more with b within 0.01 of a clonal value (171 segments, 1244 Mb) r 0.76, SD of their depth deviation 0.0483
 ## 6. after a linear correction for 1 Mb GC: sigma_wave 0.0311 (5 Mb apart), 0.0167 (within segments)
 
@@ -100,5 +122,3 @@ COLO829 GC + wave margin + flip 0.06     0.068           661      16/26       12
   HG008             GC + wave margin     0.093           747     82/160        32/32 202/292             431/438   105/105    132/132        NaN       NaN   147/147
   HG008 GC + wave margin + flip 0.03     0.093           745     82/160        30/32 202/292             431/438   105/105    132/132        NaN       NaN   147/147
   HG008 GC + wave margin + flip 0.06     0.093           681     82/160        17/32 192/292             390/438   105/105    132/132        NaN       NaN   147/147
-
-wrote 563 target segments to /home/claude/realdata/d1/d1_targets_check.tsv

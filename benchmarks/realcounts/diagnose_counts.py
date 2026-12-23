@@ -16,6 +16,7 @@ Sections printed:
   4  share of molecules on the minority side of their piece in LOH, pieces uncut and cut
   5  depth ratio against GC averaged over 1 Mb, within and between segments
   6  emulation of the planned rules on the 0.2.0 segments (margins only, no refit)
+  7  LOH: stretches whose labels are inverted against the rest of their piece, by length
 With --targets-out the classes of section 6 are written as the target table of check D1.
 
 Run through the Claude Science submit tool or plain python; about one minute.
@@ -145,6 +146,54 @@ def merge_haps(counts, line, seg):
     return m
 
 
+def inverted_stretches(loh):
+    """Runs of 10 kb bins whose majority label is opposite to that of their piece (phase set by segment)."""
+    d = loh.copy()
+    d["n"] = d.n_h1_t + d.n_h2_t
+    d = d[d.n > 0].sort_values(["seg", "ps", "start"])
+    runs, tot_mol, tot_mb, minor_bin, n_pieces = [], 0.0, 0.0, 0.0, 0
+    for _, g in d.groupby(["seg", "ps"], sort=False):
+        if g.n.sum() < 200 or len(g) < 5:
+            continue
+        n_pieces += 1
+        h1, h2, n, st = g.n_h1_t.values, g.n_h2_t.values, g.n.values, g.start.values
+        a = h1 if h1.sum() >= h2.sum() else h2
+        inv = (a / n < 0.5) & (n >= 6)
+        tot_mol += n.sum()
+        tot_mb += len(g) * 0.01
+        minor_bin += np.minimum(a, n - a).sum()
+        i = 0
+        while i < len(g):
+            if inv[i]:
+                j = i
+                while j + 1 < len(g) and inv[j + 1] and st[j + 1] - st[j] <= 30000:
+                    j += 1
+                runs.append(dict(kb=(st[j] + 10000 - st[i]) / 1e3, mol=n[i:j + 1].sum(), edge=(i == 0) or (j == len(g) - 1)))
+                i = j + 1
+            else:
+                i += 1
+    R = pd.DataFrame(runs)
+    print(f"## 7. LOH, {n_pieces} pieces of 200 molecules or more, {tot_mb:.0f} Mb: minority against the bin's own majority "
+          f"{minor_bin / tot_mol * 100:.2f}%; inverted stretches {len(R)} ({len(R) / tot_mb:.2f} per Mb) holding "
+          f"{R.mol.sum() / tot_mol * 100:.2f}% of the molecules; at the edge of their piece {R.edge.mean() * 100:.0f}% "
+          f"({R[R.edge].mol.sum() / R.mol.sum() * 100:.0f}% of their molecules)")
+    cls = pd.cut(R.kb, [0, 10, 30, 100, 300, 1000, 1e9], labels=["10 kb", "20-30 kb", "40-100 kb", "110-300 kb", "0.3-1 Mb", ">1 Mb"])
+    t = R.groupby(cls, observed=False).agg(n=("kb", "size"), mol=("mol", "sum"))
+    t["share_of_stretches_%"] = t.n / len(R) * 100
+    t["per_Mb"] = t.n / tot_mb
+    t["share_of_all_molecules_%"] = t.mol / tot_mol * 100
+    print(t.drop(columns="mol").round(3).to_string())
+    print("   length quantiles 50/75/90/99% (kb):", [float(R.kb.quantile(q)) for q in (.5, .75, .9, .99)])
+    per = d.groupby(["seg", "ps"]).agg(h1=("n_h1_t", "sum"), h2=("n_h2_t", "sum"))
+    per["n"] = per.h1 + per.h2
+    per = per[per.n >= 500]
+    per["minor"] = np.minimum(per.h1, per.h2) / per.n
+    hi = per.minor > 0.1
+    print(f"   pieces of 500 molecules or more: {len(per)}; minority share median {per.minor.median() * 100:.2f}%, 90% "
+          f"{per.minor.quantile(.9) * 100:.2f}%; above 10%: {hi.mean() * 100:.1f}% of pieces, holding "
+          f"{(per.minor * per.n)[hi].sum() / (per.minor * per.n).sum() * 100:.0f}% of the minority molecules")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--fit", required=True)
@@ -222,6 +271,9 @@ def main():
             txt = "; ".join(f"{'uncut' if not c else str(int(c / 1e3)) + ' kb'} {pooled(df, c) * 100:.2f}%"
                             for c in (0, 2_000_000, 1_000_000, 500_000, 250_000, 100_000, 50_000, 10_000))
             print(f"   {nm} ({df.seg.nunique()} segments): {txt}")
+
+        # ---- 7. inverted stretches in LOH (printed here, numbered 7)
+        inverted_stretches(loh)
 
         # ---- 5. megabase GC
         ws = w[w.seg >= 0].copy()

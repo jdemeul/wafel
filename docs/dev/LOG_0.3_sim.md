@@ -42,8 +42,9 @@ on `kappa` (52 of 64 genomes in range, median 1.066, minimum 1.034; `phi_b` 64 o
 and timing 0.008, and four V9b genomes at purity 0.7, 30x). Settings (rate per Mb, mean
 length, flip): A 0.75, 50 kb, 0.5 (the calibrated profile); B 0.2, 500 kb, 0.1; C 0.2, 1 Mb,
 0.06; D 0.15, 2 Mb, 0.05; E 0.15, 1 Mb, 0.1; F 0.3, 200 kb, 0.2. Clonal truth called
-subclonal at purity 1, tri / hypo: A 12.4 / 54.7 Mb (from the full run), B 23.4 / 51.3, C and
-D at most 15.6, E 11.9 / 47.4, F 23.8 / 77.9; T1 needs 229 Mb or more in each. Oracle mean
+subclonal at purity 1, tri / hypo: A 12.4 / 54.7 Mb, B 23.4 / 51.3, C 16.2 / 28.3, D 4.3 /
+15.6, E 11.9 / 47.4, F 23.8 / 77.9; T1 needs 229 Mb or more in each. Mixed windows, tri /
+hypo: A 6.8 / 5.7%, B 2.3 / 2.3%, C 1.3 / 1.3%, D 1.0 / 1.1%, E 1.8 / 2.2%, F 3.7 / 3.8%. Oracle mean
 error of the fraction in 2+0 / 2+1: A -0.0175 / -0.0153, B -0.0100 / -0.0077, F -0.0134 /
 -0.0129, the others weaker. No setting comes near T1, and A gives the largest bias, so the
 profile was not changed. Long weak bursts, which shift the haplotype fraction of whole

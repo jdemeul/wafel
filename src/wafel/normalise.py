@@ -754,3 +754,149 @@ def covariate_refit(bins: pd.DataFrame, segments: pd.DataFrame, cfg: Config | No
     out.attrs["covariates"] = info
     return out
 
+
+# --------------------------------------------------------------------------- #
+# depth waves (Config.systematic_allowance)
+# --------------------------------------------------------------------------- #
+#: windows of the wave estimates
+WAVE_WINDOW_BP = 1_000_000
+#: lag estimate: windows this far apart on one chromosome (about the shortest scale of
+#: replication-timing waves; copy-number steps between them are rare and the MAD is
+#: robust to them)
+WAVE_LAG_BP = 5_000_000
+#: within-segment estimate: only segments of this length or more
+WAVE_MIN_SEGMENT_BP = 10_000_000
+
+
+def _windows(bins: pd.DataFrame, sidx: np.ndarray | None = None) -> pd.DataFrame:
+    """1 Mb window sums of depth, expected depth and molecules over unmasked autosomal
+    bins: one row per (chromosome, window[, segment]) with at least half its bins."""
+    b = bins.reset_index(drop=True)
+    bin_size = int(np.median((b["end"] - b["start"]).to_numpy()))
+    k = max(1, int(round(WAVE_WINDOW_BP / bin_size)))
+    use = (~b["mask"].to_numpy(bool)) & _autosomal(b["chrom"]) & (b["expected"].to_numpy(float) > 0)
+    df = pd.DataFrame({"c": pd.factorize(b["chrom"])[0], "w": b["start"].to_numpy(np.int64) // WAVE_WINDOW_BP,
+                       "s": -1 if sidx is None else sidx,
+                       "d": b["depth"].to_numpy(float), "e": b["expected"].to_numpy(float),
+                       "n": b["n_reads"].to_numpy(float),
+                       "m": (b["n_reads_normal"].to_numpy(float) if "n_reads_normal" in b.columns
+                             else np.full(len(b), np.nan)), "one": 1})[use]
+    if sidx is not None:
+        df = df[df["s"] >= 0]
+    agg = df.groupby(["c", "w", "s"], sort=True).agg(
+        d=("d", "sum"), e=("e", "sum"), n=("n", "sum"), m=("m", lambda v: v.sum(min_count=1)),
+        cnt=("one", "sum")).reset_index()
+    agg = agg[(agg["cnt"] >= 0.5 * k) & (agg["d"] > 0) & (agg["e"] > 0) & (agg["n"] > 0)]
+    return agg.reset_index(drop=True)
+
+
+def _sampling_var(agg: pd.DataFrame, kappa: float) -> np.ndarray:
+    m = agg["m"].to_numpy(float)
+    inv_m = np.where(np.isfinite(m) & (m > 0), 1.0 / np.where(m > 0, m, 1.0), 0.0)
+    return kappa * (1.0 / agg["n"].to_numpy(float) + inv_m)
+
+
+def estimate_waves(bins: pd.DataFrame, segments: pd.DataFrame, noise: dict) -> dict:
+    """Relative SD of systematic depth variation between megabases (``sigma_wave``).
+
+    The larger of two estimates, each net of the sampling variance that ``kappa``
+    predicts for a 1 Mb window (kappa / molecules, plus the normal's in ratio mode),
+    floored at 0:
+
+    - ``sigma_wave_lag``: log depth ratio of 1 Mb windows 5 Mb apart on one chromosome;
+      (1.4826 MAD of the differences)^2 / 2. Robust to copy-number steps, blind to
+      structure longer than about 10 Mb.
+    - ``sigma_wave_seg``: 1 Mb windows of segments of 10 Mb or more, log ratio around the
+      median of their segment; (1.4826 MAD)^2.
+    """
+    kappa = float(noise["kappa"])
+    out = dict(sigma_wave_lag=np.nan, sigma_wave_seg=np.nan, n_windows_lag=0, n_windows_seg=0)
+    agg = _windows(bins)
+    if len(agg):
+        ly = np.log(agg["d"] / agg["e"]).to_numpy(float)
+        sv = _sampling_var(agg, kappa)
+        key = {(c, w): i for i, (c, w) in enumerate(zip(agg["c"], agg["w"]))}
+        lag = WAVE_LAG_BP // WAVE_WINDOW_BP
+        pairs = [(i, key[(c, w + lag)]) for i, (c, w) in enumerate(zip(agg["c"], agg["w"])) if (c, w + lag) in key]
+        if len(pairs) >= 10:
+            i, j = np.array(pairs).T
+            dd = ly[i] - ly[j]
+            sd = _MAD_TO_SD * np.median(np.abs(dd - np.median(dd)))
+            v = sd**2 / 2.0 - float(np.median(0.5 * (sv[i] + sv[j])))
+            out.update(sigma_wave_lag=float(np.sqrt(max(v, 0.0))), n_windows_lag=int(len(pairs)))
+            # diagnostic only: the same over pairs inside one segment (no copy-number step
+            # between them); not used in sigma_wave
+            sid = _segment_index(bins.reset_index(drop=True), segments.reset_index(drop=True))
+            b = bins.reset_index(drop=True)
+            key_s = pd.Series(sid, index=pd.MultiIndex.from_arrays(
+                [pd.factorize(b["chrom"])[0], b["start"].to_numpy(np.int64) // WAVE_WINDOW_BP])).groupby(level=[0, 1]).agg(
+                lambda x: int(x.iloc[0]) if (x == x.iloc[0]).all() else -1)
+            si = key_s.reindex(list(zip(agg["c"], agg["w"]))).to_numpy()
+            same = (si[i] == si[j]) & (si[i] >= 0)
+            if same.sum() >= 10:
+                d2 = dd[same]
+                sd2 = _MAD_TO_SD * np.median(np.abs(d2 - np.median(d2)))
+                v2 = sd2**2 / 2.0 - float(np.median(0.5 * (sv[i][same] + sv[j][same])))
+                out["sigma_wave_lag_within_segments"] = float(np.sqrt(max(v2, 0.0)))
+    seg = segments.reset_index(drop=True)
+    long_seg = (seg["end"] - seg["start"]).to_numpy(float) >= WAVE_MIN_SEGMENT_BP
+    if long_seg.any():
+        sidx = _segment_index(bins.reset_index(drop=True), seg)
+        sidx = np.where((sidx >= 0) & long_seg[np.maximum(sidx, 0)], sidx, -1)
+        agg = _windows(bins, sidx)
+        if len(agg) >= 10:
+            ly = np.log(agg["d"] / agg["e"]).to_numpy(float)
+            res = ly - pd.Series(ly).groupby(agg["s"].to_numpy()).transform("median").to_numpy()
+            sd = _MAD_TO_SD * np.median(np.abs(res - np.median(res)))
+            v = sd**2 - float(np.median(_sampling_var(agg, kappa)))
+            out.update(sigma_wave_seg=float(np.sqrt(max(v, 0.0))), n_windows_seg=int(len(agg)))
+    vals = [x for x in (out["sigma_wave_lag"], out["sigma_wave_seg"]) if np.isfinite(x)]
+    out["sigma_wave"] = float(max(vals)) if vals else 0.0
+    return out
+
+
+#: flip-share diagnostic: windows of this width, of at least this many tagged molecules,
+#: show an orientation when one haplotype leads by this many binomial SDs (p < 0.01)
+FLIP_WINDOW_BP = 100_000
+FLIP_MIN_TAGGED = 20.0
+FLIP_Z = 2.576
+#: ... and a phase set counts when at least this many of its windows show one
+FLIP_MIN_WINDOWS = 3
+
+
+def estimate_flip_share(bins: pd.DataFrame, hap: pd.DataFrame) -> dict:
+    """Diagnostic share of tagged molecules whose labels look switched (not used in the
+    model; Config.flip_frac is a fixed setting).
+
+    In 100 kb windows of one phase set that show an orientation (one haplotype ahead by
+    FLIP_Z binomial SDs), the share of molecules in windows whose orientation is opposite
+    to the majority of their phase set (by molecules), over phase sets with at least
+    FLIP_MIN_WINDOWS such windows. A true change of the major haplotype at a breakpoint
+    inside a phase set counts too, so this is an upper bound on label switches.
+    """
+    out = dict(flip_frac_est=np.nan, flip_frac_est_phase_sets=0)
+    if hap is None or not len(hap):
+        return out
+    b = bins.reset_index(drop=True)
+    good = b.loc[~b["mask"].to_numpy(bool), ["chrom", "start"]]
+    h = hap.merge(good, on=["chrom", "start"], how="inner")
+    if not len(h):
+        return out
+    h = h.assign(w=h["start"].to_numpy(np.int64) // FLIP_WINDOW_BP)
+    a = h.groupby(["chrom", "ps", "w"], sort=False).agg(h1=("n_h1", "sum"), h2=("n_h2", "sum")).reset_index()
+    a["n"] = a["h1"] + a["h2"]
+    a = a[a["n"] >= FLIP_MIN_TAGGED]
+    z = (a["h1"] - a["h2"]) / np.sqrt(a["n"])
+    a = a[np.abs(z) > FLIP_Z].assign(o=np.sign(a["h1"] - a["h2"]))
+    if not len(a):
+        return out
+    cnt = a.groupby(["chrom", "ps"])["o"].transform("size")
+    a = a[cnt >= FLIP_MIN_WINDOWS]
+    if not len(a):
+        return out
+    pos = a.assign(np_=np.where(a["o"] > 0, a["n"], 0.0), nn_=np.where(a["o"] < 0, a["n"], 0.0))
+    g = pos.groupby(["chrom", "ps"]).agg(p=("np_", "sum"), q=("nn_", "sum"))
+    flipped = np.minimum(g["p"], g["q"]).sum()
+    total = (g["p"] + g["q"]).sum()
+    out.update(flip_frac_est=float(flipped / total) if total > 0 else np.nan, flip_frac_est_phase_sets=int(len(g)))
+    return out

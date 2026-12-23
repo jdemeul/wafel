@@ -80,3 +80,55 @@ ca61792.
 - On the real counts (D1, after P1): slope of `gc_1mb` -0.30 +/- 0.023 (COLO829) and
   0.96 +/- 0.030 (HG008), against the reference -0.15 and 0.69 measured on 0.2.0
   segments without the bin curve refitted; variance explained 0.07 and 0.33.
+
+**WP3 (P2 depth, P3 haplotypes, `robust_pieces`), one commit.** Depth and haplotype
+allowances share the switch `systematic_allowance` and one function
+(`subclonal.systematic_view`), so they were not split into two commits; D1 was run for
+P2 alone with `flip_frac` 0 and `robust_pieces` off.
+- The allowances live in a shallow copy of the prepared segments that only the calling
+  stage sees (`call_prepared`); the refinement, the restarts and `_off_lattice` keep the
+  0.2.0 model, as the plan asks. The ranking (tie-break, lattice rule, flags) reads the
+  calls, so it sees the calls made with the allowances.
+- `sigma_wave * r` uses the observed ratio r of the segment.
+- `sigma_wave` windows: 1 Mb aligned to the chromosome, unmasked autosomal bins, at
+  least half the bins present; sampling variance per window kappa (1/n + 1/m) with m the
+  normal's molecules in ratio mode; the median over the windows used is subtracted. Lag
+  pairs are windows exactly five apart. Recorded in the noise record of run.json:
+  `sigma_wave_lag`, `sigma_wave_seg`, `sigma_wave`, window counts, and as a diagnostic
+  only `sigma_wave_lag_within_segments` (the lag estimate over pairs inside one segment).
+  Reason for the diagnostic: on the 240 Mb mini genome with five copy-number steps the
+  lag estimate was 0.029 with no simulated waves at all, because about 17% of the 147
+  pairs straddle a step and the MAD does not absorb that share; within segments it was 0.
+  This bears on gate F5 (V1 under 0.01); the estimate was not changed, since the plan
+  defines it and the real reference numbers were computed that way.
+- The maximum of the haplotype curve over the allowance interval is exact without a
+  shape assumption: the curve's interior local maxima are located once per curve (grid
+  B_MLE_FINE, polished), and the maximum over an interval is the largest of the two end
+  values and the local maxima inside. Tested against a dense brute force on a curve from
+  pieces and a bimodal one. A first version with a range-maximum table cost 33% more fit
+  time; this one 9% on the 400-segment test.
+- The free fit is unchanged (it reaches any b anyway); on the boundary n_min = 0 it uses
+  the interval too, so the free fit is never below the clonal one.
+- `flip_frac` None resolves to 0.03 / 0.06 by `switch_rate` (`subclonal.flip_frac_of`);
+  values outside [0, 0.5) are refused.
+- Diagnostic `flip_frac_est` (the name `d1_check.py` reads): 100 kb windows of one phase
+  set with at least 20 tagged molecules, oriented when one haplotype leads by 2.576
+  binomial SDs; phase sets with at least 3 oriented windows; share of molecules in
+  windows against the majority orientation of their phase set. Warning above twice
+  `flip_frac`. D1: 0.038 (COLO829) and 0.042 (HG008).
+- `robust_pieces`: checked only for calls whose depth deviation is under its minimum.
+  Leaving out a phase set re-derives the raw copy numbers from the new haplotype
+  estimate, takes the best clonal state among the same neighbourhood, refits free, and
+  asks for both p_adj <= k fdr / m (the Benjamini-Hochberg cut-off of the whole test, k
+  significant of m tested, with the segment's own look-elsewhere factor) and a distance
+  of at least `margin_baf` from the allowed fractions. A first version took the largest
+  p_adj called significant as the cut-off; with a single significant segment that is
+  the segment's own p, so any leave-one-out failed (found by the switch-rate test of
+  b527b40, a 60 Mb subclonal LOH with 239 phase sets).
+- Per phase set rows: pieces of one phase set in one segment are summed; with the switch
+  model the chain rows are per phase set already. The segment's curve is still the sum
+  in piece order (as 0.2.0), so the reproduction is exact.
+- Regression test: `tests/data/v020_mini_*.tsv`, written by the clean 0.2.0 tree
+  (/home/claude/wafel_020, 827e594) from a simulated mini genome after a TSV round trip;
+  with `parsimony_tiebreak="any"`, `covariate_refit`, `systematic_allowance` and
+  `robust_pieces` off the calls and solutions agree to 1e-9 relative.

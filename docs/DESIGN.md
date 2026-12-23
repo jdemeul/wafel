@@ -197,6 +197,12 @@ and `estimate_noise(bins, hap, cfg) -> dict(kappa, rho_bb)`.
   number, never enter). (a) and (b) alternate three times. The correction is applied to
   all bins, linear terms around each covariate's genome-wide mean, and the ratio is
   rescaled to an autosomal median of 1. Then noise and segmentation once more.
+- Depth waves (`systematic_allowance`): after the final segmentation,
+  `estimate_waves` gives `sigma_wave`, the larger of the relative SD of 1 Mb windows 5 Mb
+  apart on one chromosome (MAD of the differences of their logs, variance halved) and of
+  1 Mb windows around the median of their segment (segments of 10 Mb or more, MAD), each
+  minus the sampling variance kappa predicts, floored at 0.
+  `estimate_flip_share` is a diagnostic only (see 4.6).
 
 ### 4.4 `segment.py`
 
@@ -316,6 +322,29 @@ Per segment, with l(n_maj, n_min) = depth log-lik + mixture BAF log-lik:
    fits poorly the segment is flagged `complex` (more than two populations).
 5. Adjacent segments with identical calls are merged and re-fitted (as Battenberg's
    merge_segments), once.
+
+Systematic allowances (`systematic_allowance`, since 0.3.0; `subclonal.systematic_view`).
+The purity/ploidy fit and its restarts keep the model above; the calls of steps 1 to 4
+use: (a) a depth SD of `sqrt(se_r^2 + (sigma_wave r)^2)` per segment, not shrunk by
+length, because real depth waves are correlated over tens of megabases, and a minimum
+depth deviation of `max(margin_r, floor_z sigma_wave)`; (b) for the haplotype fraction a
+one-sided interval inside the likelihood: switched labels can only pull a fraction
+towards 0.5, so a state or mixture with expected folded fraction b may have its expected
+value anywhere in `[0.5 + (b - 0.5)(1 - 2 flip_frac), b]`, and the haplotype
+log-likelihood is its maximum over that interval. The maximum is taken without assuming
+a unimodal curve (end points and every local maximum of the curve, `BafCurve.max_in`).
+It enters the clonal test, the two-state fit and the likelihood interval of the
+fraction, which widens by itself; `dev_b` is the distance of the estimate from the
+interval. `flip_frac` is 0.06, or 0.03 with the switch model (`switch_rate` > 0): the
+minority share of molecules in clonal LOH of COLO829 and HG008 was 3.9 and 5.6% for
+uncut pieces and 1.5 and 2.2% for pieces cut at 50 kb.
+
+`robust_pieces`: the haplotype log-likelihood of every segment is kept per phase set
+(per chain with the switch model). A subclonal call whose depth deviation is under its
+minimum must stay significant (same look-elsewhere factor, Benjamini-Hochberg cut-off
+k fdr / m of the test) and at least `margin_baf` from the allowed fractions when any one
+phase set is left out; otherwise, or with a single phase set, it is reported clonal with
+flag `one_phase_set`.
 
 Whether a segment is allelically balanced is decided by a calibrated score test
 (`lik.balanced_pvalue`), not by the likelihood ratio, whose null is far from chi-square;

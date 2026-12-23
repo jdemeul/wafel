@@ -254,6 +254,14 @@ def run_warnings(fit_flags, noise: dict, cfg: Config) -> list[str]:
         out.append(f"the chosen purity/ploidy solution is flagged {', '.join(hit)}: another listed "
                    f"solution may be the right one; compare the listed solutions in solutions.tsv "
                    f"(README: Choosing between purity/ploidy solutions)")
+    fs = noise.get("flip_frac_est")
+    if getattr(cfg, "systematic_allowance", False) and fs is not None and math.isfinite(float(fs)):
+        from .subclonal import flip_frac_of
+        setting = flip_frac_of(cfg)
+        if float(fs) > 2.0 * setting:
+            out.append(f"the share of tagged molecules with switched-looking labels is {float(fs):.3g}, "
+                       f"more than twice flip_frac = {setting:g}: haplotype fractions may be pulled "
+                       f"towards 0.5 beyond the allowance (consider switch_rate, or a larger flip_frac)")
     k = noise.get("kappa_raw")
     if k is not None and math.isfinite(float(k)) and float(k) < 1.0:
         used = noise.get("kappa", max(float(k), cfg.kappa_min))
@@ -279,7 +287,9 @@ def segment_tables(bins: pd.DataFrame, hap: pd.DataFrame, cfg: Config, *, normal
     normalise -> estimate_noise -> segment; with ``cfg.covariate_refit`` then
     :func:`normalise.covariate_refit` on the first segments (GC over 1 Mb and the
     columns of ``covariates``, a (chrom, start, end, ...) table), estimate_noise and
-    segment again. The benchmarks call this too, so that they fit what a run fits.
+    segment again. With ``cfg.systematic_allowance`` the noise record gets the depth
+    wave estimates of :func:`normalise.estimate_waves` on the final segments.
+    The benchmarks call this too, so that they fit what a run fits.
     """
     timer = timer or _Timer({})
     with timer.step("normalise", "normalising depth"):
@@ -303,6 +313,9 @@ def segment_tables(bins: pd.DataFrame, hap: pd.DataFrame, cfg: Config, *, normal
             segs, pieces = segment.segment(nbins, hap, cfg, breakpoints=breakpoints, noise=noise, sex=sex)
     elif covariates is not None:
         warnings.warn("--covariates is ignored with covariate_refit off", UserWarning, stacklevel=2)
+    if cfg.systematic_allowance:
+        noise = dict(noise, **normalise.estimate_waves(nbins, segs, noise),
+                     **normalise.estimate_flip_share(nbins, hap))
     return nbins, noise, segs, pieces
 
 
@@ -336,7 +349,8 @@ def _run_tables(bins, hap, *, normal_bins, cfg, breakpoints, pon, blacklist, pur
                                                 blacklist=bl_df, breakpoints=bp_df, sex=sex_val,
                                                 covariates=cov_df, timer=timer)
     log.info("noise: kappa = %.3g, phi_b = %.3g (rho_bb prior %.3g)%s", noise["kappa"],
-             noise.get("phi_b", float("nan")), noise["rho_bb"], "")
+             noise.get("phi_b", float("nan")), noise["rho_bb"],
+             f", sigma_wave = {noise['sigma_wave']:.3g}" if "sigma_wave" in noise else "")
     log.info("%d segments, %d pieces", len(segs), len(pieces))
     with timer.step("fit", "fitting purity/ploidy and calling"):
         res = fit.fit_and_call(segs, pieces, noise, cfg, purity=purity, ploidy=ploidy)

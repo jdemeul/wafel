@@ -199,6 +199,30 @@ class Config:
     (wafel 0.2.0). "off": no tie-break, the smallest distance leads."""
 
     # ---- subclonal calling ------------------------------------------------
+    systematic_allowance: bool = True
+    """Allow for systematic error in the subclonal stage (not in the purity/ploidy fit).
+    Depth: the SD of a segment's depth ratio becomes sqrt(se_r^2 + (sigma_wave r)^2), not
+    shrunk by segment length (real depth waves are correlated over tens of megabases), and
+    the minimum depth deviation becomes max(margin_r, floor_z sigma_wave); sigma_wave is
+    estimated per sample after the covariate refit (noise record of run.json).
+    Haplotypes: the expected fraction of a state may lie anywhere between its value and a
+    share flip_frac of its distance from 0.5 closer to 0.5 (switched labels can only pull
+    towards 0.5). False restores wafel 0.2.0."""
+    floor_z: float = 3.0
+    """With systematic_allowance, a depth deviation must exceed floor_z * sigma_wave (and
+    margin_r) to count. 3 rather than 2: with Gaussian waves 4.6% of a clonal genome lies
+    beyond 2 SD and would be called on depth alone, 0.3% beyond 3 SD."""
+    flip_frac: float | None = None
+    """Share of the distance of a haplotype fraction from 0.5 that switched labels may
+    remove (systematic_allowance). None (default): 0.03 with switch_rate > 0 and 0.06
+    without, the minority share of molecules in clonal LOH measured in the real COLO829
+    and HG008 counts for pieces cut at 50 kb (1.5 and 2.2%) and uncut (3.9 and 5.6%). A
+    number overrides; 0 has no allowance."""
+    robust_pieces: bool = True
+    """A subclonal call whose depth deviation is under its minimum (so it rests on the
+    haplotype fraction) must survive leaving out any one phase set; otherwise, or with a
+    single phase set, the segment is called clonal and flagged one_phase_set. False
+    restores wafel 0.2.0."""
     clonal_rule: str = "min_deviation"
     """How the margins below enter the clonality test.
     "min_deviation" (default; Battenberg's rule): a segment is subclonal when it differs

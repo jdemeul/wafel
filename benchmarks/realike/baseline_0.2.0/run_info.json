@@ -1,0 +1,50 @@
+{
+  "finished": "2026-12-23T22:17:55",
+  "quick": false,
+  "jobs": 1,
+  "experiments": [
+    "v9a",
+    "v9b",
+    "v10"
+  ],
+  "n_tasks": 112,
+  "wall_seconds": 1723.2,
+  "error_rows": 0,
+  "tables": [
+    "v10_events.tsv",
+    "v10_genomes.tsv",
+    "v9a_genomes.tsv",
+    "v9b_events.tsv",
+    "v9b_genomes.tsv"
+  ],
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "wafel_version": "0.2.0",
+  "by_experiment": {
+    "v9a": {
+      "finished": "2026-12-23T22:17:55",
+      "n_tasks": 24,
+      "jobs": 1,
+      "quick": false,
+      "cpu_seconds": 644.8
+    },
+    "v9b": {
+      "finished": "2026-12-23T22:17:55",
+      "n_tasks": 40,
+      "jobs": 1,
+      "quick": false,
+      "cpu_seconds": 897.4
+    },
+    "v10": {
+      "finished": "2026-12-23T22:17:55",
+      "n_tasks": 48,
+      "jobs": 1,
+      "quick": false,
+      "cpu_seconds": 181.0
+    }
+  },
+  "n_tasks_all": 112,
+  "cpu_seconds_all": 1723.2,
+  "set": "dev",
+  "cache_dir": "/home/claude/wafel/benchmarks/cache/realike"
+}

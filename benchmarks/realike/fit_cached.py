@@ -41,14 +41,15 @@ from wbench import realike as RL  # noqa: E402
 from wbench import realike_summary  # noqa: E402
 
 _CFG = None
+_COV = None
 
 
 def _fit(path):
-    return RL.fit_cached(path, _CFG)
+    return RL.fit_cached(path, _CFG, covariate=_COV)
 
 
 def main(argv=None) -> int:
-    global _CFG
+    global _CFG, _COV
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--only", default="v9a,v9b,v10")
     ap.add_argument("--set", default="dev", choices=RL.SETS)
@@ -56,7 +57,10 @@ def main(argv=None) -> int:
     ap.add_argument("--outdir", required=True)
     ap.add_argument("--jobs", type=int, default=1)
     ap.add_argument("--config", action="append", default=[], help="Config override key=value")
+    ap.add_argument("--covariate", default=None,
+                    help="cached covariate track given to the caller as --covariates (e.g. rt_0.9; V9 only)")
     a = ap.parse_args(argv)
+    _COV = a.covariate
     over = {}
     for kv in a.config:
         k, v = kv.split("=", 1)
@@ -88,7 +92,7 @@ def main(argv=None) -> int:
     for k, rows in tables.items():
         pd.DataFrame(rows).to_csv(out / f"{k}.tsv", sep="\t", index=False, float_format="%.6g")
     info = dict(wafel_file=wafel.__file__, wafel_version=getattr(wafel, "__version__", "unknown"),
-                set=a.set, experiments=exps, n_genomes=len(paths), config_overrides=over,
+                set=a.set, experiments=exps, n_genomes=len(paths), config_overrides=over, covariate=a.covariate,
                 cache_dir=str(a.cache_dir or RL.CACHE_DIR), wall_seconds=round(time.time() - t0, 1), jobs=a.jobs)
     (out / "run_info.json").write_text(json.dumps(info, indent=2, default=str))
     realike_summary.write(out)

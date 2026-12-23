@@ -25,7 +25,7 @@ GRID_STEP = 10_000
 # --------------------------------------------------------------------------- #
 # running the chain
 # --------------------------------------------------------------------------- #
-def run_chain(res, cfg: Config, sex: str = "XX", seg_cache=None):
+def run_chain(res, cfg: Config, sex: str = "XX", seg_cache=None, covariates=None):
     """normalise -> estimate_noise -> segment -> fit_and_call. Returns a dict.
 
     ``seg_cache`` (dict) may carry (bins, noise, segs, pieces) from an earlier call on the
@@ -40,7 +40,8 @@ def run_chain(res, cfg: Config, sex: str = "XX", seg_cache=None):
         # of 0.3.0 (Config.covariate_refit, Config.systematic_allowance)
         from wafel import pipeline
         bins, noise, segs, pieces = pipeline.segment_tables(res.bins, res.hap, cfg,
-                                                            normal_bins=res.normal_bins, sex=sex)
+                                                            normal_bins=res.normal_bins, sex=sex,
+                                                            covariates=covariates)
     else:
         bins, noise, segs, pieces = seg_cache
     t1 = time.perf_counter()

@@ -451,16 +451,23 @@ def _design(task: dict) -> dict:
     return {k: v for k, v in task.items() if k not in ("exp",)}
 
 
-def fit_cached(path, cfg: Config | None = None, oracle: bool = True, with_pieces: bool = False) -> dict:
-    """Run the caller on a cached genome and score it. Returns {table: [rows]}."""
+def fit_cached(path, cfg: Config | None = None, oracle: bool = True, with_pieces: bool = False,
+               covariate: str | None = None) -> dict:
+    """Run the caller on a cached genome and score it. Returns {table: [rows]}.
+
+    ``covariate``: name of a cached covariate track (for example "rt_0.9") given to the
+    caller as --covariates would be (V9 genomes only)."""
     t0 = time.perf_counter()
     c = load(path)
     task = c["task"]
     cfg = cfg or Config()
     res = as_result(c)
     edf = c["events"]
+    cov = None
+    if covariate is not None and c.get("covariates") is not None:
+        cov = c["covariates"][["chrom", "start", "end", covariate]]
     try:
-        chain = ev.run_chain(res, cfg)
+        chain = ev.run_chain(res, cfg, covariates=cov)
     except Exception as e:  # noqa: BLE001 - crashes are results
         row = dict(_design(task), status="error", error=f"{type(e).__name__}: {e}")
         return {f"{task['exp']}_genomes": [row]}
@@ -471,6 +478,13 @@ def fit_cached(path, cfg: Config | None = None, oracle: bool = True, with_pieces
     row.update(kappa=chain["noise"]["kappa"], phi_b=chain["noise"]["phi_b"],
                timing_sd_realised=c["params"].get("timing_sd_realised", np.nan),
                n_bursts=c["params"].get("n_bursts", 0), **c.get("extra", {}))
+    for k in ("sigma_wave", "sigma_wave_lag", "sigma_wave_seg", "sigma_wave_lag_within_segments", "flip_frac_est"):
+        row[k] = chain["noise"].get(k, np.nan)
+    cinfo = chain["bins"].attrs.get("covariates")
+    if cinfo:
+        for k, v in cinfo["slopes"].items():
+            row[f"cov_slope_{k}"] = v
+        row["cov_r2"] = cinfo["variance_explained"]
     gm = ev.genome_metrics(fr.calls, c["truth"], cfg, exclude=edf)
     row.update(gm)
     row["mb_clonal_truth"] = clonal_mb(c["truth"])

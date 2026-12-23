@@ -218,7 +218,13 @@ Lattice jumps are the main failure mode of any such search, so the counterparts 
 leading solution at ploidy / 2 and ploidy / 3 are always evaluated and listed, and a
 solution is preferred over its ploidy / k counterpart only if at least 5% of the genome
 is at clonal states not divisible by k (for k = 2 this is ASCAT's MINPERCODDEVEN). Among
-solutions within 10% of the best distance the one with least subclonal genome wins. Because a subclonal segment pulls an ASCAT fit towards
+solutions within 10% of the best distance the one with least subclonal genome wins, but
+only among those whose ploidy is at most 1.25 times that of the best
+(`parsimony_tiebreak = "down"`, since 0.3.0): a doubled lattice has half the spacing, so
+it never leaves more genome off the lattice than the single one, and an unrestricted
+tie-break (0.2.0, `"any"`) favours the higher ploidy whatever the truth. On the two real
+cell lines it fired in 29 of 495 fits, and all 11 fits it made wrong were moves to about
+twice the ploidy. Because a subclonal segment pulls an ASCAT fit towards
 making it integer, the best candidates are then refined: segments that are
 significantly non-integer are down-weighted and (rho, psi) re-optimised on the rest by
 weighted least squares in (r, b) space; repeat once.

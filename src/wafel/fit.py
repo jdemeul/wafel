@@ -89,6 +89,12 @@ LATTICE_DIVISORS = (2, 3)
 PARSIMONY_MIN_DIFF = 0.01
 """The near-tie tie-break moves a solution forward only if it calls at least 1% less of
 the genome subclonal."""
+PARSIMONY_MAX_PLOIDY_RATIO = 1.25
+"""With Config.parsimony_tiebreak "down", the tie-break may only move forward a solution
+whose ploidy is at most 1.25 times the leader's: lower ploidies and small differences
+pass, the x2 and x3 lattice jumps (and the x1.5 jump from a tripled to a doubled
+reading) do not."""
+PARSIMONY_MODES = ("down", "any", "off")
 MIN_ABERRANT_FRAC = 0.03
 MIN_ABERRANT_REGION = 0.005
 """Nonaberrant (ASCAT): at most 3% of the genome aberrant and no aberrant segment longer
@@ -661,7 +667,7 @@ def fit_and_call(segments: pd.DataFrame, pieces: pd.DataFrame, noise: dict, cfg:
     sols.sort(key=lambda s: (not s["accepted"], _rank_distance(s)))
     _restart_leaders(sols, prep, inp, cfg, noise, pred)
     sols.sort(key=lambda s: (not s["accepted"], _rank_distance(s)))
-    _parsimony_tiebreak(sols)
+    _parsimony_tiebreak(sols, cfg.parsimony_tiebreak)
     demoted = _lattice_rule(sols, prep, inp, cfg, noise, pred, rho_axis, psi_axis)
     best = sols[0]
     flags = []
@@ -729,18 +735,29 @@ def _restart_leaders(sols: list[dict], prep: Prepared, inp: _GridInput, cfg: Con
         _add_solution(sols, t, inp, cfg, pred)
 
 
-def _parsimony_tiebreak(sols: list[dict]) -> None:
+def _parsimony_tiebreak(sols: list[dict], mode: str = "down") -> None:
     """Among accepted solutions whose distances are within AMBIGUOUS_REL of the best,
     move the one that calls the least genome subclonal to the front (in place).
 
     When segments are not clean (under-segmentation, residual noise) the distance has a
     floor that different lattices reach almost equally; the distance then does not
     discriminate, while the number of segments that need a subclonal explanation does.
+
+    ``mode`` (Config.parsimony_tiebreak): "any" considers every such solution (wafel
+    0.2.0); "down" only those whose ploidy is at most PARSIMONY_MAX_PLOIDY_RATIO times
+    that of the leader (the first accepted solution), since a doubled lattice never
+    leaves more genome off the lattice than the single one; "off" does nothing.
     """
+    if mode not in PARSIMONY_MODES:
+        raise ValueError(f"parsimony_tiebreak must be one of {PARSIMONY_MODES}, not {mode!r}")
+    if mode == "off":
+        return
     acc = [s for s in sols if s["accepted"]]
     if len(acc) < 2:
         return
     near = [s for s in acc if _rank_distance(s) <= _rank_distance(acc[0]) * (1.0 + AMBIGUOUS_REL)]
+    if mode == "down":
+        near = [s for s in near if s is acc[0] or s["ploidy"] <= PARSIMONY_MAX_PLOIDY_RATIO * acc[0]["ploidy"]]
     pick = min(near, key=lambda s: (s["frac_subclonal"], _rank_distance(s)))
     if pick is not acc[0] and acc[0]["frac_subclonal"] - pick["frac_subclonal"] > PARSIMONY_MIN_DIFF:
         sols.remove(pick)

@@ -228,7 +228,7 @@ Solution flags, and what to do about them:
 | `alt_lower_ploidy_subclonal`, `alt_lower_ploidy_subclonal_x3` | the ploidy/2 (ploidy/3) counterpart is credible: it reads some segments as subclones at 1/2 (1/3, 2/3) | the same ambiguity seen from the other side; check the lattice plot |
 | `preferred_over_x2`, `preferred_over_x3` | this solution replaced its x2 (x3) counterpart, because under that counterpart fewer than `min_odd_frac` of the genome had clonal copy numbers not divisible by 2 (3) (ASCAT's odd/even rule) | usually right; override if you know the tumour is genome-doubled |
 | `demoted;odd_frac=x` | on the counterpart that lost by that rule, with its fraction | none (informative) |
-| `fewer_subclonal` | among near-equal fits, this one calls the least genome subclonal and was moved forward | none; if it carries other ambiguity flags, see above |
+| `fewer_subclonal` | among near-equal fits, this one calls the least genome subclonal and was moved forward; since 0.3.0 only a solution whose ploidy is at most 1.25 times the leader's can be moved (`parsimony_tiebreak`) | none; if it carries other ambiguity flags, see above |
 | `purity_restart` | the purity refinement was restarted from a shifted purity and ended on a lattice that explains more of the genome, or avoids negative copy numbers (see docs/DESIGN.md 4.5); the solution is ranked on the distance of its first refinement, so its `distance` can exceed that of a lower rank | none; `--config` with `purity_restarts: []` disables it |
 | `mostly_subclonal` | more than half of the genome is called subclonal | usually a wrong lattice rather than biology: inspect the sunrise plot and consider an override |
 | `nonaberrant` | no copy-number signal to estimate purity from; purity is `NaN` | give purity/ploidy if known, else treat the sample as diploid/normal-like |
@@ -310,8 +310,13 @@ clonal states looks much like an undoubled one with ~50% subclones (x2), and sub
 at 1/3 and 2/3 look like clonal states of a tripled genome (x3). wafel ranks solutions
 by ASCAT's distance, prefers the lower-ploidy reading unless at least `min_odd_frac` of
 the genome has clonal copy numbers that the higher one cannot produce, and breaks near
-ties in favour of fewer subclonal calls. It flags what it could not settle (table above)
-and lists the x2/x3 counterparts in `solutions.tsv`.
+ties in favour of fewer subclonal calls, but never by moving to a ploidy more than 1.25
+times that of the best fit (`parsimony_tiebreak`, since 0.3.0): a doubled lattice has
+half the spacing and so never leaves more of the genome off it, which makes "fewer
+subclonal calls" favour the higher ploidy whatever the truth. `--config` with
+`{"parsimony_tiebreak": "any"}` restores 0.2.0, `"off"` drops the tie-break. wafel flags
+what it could not settle (table above) and lists the x2/x3 counterparts in
+`solutions.tsv`.
 
 To check a solution: in `lattice.png` clonal segments should sit on lattice points; in
 `sunrise.png` look for a second dark valley; in `solutions.tsv` compare `distance`,
@@ -389,6 +394,7 @@ print(config_markdown())"`) and a test checks that it matches the code.
 | `min_odd_frac` | `0.05` | A solution is only preferred over its ploidy / k counterpart (k = 2, 3) if at least 5% of the genome sits at clonal states where an allele copy number is not a multiple of k (for k = 2 this is ASCAT's MINPERCODDEVEN). Otherwise the lower-ploidy solution with subclones at 1/k steps is chosen. |
 | `purity_restarts` | `(-0.15, -0.1, -0.05, 0.0, 0.05, 0.1, 0.15)` | Purity offsets from which the refinement of the leading solutions is restarted, at the same ploidy. The refinement is a local search from the grid minimum, and ASCAT's squared distance is pulled towards purities at which subclonal segments look more nearly integer; from such a start the true clonal segments fail the clonality test, are left out of the refit, and the refit cannot move. Every restart is refined in the same way; end points that need negative copy numbers are discarded and the one that leaves the least genome off the lattice is kept (see restart_min_gain). Each refinement may move purity by 0.05, so these starts cover +/- 0.20 with overlap; 0 refines again from the first end point. An empty tuple disables restarts. |
 | `restart_min_gain` | `0.05` | A restart replaces the first refinement only if it lowers the fraction of the genome that differs significantly from its clonal state by at least this much (or if the first refinement needed negative copy numbers). |
+| `parsimony_tiebreak` | `'down'` | Which accepted solutions within 10% of the smallest distance the tie-break may move to the front for calling less of the genome subclonal. "down" (default): only those with a ploidy of at most 1.25 times the leader's, because doubling the ploidy halves the lattice spacing and so never leaves more genome off the lattice, which makes the rule favour the higher ploidy whatever the truth; on two real cell lines its 11 harmful moves (of 29 firings) were all to about twice the ploidy. "any": all of them (wafel 0.2.0). "off": no tie-break, the smallest distance leads. |
 | `clonal_rule` | `'min_deviation'` | How the margins below enter the clonality test. "min_deviation" (default; Battenberg's rule): a segment is subclonal when it differs significantly from its best clonal state AND its estimate lies at least a margin away from that state (b by margin_baf, or the depth ratio by margin_r). "interval" (wafel 0.1.0): the clonal state may move within the margins and the segment must be significantly beyond them. Much less sensitive: in simulation a one-copy gain in 10% of cells at purity 0.7 was found in 4/30 events against 19/30. |
 | `margin_baf` | `0.01` | Minimum deviation of the major-haplotype fraction from the clonal state's value. Same value and role as Battenberg's `maxdist`. |
 | `margin_r` | `0.03` | Minimum relative deviation of the depth ratio. Absorbs low-frequency depth waviness (replication timing, residual GC) that averaging cannot remove. |

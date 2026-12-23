@@ -134,6 +134,8 @@ def build_config(args: argparse.Namespace) -> Config:
         raise UserError("--fdr must be in (0, 1)")
     if not 0 <= cfg.tau_min < 0.5:
         raise UserError("--tau-min must be in [0, 0.5)")
+    if cfg.parsimony_tiebreak not in ("down", "any", "off"):
+        raise UserError(f"parsimony_tiebreak must be 'down', 'any' or 'off', not {cfg.parsimony_tiebreak!r}")
     if cfg.genome not in GENOMES:
         raise UserError(f"genome must be one of {GENOMES}, not {cfg.genome!r}")
     return cfg

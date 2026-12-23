@@ -175,6 +175,14 @@ class Config:
     """A restart replaces the first refinement only if it lowers the fraction of the
     genome that differs significantly from its clonal state by at least this much (or if
     the first refinement needed negative copy numbers)."""
+    parsimony_tiebreak: str = "down"
+    """Which accepted solutions within 10% of the smallest distance the tie-break may move
+    to the front for calling less of the genome subclonal. "down" (default): only those
+    with a ploidy of at most 1.25 times the leader's, because doubling the ploidy halves
+    the lattice spacing and so never leaves more genome off the lattice, which makes the
+    rule favour the higher ploidy whatever the truth; on two real cell lines its 11
+    harmful moves (of 29 firings) were all to about twice the ploidy. "any": all of them
+    (wafel 0.2.0). "off": no tie-break, the smallest distance leads."""
 
     # ---- subclonal calling ------------------------------------------------
     clonal_rule: str = "min_deviation"

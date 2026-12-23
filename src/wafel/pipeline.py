@@ -314,7 +314,7 @@ def segment_tables(bins: pd.DataFrame, hap: pd.DataFrame, cfg: Config, *, normal
     elif covariates is not None:
         warnings.warn("--covariates is ignored with covariate_refit off", UserWarning, stacklevel=2)
     if cfg.systematic_allowance:
-        noise = dict(noise, **normalise.estimate_waves(nbins, segs, noise),
+        noise = dict(noise, **normalise.estimate_waves(nbins, segs, noise, cfg.wave_lag_pairs),
                      **normalise.estimate_flip_share(nbins, hap))
     return nbins, noise, segs, pieces
 

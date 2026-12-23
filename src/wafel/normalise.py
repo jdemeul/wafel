@@ -796,21 +796,27 @@ def _sampling_var(agg: pd.DataFrame, kappa: float) -> np.ndarray:
     return kappa * (1.0 / agg["n"].to_numpy(float) + inv_m)
 
 
-def estimate_waves(bins: pd.DataFrame, segments: pd.DataFrame, noise: dict) -> dict:
+def estimate_waves(bins: pd.DataFrame, segments: pd.DataFrame, noise: dict, lag_pairs: str = "chromosome") -> dict:
     """Relative SD of systematic depth variation between megabases (``sigma_wave``).
 
     The larger of two estimates, each net of the sampling variance that ``kappa``
     predicts for a 1 Mb window (kappa / molecules, plus the normal's in ratio mode),
     floored at 0:
 
-    - ``sigma_wave_lag``: log depth ratio of 1 Mb windows 5 Mb apart on one chromosome;
-      (1.4826 MAD of the differences)^2 / 2. Robust to copy-number steps, blind to
-      structure longer than about 10 Mb.
+    - ``sigma_wave_lag``: log depth ratio of 1 Mb windows 5 Mb apart on one chromosome
+      (``lag_pairs`` "chromosome", Config.wave_lag_pairs) or inside one segment
+      ("segment"); (1.4826 MAD of the differences)^2 / 2. Blind to structure longer
+      than about 10 Mb. Across copy-number steps the MAD is robust only while few pairs
+      straddle one; the estimate of the other kind is kept as a diagnostic
+      (``sigma_wave_lag_chromosome`` / ``sigma_wave_lag_segment``).
     - ``sigma_wave_seg``: 1 Mb windows of segments of 10 Mb or more, log ratio around the
       median of their segment; (1.4826 MAD)^2.
     """
+    if lag_pairs not in ("chromosome", "segment"):
+        raise ValueError(f"wave_lag_pairs must be 'chromosome' or 'segment', not {lag_pairs!r}")
     kappa = float(noise["kappa"])
-    out = dict(sigma_wave_lag=np.nan, sigma_wave_seg=np.nan, n_windows_lag=0, n_windows_seg=0)
+    out = dict(sigma_wave_lag=np.nan, sigma_wave_seg=np.nan, n_windows_lag=0, n_windows_seg=0,
+               sigma_wave_lag_chromosome=np.nan, sigma_wave_lag_segment=np.nan, wave_lag_pairs=lag_pairs)
     agg = _windows(bins)
     if len(agg):
         ly = np.log(agg["d"] / agg["e"]).to_numpy(float)
@@ -821,11 +827,6 @@ def estimate_waves(bins: pd.DataFrame, segments: pd.DataFrame, noise: dict) -> d
         if len(pairs) >= 10:
             i, j = np.array(pairs).T
             dd = ly[i] - ly[j]
-            sd = _MAD_TO_SD * np.median(np.abs(dd - np.median(dd)))
-            v = sd**2 / 2.0 - float(np.median(0.5 * (sv[i] + sv[j])))
-            out.update(sigma_wave_lag=float(np.sqrt(max(v, 0.0))), n_windows_lag=int(len(pairs)))
-            # diagnostic only: the same over pairs inside one segment (no copy-number step
-            # between them); not used in sigma_wave
             sid = _segment_index(bins.reset_index(drop=True), segments.reset_index(drop=True))
             b = bins.reset_index(drop=True)
             key_s = pd.Series(sid, index=pd.MultiIndex.from_arrays(
@@ -833,11 +834,15 @@ def estimate_waves(bins: pd.DataFrame, segments: pd.DataFrame, noise: dict) -> d
                 lambda x: int(x.iloc[0]) if (x == x.iloc[0]).all() else -1)
             si = key_s.reindex(list(zip(agg["c"], agg["w"]))).to_numpy()
             same = (si[i] == si[j]) & (si[i] >= 0)
-            if same.sum() >= 10:
-                d2 = dd[same]
-                sd2 = _MAD_TO_SD * np.median(np.abs(d2 - np.median(d2)))
-                v2 = sd2**2 / 2.0 - float(np.median(0.5 * (sv[i][same] + sv[j][same])))
-                out["sigma_wave_lag_within_segments"] = float(np.sqrt(max(v2, 0.0)))
+            for kind, sel in (("chromosome", np.ones(dd.size, bool)), ("segment", same)):
+                if sel.sum() < 10:
+                    continue
+                d2 = dd[sel]
+                sd = _MAD_TO_SD * np.median(np.abs(d2 - np.median(d2)))
+                v = sd**2 / 2.0 - float(np.median(0.5 * (sv[i][sel] + sv[j][sel])))
+                out[f"sigma_wave_lag_{kind}"] = float(np.sqrt(max(v, 0.0)))
+                if kind == lag_pairs:
+                    out.update(sigma_wave_lag=out[f"sigma_wave_lag_{kind}"], n_windows_lag=int(sel.sum()))
     seg = segments.reset_index(drop=True)
     long_seg = (seg["end"] - seg["start"]).to_numpy(float) >= WAVE_MIN_SEGMENT_BP
     if long_seg.any():

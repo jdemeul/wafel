@@ -95,7 +95,8 @@ P2 alone with `flip_frac` 0 and `robust_pieces` off.
   normal's molecules in ratio mode; the median over the windows used is subtracted. Lag
   pairs are windows exactly five apart. Recorded in the noise record of run.json:
   `sigma_wave_lag`, `sigma_wave_seg`, `sigma_wave`, window counts, and as a diagnostic
-  only `sigma_wave_lag_within_segments` (the lag estimate over pairs inside one segment).
+  only the lag estimate over pairs inside one segment (now `sigma_wave_lag_segment`,
+  see below).
   Reason for the diagnostic: on the 240 Mb mini genome with five copy-number steps the
   lag estimate was 0.029 with no simulated waves at all, because about 17% of the 147
   pairs straddle a step and the MAD does not absorb that share; within segments it was 0.
@@ -132,3 +133,9 @@ P2 alone with `flip_frac` 0 and `robust_pieces` off.
   (/home/claude/wafel_020, 827e594) from a simulated mini genome after a TSV round trip;
   with `parsimony_tiebreak="any"`, `covariate_refit`, `systematic_allowance` and
   `robust_pieces` off the calls and solutions agree to 1e-9 relative.
+
+**`Config.wave_lag_pairs` (asked for by the lead, 23 December).** "chromosome" (default,
+the plan's definition) or "segment" (pairs of windows 5 Mb apart only inside one segment
+of the final segmentation). Both lag estimates are always written to the noise record
+(`sigma_wave_lag_chromosome`, `sigma_wave_lag_segment`); `sigma_wave_lag` is the one in
+force. F5, F1, F2 and D1 are run for both; the lead decides the default.

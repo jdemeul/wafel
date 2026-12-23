@@ -478,7 +478,7 @@ def fit_cached(path, cfg: Config | None = None, oracle: bool = True, with_pieces
     row.update(kappa=chain["noise"]["kappa"], phi_b=chain["noise"]["phi_b"],
                timing_sd_realised=c["params"].get("timing_sd_realised", np.nan),
                n_bursts=c["params"].get("n_bursts", 0), **c.get("extra", {}))
-    for k in ("sigma_wave", "sigma_wave_lag", "sigma_wave_seg", "sigma_wave_lag_within_segments", "flip_frac_est"):
+    for k in ("sigma_wave", "sigma_wave_lag", "sigma_wave_seg", "sigma_wave_lag_chromosome", "sigma_wave_lag_segment", "flip_frac_est"):
         row[k] = chain["noise"].get(k, np.nan)
     cinfo = chain["bins"].attrs.get("covariates")
     if cinfo:

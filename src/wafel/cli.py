@@ -142,6 +142,8 @@ def build_config(args: argparse.Namespace) -> Config:
         raise UserError("--tau-min must be in [0, 0.5)")
     if cfg.parsimony_tiebreak not in ("down", "any", "off"):
         raise UserError(f"parsimony_tiebreak must be 'down', 'any' or 'off', not {cfg.parsimony_tiebreak!r}")
+    if cfg.wave_lag_pairs not in ("chromosome", "segment"):
+        raise UserError(f"wave_lag_pairs must be 'chromosome' or 'segment', not {cfg.wave_lag_pairs!r}")
     if cfg.genome not in GENOMES:
         raise UserError(f"genome must be one of {GENOMES}, not {cfg.genome!r}")
     return cfg

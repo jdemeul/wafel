@@ -276,3 +276,25 @@ def test_switches_at_0_2_0_values_reproduce_0_2_0(tmp_path):
     pd.testing.assert_frame_equal(out.solutions[ref_sol.columns].reset_index(drop=True), ref_sol,
                                   check_dtype=False, rtol=1e-9, atol=1e-12)
     assert "covariates" not in out.info["normalisation"] and "sigma_wave" not in out.noise
+
+
+def test_wave_lag_pairs_inside_segments():
+    """Copy-number steps leak into the lag estimate over whole chromosomes; pairs inside
+    one segment do not see them (Config.wave_lag_pairs)."""
+    g = S.genome("mini")
+    prof = S.flat_profile(g)
+    prof = S.with_event(prof, "chr1", 0, 25_000_000, cn_a1=2, cn_b1=1)
+    prof = S.with_event(prof, "chr2", 10_000_000, 40_000_000, cn_a1=1, cn_b1=1, frac1=0.7, cn_a2=2, cn_b2=1,
+                        frac2=0.3)
+    prof = S.with_event(prof, "chr3", 30_000_000, 50_000_000, cn_a1=3, cn_b1=1)
+    res = S.simulate(prof, g, seed=2, purity=0.7, normal_depth=30.0, tumour_only=False)
+    b, noise, segs = _norm_seg(res, Config(genome="mini"))
+    chrom = nz.estimate_waves(b, segs, noise, "chromosome")
+    seg = nz.estimate_waves(b, segs, noise, "segment")
+    print(chrom, seg)
+    assert chrom["sigma_wave_lag_chromosome"] == seg["sigma_wave_lag_chromosome"]
+    assert chrom["sigma_wave_lag"] == chrom["sigma_wave_lag_chromosome"] > 0.015
+    assert seg["sigma_wave_lag"] == seg["sigma_wave_lag_segment"] < 0.01
+    with pytest.raises(ValueError):
+        nz.estimate_waves(b, segs, noise, "arm")
+

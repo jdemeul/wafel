@@ -402,3 +402,28 @@ CCF 0.7 (169 of 256). F3 fails on V3 (124 to 121 right fits) and on V1 (47 to 45
   without the refit both are right. The cause is looked for before anything is changed;
   the outcome is logged in `LOG_0.3_caller.md`.
 - The gates stand as written and are run again after these changes.
+
+**24 December 2026, 01:00, before any V9 or V10 result of the corrected code was read.**
+The caller agent's diagnosis corrects the amendment above on one point: the ranking with
+allowances was not the cause of the three V3 losses.
+
+- Two V1 genomes and one V3 genome were lost to an exact tie: below purity 0.5 the two
+  leading solutions are ASCAT's equivalent pair (one more copy of every allele) with
+  distances equal to six digits, and rounding decided. Distances equal to six significant
+  digits are now a tie, broken by the lower ploidy (commit 4576acb). No setting restores
+  the old order, which was not a rule.
+- The other two V3 genomes are lost to the covariate refit alone: it removes a real
+  residual of 1 Mb GC (slopes 5 to 7 SE from zero) and moves segment ratios by at most
+  1%, which reorders two fits that 0.2.0 had right and flagged `ambiguous`. F3 on V3 is
+  therefore expected to fail by one fit with all defaults on, although WP3 alone passes
+  it and the refit's own gate C1 does not include V3.
+- `rank_with_allowance` (default False) stays: ranking as 0.2.0 did is the tested
+  behaviour of R1, and it costs one more call per candidate.
+- `wave_lag_pairs` "segment" is the default. D1 with it: target megabases still called 0
+  of 183 (COLO829) and 5.0 of 192 (HG008), against 0 and 4.5 with "chromosome".
+- Rule for the default of the covariate refit, fixed here: C1 as written, and on V9a and
+  V9b dev with the final code, refit on against off, right fits at most one fewer in each
+  and megabases of clonal truth called subclonal not more in total. If both hold the
+  refit is on by default and the failure of F3 on V3 is reported as its price. If not, it
+  is off by default. The V9 genomes are the ones with megabase GC waves, which is what
+  the refit is for; V3 has none.

@@ -50,11 +50,18 @@ def run(settings: dict[str, dict], pieces: bool) -> pd.DataFrame:
         for name, kw in settings.items():
             res = sim.simulate(prof, g, purity=1.0, depth=30, tumour_only=False, normal_depth=R.NORMAL_DEPTH,
                                seed=t["seed"], timing_sd=t["timing_sd"], **kw)
-            pc = ev.run_chain(res, Config())["pieces"] if pieces else None
-            st = ps.phasing_stats(res.hap, res.truth_segments, pc)
-            rows.append(dict(setting=name, archetype=t["archetype"], seed=t["seed"], **kw, **st))
-            print(name, t["archetype"], {k: round(v, 3) if isinstance(v, float) else v for k, v in st.items()},
-                  flush=True)
+            st = {}
+            if pieces:
+                ch = ev.run_chain(res, Config())
+                st.update(ps.minority_by_cut(res.hap, ch["segs"], res.truth_segments))
+                st.update(ps.stretch_stats(res.hap, ch["segs"], res.truth_segments))
+                pc = ch["pieces"]
+            else:
+                pc = None
+            st.update(ps.phasing_stats(res.hap, res.truth_segments, pc))
+            kws = {k: (str(v) if isinstance(v, tuple) else v) for k, v in kw.items()}
+            rows.append(dict(setting=name, archetype=t["archetype"], seed=t["seed"], **kws, **st))
+            print(name, t["archetype"], {k: round(float(v), 3) for k, v in st.items()}, flush=True)
     return pd.DataFrame(rows)
 
 
@@ -63,11 +70,19 @@ def main(argv=None):
     ap.add_argument("--setting", action="append", default=[])
     ap.add_argument("--profile", action="append", default=[])
     ap.add_argument("--pieces", action="store_true")
+    ap.add_argument("--scales", action="append", default=[],
+                    help="NAME:burst_scale:vote_short_scale (stretch profiles with other scales)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     settings = dict(_parse(s) for s in a.setting)
     for p in a.profile:
         settings[p] = dict(sim.NOISE_PROFILES[p])
+    for x in a.scales:  # NAME:burst_scale:vote_short_scale, profiles rebuilt from STRETCH_CLASSES
+        name, bs, vs = x.split(":")
+        sim._STRETCH_BURST_SCALE = float(bs)
+        for prof, short in (("real_tags", 1.0), ("real_vote", float(vs))):
+            rate, tab = sim._stretch_profile(short)
+            settings[f"{name}_{prof}"] = dict(sim.NOISE_PROFILES[prof], tag_burst_rate_per_mb=rate, tag_burst_len=tab)
     df = run(settings, a.pieces)
     df.to_csv(a.out, sep="\t", index=False, float_format="%.6g")
 

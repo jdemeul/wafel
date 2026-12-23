@@ -149,3 +149,85 @@ def phase_set_sizes(hap: pd.DataFrame, phaselets: pd.DataFrame) -> pd.DataFrame:
         x = m[(m["n"] >= lo) & (m["n"] < hi)]
         rows.append(dict(cls=f"{lo}-{hi}", n_sets=len(x), median_len_mb=float(x["len_mb"].median()) if len(x) else np.nan))
     return pd.DataFrame(rows)
+
+
+#: length classes of inverted stretches (kb, inclusive), as reported for the real counts
+STRETCH_CLASSES_KB = ((10, 10), (20, 30), (40, 100), (110, 300), (310, 1000), (1010, np.inf))
+
+
+def stretch_stats(hap: pd.DataFrame, segs: pd.DataFrame, truth: pd.DataFrame, min_piece: float = 200,
+                  big_piece: float = 500) -> dict:
+    """Structure of label errors in clonal LOH, as measured on the real counts.
+
+    Pieces: phase set by wafel segment, segments wholly inside clonal LOH truth, 200 or
+    more tagged molecules. Bins are the 10 kb hap rows of a piece in order; a bin's
+    majority is its larger label (ties and empty bins are skipped and do not break a
+    run). An inverted stretch is a run of bins whose majority is opposite to the piece's;
+    its length is from the start of its first to the end of its last bin.
+    - bin_minority_pct: molecules against the majority of their own bin, pooled;
+    - stretches_per_mb: stretches per Mb of piece span (first bin start to last bin end);
+    - stretch_mol_pct: molecules in stretch bins, of all molecules of the pieces;
+    - edge_pct: stretches that include the first or last bin of their piece;
+    - len_<class>_pct: share of stretches by length class (STRETCH_CLASSES_KB);
+    - pieces_over10_pct: pieces of 500 or more molecules whose minority exceeds 10%, and
+      minority_in_over10_pct: their share of all minority molecules of those pieces;
+      piece_minority_median_pct: median minority share of those pieces.
+    """
+    reg = loh_regions(truth, min_len=0)
+    sg = segs[_inside(segs, reg)][["chrom", "start", "end"]].reset_index(drop=True)
+    h = hap[_inside(hap, sg)].copy()
+    # segment of each hap row
+    h["seg"] = -1
+    for chrom, g in sg.groupby("chrom", sort=False):
+        sel = np.flatnonzero(h["chrom"].to_numpy() == chrom)
+        o = np.argsort(g["start"].to_numpy())
+        gs, gi = g["start"].to_numpy()[o], g.index.to_numpy()[o]
+        k = np.searchsorted(gs, h["start"].to_numpy()[sel], side="right") - 1
+        h.iloc[sel, h.columns.get_loc("seg")] = gi[np.maximum(k, 0)]
+    h = h.sort_values(["seg", "ps", "start"])
+    n_bins_min = bin_tot = 0.0
+    n_str, span, mol_str, mol_all, n_edge = 0, 0.0, 0.0, 0.0, 0
+    lens = []
+    pmin, ptot = [], []
+    for _, p in h.groupby(["seg", "ps"], sort=False):
+        a, b = p["n_h1"].to_numpy(float), p["n_h2"].to_numpy(float)
+        tot = a.sum() + b.sum()
+        if tot < min_piece:
+            continue
+        mn = min(a.sum(), b.sum())
+        if tot >= big_piece:
+            pmin.append(mn)
+            ptot.append(tot)
+        n_bins_min += np.minimum(a, b).sum()
+        bin_tot += tot
+        mol_all += tot
+        st, en = p["start"].to_numpy(), p["end"].to_numpy()
+        span += float(en[-1] - st[0])
+        maj_a = a.sum() >= b.sum()
+        inv = np.where(a == b, -1, np.where(a > b, (not maj_a), maj_a).astype(int))
+        idx = np.flatnonzero(inv >= 0)
+        if idx.size == 0:
+            continue
+        v = inv[idx]
+        # runs of v == 1 over informative bins
+        edges = np.flatnonzero(np.diff(np.r_[0, v, 0]))
+        for r0, r1 in zip(edges[::2], edges[1::2]):
+            i0, i1 = idx[r0], idx[r1 - 1]
+            n_str += 1
+            lens.append((en[i1] - st[i0]) / 1000.0)
+            mol_str += (a[i0:i1 + 1] + b[i0:i1 + 1]).sum()
+            n_edge += int(r0 == 0 or r1 == v.size)
+    lens = np.asarray(lens)
+    out = dict(bin_minority_pct=100.0 * n_bins_min / max(bin_tot, 1), stretches_per_mb=n_str / max(span / 1e6, 1e-9),
+               n_stretches=n_str, stretch_mol_pct=100.0 * mol_str / max(mol_all, 1),
+               edge_pct=100.0 * n_edge / max(n_str, 1))
+    for lo, hi in STRETCH_CLASSES_KB:
+        name = f"{lo}" if lo == hi else (f"{lo}-{hi:g}" if np.isfinite(hi) else f"over{lo - 10}")
+        out[f"len_{name}kb_pct"] = 100.0 * float(np.sum((lens >= lo) & (lens <= hi))) / max(lens.size, 1)
+    pmin, ptot = np.asarray(pmin), np.asarray(ptot)
+    if ptot.size:
+        sh = pmin / ptot
+        over = sh > 0.10
+        out.update(pieces_over10_pct=100.0 * over.mean(), minority_in_over10_pct=100.0 * pmin[over].sum() / max(pmin.sum(), 1),
+                   piece_minority_median_pct=100.0 * float(np.median(sh)), n_pieces_500=int(ptot.size))
+    return out

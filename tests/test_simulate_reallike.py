@@ -182,3 +182,22 @@ def test_timing_gc_corr(mini):
     assert 0.5 < xb.std() / xa.std() < 2.0
     with pytest.raises(ValueError):
         S.simulate(p, mini, timing_gc_corr=1.5, **kw)
+
+
+def test_burst_length_table(mini):
+    """A (lo, hi, weight) table draws lengths inside the classes in proportion to the weights."""
+    rng = np.random.default_rng(1)
+    tab = ((5_000, 15_000, 3.0), (100_000, 200_000, 1.0))
+    ln = S._burst_lengths(rng, 20_000, tab)
+    small = (ln >= 5_000) & (ln < 15_000)
+    big = (ln >= 100_000) & (ln < 200_000)
+    assert np.all(small | big)
+    assert small.mean() == pytest.approx(0.75, abs=0.02)
+    p = _loh_profile(mini)
+    r = S.simulate(p, mini, purity=1.0, seed=37, tumour_only=False, switch_rate_per_mb=0.0, eps_tag=0.0,
+                   tag_burst_rate_per_mb=1.0, tag_burst_len=tab, tag_burst_flip=1.0, **CLEAN)
+    L = (r.truth_bursts.end - r.truth_bursts.start).to_numpy()
+    assert L.max() < 200_000 and len(L) > 100
+    assert r.params["tag_burst_len"] == tuple(tuple(float(v) for v in row) for row in tab)
+    with pytest.raises(ValueError):
+        S.simulate(p, mini, tag_burst_rate_per_mb=1.0, tag_burst_len=((10, 5, 1.0),))

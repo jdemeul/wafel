@@ -344,7 +344,9 @@ def cache_path(task: dict, cache_dir: Path | None = None) -> Path:
 
 
 def _stamp(task: dict) -> dict:
-    return dict(seed=int(task["seed"]), **{k: float(v) for k, v in sim_kwargs(task).items()})
+    def js(v):
+        return [js(x) for x in v] if isinstance(v, (tuple, list)) else float(v)
+    return dict(seed=int(task["seed"]), **{k: js(v) for k, v in sim_kwargs(task).items()})
 
 
 def build(task: dict, cache_dir: Path | None = None) -> Path:
@@ -404,9 +406,12 @@ def false_subclonal_by_evidence(calls: pd.DataFrame, truth: pd.DataFrame, cfg: C
                       cfg.margin_baf of the truth's expected b: only depth can carry it
       mb_fp_baf_near  b off the truth's by more than the margin and less than 0.02
       mb_fp_baf_far   b off by 0.02 or more
+    and, overlapping the last two, mb_fp_towards_half: b off by more than the margin,
+    below the truth's, on an imbalanced truth state (a haplotype fraction pulled towards
+    0.5, as label errors pull it).
     The truth's b is the expected major-haplotype fraction at the true purity.
     """
-    out = dict(mb_fp_depth=0.0, mb_fp_baf_near=0.0, mb_fp_baf_far=0.0)
+    out = dict(mb_fp_depth=0.0, mb_fp_baf_near=0.0, mb_fp_baf_far=0.0, mb_fp_towards_half=0.0)
     t = ev._present(truth)
     t = t[ev._is_clonal_truth(t)]
     sub = calls[calls["call"] == "subclonal"]
@@ -430,6 +435,8 @@ def false_subclonal_by_evidence(calls: pd.DataFrame, truth: pd.DataFrame, cfg: C
             else:
                 k = "mb_fp_baf_far"
             out[k] += ov / 1e6
+            if k != "mb_fp_depth" and r["n_maj1"] != r["n_min1"] and float(b) < float(r["b"]):
+                out["mb_fp_towards_half"] += ov / 1e6
     return out
 
 
@@ -483,6 +490,7 @@ def fit_cached(path, cfg: Config | None = None, oracle: bool = True, with_pieces
         row.update({f"{k}_10mb": v for k, v in
                     ps.minority_by_cut(c["hap"], chain["segs"], c["truth"], min_seg=10_000_000).items()})
         row.update({f"ph_{k}": v for k, v in ps.phasing_stats(c["hap"], c["truth"], chain["pieces"]).items()})
+        row.update({f"st_{k}": v for k, v in ps.stretch_stats(c["hap"], chain["segs"], c["truth"]).items()})
     out = {f"{task['exp']}_genomes": [row]}
     orc = None
     if oracle:

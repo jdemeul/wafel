@@ -1,8 +1,16 @@
 #!/usr/bin/env python3
-"""Simulation benchmark of wafel (experiments V1-V7 of docs/VALIDATION.md).
+"""Simulation benchmark of wafel (experiments V1-V8 of docs/VALIDATION.md; V9a, V9b, V10).
 
     python3 benchmarks/run_benchmarks.py [--quick] [--jobs N] [--only v1,v3] [--outdir DIR]
                                          [--no-figures] [--report]
+    python3 benchmarks/run_benchmarks.py --only v9a,v9b,v10 [--set dev|holdout] [--jobs N]
+
+V9a, V9b and V10 (benchmarks/wbench/realike.py, docs/dev/PLAN_0.3.md section 2) are not
+part of the default run and cannot be mixed with V1-V8 in one call. Their simulated count
+tables are cached under benchmarks/cache/realike/<set>/ (built on first use, then reused),
+their tables go to benchmarks/results_realike/<set>/ by default, and a summary
+(wbench/realike_summary.py) is written next to them. To fit the cached genomes with
+another source tree, see benchmarks/realike/fit_cached.py.
 
 Writes one tab-separated table per experiment table into --outdir (default
 benchmarks/results, or benchmarks/results_quick with --quick), a summary.json, a
@@ -40,9 +48,10 @@ sys.path.insert(0, str(HERE.parent / "src"))
 import pandas as pd  # noqa: E402
 
 from wbench import experiments as X  # noqa: E402
+from wbench import realike as RL  # noqa: E402
 
 #: rough relative cost, used only to start expensive tasks first
-_COST = dict(v8=6.0, v2=10.0, v3=2.0, v4=1.6, v5=1.5, v6=1.5, v7=4.0, v1=1.2)
+_COST = dict(v8=6.0, v2=10.0, v3=2.0, v4=1.6, v5=1.5, v6=1.5, v7=4.0, v1=1.2, v9a=8.0, v9b=8.0, v10=2.0)
 
 
 def main(argv=None) -> int:
@@ -54,20 +63,31 @@ def main(argv=None) -> int:
     ap.add_argument("--figdir", default=None)
     ap.add_argument("--no-figures", action="store_true")
     ap.add_argument("--report", action="store_true", help="regenerate docs/VALIDATION.md afterwards")
+    ap.add_argument("--set", default="dev", choices=RL.SETS, help="replicate set of V9a, V9b, V10 (default dev)")
+    ap.add_argument("--cache-dir", default=None, help="cache of V9a, V9b, V10 (default benchmarks/cache/realike)")
     args = ap.parse_args(argv)
 
-    suffix = "_quick" if args.quick else ""
-    outdir = Path(args.outdir or HERE / f"results{suffix}")
-    figdir = Path(args.figdir or HERE / f"figures{suffix}")
-    outdir.mkdir(parents=True, exist_ok=True)
     exps = [e.strip() for e in args.only.split(",") if e.strip()] or list(X.GRIDS)
     for e in exps:
-        if e not in X.GRIDS:
-            ap.error(f"unknown experiment {e!r}; choose from {sorted(X.GRIDS)}")
+        if e not in X.GRIDS and e not in RL.GRIDS:
+            ap.error(f"unknown experiment {e!r}; choose from {sorted(X.GRIDS) + sorted(RL.GRIDS)}")
+    realike = [e in RL.GRIDS for e in exps]
+    if any(realike) and not all(realike):
+        ap.error("V9a, V9b and V10 cannot be run together with V1-V8")
+    realike = all(realike)
+    if realike and args.quick:
+        ap.error("V9a, V9b and V10 have no --quick grid")
+    suffix = "_quick" if args.quick else ""
+    default_out = HERE / "results_realike" / args.set if realike else HERE / f"results{suffix}"
+    outdir = Path(args.outdir or default_out)
+    figdir = Path(args.figdir or HERE / f"figures{suffix}")
+    outdir.mkdir(parents=True, exist_ok=True)
+    global _CACHE_DIR
+    _CACHE_DIR = args.cache_dir
 
     tasks = []
     for e in exps:
-        for t in X.GRIDS[e](args.quick):
+        for t in (RL.GRIDS[e](args.set) if realike else X.GRIDS[e](args.quick)):
             tasks.append(t)
     for i, t in enumerate(tasks):
         t["task_id"] = i
@@ -129,6 +149,14 @@ def main(argv=None) -> int:
     prev.write_text(json.dumps(info, indent=2))
     print(f"wrote {len(written)} tables to {outdir} in {wall:.0f} s wall", flush=True)
 
+    if realike:
+        info["set"] = args.set
+        info["cache_dir"] = str(args.cache_dir or RL.CACHE_DIR)
+        (outdir / "run_info.json").write_text(json.dumps(info, indent=2))
+        from wbench import realike_summary
+        made = realike_summary.write(outdir)
+        print(f"wrote {len(made)} summary tables to {outdir}", flush=True)
+        return 0
     from wbench import summarise
     summ = summarise.summarise(outdir)
     (outdir / "summary.json").write_text(json.dumps(summ, indent=2, default=float))
@@ -144,8 +172,13 @@ def main(argv=None) -> int:
     return 0
 
 
+_CACHE_DIR = None
+
+
 def _run_indexed(arg):
     i, task = arg
+    if task["exp"] in RL.GRIDS:
+        return i, RL.run_task(dict(task), cache_dir=_CACHE_DIR)
     return i, X.run_task(dict(task))
 
 

@@ -210,3 +210,141 @@ gates are met; otherwise it stays in the code switched off, and the report says 
 Commits on `dev-0.3`; `docs/dev/LOG_0.3.md`; the benchmark rerun with V9 and V10 and a
 regenerated `docs/VALIDATION.md`; a table of every gate with its numbers; and a request
 to fit the real counts again with 0.3.0, with the same gates stated on the real tables.
+
+## 10. Amendments
+
+**23 December 2026, before any code of WP3 was written or run.**
+
+- `floor_z` is 3, not 2. If the depth waves are roughly Gaussian, 4.6% of a clonal genome
+  lies beyond 2 SD and would still be called on depth alone; beyond 3 SD it is 0.3%. The
+  price is stated: in a sample with waves of 2.7% SD, depth alone no longer shows changes
+  under 8%; such a sample needs the timing correction of WP4 to get them back.
+- `sigma_wave` is the larger of two estimates: the one of section 4 (1 Mb windows 5 Mb
+  apart, which misses structure longer than about 10 Mb), and, after segmentation, the
+  robust SD of 1 Mb window means around the median of their segment, for segments of
+  10 Mb or more, minus the sampling variance.
+- Gate F5 (WP3): on V9a `dev`, `sigma_wave` lies within 30% of the SD of the simulated
+  timing field in at least 20 of the 24 genomes; on the clonal genomes of V1 it is under
+  0.01, so that their depth margin stays at 3%.
+- `flip_frac` is a fixed setting, `Config.flip_frac` = 0.03, not a per-sample estimate.
+  Reason: the estimate of section 4 counts as a flip every true change of the major
+  haplotype at a breakpoint inside a phase set, and in a sample of low purity too few
+  windows show an orientation at all. The value is the share measured on the two cell
+  lines (2.4 to 4.3% of the molecules per phase set), which follows from the switch rate
+  and the length of the phase sets and should hold for LongPhase on 30x HiFi. The
+  estimate is still computed and written to `run.json` as a diagnostic, with a warning
+  when it is more than twice the setting.
+
+**23 December 2026, later, before any fit of real counts here and before any code of WP3
+or WP6.** Two things arrived: the branch `real-data` (5e77a4e, b527b40 and
+`validation/real`) and the count tables of the two undiluted lines, tumour and normal
+(BAM tags, 0.2.0 defaults).
+
+- The branch `real-data` is merged into the caller work before WP3. The rule of section
+  1 about HP tags and `switch_rate` falls away with it.
+- Check D1, real counts, reported and not tuned on: the matched fits of undiluted
+  COLO829 and HG008, without the SV file, once with 0.2.0 and once with the defaults of
+  0.3.0 at the end of each work package. Wanted: purity and ploidy still right; of the
+  megabases that `validation/real/results/stage1_subclonal_calls.tsv` lists as called
+  subclonal on clonal truth, at most half still called subclonal; the calls the report
+  judges real (COLO829: 1p, 10p, 18 and 8; HG008: 1q, 2q, 10 and Xp) still called
+  subclonal over most of their length. The truth tables are not here, so subclonal calls
+  outside the regions called before are counted but cannot be scored. No parameter is
+  chosen by looking at D1; if D1 fails, that is reported and goes back to the plan.
+- WP6, `switch_rate` again. It failed its gate on the cluster on three points: one right
+  fit lost (lost to the tie-break that WP2 changes), more false subclonal genome (which
+  the allowances of WP3 address), and the error in 2+0 not halved. Gate W1, with WP2 and
+  WP3 in place, `switch_rate` 0.15 against 0: right fits in each of V1, V2, V3, V4, V6,
+  V9a, V9b at most one fewer; megabases of clonal truth called subclonal in V9a and V3
+  at most 10% more; and on V9b either interval coverage at least 5 points higher or the
+  mean error of the fraction in 2+0 and 2+1 at least halved. If W1 holds here, 0.15 is
+  proposed as the default for the real mixtures to confirm; it is not made the default
+  on simulations alone, because the cluster's own gate failed.
+
+**23 December 2026, night, after the 0.2.0 fit of the real counts (baseline of D1) and
+before any code of WP3, WP4 or WP6.** The fit and five looks at the count tables changed
+the design of WP3 and WP4. COLO829 and HG008 are development data from here on: nothing
+fitted to them counts as confirmation.
+
+What the counts showed (0.2.0, matched, BAM tags; first number COLO829, second HG008):
+
+1. The baseline reproduces the cluster: purity and ploidy 0.992 / 3.05 and 0.996 / 1.49;
+   835.9 and 1,074.8 Mb subclonal (cluster, same run without breakpoints: 835.1 and
+   1,074.8).
+2. The haplotype counts of the normals are binomial per phase set (SD of z 1.01 and 1.06
+   for phase sets of 1,000 to 5,000 tagged molecules). There is no bias between the
+   haplotypes to correct. In balanced tumour segments, the pieces of segments called
+   clonal are binomial too (mean distance from 0.5: 0.0086 and 0.0098, expected 0.0085
+   and 0.0081). Those of segments called subclonal are not (0.030 and 0.071, expected
+   0.009), and the normal shows nothing in the same pieces. So these calls rest on real
+   allelic imbalance in the tumour library, whatever the truth tables of other stocks say.
+3. The share of molecules on the minority side of their piece in LOH is 3.9 and 5.6% for
+   wafel's own pieces (phase set by segment, not cut), 2.9 and 3.9% for pieces cut at
+   500 kb, 1.5 and 2.2% at 50 kb, 0.9 and 1.4% at 10 kb. The earlier `flip_frac` of 0.03
+   came from the 500 kb figure of the report; uncut pieces lose about twice as much, 8 to
+   11% of the distance from 0.5. Example: COLO829 chr6q, 106 Mb on 2+1, depth -1.4%,
+   haplotype fraction 0.647 for 0.666.
+4. In HG008 the depth ratio follows GC content at the megabase scale: between 1 Mb
+   windows of one segment r = 0.48 (slope 0.69 per unit GC), and between segments of 3 Mb
+   or more whose haplotype fraction sits on a clonal value r = 0.76 (their depth deviates
+   with an SD of 4.8%). In COLO829, whose normal is a growing cell line too, r = -0.15.
+   wafel's GC curve is fitted to depth over a 1 Mb running median and cannot see this.
+   The sampling SD of the ratio of one 1 Mb window is 2.8 and 3.3%.
+5. The two estimates of `sigma_wave` give 0.023 and 0.042 (windows 5 Mb apart) and 0.016
+   and 0.024 (within segments). After a linear correction for 1 Mb GC fitted within
+   segments: 0.023 and 0.031, and 0.015 and 0.017.
+6. Of the megabases the report counts as false, a large part has both channels agreeing
+   on one subclone (COLO829 chr18, 65 Mb: depth -13%, haplotype fraction +0.107, loss of
+   the minor copy in 40% of the cells by either channel), or allelic imbalance as in 2.
+   These are not errors of the caller and no change should remove them.
+
+Changes to the design:
+
+- **WP4 comes before WP3 and gains a second GC scale.** Covariates fitted within
+  segments, as written, are: GC of the bin (as now), GC averaged over 1 Mb around the bin
+  (new; ASCAT corrects for GC at several scales for the same reason), and the columns of
+  `--covariates` (replication timing). Linear in each covariate on the log scale, robust
+  fit, residuals centred per segment (segments of 3 Mb or more), applied to all bins;
+  then segmentation and noise once more. `Config.covariate_refit` as before.
+- **WP3, depth.** `sigma_wave` is estimated after that correction, as amended above. It
+  enters in two places. (a) As variance: in every likelihood of the subclonal stage
+  (clonal test, free fit, two-state fit, interval) the SD of a segment's depth ratio is
+  `sqrt(se_r^2 + (sigma_wave * r)^2)`, without shrinking by segment length, because the
+  real waves are correlated over tens of megabases. A deviation that only a wave explains
+  then no longer makes a small, chance shift of the haplotype fraction significant, and
+  the two-state fit no longer picks its second state from the wave. (b) As the minimum
+  effect, unchanged: `max(margin_r, floor_z * sigma_wave)`.
+- **WP3, haplotypes.** The allowance is a one-sided interval inside the likelihood
+  instead of a margin on the estimate: for a state or mixture with expected fraction b,
+  the expected value may lie anywhere in `[0.5 + (b - 0.5)(1 - 2 flip_frac), b]`, and the
+  likelihood takes its maximum over that interval (the curve is unimodal, so that is the
+  curve at the estimate clipped to the interval). This holds in the clonal test, the
+  two-state fit and the interval of the fraction, which widens by itself; `dev_b` is
+  measured from the interval. The separate interval term (`sigma_tau`, `frac1_sys`) is
+  dropped. `flip_frac` is 0.03 when phase switches are modelled (`switch_rate` > 0;
+  share left at 50 kb: 1.5 and 2.2%) and 0.06 when they are not (uncut: 3.9 and 5.6%).
+- **WP6 moves into WP3.** The switch model of b527b40 is the candidate default, tested
+  with gate W1 as written, with `flip_frac` 0.03 against the best setting without it
+  (`flip_frac` 0.06). The reason is 3: without it, uncut pieces bias every fraction that
+  rests on haplotypes, and the allowance needed to hide that is twice as wide.
+- **`robust_pieces`** as written, by phase set.
+- **Simulator.** New optional `timing_gc_corr`: the long component of the timing field
+  is correlated with 1 Mb GC (0.6 for the `hypo` genomes with `timing_sd` 0.027, 0 for
+  `tri`). The phasing check of the calibration also reports the minority share in clonal
+  LOH for uncut pieces and for 500, 50 and 10 kb, next to the real values of 3.
+- **D1, target set.** The megabases that 0.2.0 calls subclonal on clonal truth
+  (autosomes, phased segments) are split by a rule fixed here, before any fit with new
+  code, in `d1_targets.tsv`: `depth_only` (the cluster's flag: 26 and 160 Mb),
+  `towards_half` (imbalanced truth state, haplotype fraction below it, depth within 5%:
+  157 and 32 Mb) and `other` (146 and 292 Mb, mostly 2 and 6). The wish of D1 now reads:
+  at most half of `depth_only` plus `towards_half` still called subclonal, per line;
+  `other` is reported without a target. A rough emulation on the 0.2.0 segments (margins
+  only, no refit) leaves 34 of 183 Mb in COLO829 and 112 of 192 Mb in HG008, so HG008 is
+  not expected to meet it without a timing track; that is reported as it comes out.
+- Gates F1 to F5, C1, H1, R1, R2, S1 and W1 stand as written. F4 now tests the interval
+  that comes out of the likelihood.
+- Decision on the switch model, fixed here: it becomes the default of 0.3.0 if W1 holds
+  and D1 is not worse with it than without (purity and ploidy right in both lines; no
+  more megabases of the target set still called). This replaces "not made the default on
+  simulations alone": D1 is real data, if only two undiluted samples, and the cluster's
+  mixtures remain the confirmation. If either fails, it stays off and `flip_frac` is 0.06.

@@ -9,3 +9,5 @@ dist/
 .DS_Store
 benchmarks/results_quick/
 benchmarks/figures_quick/
+benchmarks/cache/
+benchmarks/results_realike/

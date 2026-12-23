@@ -29,6 +29,26 @@ Generative model, per chromosome
    the covered het nearest to its midpoint, using that het's phaselet and label
    orientation (random per phaselet, flipped after each switch error), with tag error
    ``eps_tag``.
+
+Optional systematic errors (all off by default, so that the default output is unchanged)
+--------------------------------------------------------------------------------------
+5. Tag bursts (``tag_burst_rate_per_mb``, ``tag_burst_len``, ``tag_burst_flip``):
+   stretches inside a phaselet in which each tagged molecule's label is flipped with
+   probability ``tag_burst_flip`` (0.5 scrambles the labels). Burst starts are uniform
+   along the chromosome (a start outside every phaselet is dropped), lengths exponential
+   with mean ``tag_burst_len``, ends clipped at the phaselet's end. A molecule is in a
+   burst when the het it is tagged through is. The same bursts apply to the matched
+   normal (they are errors of the phasing, which both samples share).
+6. Timing field (``timing_sd``, ``timing_corr_bp``): a smooth multiplicative depth factor
+   exp(x) on the tumour only, x the sum of two independent stationary AR(1) components
+   per chromosome with correlation lengths ``timing_corr_bp`` and variance
+   ``timing_sd**2 / 2`` each. It stands for replication timing and other structure that
+   the matched normal does not share. The realised factor is returned per bin in
+   ``truth_bins.timing``; ``timing_covariate`` makes a covariate track from it.
+Both draw from their own random streams (derived from ``seed``). Bursts therefore change
+labels only. The timing field changes molecule rates, so the draws of the main stream
+that follow (molecules, and the hets and phaselets of later chromosomes) differ; the truth
+table does not.
 """
 from __future__ import annotations
 
@@ -75,6 +95,37 @@ _WAVE_PERIOD_BP = (3_000_000, 9_000_000)
 #: low-mappability runs: mean run length in bins, and range of the per-bin MAPQ-fail rate
 _LOWMAP_RUN_BINS = 3.0
 _LOWMAP_FAIL = (0.2, 0.95)
+#: sub-streams of the seed for the optional systematic errors (module docstring, 5 and 6)
+_STREAM_TIMING = 1
+_STREAM_BURSTS = 2
+_STREAM_COVARIATE = 3
+
+#: Phasing-error profiles measured on real 30x HiFi data (COLO829 and HG008, matched,
+#: clonal LOH of the undiluted lines, LongPhase phasing); pass as ``simulate(**profile)``.
+#: The burst parameters were not measured: they are chosen so that the simulated share
+#: of mixed 100 kb windows in clonal LOH at purity 1 matches the measured one
+#: (benchmarks/wbench/phasing_stats.py defines "mixed"; benchmarks/realike/CALIBRATION.md
+#: gives the simulated values).
+NOISE_PROFILES: dict[str, dict] = {
+    # haplotags written into the BAM by the phasing pipeline
+    "real_tags": dict(
+        switch_rate_per_mb=0.15,    # measured 0.12 to 0.16 switches per Mb (1.2 to 1.6 per 10 Mb)
+        eps_tag=0.010,              # minor-haplotype share inside wafel's pieces 0.9 and 1.0%
+        tag_burst_rate_per_mb=0.75, # not measured: mixed 100 kb windows 4.8 and 6.9% (switches included)
+        tag_burst_len=50_000,       # not measured: mixed windows are short, single bins or reads
+        tag_burst_flip=0.5,         # not measured: bursts scramble labels, they do not switch them
+    ),
+    # wafel's own read vote over the phased VCF (--tag-mode vcf)
+    "real_vote": dict(
+        switch_rate_per_mb=0.15,    # measured 0.12 to 0.16 per Mb, as with the BAM's tags
+        eps_tag=0.003,              # minor-haplotype share inside wafel's pieces 0.2 and 0.3%
+        tag_burst_rate_per_mb=0.25, # not measured: mixed 100 kb windows 2.2 and 2.7% (switches included)
+        tag_burst_len=50_000,       # not measured, as for real_tags
+        tag_burst_flip=0.5,         # not measured, as for real_tags
+    ),
+}
+#: correlation lengths (bp) of the two timing components: a choice, not a measurement
+TIMING_CORR_BP = (1_500_000, 20_000_000)
 
 
 # --------------------------------------------------------------------------- #
@@ -374,7 +425,10 @@ class SimResult:
     truth_bins: pd.DataFrame = field(default_factory=pd.DataFrame)
     """Per-bin artefacts: chrom, start, end, fixed (shared fixed-pattern factor),
     f_tumour / f_normal (total multiplicative rate factors, genome mean 1; NaN without a
-    normal) and fail_p (MAPQ-fail probability)."""
+    normal) and fail_p (MAPQ-fail probability); with ``timing_sd`` > 0 also timing (the
+    realised timing factor, mean 1 over bins with valid sequence; already in f_tumour)."""
+    truth_bursts: pd.DataFrame = field(default_factory=pd.DataFrame)
+    """chrom, start, end, ps of simulated tag bursts (empty without them)."""
 
 
 def _ar1(rng, n: int, sd: float, corr_bins: float) -> np.ndarray:
@@ -528,8 +582,27 @@ def _phasing(rng, het, chrom_len, phaselet_n50, read_len_mean, switch_rate_per_m
     return pid, spans, flipped, orient, np.c_[sw[inside], sw_ps[inside]]
 
 
-def _tag(rng, cs, ce, hap, het, pid, orient, eps_tag):
-    """Phaselet index (-1 untagged) and H1 flag for each molecule."""
+def _bursts(rng, chrom_len, spans, rate_per_mb, mean_len):
+    """Tag bursts of one chromosome: (k, 3) array of start, end, phaselet index."""
+    n = rng.poisson(rate_per_mb * chrom_len / 1e6)
+    st = np.sort(rng.integers(0, chrom_len, n))
+    ln = rng.exponential(mean_len, n)
+    if spans.shape[0] == 0 or n == 0:
+        return np.zeros((0, 3), np.int64)
+    k = np.searchsorted(spans[:, 0], st, side="right") - 1
+    ok = (k >= 0) & (st < spans[np.maximum(k, 0), 1])
+    k, st, ln = k[ok], st[ok], ln[ok]
+    en = np.minimum(st + np.maximum(ln, 1.0).astype(np.int64), spans[k, 1])
+    return np.c_[st, en, k].astype(np.int64)
+
+
+def _tag(rng, cs, ce, hap, het, pid, orient, eps_tag, bursts=None, burst_flip=0.0, rng_b=None):
+    """Phaselet index (-1 untagged) and H1 flag for each molecule.
+
+    With ``bursts`` ((k, >=2) array of [start, end) intervals, sorted and disjoint or
+    not), a tagged molecule whose het lies in a burst has its label flipped with
+    probability ``burst_flip``, drawn from ``rng_b``.
+    """
     n = cs.size
     ps_idx = np.full(n, -1, np.int64)
     is_h1 = np.zeros(n, bool)
@@ -549,6 +622,13 @@ def _tag(rng, cs, ce, hap, het, pid, orient, eps_tag):
     lab = (hap == 0) ^ orient[pick]
     err = rng.random(n) < eps_tag
     is_h1 = cov & (lab ^ err)
+    if bursts is not None and len(bursts) and burst_flip > 0:
+        inb = np.zeros(n, bool)
+        hp = het[pick]
+        for bs, be in bursts[:, :2]:
+            inb |= (hp >= bs) & (hp < be)
+        flip = rng_b.random(n) < burst_flip
+        is_h1 = is_h1 ^ (cov & inb & flip)
     return ps_idx, is_h1
 
 
@@ -616,13 +696,28 @@ def simulate(
     tumour_only: bool = True,
     sex: str = "XX",
     seed: int = 1,
+    tag_burst_rate_per_mb: float = 0.0,
+    tag_burst_len: float = 50_000,
+    tag_burst_flip: float = 0.5,
+    timing_sd: float = 0.0,
+    timing_corr_bp: tuple[float, float] = TIMING_CORR_BP,
 ) -> SimResult:
     """Simulate bins and hap tables of a tumour (and optionally its matched normal).
 
     ``depth`` is the sample's mean depth over the non-gap genome of chromosomes present
     in the germline; ``normal_depth`` likewise for the normal. ``tumour_only`` controls
     where het SNPs are callable (see module docstring). Deterministic given ``seed``.
+    Tag bursts and the timing field (module docstring, 5 and 6) are off by default;
+    ``NOISE_PROFILES`` holds measured phasing-error settings.
     """
+    if not 0.0 <= tag_burst_flip <= 1.0:
+        raise ValueError("tag_burst_flip must be in [0, 1]")
+    if tag_burst_rate_per_mb < 0 or tag_burst_len <= 0 or timing_sd < 0:
+        raise ValueError("burst rate and timing_sd must be >= 0 and tag_burst_len > 0")
+    if len(timing_corr_bp) != 2 or min(timing_corr_bp) <= 0:
+        raise ValueError("timing_corr_bp must be two positive lengths")
+    rng_t = np.random.default_rng([seed, _STREAM_TIMING]) if timing_sd > 0 else None
+    rng_b = np.random.default_rng([seed, _STREAM_BURSTS]) if tag_burst_rate_per_mb > 0 else None
     if sex not in ("XX", "XY"):
         raise ValueError("sex must be 'XX' or 'XY'")
     if not 0.0 <= purity <= 1.0:
@@ -662,7 +757,7 @@ def simulate(
     med_c = _weighted_median((iv.c_a + iv.c_b)[auto].to_numpy(), iv.len[auto].to_numpy().astype(float))
 
     # ---- per-bin tracks and artefacts (normalised genome-wide) -------------
-    tracks, fixed_by_chrom = {}, {}
+    tracks, fixed_by_chrom, timing_by_chrom = {}, {}, {}
     for row in genome_df.itertuples():
         chrom, length = row.chrom, int(row.length)
         ivc = iv[iv.chrom == chrom]
@@ -676,6 +771,10 @@ def simulate(
         f_t, fail_t = _artefacts(rng, nb, bin_size, gc, fixed=fixed, wave_amp=wave_amp,
                                  gc_strength=gc_bias, gc_opt=_GC_OPTIMUM_TUMOUR,
                                  overdispersion=overdispersion, lowmap_frac=lowmap_frac)
+        if rng_t is not None:  # timing field: tumour only, after the default artefacts
+            x = sum(_ar1(rng_t, nb, timing_sd / np.sqrt(2.0), cl / bin_size) for cl in timing_corr_bp)
+            timing_by_chrom[chrom] = np.exp(x)
+            f_t = f_t * timing_by_chrom[chrom]
         f_n = None
         if normal_depth is not None:
             f_n, _ = _artefacts(rng, nb, bin_size, gc, fixed=fixed, wave_amp=0.0,
@@ -689,7 +788,7 @@ def simulate(
                 if normal_depth is not None else 1.0)
 
     # ---- per chromosome ----------------------------------------------------
-    bins_l, hap_l, nbins_l, phl, swl = [], [], [], [], []
+    bins_l, hap_l, nbins_l, phl, swl, bul = [], [], [], [], [], []
     n_mol = 0
     for row in genome_df.itertuples():
         chrom, length = row.chrom, int(row.length)
@@ -723,6 +822,11 @@ def simulate(
         phl.append(pd.DataFrame({"chrom": chrom, "start": spans[:, 0], "end": spans[:, 1],
                                  "ps": ps_ids, "flipped": flipped}))
         swl.append(pd.DataFrame({"chrom": chrom, "pos": sw[:, 0], "ps": ps_ids[sw[:, 1]] if len(sw) else []}))
+        bu = None
+        if rng_b is not None:
+            bu = _bursts(rng_b, length, spans, tag_burst_rate_per_mb, tag_burst_len)
+            bul.append(pd.DataFrame({"chrom": chrom, "start": bu[:, 0], "end": bu[:, 1],
+                                     "ps": ps_ids[bu[:, 2]] if len(bu) else np.zeros(0, np.int64)}))
 
         live = ivc[~ivc.gap]
         ivals = list(zip(live.start.to_numpy(), live.end.to_numpy()))
@@ -731,7 +835,7 @@ def simulate(
         cs, ce, L, hap = _draw_molecules(rng, ivals, rates, f_norm, bin_size, nb, len_mu,
                                          read_len_sigma, w_half)
         n_mol += cs.size
-        ps_idx, is_h1 = _tag(rng, cs, ce, hap, het, pid, orient, eps_tag)
+        ps_idx, is_h1 = _tag(rng, cs, ce, hap, het, pid, orient, eps_tag, bu, tag_burst_flip, rng_b)
         b_df, h_df = _sample_tables(chrom, starts, ends, gc, n_valid, n_het, cs, ce, L, hap,
                                     fail_t, ps_idx, is_h1, ps_ids, bin_size, rng)
         bins_l.append(b_df)
@@ -743,7 +847,7 @@ def simulate(
             rates_n = np.c_[live.germ_a, live.germ_b] * ndepth_per_copy / read_len_mean
             ncs, nce, nL, nhap = _draw_molecules(rng, ivals, rates_n, f_n, bin_size, nb,
                                                  len_mu, read_len_sigma, w_half)
-            nps, nh1 = _tag(rng, ncs, nce, nhap, het, pid, orient, eps_tag)
+            nps, nh1 = _tag(rng, ncs, nce, nhap, het, pid, orient, eps_tag, bu, tag_burst_flip, rng_b)
             nb_df, _ = _sample_tables(chrom, starts, ends, gc, n_valid, n_het, ncs, nce, nL,
                                       nhap, fail_n, nps, nh1, ps_ids, bin_size, rng)
             nbins_l.append(nb_df)
@@ -755,6 +859,14 @@ def simulate(
                                 "f_normal": (f_n / f_mean_n) if f_n is not None else np.nan,
                                 "fail_p": fail_t}))
     truth_bins = pd.concat(tb, ignore_index=True)
+    timing_sd_realised = 0.0
+    if timing_by_chrom:
+        tf = np.concatenate([timing_by_chrom[c] for c in tracks])
+        valid = np.concatenate([t[2] > 0 for t in tracks.values()])
+        truth_bins["timing"] = tf / float(tf[valid].mean())
+        timing_sd_realised = float(truth_bins["timing"].to_numpy()[valid].std())
+    bursts_df = (pd.concat(bul, ignore_index=True) if bul
+                 else pd.DataFrame({"chrom": [], "start": [], "end": [], "ps": []}))
     bins = pd.concat(bins_l, ignore_index=True)[BINS_COLUMNS]
     hap = pd.concat(hap_l, ignore_index=True)[HAP_COLUMNS]
     hap["ps"] = hap["ps"].astype(np.int64)
@@ -797,10 +909,45 @@ def simulate(
         wave_amp=wave_amp, gc_bias=gc_bias, lowmap_frac=lowmap_frac,
         overdispersion=overdispersion, tumour_only=tumour_only, n_molecules=n_mol,
         min_callable_minor_frac=MIN_CALLABLE_MINOR_FRAC,
+        tag_burst_rate_per_mb=tag_burst_rate_per_mb, tag_burst_len=tag_burst_len,
+        tag_burst_flip=tag_burst_flip, n_bursts=len(bursts_df),
+        timing_sd=timing_sd, timing_corr_bp=tuple(float(x) for x in timing_corr_bp),
+        timing_sd_realised=timing_sd_realised,
     )
     return SimResult(bins=bins, hap=hap, normal_bins=normal_bins, truth_segments=truth,
                      truth_phaselets=phaselets, params=params, truth_switches=switches,
-                     truth_bins=truth_bins)
+                     truth_bins=truth_bins, truth_bursts=bursts_df)
+
+
+def timing_covariate(res: SimResult, corr: float, seed: int = 1) -> pd.DataFrame:
+    """Covariate track (chrom, start, end, rt) made from the simulated timing field.
+
+    rt is the standardised log timing factor mixed with independent smooth noise of the
+    same two correlation lengths, so that its correlation with the true log factor over
+    bins with valid sequence is exactly ``corr`` (the noise is made orthogonal to the
+    field before mixing). Bins without valid sequence get NaN. Needs ``timing_sd`` > 0.
+    """
+    if not -1.0 <= corr <= 1.0:
+        raise ValueError("corr must be in [-1, 1]")
+    tb = res.truth_bins
+    if "timing" not in tb:
+        raise ValueError("the simulation has no timing field (timing_sd = 0)")
+    rng = np.random.default_rng([int(res.params["seed"]), _STREAM_COVARIATE, round(1000 * (corr + 1.0))])
+    bin_size = int(res.params["bin_size"])
+    valid = (res.bins["n_valid"].to_numpy() > 0)
+    x = np.log(tb["timing"].to_numpy())
+    noise = np.empty(x.size)
+    for idx in tb.groupby("chrom", sort=False).indices.values():
+        noise[idx] = sum(_ar1(rng, idx.size, 1.0, cl / bin_size) for cl in res.params["timing_corr_bp"])
+    xv = x[valid] - x[valid].mean()
+    nv = noise[valid] - noise[valid].mean()
+    z = xv / xv.std()
+    nv = nv - z * (np.dot(nv, z) / np.dot(z, z))
+    nz_ = nv / nv.std()
+    rt = np.full(x.size, np.nan)
+    rt[valid] = corr * z + np.sqrt(max(1.0 - corr * corr, 0.0)) * nz_
+    return pd.DataFrame({"chrom": tb["chrom"].to_numpy(), "start": tb["start"].to_numpy(),
+                         "end": tb["end"].to_numpy(), "rt": rt})
 
 
 def flat_profile(genome_df: pd.DataFrame, sex: str = "XX") -> pd.DataFrame:

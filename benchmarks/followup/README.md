@@ -154,3 +154,45 @@ Still wrong with restarts in the new designs: two gain genomes reported doubled 
 10 kb fitted at purity 0.99 for 0.85. In the V3 designs, 24 of the 34 wrong fits are the doubled solutions
 of the half-of-cells design, as in the benchmark.
 
+
+## The parsimony tie-break may not raise the ploidy (gate R1 of 0.3.0)
+
+`ranking_rule_experiment.py` fits the cached segments of the 364 benchmark genomes and the
+208 held-out genomes of the restart experiment under the three values of
+`Config.parsimony_tiebreak`: `any` (0.2.0), `down` (the default of 0.3.0: only a solution
+whose ploidy is at most 1.25 times the leader's may be moved forward) and `off`. One
+process, 62 minutes for the 1,716 fits. Table: `ranking_rule.csv`, one row per genome and
+setting. With `any`, purity, ploidy, flags and false subclonal megabases equal those of
+the `restarts` rows of `purity_restarts.csv` and `purity_restarts_holdout.csv` in all 572
+genomes, so `any` is 0.2.0.
+
+| genomes | n | right, any | right, down | right, off | rule fired, any | rule fired, down |
+|---|---|---|---|---|---|---|
+| V1 clonal | 72 | 47 | 47 | 47 | 0 | 0 |
+| V2 random hg38 | 60 | 53 | 53 | 53 | 0 | 0 |
+| V3 a third at one fraction | 160 | 124 | 124 | 119 | 5 | 5 |
+| V4 phasing | 24 | 24 | 24 | 24 | 0 | 0 |
+| V6 added noise | 48 | 48 | 48 | 48 | 0 | 0 |
+| V3 designs, new seeds | 160 | 126 | 126 | 123 | 4 | 3 |
+| V4 designs, new seeds | 24 | 24 | 24 | 24 | 0 | 0 |
+| V4-type, new purities and fractions | 24 | 21 | 22 | 22 | 1 | 0 |
+| all | 572 | 467 | 468 | 460 | 10 | 8 |
+
+A fit is right when purity is within 0.05 and ploidy within 0.2. R1 (right fits with
+`down` not fewer than with `any` in each set) holds in every row.
+
+The rule fired in 10 of 572 genomes with `any`. Eight are the design "copy-neutral LOH in
+30% of the cells" moving to the lower, true ploidy: all 8 are right with the rule and none
+without it, and `down` makes the same 8 moves. The other two moved to about twice the
+ploidy:
+
+- `hd_006` (gain, cell fractions 0.15, 0.25 and 0.4, purity 0.5): with `any` purity 0.324
+  and ploidy 4.40 (wrong), with `down` 0.497 and 2.19 (right, flagged `ambiguous`). This
+  is the held-out fit that the restarts broke (see above).
+- `h3_096` (copy-neutral LOH in 30% of the cells, purity 0.4): wrong both ways, ploidy 4.09
+  with `any` and purity 0.289, ploidy 3.11 with `down` (flagged `ambiguous;mostly_subclonal`);
+  the false subclonal genome goes from 0.8 to 260 Mb, which is the whole difference in the
+  false megabases of the new-seed V3 set (1,911 to 2,170 Mb).
+
+Without the tie-break (`off`) 8 right fits are lost and the false subclonal genome of V3
+rises from 1,523 to 2,886 Mb, so the rule stays, restricted.

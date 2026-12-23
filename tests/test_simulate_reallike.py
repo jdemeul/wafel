@@ -162,3 +162,42 @@ def test_noise_profiles():
     g = S.genome("mini")
     r = S.simulate(S.flat_profile(g), g, purity=0.5, seed=3, **S.NOISE_PROFILES["real_tags"])
     assert r.params["n_bursts"] > 0
+
+
+def test_timing_gc_corr(mini):
+    """0 leaves the field as it was; otherwise the field keeps its SD and follows 1 Mb GC."""
+    p = S.flat_profile(mini)
+    kw = dict(purity=0.7, seed=31, timing_sd=0.03, timing_corr_bp=(1_500_000, 5_000_000))
+    a = S.simulate(p, mini, **kw)
+    a0 = S.simulate(p, mini, timing_gc_corr=0.0, **kw)
+    pd.testing.assert_frame_equal(a.bins, a0.bins, check_exact=True)
+    b = S.simulate(p, mini, timing_gc_corr=0.9, **kw)
+    valid = b.bins.n_valid.to_numpy() > 0
+    gc1 = np.concatenate([S._gc_smooth(g.to_numpy(), 100) for _, g in b.bins.groupby("chrom", sort=False).gc])
+    xa = np.log(a.truth_bins.timing.to_numpy())[valid]
+    xb = np.log(b.truth_bins.timing.to_numpy())[valid]
+    r_a = np.corrcoef(xa, gc1[valid])[0, 1]
+    r_b = np.corrcoef(xb, gc1[valid])[0, 1]
+    assert abs(r_a) < 0.3 and r_b > r_a + 0.3
+    assert 0.5 < xb.std() / xa.std() < 2.0
+    with pytest.raises(ValueError):
+        S.simulate(p, mini, timing_gc_corr=1.5, **kw)
+
+
+def test_burst_length_table(mini):
+    """A (lo, hi, weight) table draws lengths inside the classes in proportion to the weights."""
+    rng = np.random.default_rng(1)
+    tab = ((5_000, 15_000, 3.0), (100_000, 200_000, 1.0))
+    ln = S._burst_lengths(rng, 20_000, tab)
+    small = (ln >= 5_000) & (ln < 15_000)
+    big = (ln >= 100_000) & (ln < 200_000)
+    assert np.all(small | big)
+    assert small.mean() == pytest.approx(0.75, abs=0.02)
+    p = _loh_profile(mini)
+    r = S.simulate(p, mini, purity=1.0, seed=37, tumour_only=False, switch_rate_per_mb=0.0, eps_tag=0.0,
+                   tag_burst_rate_per_mb=1.0, tag_burst_len=tab, tag_burst_flip=1.0, **CLEAN)
+    L = (r.truth_bursts.end - r.truth_bursts.start).to_numpy()
+    assert L.max() < 200_000 and len(L) > 100
+    assert r.params["tag_burst_len"] == tuple(tuple(float(v) for v in row) for row in tab)
+    with pytest.raises(ValueError):
+        S.simulate(p, mini, tag_burst_rate_per_mb=1.0, tag_burst_len=((10, 5, 1.0),))

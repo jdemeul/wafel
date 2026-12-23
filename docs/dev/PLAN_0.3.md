@@ -348,3 +348,35 @@ Changes to the design:
   more megabases of the target set still called). This replaces "not made the default on
   simulations alone": D1 is real data, if only two undiluted samples, and the cluster's
   mixtures remain the confirmation. If either fails, it stays off and `flip_frac` is 0.06.
+
+**23 December 2026, late night, after the simulator's first iteration missed T1 and before
+any gate was run on V9 or V10.** The simulator's tag bursts (50 kb, half of the labels
+scrambled) were a guess; no setting of them came near T1, and T1 itself was set from the
+report's megabases, which the counts show to be partly real signal. The structure of the
+label errors was therefore measured in clonal LOH of the real counts (section 7 of
+`benchmarks/realcounts/diagnosis_0.2.0.txt`; COLO829 / HG008):
+
+- single molecules against the majority of their own 10 kb bin: 0.77 / 1.07%;
+- stretches whose labels are inverted against the rest of their piece: 1.05 / 1.05 per
+  Mb, holding 3.3 / 4.6% of the molecules; 60 / 52% of them one bin long, 20 / 24% of 20
+  to 30 kb, 13 / 14% of 40 to 100 kb, 5 / 7% of 110 to 300 kb, 1.5 / 2.7% of 0.3 to 1 Mb;
+  22 / 25% reach the edge of their piece (single switches), the rest are flips between
+  two switches;
+- 8 / 12% of the pieces have more than 10% of their molecules on the minority side and
+  hold 70 / 78% of all minority molecules; the median piece has 0.7%.
+
+Changes:
+
+- The profile `real_tags` uses this structure in place of the bursts: whole inversions at
+  the measured rate with the measured lengths, `eps_tag` 0.010. `real_vote`: `eps_tag`
+  0.003, stretches of 40 kb or more as measured, and the rate of shorter ones set so that
+  2 to 3% of 100 kb windows are mixed. Checks: minority share by cut within the ranges
+  given to the simulator agent (uncut 3 to 6.5%, 50 kb 1.2 to 2.8%, 10 kb 0.7 to 1.8%),
+  mixed windows 5 to 7%, 6 to 14% of pieces above 10%.
+- T1 now reads, with `real_tags` at purity 1 and the 0.2.0 caller, as shares of the
+  clonal genome: called subclonal on depth alone 0.5 to 3% at `timing_sd` 0.008 and 4 to
+  9% at 0.027 (real 1.3 and 6.4%); called on a haplotype fraction pulled towards 0.5 on
+  an imbalanced truth state 1 to 8% (real 7.5%, 5 points of it one segment, and 1.3%).
+- With the measured structure in place nothing is tuned further; a missed target is
+  reported. This matters most for W1: a model of phase switches can only be judged on
+  errors that are contiguous inversions, as the real ones are.

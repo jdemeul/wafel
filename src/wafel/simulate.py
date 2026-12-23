@@ -34,16 +34,18 @@ Optional systematic errors (all off by default, so that the default output is un
 --------------------------------------------------------------------------------------
 5. Tag bursts (``tag_burst_rate_per_mb``, ``tag_burst_len``, ``tag_burst_flip``):
    stretches inside a phaselet in which each tagged molecule's label is flipped with
-   probability ``tag_burst_flip`` (0.5 scrambles the labels). Burst starts are uniform
-   along the chromosome (a start outside every phaselet is dropped), lengths exponential
-   with mean ``tag_burst_len``, ends clipped at the phaselet's end. A molecule is in a
+   probability ``tag_burst_flip`` (1 inverts the stretch, 0.5 scrambles it). Burst starts
+   are uniform along the chromosome (a start outside every phaselet is dropped), lengths
+   exponential with mean ``tag_burst_len`` or drawn from a table of (lo, hi, weight)
+   classes (uniform within a class), ends clipped at the phaselet's end. A molecule is in a
    burst when the het it is tagged through is. The same bursts apply to the matched
    normal (they are errors of the phasing, which both samples share).
 6. Timing field (``timing_sd``, ``timing_corr_bp``): a smooth multiplicative depth factor
    exp(x) on the tumour only, x the sum of two independent stationary AR(1) components
    per chromosome with correlation lengths ``timing_corr_bp`` and variance
    ``timing_sd**2 / 2`` each. It stands for replication timing and other structure that
-   the matched normal does not share. The realised factor is returned per bin in
+   the matched normal does not share. With ``timing_gc_corr`` the field is correlated
+   with GC averaged over 1 Mb (its SD is kept). The realised factor is returned per bin in
    ``truth_bins.timing``; ``timing_covariate`` makes a covariate track from it.
 Both draw from their own random streams (derived from ``seed``). Bursts therefore change
 labels only. The timing field changes molecule rates, so the draws of the main stream
@@ -100,32 +102,65 @@ _STREAM_TIMING = 1
 _STREAM_BURSTS = 2
 _STREAM_COVARIATE = 3
 
-#: Phasing-error profiles measured on real 30x HiFi data (COLO829 and HG008, matched,
-#: clonal LOH of the undiluted lines, LongPhase phasing); pass as ``simulate(**profile)``.
-#: The burst parameters were not measured: they are chosen so that the simulated share
-#: of mixed 100 kb windows in clonal LOH at purity 1 matches the measured one
-#: (benchmarks/wbench/phasing_stats.py defines "mixed"; benchmarks/realike/CALIBRATION.md
-#: gives the simulated values).
+#: Inverted stretches of haplotype labels measured in clonal LOH of real tumour counts
+#: (COLO829 and HG008, 30x HiFi, BAM tags from LongPhase; 10 kb bins, pieces = phase set
+#: by segment): (lo bp, hi bp, stretches per Mb), the mean of the two lines per length
+#: class. Measured classes: one 10 kb bin; 20 to 30 kb; 40 to 100 kb; 110 to 300 kb; 0.3 to
+#: 1 Mb; over 1 Mb (1 stretch in 1,000 in COLO829, none in HG008). The bounds are the
+#: classes widened by half a bin, so that a stretch of that length covers that many bins.
+#: Total 1.05 per Mb, of which 22 to 25% reach the edge of their piece (single switches).
+STRETCH_CLASSES = (
+    (5_000, 15_000, 0.585),       # 10 kb: 0.63 / 0.54 per Mb
+    (15_000, 35_000, 0.23),       # 20 to 30 kb: 0.21 / 0.25
+    (35_000, 105_000, 0.145),     # 40 to 100 kb: 0.14 / 0.15
+    (105_000, 305_000, 0.066),    # 110 to 300 kb: 0.055 / 0.077
+    (305_000, 1_000_000, 0.022),  # 0.3 to 1 Mb: 0.016 / 0.028
+    (1_000_000, 2_000_000, 0.0005),  # over 1 Mb: 0.001 / 0
+)
+#: burst rates are the measured stretch rates times this factor, because the switches
+#: (0.15 per Mb) make stretches of their own: chosen so that the simulated stretch rate
+#: matches the measured 1.05 per Mb (benchmarks/realike/CALIBRATION.md)
+_STRETCH_BURST_SCALE = 0.85
+#: real_vote: rate of the short stretches (up to 30 kb), the one free parameter, set so that
+#: 2 to 3% of 100 kb windows are mixed; the longer ones are errors of the phasing, which
+#: the vote shares, and keep their measured rates
+_VOTE_SHORT_SCALE = 0.0
+
+
+def _stretch_profile(short_scale: float) -> tuple[float, tuple]:
+    tab = tuple((lo, hi, r * _STRETCH_BURST_SCALE * (short_scale if hi <= 35_000 else 1.0))
+                for lo, hi, r in STRETCH_CLASSES)
+    return float(sum(r for _, _, r in tab)), tab
+
+
+_TAGS_RATE, _TAGS_TABLE = _stretch_profile(1.0)
+_VOTE_RATE, _VOTE_TABLE = _stretch_profile(_VOTE_SHORT_SCALE)
+
+#: Phasing-error profiles of real 30x HiFi data (COLO829 and HG008, matched, clonal LOH of
+#: the undiluted lines); pass as ``simulate(**profile)``.
 NOISE_PROFILES: dict[str, dict] = {
     # haplotags written into the BAM by the phasing pipeline
     "real_tags": dict(
-        switch_rate_per_mb=0.15,    # measured 0.12 to 0.16 switches per Mb (1.2 to 1.6 per 10 Mb)
-        eps_tag=0.010,              # minor-haplotype share inside wafel's pieces 0.9 and 1.0%
-        tag_burst_rate_per_mb=0.75, # not measured: mixed 100 kb windows 4.8 and 6.9% (switches included)
-        tag_burst_len=50_000,       # not measured: mixed windows are short, single bins or reads
-        tag_burst_flip=0.5,         # not measured: bursts scramble labels, they do not switch them
+        switch_rate_per_mb=0.15,          # measured 0.12 to 0.16 switches per Mb
+        eps_tag=0.010,                    # molecules against their own 10 kb bin: 0.77 and 1.07%
+        tag_burst_rate_per_mb=_TAGS_RATE,  # inverted stretches, STRETCH_CLASSES
+        tag_burst_len=_TAGS_TABLE,
+        tag_burst_flip=1.0,               # stretches are whole inversions, not scrambles
     ),
     # wafel's own read vote over the phased VCF (--tag-mode vcf)
     "real_vote": dict(
-        switch_rate_per_mb=0.15,    # measured 0.12 to 0.16 per Mb, as with the BAM's tags
-        eps_tag=0.003,              # minor-haplotype share inside wafel's pieces 0.2 and 0.3%
-        tag_burst_rate_per_mb=0.25, # not measured: mixed 100 kb windows 2.2 and 2.7% (switches included)
-        tag_burst_len=50_000,       # not measured, as for real_tags
-        tag_burst_flip=0.5,         # not measured, as for real_tags
+        switch_rate_per_mb=0.15,          # measured 0.12 to 0.16 per Mb, as with the BAM's tags
+        eps_tag=0.003,                    # minority inside wafel's pieces 0.2 and 0.3% with the vote
+        tag_burst_rate_per_mb=_VOTE_RATE,  # stretches of 40 kb or more as measured; shorter ones
+        tag_burst_len=_VOTE_TABLE,        # at _VOTE_SHORT_SCALE of their measured rate
+        tag_burst_flip=1.0,
     ),
 }
 #: correlation lengths (bp) of the two timing components: a choice, not a measurement
 TIMING_CORR_BP = (1_500_000, 20_000_000)
+#: GC is averaged over this length before it is correlated with the timing field
+#: (``timing_gc_corr``), the scale at which the real depth follows GC
+_GC_SMOOTH_BP = 1_000_000
 
 
 # --------------------------------------------------------------------------- #
@@ -582,11 +617,22 @@ def _phasing(rng, het, chrom_len, phaselet_n50, read_len_mean, switch_rate_per_m
     return pid, spans, flipped, orient, np.c_[sw[inside], sw_ps[inside]]
 
 
-def _bursts(rng, chrom_len, spans, rate_per_mb, mean_len):
+def _burst_lengths(rng, n, spec):
+    """n burst lengths (bp): exponential with mean ``spec`` (a number), or from a table of
+    (lo, hi, weight) rows: a row drawn with probability proportional to its weight, the
+    length uniform in [lo, hi)."""
+    if np.ndim(spec) == 0:
+        return rng.exponential(float(spec), n)
+    tab = np.asarray(spec, float).reshape(-1, 3)
+    k = rng.choice(len(tab), size=n, p=tab[:, 2] / tab[:, 2].sum())
+    return tab[k, 0] + rng.random(n) * (tab[k, 1] - tab[k, 0])
+
+
+def _bursts(rng, chrom_len, spans, rate_per_mb, length_spec):
     """Tag bursts of one chromosome: (k, 3) array of start, end, phaselet index."""
     n = rng.poisson(rate_per_mb * chrom_len / 1e6)
     st = np.sort(rng.integers(0, chrom_len, n))
-    ln = rng.exponential(mean_len, n)
+    ln = _burst_lengths(rng, n, length_spec)
     if spans.shape[0] == 0 or n == 0:
         return np.zeros((0, 3), np.int64)
     k = np.searchsorted(spans[:, 0], st, side="right") - 1
@@ -667,6 +713,37 @@ def _sample_tables(chrom, starts, ends, gc, n_valid, n_het, cs, ce, L, hap, fail
     return bins, hap_df
 
 
+def _gc_smooth(gc: np.ndarray, n: int) -> np.ndarray:
+    """Running mean of the bin GC over n bins (bins without valid sequence left out)."""
+    ok = np.isfinite(gc)
+    k = np.ones(n)
+    num = np.convolve(np.where(ok, gc, 0.0), k, mode="same")
+    den = np.convolve(ok.astype(float), k, mode="same")
+    with np.errstate(invalid="ignore", divide="ignore"):
+        return np.where(den > 0, num / den, np.nan)
+
+
+def _apply_timing(tracks, comps, timing_sd, gc_corr, bin_size):
+    """Turn the timing components into the field exp(x) and multiply it into the tumour's
+    rate factor (in place: ``comps[chrom]`` becomes the field). x is the sum of the
+    components; with ``gc_corr`` != 0 it becomes gc_corr * timing_sd * z +
+    sqrt(1 - gc_corr^2) * x, z the 1 Mb running mean of GC standardised over the genome's
+    valid bins, so the field keeps its SD and has correlation gc_corr with 1 Mb GC."""
+    if gc_corr != 0.0:
+        n = max(round(_GC_SMOOTH_BP / bin_size), 1)
+        sm = {c: _gc_smooth(t[3], n) for c, t in tracks.items()}
+        allv = np.concatenate([v[np.isfinite(v)] for v in sm.values()])
+        mu, sd = float(allv.mean()), float(allv.std())
+        for c, parts in comps.items():
+            z = np.nan_to_num((sm[c] - mu) / sd, nan=0.0)
+            comps[c] = [gc_corr * timing_sd * z + np.sqrt(1.0 - gc_corr**2) * sum(parts)]
+    for c in list(comps):
+        field_c = np.exp(sum(comps[c]))
+        comps[c] = field_c
+        st, en, nv, gc, f_t, fail_t, f_n = tracks[c]
+        tracks[c] = (st, en, nv, gc, f_t * field_c, fail_t, f_n)
+
+
 def _weighted_median(x, w):
     o = np.argsort(x)
     cw = np.cumsum(w[o])
@@ -697,10 +774,11 @@ def simulate(
     sex: str = "XX",
     seed: int = 1,
     tag_burst_rate_per_mb: float = 0.0,
-    tag_burst_len: float = 50_000,
+    tag_burst_len: float | tuple = 50_000,
     tag_burst_flip: float = 0.5,
     timing_sd: float = 0.0,
     timing_corr_bp: tuple[float, float] = TIMING_CORR_BP,
+    timing_gc_corr: float = 0.0,
 ) -> SimResult:
     """Simulate bins and hap tables of a tumour (and optionally its matched normal).
 
@@ -712,10 +790,19 @@ def simulate(
     """
     if not 0.0 <= tag_burst_flip <= 1.0:
         raise ValueError("tag_burst_flip must be in [0, 1]")
-    if tag_burst_rate_per_mb < 0 or tag_burst_len <= 0 or timing_sd < 0:
-        raise ValueError("burst rate and timing_sd must be >= 0 and tag_burst_len > 0")
+    if tag_burst_rate_per_mb < 0 or timing_sd < 0:
+        raise ValueError("burst rate and timing_sd must be >= 0")
+    if np.ndim(tag_burst_len) == 0:
+        if tag_burst_len <= 0:
+            raise ValueError("tag_burst_len must be > 0")
+    else:
+        tab = np.asarray(tag_burst_len, float).reshape(-1, 3)
+        if np.any(tab[:, 0] <= 0) or np.any(tab[:, 1] < tab[:, 0]) or np.any(tab[:, 2] < 0) or tab[:, 2].sum() <= 0:
+            raise ValueError("tag_burst_len table rows must be (lo > 0, hi >= lo, weight >= 0)")
     if len(timing_corr_bp) != 2 or min(timing_corr_bp) <= 0:
         raise ValueError("timing_corr_bp must be two positive lengths")
+    if not -1.0 <= timing_gc_corr <= 1.0:
+        raise ValueError("timing_gc_corr must be in [-1, 1]")
     rng_t = np.random.default_rng([seed, _STREAM_TIMING]) if timing_sd > 0 else None
     rng_b = np.random.default_rng([seed, _STREAM_BURSTS]) if tag_burst_rate_per_mb > 0 else None
     if sex not in ("XX", "XY"):
@@ -771,10 +858,9 @@ def simulate(
         f_t, fail_t = _artefacts(rng, nb, bin_size, gc, fixed=fixed, wave_amp=wave_amp,
                                  gc_strength=gc_bias, gc_opt=_GC_OPTIMUM_TUMOUR,
                                  overdispersion=overdispersion, lowmap_frac=lowmap_frac)
-        if rng_t is not None:  # timing field: tumour only, after the default artefacts
-            x = sum(_ar1(rng_t, nb, timing_sd / np.sqrt(2.0), cl / bin_size) for cl in timing_corr_bp)
-            timing_by_chrom[chrom] = np.exp(x)
-            f_t = f_t * timing_by_chrom[chrom]
+        if rng_t is not None:  # timing field components (applied to f_t after this loop)
+            timing_by_chrom[chrom] = [_ar1(rng_t, nb, timing_sd / np.sqrt(2.0), cl / bin_size)
+                                      for cl in timing_corr_bp]
         f_n = None
         if normal_depth is not None:
             f_n, _ = _artefacts(rng, nb, bin_size, gc, fixed=fixed, wave_amp=0.0,
@@ -782,6 +868,8 @@ def simulate(
                                 overdispersion=overdispersion, lowmap_frac=0.0)
         tracks[chrom] = (starts, ends, n_valid, gc, f_t, fail_t, f_n)
         fixed_by_chrom[chrom] = fixed
+    if timing_by_chrom:
+        _apply_timing(tracks, timing_by_chrom, timing_sd, timing_gc_corr, bin_size)
     valid_f = np.concatenate([t[4][t[2] > 0] for t in tracks.values()])
     f_mean_t = float(valid_f.mean())
     f_mean_n = (float(np.concatenate([t[6][t[2] > 0] for t in tracks.values()]).mean())
@@ -909,9 +997,12 @@ def simulate(
         wave_amp=wave_amp, gc_bias=gc_bias, lowmap_frac=lowmap_frac,
         overdispersion=overdispersion, tumour_only=tumour_only, n_molecules=n_mol,
         min_callable_minor_frac=MIN_CALLABLE_MINOR_FRAC,
-        tag_burst_rate_per_mb=tag_burst_rate_per_mb, tag_burst_len=tag_burst_len,
+        tag_burst_rate_per_mb=tag_burst_rate_per_mb,
+        tag_burst_len=(float(tag_burst_len) if np.ndim(tag_burst_len) == 0
+                       else tuple(tuple(float(v) for v in r) for r in np.asarray(tag_burst_len, float).reshape(-1, 3))),
         tag_burst_flip=tag_burst_flip, n_bursts=len(bursts_df),
         timing_sd=timing_sd, timing_corr_bp=tuple(float(x) for x in timing_corr_bp),
+        timing_gc_corr=timing_gc_corr,
         timing_sd_realised=timing_sd_realised,
     )
     return SimResult(bins=bins, hap=hap, normal_bins=normal_bins, truth_segments=truth,

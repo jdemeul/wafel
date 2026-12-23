@@ -65,6 +65,8 @@ def main(argv=None) -> int:
     ap.add_argument("--report", action="store_true", help="regenerate docs/VALIDATION.md afterwards")
     ap.add_argument("--set", default="dev", choices=RL.SETS, help="replicate set of V9a, V9b, V10 (default dev)")
     ap.add_argument("--cache-dir", default=None, help="cache of V9a, V9b, V10 (default benchmarks/cache/realike)")
+    ap.add_argument("--build-only", action="store_true",
+                    help="V9a, V9b, V10: simulate and cache the genomes, fit nothing")
     args = ap.parse_args(argv)
 
     exps = [e.strip() for e in args.only.split(",") if e.strip()] or list(X.GRIDS)
@@ -89,6 +91,14 @@ def main(argv=None) -> int:
     for e in exps:
         for t in (RL.GRIDS[e](args.set) if realike else X.GRIDS[e](args.quick)):
             tasks.append(t)
+    if args.build_only:
+        if not realike:
+            ap.error("--build-only is for V9a, V9b and V10")
+        t0 = time.time()
+        with get_context("fork").Pool(max(args.jobs, 1)) as pool:
+            paths = pool.starmap(RL.build, [(t, args.cache_dir) for t in tasks], chunksize=1)
+        print(f"built {len(paths)} genomes in {time.time() - t0:.0f} s under {Path(paths[0]).parent}", flush=True)
+        return 0
     for i, t in enumerate(tasks):
         t["task_id"] = i
     order = sorted(range(len(tasks)), key=lambda i: -_COST[tasks[i]["exp"]])

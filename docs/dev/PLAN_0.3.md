@@ -1,0 +1,212 @@
+# wafel 0.3.0: development plan
+
+Written 23 December 2026, before any code of 0.3.0 was written or run. The gates in
+section 7 are fixed here; results are reported against them whether they are met or not.
+Deviations from this plan go into `docs/dev/LOG_0.3.md` with the date and the reason.
+
+## 0. Why
+
+wafel 0.2.0 (commit 827e594) was run on real HiFi data for the first time: COLO829 and
+HG008, undiluted, diluted with their normals, and with planted subclones. The report of
+that work is not in this repository yet; its numbers are quoted here.
+
+What held, matched tumour and normal: purity and ploidy right in both lines, in 11 of 12
+dilutions at 30x and in 26 of 30 mixtures with planted subclones; 133 of 134 planted
+events present in 20% of the cells or more were found; counting takes 169 s and 2.9 GB.
+
+What broke:
+
+1. **Specificity.** 336 of 2,090 Mb (COLO829) and up to 627 of 2,500 Mb (HG008) of clonal
+   truth is called subclonal in the undiluted matched lines, and 9 to 37% of the clonal
+   genome in the mixtures. The simulations had 5.7 Mb in 48 genomes. By megabase, about
+   three quarters of the false calls rest on the haplotype fraction (164 + 126 of 324 Mb;
+   167 + 260 of 628 Mb) and the rest on depth alone (34 and 200 Mb). The depth-only calls
+   of HG008 follow replication timing in 15 of 15 testable cases; median depth runs from
+   -3.9% to +3.0% between the extreme timing fifths. The stricter rule of 0.1.0 removes
+   16% and 3% of the false megabases.
+2. **Calibration.** 95% intervals of the cell fraction cover the planted value in 107 of
+   152 calls (70%). With purity and ploidy given, the mean error of the fraction is
+   -0.036 in 2+0, -0.038 in 2+1, -0.017 in 1+0 and -0.008 in 2+2, and it grows with the
+   fraction. The cause is haplotype labels that switch inside a phase set: in clonal LOH
+   the minor haplotype has 3.8 and 4.3% of the molecules per phase set (0.9 and 1.0%
+   inside wafel's pieces; 0.2 and 0.3% with wafel's own read vote), with 1.2 to 1.6
+   switches per 10 Mb, and 4.8 and 6.9% of 100 kb windows mixed (2.2 and 2.7% with the
+   read vote).
+3. **Ploidy choice.** The tie-break `fewer_subclonal` fired in 29 of 495 fits: it turned
+   11 right fits wrong (all moves to about twice the ploidy) and 8 wrong fits right.
+4. **Tumour-only.** Wrong at a tumour fraction of 0.4 whatever the het filter, panel or
+   phasing. Two causes: sites that are homozygous in the normal are phased as
+   heterozygous (4.7 to 6.7% of the hets outside LOH), and without a normal the depth
+   keeps GC and timing structure (after the GC correction the highest GC fifth is still
+   3.6% low and the lowest 2.1% high).
+
+The diagnosis behind this plan: wafel's error model holds sampling noise plus two fixed
+margins (0.01 on the haplotype fraction, 3% on depth). Real data carry systematic errors
+above both. And the simulator could not show it: its phase switches are about 7 times
+rarer than measured (0.02 against 0.12 to 0.16 per Mb), its depth waves about a third as
+large (1% against 2.7% SD in HG008), and it has no tag errors in bursts.
+
+## 1. Ground rules
+
+- Branch `dev-0.3`, small commits with one purpose each, never `git add -A`, never push.
+- Every change of behaviour sits behind one `Config` field whose other value restores
+  0.2.0. Every threshold has its reason in the `Config` docstring; the README thresholds
+  table is regenerated (`cli.config_markdown()`).
+- Defaults of the simulator do not change: V1 to V8 must stay comparable with 0.2.0.
+- The two cell lines are the data these changes were designed on. Nothing here is an
+  independent test on real data; that needs the real counts to be fitted again, and
+  other samples.
+- Not to be touched, because commits for them exist elsewhere and are not yet merged:
+  the parsing of HP tags in `count.py` (5e77a4e) and a setting named `switch_rate`
+  (b527b40).
+- Numbers quoted in documents come from tables written by code, with denominators.
+  British spelling, no em dashes.
+- Nothing from unpublished manuscripts goes into the repository.
+
+## 2. WP1: a simulator that fails like the real data
+
+New, optional parameters of `simulate.simulate` (defaults reproduce present output):
+
+| Parameter | Meaning | Real-like value and its source |
+|---|---|---|
+| `switch_rate_per_mb` (exists) | label switches inside a phase set | 0.15 (measured 0.12 to 0.16) |
+| `eps_tag` (exists) | single molecules with the wrong label | 0.010 for BAM tags, 0.003 for the read vote (minor share inside pieces 0.9 to 1.0% and 0.2 to 0.3%) |
+| `tag_burst_rate_per_mb`, `tag_burst_len`, `tag_burst_flip` | stretches in which labels are scrambled | chosen so that the share of mixed 100 kb windows in clonal LOH is 5 to 7% (BAM tags) or 2 to 3% (vote), switches included |
+| `timing_sd`, `timing_corr_bp` | smooth multiplicative depth field in the tumour only, with a short and a long correlation length | 0.027 (HG008: extreme fifths at -3.9 and +3.0%) and 0.008 (COLO829, weak); lengths 1.5 and 20 Mb are a choice, not a measurement |
+| covariate track | the true field, mixed with independent smooth noise to a set correlation | 0.5 and 0.9 |
+
+Named profiles `real_tags` and `real_vote` collect the first three rows; `wafel simulate
+--noise NAME`.
+
+Benchmark V9 (hg38, 30x tumour and normal unless stated, matched):
+
+- **Archetypes.** `tri`: ploidy about 3.1, mostly 2+1 with 2+0, 2+2 and some 3+1, after
+  COLO829. `hypo`: ploidy about 1.5, mostly 1+0 with 1+1 and 2+0, after HG008.
+- **V9a, clonal.** archetype x purity {1.0, 0.7, 0.4} x tags {`real_tags`, `real_vote`} x
+  `timing_sd` {0.008, 0.027}: 24 genomes.
+- **V9b, planted.** As in the real stage 3: on three whole chromosomes (7 to 9% of the
+  genome) a fraction f of the tumour cells carries the archetype's state and the rest is
+  1+1. archetype x purity {0.4, 0.7} x f {0.1, 0.2, 0.3, 0.5, 0.7} x depth {30, 20}:
+  40 genomes, `real_tags`, `timing_sd` 0.008 for `tri` and 0.027 for `hypo`.
+- Two replicate sets: `dev` (used while developing) and `holdout` (generated and fitted
+  once, at the end).
+
+Benchmark V10, ploidy ambiguity (V3-size genomes, default noise and `real_tags`):
+
+- 24 near-diploid genomes with one subclone in 45 to 55% of the cells over 10, 20 or 35%
+  of the genome; 24 doubled genomes with 5, 15 or 35% of the genome at odd copy numbers;
+  purity 0.4 and 0.7.
+
+Acceptance of the simulator, with the code of 0.2.0 on the `dev` set:
+
+- T1: V9a at purity 1 with `real_tags`: 8 to 30% of the clonal genome called subclonal
+  (real: 16% and up to 25%), most of it resting on the haplotype fraction.
+- T2: V9b with purity and ploidy given: mean error of the fraction between -0.02 and
+  -0.06 in 2+0 and 2+1 (real -0.036 and -0.038).
+- T3: V9b, right fits: intervals cover the planted fraction in 55 to 80% (real 70%).
+- T4: `kappa` 1.05 to 1.3 and `phi_b` 1.0 to 1.4 in matched genomes (real 1.14, 1.19).
+
+If a target is missed, only the parameters that were not measured may be changed (burst
+rate, length and strength; the correlation lengths of the timing field), each change
+logged. If the targets still cannot be met, that is the result: say so, and the changes
+below are then tested for doing no harm only.
+
+## 3. WP2: the parsimony tie-break may not raise the ploidy
+
+`Config.parsimony_tiebreak`: `"down"` (new default), `"any"` (0.2.0), `"off"`. With
+`"down"`, among accepted solutions within 10% of the smallest distance, only those with
+a ploidy of at most 1.25 times the leader's can be moved to the front.
+
+Reason: doubling the ploidy halves the spacing of the lattice, so the doubled solution
+never has more genome off the lattice than the single one. "Least subclonal genome" is
+therefore not neutral between them: it favours the higher ploidy whatever the truth.
+Evidence: 11 harmed against 8 helped real fits (the 2 that would be lost are moves to
+twice the ploidy in COLO829); one of two fits broken by the restarts on held-out
+simulated genomes was this tie-break choosing a doubled candidate.
+
+## 4. WP3: allowances for systematic error, estimated per sample
+
+`Config.systematic_allowance` (default True; False restores 0.2.0).
+
+**Depth.** `sigma_wave`: relative SD of the depth ratio between 1 Mb windows 5 Mb apart
+on one chromosome arm, by the MAD of their differences (robust to copy-number steps),
+minus the sampling variance that `kappa` predicts. It does not depend on purity or
+ploidy. The depth margin becomes `max(margin_r, floor_z * sigma_wave)`, `floor_z` = 2.
+With the simulator's default waves this leaves the margin at 3%.
+
+**Haplotypes.** Switched labels can only pull the haplotype fraction towards 0.5, by a
+share of its distance from 0.5. `flip_frac`: the share of tagged molecules in 100 kb
+windows whose orientation is opposite to the majority of their phase set, over phase
+sets with at least three windows that show an orientation; when too few windows show
+one, the prior `flip_prior` = 0.03 (measured on the two cell lines: 2.4 to 4.3%). The
+margin on the haplotype fraction becomes `margin_baf + 2 * flip_frac * (b_clonal - 0.5)`
+for deviations towards 0.5, and stays `margin_baf` for deviations away from 0.5. A
+balanced clonal state therefore keeps the margin of 0.01 in full, which is where small
+subclones are found.
+
+**One phase set.** A subclonal call that rests on the haplotype fraction alone (depth
+within its margin) must survive the removal of any one piece: if leaving one piece out
+brings the deviation under the margin, or the segment has a single piece, the segment is
+called clonal and flagged `one_phase_set`. `Config.robust_pieces` (default True).
+
+**Intervals.** The interval of the cell fraction gets a systematic term. For the chosen
+pair of states at the fitted fraction, `sigma_tau` combines the two channels by inverse
+variance: depth with SD `sigma_wave` and haplotype fraction with SD
+`2 * flip_frac * |b - 0.5|`, each divided by the derivative of its expected value with
+respect to the fraction. The reported limits are the likelihood limits widened in
+quadrature by 1.96 `sigma_tau`; `sigma_tau` is reported as `frac1_sys`.
+
+The purity restarts keep counting significant deviations without margins, as before.
+
+## 5. WP4: covariates fitted within segments
+
+The GC curve is now fitted to depth divided by a 1 Mb running median. GC content is
+itself correlated over that distance, so the running median takes part of the GC effect
+with it and the curve comes out too flat. Change: after the first segmentation, fit the
+covariates to the residuals of log depth from the median of their segment (segments of
+5 Mb or more), additively, GC first; apply; segment and estimate the noise once more.
+`Config.covariate_refit` (default True). `--covariates FILE` adds columns of a table
+(chrom, start, end, values), for example replication timing, to the same fit.
+
+## 6. WP5: small changes
+
+- `--tag-mode auto` uses wafel's read vote when a phased VCF is given, and the BAM's tags
+  only without one. Reason: the vote halves the mixed windows on both lines and is the
+  better variant on every average of the real mixtures; it does not depend on how the
+  BAM was tagged. Not testable in simulation beyond a unit test.
+- Warnings at the end of a run and in `run.json` when the first solution carries
+  `ambiguous`, `mostly_subclonal` or an `alt_*` flag (in the real matched mixtures 7 of 7
+  wrong and 11 of 43 right fits carry one), and when the raw `kappa` is under 1.
+- The lattice plot is cut at the 99.5th percentile of the depth ratio.
+
+## 7. Gates
+
+All on simulated data; "0.2.0" means commit 827e594 on the same genomes. A fit is right
+when purity is within 0.05 and ploidy within 0.2. A change becomes a default only if its
+gates are met; otherwise it stays in the code switched off, and the report says why.
+
+| Gate | Condition |
+|---|---|
+| R1 (WP2) | On each of V2, V3, V4, V6 and the held-out sets of the restart experiment (572 genomes, cached segmentations), right fits not fewer than with `"any"` |
+| R2 (WP2) | V10: right fits among the doubled genomes not fewer than with `"any"`; near-diploid genomes reported |
+| F1 (WP3) | V9a: megabases of clonal truth called subclonal at most half of 0.2.0; V1: not more than 0.2.0 |
+| F2 (WP3) | V3 with the true purity: at least 943 of the 1,024 events in 20% of cells or more and of 5 Mb or more are found (0.2.0: 993). V9b, right fits, f of 0.2 or more: at least 95% of the events 0.2.0 finds. Events at f = 0.1 are reported, not gated |
+| F3 (WP3) | Right fits in each of V1, V2, V3, V4, V6, V9a, V9b at most one fewer than 0.2.0 |
+| F4 (WP3) | V9b, right fits: intervals cover the planted fraction in at least 85% |
+| C1 (WP4) | Simulated tumour-only genomes: depth residual in the extreme GC fifths under 1% (and reported for 0.2.0); with a timing track at correlation 0.9, `sigma_wave` at least 30% lower; right fits in V1, V2 and V5 at most one fewer than without the refit |
+| S1 (all) | The test suite passes; a fit of an hg38 genome takes at most twice the time of 0.2.0 |
+| H1 (all) | The gates F1 to F4 hold again on the V9 `holdout` set, fitted once |
+
+## 8. Not in this version
+
+- A model for false hets in tumour-only data, and a builder for panels of normals that
+  carries the panel's own noise: both need real counts to design against.
+- `switch_rate` (handled in b527b40; to be looked at again once WP2 and WP3 are in,
+  since the fit it lost was lost to the tie-break).
+- A guard on the purity restarts.
+
+## 9. What is handed back
+
+Commits on `dev-0.3`; `docs/dev/LOG_0.3.md`; the benchmark rerun with V9 and V10 and a
+regenerated `docs/VALIDATION.md`; a table of every gate with its numbers; and a request
+to fit the real counts again with 0.3.0, with the same gates stated on the real tables.

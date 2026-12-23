@@ -132,10 +132,13 @@ Kernel: `src/wafel/lik.py`. All modules must use it; none re-implements a likeli
   longer deletions and N do not.
 - Molecule weight w = query_alignment_length / infer_read_length() (1 if unknown).
   `n_reads` += w at the bin of the alignment's reference midpoint.
-- Haplotype: use HP and PS tags when present (LongPhase, WhatsHap, HiPhase). Otherwise,
-  with a phased VCF, vote over the phased het SNVs the alignment covers (base at the
-  site matches REF or ALT; indels ignored); assign the majority haplotype if votes
-  differ, PS = phase set of the majority of informative sites. Tagged molecules add w
+- Haplotype: with a phased VCF, vote over the phased het SNVs the alignment covers (base
+  at the site matches REF or ALT; indels ignored); assign the majority haplotype if
+  votes differ, PS = phase set of the majority of informative sites. Without a VCF, use
+  the HP and PS tags of the BAM (LongPhase, WhatsHap, HiPhase). `--tag-mode tags` uses
+  the tags even with a VCF, which was the default of 0.2.0; the vote became the default
+  in 0.3.0 because on COLO829 and HG008 it halved the 100 kb windows of clonal LOH that
+  mix both haplotypes, whatever tool had tagged the BAM. Tagged molecules add w
   to `n_h1`/`n_h2` in `bins` and in the `hap` row (bin, ps).
 - `gc`, `n_valid` from the reference; `n_het` from the VCF (NaN if none).
 - Parallel over contigs (processes). Default contigs: autosomes, X, Y under either

@@ -306,7 +306,7 @@ def test_tags_without_ps_take_ps_from_vcf(tmp_path):
              dict(start=0, cigar=[(0, 2000)], tags=[("HP", 1), ("PS", 5)])]    # has PS
     bam = _write_bam(tmp_path / "t.bam", reads)
     with pytest.warns(UserWarning, match="lack PS"):
-        bins, hap, qc = count.count_bam(bam, vcf=vcf, cfg=schema.Config(bin_size=BIN))
+        bins, hap, qc = count.count_bam(bam, vcf=vcf, cfg=schema.Config(bin_size=BIN), tag_mode="tags")
     assert qc["tag_mode"] == "tags"
     rows = sorted(zip(hap["start"], hap["ps"], hap["n_h1"], hap["n_h2"]))
     assert rows == [(0, 5, 1.0, 0.0), (0, 11, 1.0, 0.0), (10000, 22, 0.0, 1.0), (30000, 22, 0.0, 1.0)]
@@ -364,7 +364,7 @@ def test_tag_paths_give_same_tables(counted):
     bt, ht, qt = counted["tags"]
     bv, hv, qv = counted["vcf"]
     assert qt["tag_mode"] == "tags" and qv["tag_mode"] == "vcf"
-    assert counted["auto"][2]["tag_mode"] == "tags"
+    assert counted["auto"][2]["tag_mode"] == "vcf"
     cols = ["chrom", "start", "end", "gc", "n_valid", "depth", "n_reads", "n_lowmapq", "n_het"]
     pd.testing.assert_frame_equal(bt[cols], bv[cols])
     m = ht.merge(hv, on=["chrom", "start", "end", "ps"], how="outer", suffixes=("_t", "_v")).fillna(0)
@@ -372,6 +372,23 @@ def test_tag_paths_give_same_tables(counted):
     total = m[["n_h1_t", "n_h2_t"]].to_numpy().sum()
     assert diff / total < 0.01
     assert abs(qt["tagged_fraction"] - qv["tagged_fraction"]) < 0.01
+
+
+def test_auto_uses_the_vote_with_a_vcf_and_the_tags_without(sim, counted):
+    """tag_mode="auto" (0.3.0): a phased VCF means wafel's own read vote, even though the
+    BAM carries HP/PS tags; only without a VCF are the BAM's tags used."""
+    ba, ha, qa = counted["auto"]
+    bv, hv, qv = counted["vcf"]
+    assert qa["tag_mode"] == "vcf"
+    pd.testing.assert_frame_equal(ba, bv)
+    pd.testing.assert_frame_equal(ha, hv)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        bn, hn, qn = count.count_bam(sim["tumour_bam"], reference=sim["ref"])
+    bt, ht, qt = counted["tags"]
+    assert qn["tag_mode"] == "tags"
+    pd.testing.assert_frame_equal(hn, ht)
+    pd.testing.assert_frame_equal(bn[["n_h1", "n_h2"]], bt[["n_h1", "n_h2"]])
 
 
 def _segment_stats(bins, hap, truth, phaselets):

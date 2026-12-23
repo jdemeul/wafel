@@ -14,7 +14,8 @@ and weighted by the fraction of the read it covers,
 supplementary pieces of a split read add up to one molecule.
 
 Haplotypes come from HP/PS tags (``tag_mode="tags"``) or from a vote over the phased
-heterozygous SNVs of a VCF (``tag_mode="vcf"``). The per-read Python loop only
+heterozygous SNVs of a VCF (``tag_mode="vcf"``); ``tag_mode="auto"`` takes the vote
+whenever a VCF is given and the tags otherwise. The per-read Python loop only
 collects pysam attributes into flat arrays; walking CIGARs, adding bases to bins
 and voting at het sites happen in numba kernels on chunks of alignments.
 """
@@ -756,7 +757,10 @@ def count_bam(bam, reference=None, vcf=None, cfg=None, contigs=None, threads=1,
         ``max_del_as_covered``).
     contigs : contigs to count; default the primary chromosomes in the header.
     threads : worker processes (one contig per task); output does not depend on it.
-    tag_mode : "auto" | "tags" | "vcf".
+    tag_mode : "auto" | "tags" | "vcf". "auto" (default) votes over the phased VCF
+        when one is given ("vcf"), and otherwise uses the BAM's HP/PS tags if it finds
+        them ("tags"); "tags" with a VCF restores the choice of wafel 0.2.0 for a tagged
+        BAM.
     vcf_sample : VCF sample column to read (default the first).
     vcf_pass_only : use only VCF records whose FILTER is PASS or missing ('.') for
         haplotype voting, ``n_het`` and PS lookup. Clair3 / ClairS-TO mark reference
@@ -797,10 +801,13 @@ def count_bam(bam, reference=None, vcf=None, cfg=None, contigs=None, threads=1,
             raise ValueError(f"contigs not in the BAM header: {missing}")
 
     if tag_mode == "auto":
-        if _detect_tags(bam, reference, contigs):
-            resolved = "tags"
-        elif vcf is not None:
+        # with a phased VCF, wafel's own read vote (on two real cell lines it halved the
+        # 100 kb windows of clonal LOH that mix both haplotypes, against the BAM's tags);
+        # the BAM's HP/PS tags only when no VCF is given
+        if vcf is not None:
             resolved = "vcf"
+        elif _detect_tags(bam, reference, contigs):
+            resolved = "tags"
         else:
             resolved = "none"
             warnings.warn("no HP tags in the probed alignments and no phased VCF: "

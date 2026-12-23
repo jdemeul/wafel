@@ -373,8 +373,9 @@ def run(tumour_bam, *, reference=None, vcf=None, normal_bam=None, breakpoints=No
     """Count BAM(s), run the table pipeline and write all outputs to ``outdir``.
 
     ``normal_bam=None`` is tumour-only mode. ``vcf`` is the phased VCF used to haplotag
-    reads when the BAM has no HP/PS tags (``tag_mode``: "auto" | "tags" | "vcf") and to
-    count phased hets; with ``vcf_pass_only`` only records with FILTER PASS or '.' are
+    reads and to count phased hets (``tag_mode``: "auto" | "tags" | "vcf"; "auto" votes
+    over the VCF when one is given and uses the BAM's HP/PS tags only without one); with
+    ``vcf_pass_only`` only records with FILTER PASS or '.' are
     used. ``het_source`` as in :func:`run_from_tables`. All inputs are checked before
     any counting starts.
     """

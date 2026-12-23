@@ -49,9 +49,10 @@ wafel run --tumour-bam tumour.bam --normal-bam normal.bam --vcf phased.vcf.gz \
           --reference ref.fa --prefix T1 --outdir results/ --threads 8
 ```
 
-From an LRSomatic run: give the LongPhase-haplotagged tumour BAM (its HP/PS tags are
-used directly), the LongPhase-phased germline VCF (used for `n_het` and to fill missing
-PS tags) and the Severus SV VCF (breakpoints offered to the segmentation), plus the
+From an LRSomatic run: give the LongPhase-haplotagged tumour BAM, the LongPhase-phased
+germline VCF (reads are haplotagged by wafel's own vote over its phased hets, see
+`--tag-mode` below; `--tag-mode tags` uses the BAM's HP/PS tags instead) and the
+Severus SV VCF (breakpoints offered to the segmentation), plus the
 normal BAM if there is one. With a normal, wafel assumes the phased VCF was called in
 the normal, as LRSomatic does (`--het-source normal`, the default in matched mode); if
 it was called in the tumour, say `--het-source tumour`:
@@ -106,7 +107,7 @@ that calls `pipeline.run` must protect its entry point with `if __name__ == "__m
 | input | required | notes |
 |---|---|---|
 | tumour BAM/CRAM | yes | coordinate-sorted and indexed. Primary and supplementary alignments are used; secondary, duplicate, QC-fail and unmapped reads are skipped. |
-| haplotypes | strongly recommended | either HP/PS tags in the BAM (LongPhase, WhatsHap, HiPhase) or a phased VCF (`--vcf`, GT `0\|1` or `1\|0`, FORMAT/PS) from which reads are haplotagged by voting over the phased het SNVs they cover. `--tag-mode auto` (default) uses tags when it finds HP tags at several places in the BAM, else the VCF. Without either, only total copy number is possible. Only VCF records with FILTER `PASS` or `.` are used (Clair3 and ClairS-TO mark reference and low-quality calls `RefCall`/`LowQual`); `--vcf-all-filters` uses every record. `--het-source tumour\|normal` says which sample the hets were called in (default: `normal` with a matched normal, else `tumour`); it decides how het deserts are read (below). |
+| haplotypes | strongly recommended | either HP/PS tags in the BAM (LongPhase, WhatsHap, HiPhase) or a phased VCF (`--vcf`, GT `0\|1` or `1\|0`, FORMAT/PS) from which reads are haplotagged by voting over the phased het SNVs they cover. `--tag-mode auto` (default) uses the vote whenever `--vcf` is given, and the BAM's HP/PS tags only without a VCF (when it finds HP tags at several places in the BAM). Since 0.3.0: in 0.2.0 `auto` preferred the BAM's tags; `--tag-mode tags` restores that. Reason: on two real cell lines the vote halved the 100 kb windows of clonal LOH that mix both haplotypes, and it does not depend on how the BAM was tagged. Without either, only total copy number is possible. Only VCF records with FILTER `PASS` or `.` are used (Clair3 and ClairS-TO mark reference and low-quality calls `RefCall`/`LowQual`); `--vcf-all-filters` uses every record. `--het-source tumour\|normal` says which sample the hets were called in (default: `normal` with a matched normal, else `tumour`); it decides how het deserts are read (below). |
 | reference FASTA (+ `.fai`) | recommended; required for CRAM | gives GC content and N-base counts per bin; without it there is no GC correction (a warning is recorded). |
 | matched normal BAM/CRAM | no | depth is then normalised as tumour/normal per bin (`--normal-mode ratio`, default) or the normal only masks outlier bins (`mask`). |
 | SV breakpoints | no | Severus/SAVANA/Sniffles VCF (POS, END, BND mates) or BED (start and end). Offered as candidate segment boundaries; a boundary is kept only if copy number changes there. |

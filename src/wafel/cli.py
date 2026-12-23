@@ -37,6 +37,12 @@ THRESHOLD_FLAGS = [
 ]
 
 
+#: help of --tag-mode (run and count)
+TAG_MODE_HELP = ("haplotypes from the BAM's HP/PS tags ('tags'), from a vote over the phased hets of "
+                 "--vcf ('vcf'), or 'auto' (default): the vote when --vcf is given, else the tags "
+                 "if the BAM has them. 'tags' with --vcf restores the choice of wafel 0.2.0")
+
+
 #: reasons for the Config fields that carry no docstring in schema.py
 CONFIG_NOTES = {
     "purity_range": "Purity search range (ASCAT's default range).",
@@ -384,15 +390,16 @@ def build_parser() -> argparse.ArgumentParser:
                                    "--normal-bam is given.")
     io_ = p.add_argument_group("inputs")
     io_.add_argument("--tumour-bam", "--tumor-bam", dest="tumour_bam", required=True,
-                     help="tumour BAM/CRAM, coordinate-sorted and indexed (HP/PS tags used if present)")
+                     help="tumour BAM/CRAM, coordinate-sorted and indexed (its HP/PS tags are used "
+                          "when no --vcf is given, see --tag-mode)")
     io_.add_argument("--normal-bam", dest="normal_bam",
                      help="matched normal BAM/CRAM (omit for tumour-only mode)")
-    io_.add_argument("--vcf", help="phased VCF (GT 0|1 / 1|0, optional PS): haplotags reads that "
-                                   "lack HP tags and counts phased hets")
+    io_.add_argument("--vcf", help="phased VCF (GT 0|1 / 1|0, optional PS): haplotags reads by a vote "
+                                   "over its phased hets (unless --tag-mode tags) and counts phased hets")
     io_.add_argument("--reference", help="reference FASTA with .fai (needed for GC correction and CRAM)")
     io_.add_argument("--threads", type=int, default=1, help="worker processes for counting")
     io_.add_argument("--tag-mode", choices=("auto", "tags", "vcf"), default="auto",
-                     help="haplotypes from HP/PS tags, from VCF voting, or auto-detect (default)")
+                     help=TAG_MODE_HELP)
     io_.add_argument("--vcf-all-filters", dest="vcf_all_filters", action="store_true",
                      help="use VCF records whatever their FILTER (default: PASS or '.' only; "
                           "Clair3/ClairS-TO mark RefCall and LowQual there)")
@@ -410,7 +417,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--vcf", help="phased VCF")
     p.add_argument("--reference", help="reference FASTA with .fai")
     p.add_argument("--threads", type=int, default=1, help="worker processes")
-    p.add_argument("--tag-mode", choices=("auto", "tags", "vcf"), default="auto")
+    p.add_argument("--tag-mode", choices=("auto", "tags", "vcf"), default="auto", help=TAG_MODE_HELP)
     p.add_argument("--vcf-all-filters", dest="vcf_all_filters", action="store_true",
                    help="use VCF records whatever their FILTER (default: PASS or '.' only; "
                         "Clair3/ClairS-TO mark RefCall and LowQual there)")

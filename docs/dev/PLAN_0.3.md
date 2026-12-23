@@ -226,3 +226,11 @@ to fit the real counts again with 0.3.0, with the same gates stated on the real 
 - Gate F5 (WP3): on V9a `dev`, `sigma_wave` lies within 30% of the SD of the simulated
   timing field in at least 20 of the 24 genomes; on the clonal genomes of V1 it is under
   0.01, so that their depth margin stays at 3%.
+- `flip_frac` is a fixed setting, `Config.flip_frac` = 0.03, not a per-sample estimate.
+  Reason: the estimate of section 4 counts as a flip every true change of the major
+  haplotype at a breakpoint inside a phase set, and in a sample of low purity too few
+  windows show an orientation at all. The value is the share measured on the two cell
+  lines (2.4 to 4.3% of the molecules per phase set), which follows from the switch rate
+  and the length of the phase sets and should hold for LongPhase on 30x HiFi. The
+  estimate is still computed and written to `run.json` as a diagnostic, with a warning
+  when it is more than twice the setting.

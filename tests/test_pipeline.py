@@ -250,6 +250,72 @@ def test_sex_precedence_and_warning_capture(mini_sim):
         pipeline.run_from_tables(mini_sim.bins, mini_sim.hap, cfg=cfg, sex="female")
 
 
+def test_run_warnings_messages():
+    cfg = Config()
+    assert pipeline.run_warnings(["purity_restart", "fewer_subclonal"], {"kappa_raw": 1.1}, cfg) == []
+    for flag in pipeline.WARN_FIT_FLAGS:
+        msgs = pipeline.run_warnings(["purity_restart", flag], {"kappa_raw": 1.2}, cfg)
+        assert len(msgs) == 1 and flag in msgs[0] and "solutions.tsv" in msgs[0]
+    # several flags: still one line, naming each
+    msgs = pipeline.run_warnings(["ambiguous", "mostly_subclonal"], {}, cfg)
+    assert len(msgs) == 1 and "ambiguous" in msgs[0] and "mostly_subclonal" in msgs[0]
+    # alt_lower_ploidy_subclonal must not also match inside alt_lower_ploidy_subclonal_x3
+    msgs = pipeline.run_warnings(["alt_lower_ploidy_subclonal_x3"], {}, cfg)
+    assert "alt_lower_ploidy_subclonal," not in msgs[0] and msgs[0].count("alt_lower") == 1
+    msgs = pipeline.run_warnings([], {"kappa": 1.0, "kappa_raw": 0.83}, cfg)
+    assert len(msgs) == 1 and "0.83" in msgs[0] and "share reads" in msgs[0]
+    assert pipeline.run_warnings([], {"kappa_raw": float("nan")}, cfg) == []
+
+
+def _flag_and_clip(monkeypatch):
+    """The fit returns its solution flagged ambiguous; the raw kappa comes out at 0.8."""
+    from wafel import fit, normalise
+    real_fit, real_noise = fit.fit_and_call, normalise.estimate_noise
+
+    def fake_fit(*a, **k):
+        res = real_fit(*a, **k)
+        res.flags = res.flags + ["ambiguous"]
+        return res
+
+    def fake_noise(*a, **k):
+        n = real_noise(*a, **k)
+        return dict(n, kappa=1.0, kappa_raw=0.8)
+
+    monkeypatch.setattr(fit, "fit_and_call", fake_fit)
+    monkeypatch.setattr(normalise, "estimate_noise", fake_noise)
+
+
+def test_end_of_run_warnings_in_log_and_run_json(mini_sim, tmp_path, monkeypatch, caplog):
+    _flag_and_clip(monkeypatch)
+    with caplog.at_level("WARNING", logger="wafel"), pytest.warns(UserWarning, match="ambiguous"):
+        out = pipeline.run_from_tables(mini_sim.bins, mini_sim.hap, normal_bins=mini_sim.normal_bins,
+                                       cfg=Config(genome="mini"), sex="XX")
+    pipeline.write_outputs(out, tmp_path, "w", plots=False)
+    doc = json.loads((tmp_path / "w.run.json").read_text())
+    fitw = [w for w in doc["warnings"] if "flagged ambiguous" in w]
+    kapw = [w for w in doc["warnings"] if "kappa = 0.8" in w]
+    assert len(fitw) == 1 and "solutions.tsv" in fitw[0] and len(kapw) == 1
+    assert doc["noise"]["kappa_raw"] == 0.8 and doc["noise"]["kappa"] == 1.0
+    logged = [r.getMessage() for r in caplog.records if r.levelname == "WARNING"]
+    assert sum("flagged ambiguous" in m for m in logged) == 1
+    # the two come last, after any warning of the earlier steps
+    assert "flagged ambiguous" in logged[-2] and "kappa = 0.8" in logged[-1]
+
+
+def test_bam_run_json_keeps_warnings_raised_before_writing(bam_data, tmp_path, monkeypatch):
+    """wafel 0.2.0 wrote run.json inside the block that collects warnings, so a BAM run's
+    run.json missed every warning raised before the plots."""
+    _flag_and_clip(monkeypatch)
+    with pytest.warns(UserWarning):
+        pipeline.run(bam_data["tumour_bam"], reference=bam_data["ref"], vcf=bam_data["vcf"],
+                     outdir=tmp_path, prefix="s", cfg=BAM_CFG, sex="XX", plots=False,
+                     command_line=["test"])
+    doc = json.loads((tmp_path / "s.run.json").read_text())
+    assert any("flagged ambiguous" in w for w in doc["warnings"])
+    assert any("kappa = 0.8" in w for w in doc["warnings"])
+    assert doc["qc"]["tumour"]["tag_mode"] == "vcf"     # auto with a VCF: the read vote
+
+
 def test_plots_written(mini_run, tmp_path):
     pytest.importorskip("wafel.plot")
     out, _, _ = mini_run

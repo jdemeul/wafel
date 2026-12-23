@@ -278,13 +278,19 @@ modification time, the full configuration, the mode (`tumour_only` / `tumour_nor
 sex and how it was determined (`argument`, `config`, `inferred_from_normal`,
 `inferred_from_tumour`), `het_source` and whether it came from the mode or was given,
 whether VCF records were FILTER-restricted (`vcf_pass_only`), the noise estimates
-(`kappa`: depth overdispersion relative to molecule counting; `phi_b`: dispersion of the
+(`kappa`: depth overdispersion relative to molecule counting, floored at `kappa_min`,
+with the estimate before the floor in `kappa_raw`; `phi_b`: dispersion of the
 haplotype fraction relative to binomial sampling; `rho_bb`: the fixed per-piece prior), the counting QC (reads,
 tagged fraction, read length, depth per contig, X/Y depth), the chosen purity, ploidy,
 psi and solution flags, segmentation and phasing statistics, **every manual override**
 under `overrides` (purity, ploidy, sex, het_source when given, and each configuration
 value that differs from the default, with the default), the wall time of each step, and every warning raised
-during the run. NaN values are written as `null`.
+during the run. Two warnings come from wafel itself: a chosen solution flagged
+`ambiguous`, `mostly_subclonal`, `alt_lower_ploidy_subclonal(_x3)` or
+`alt_higher_ploidy_explains_subclonal` (compare the listed solutions in `solutions.tsv`;
+on the real matched mixtures of COLO829 and HG008 all 7 wrong fits carried one, and 11
+of 43 right ones), and a raw `kappa` below 1, which sampling alone cannot give (seen on
+real data when the normal shared reads with the tumour). NaN values are written as `null`.
 
 ## Reading the plots
 
@@ -316,8 +322,9 @@ times that of the best fit (`parsimony_tiebreak`, since 0.3.0): a doubled lattic
 half the spacing and so never leaves more of the genome off it, which makes "fewer
 subclonal calls" favour the higher ploidy whatever the truth. `--config` with
 `{"parsimony_tiebreak": "any"}` restores 0.2.0, `"off"` drops the tie-break. wafel flags
-what it could not settle (table above) and lists the x2/x3 counterparts in
-`solutions.tsv`.
+what it could not settle (table above), lists the x2/x3 counterparts in `solutions.tsv`
+and, when the chosen solution carries `ambiguous`, `mostly_subclonal` or an `alt_*`
+flag, ends the run with a warning (also in `run.json`) to compare the listed solutions.
 
 To check a solution: in `lattice.png` clonal segments should sit on lattice points; in
 `sunrise.png` look for a second dark valley; in `solutions.tsv` compare `distance`,

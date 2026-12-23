@@ -44,6 +44,11 @@ RECORDED_PACKAGES = ("numpy", "scipy", "pandas", "pysam", "numba", "matplotlib")
 SEXES = ("XX", "XY")
 #: valid values of Config.het_source
 HET_SOURCES = ("tumour", "normal")
+#: flags of the chosen solution that end a run with a warning: on the real matched
+#: mixtures of COLO829 and HG008 (wafel 0.2.0) every one of 7 wrong fits carried one of
+#: them, and 11 of 43 right fits did
+WARN_FIT_FLAGS = ("ambiguous", "mostly_subclonal", "alt_lower_ploidy_subclonal",
+                  "alt_lower_ploidy_subclonal_x3", "alt_higher_ploidy_explains_subclonal")
 #: suffixes of the output files (a contract with nextflow/modules/local/wafel/main.nf)
 OUTPUT_SUFFIXES = {
     "bins": ".bins.tsv.gz",
@@ -235,6 +240,29 @@ def _resolve_het_source(het_source: str | None, normal_present: bool) -> tuple[s
     return ("normal" if normal_present else "tumour"), "mode"
 
 
+def run_warnings(fit_flags, noise: dict, cfg: Config) -> list[str]:
+    """Messages for the warnings that end a run (see :data:`WARN_FIT_FLAGS`).
+
+    One for the flags of the chosen solution that mean another listed solution may be
+    the right one, and one when the raw depth overdispersion ``kappa_raw`` is below 1
+    (it is floored at ``cfg.kappa_min``, 1 by default): sampling alone cannot give less than
+    Poisson noise; on real data it happened when the normal shared reads with the tumour.
+    """
+    out = []
+    hit = [f for f in WARN_FIT_FLAGS if f in set(fit_flags)]
+    if hit:
+        out.append(f"the chosen purity/ploidy solution is flagged {', '.join(hit)}: another listed "
+                   f"solution may be the right one; compare the listed solutions in solutions.tsv "
+                   f"(README: Choosing between purity/ploidy solutions)")
+    k = noise.get("kappa_raw")
+    if k is not None and math.isfinite(float(k)) and float(k) < 1.0:
+        used = noise.get("kappa", max(float(k), cfg.kappa_min))
+        out.append(f"raw depth overdispersion kappa = {float(k):.3g} is below 1 (less than sampling "
+                   f"noise; kappa_min = {cfg.kappa_min:g}, the fit used {float(used):.3g}); check that "
+                   f"the tumour and normal BAMs do not share reads")
+    return out
+
+
 def _check_bam(path, reference) -> None:
     af = count._open_alignments(str(path), None if reference is None else str(reference))
     af.close()
@@ -299,6 +327,8 @@ def _run_tables(bins, hap, *, normal_bins, cfg, breakpoints, pon, blacklist, pur
     if cfg_over:
         overrides["config"] = cfg_over
     blocks = rephase.block_spans(ph)
+    for msg in run_warnings(res.flags, noise, cfg):  # logged when the run's capture ends
+        warnings.warn(msg, UserWarning, stacklevel=2)
     info.update(
         sex=sex_val, sex_source=sex_src,
         purity=res.rho, ploidy=res.ploidy, psi=res.psi, fit_flags=list(res.flags),
@@ -430,8 +460,10 @@ def run(tumour_bam, *, reference=None, vcf=None, normal_bam=None, breakpoints=No
         out = _run_tables(bins, hap, normal_bins=normal_bins, cfg=cfg, breakpoints=breakpoints,
                           pon=pon, blacklist=blacklist, purity=purity, ploidy=ploidy, sex=sex,
                           qc=qc, het_source=het_source, timer=timer, info=info)
-        info["timings"]["total_before_writing"] = round(time.perf_counter() - t0, 3)
-        write_outputs(out, outdir, prefix, plots=plots, _timer=timer)
+    info["timings"]["total_before_writing"] = round(time.perf_counter() - t0, 3)
+    # outside the capture: the warnings above are in info["warnings"] before run.json is
+    # written (write_outputs captures the warnings of the plots itself)
+    write_outputs(out, outdir, prefix, plots=plots, _timer=timer)
     return out
 
 

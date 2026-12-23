@@ -423,3 +423,12 @@ def test_restarts_leave_a_clonal_genome_alone():
     inp = fit._grid_input(prep.seg, cfg)
     plain = fit._refine_prepared(prep, 0.72, truth.attrs["psi"], cfg)
     assert fit._refine_with_restarts(prep, inp, 0.72, truth.attrs["psi"], cfg) == (plain[0], plain[1], plain[0], plain[1], False)
+
+
+def test_exact_distance_ties_go_to_the_lower_ploidy():
+    a = dict(accepted=True, distance=0.0021990001, ploidy=4.14, frac_subclonal=0.0)
+    b = dict(accepted=True, distance=0.0021990002, ploidy=2.14, frac_subclonal=0.0)
+    c = dict(accepted=True, distance=0.0021991, ploidy=1.5, frac_subclonal=0.0)
+    sols = sorted([a, b, c], key=fit._rank_key)
+    assert sols[0] is b and sols[1] is a and sols[2] is c
+

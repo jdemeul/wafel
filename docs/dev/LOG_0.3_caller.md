@@ -139,3 +139,26 @@ the plan's definition) or "segment" (pairs of windows 5 Mb apart only inside one
 of the final segmentation). Both lag estimates are always written to the noise record
 (`sigma_wave_lag_chromosome`, `sigma_wave_lag_segment`); `sigma_wave_lag` is the one in
 force. F5, F1, F2 and D1 are run for both; the lead decides the default.
+
+**Exact distance ties (24 December).** The two V1 genomes lost with the covariate refit
+(tumour-only, purity 0.3, aberrant; fitted 0.44 / 4.14 and 0.43 / 4.34) are not a defect
+of the refit: in both the two leading solutions are the exact equivalence of ASCAT below
+purity 0.5 (purity rho / (1 - rho) with one more copy of every allele), with distances
+equal to six digits (0.002199 and 0.002199; 0.001444 and 0.001444), and their order was
+set by rounding noise. Refit variants changed depth by at most 0.02% (linear part only)
+and still flipped the order. Fix: distances equal to 6 significant digits are a tie,
+broken by the lower ploidy (`fit.DISTANCE_TIE_DIGITS`, `fit._rank_key`). No `Config`
+field: the order of such ties in 0.2.0 depended on the last digits, so there is no 0.2.0
+behaviour to restore. The regression test against 0.2.0 still passes. With it both V1
+genomes and one of the three lost V3 genomes (cnloh, CCF 0.1, purity 0.4) are right
+again.
+
+**The two other V3 genomes lost with P3 (24 December).** cnloh, CCF 0.3, purity 0.4 at
+30x and 0.7 at 60x: the covariate refit causes both (all other switches off: right;
+refit alone: wrong). It finds a real megabase GC effect that the first GC curve left in
+these tumour-only genomes (`gc_1mb` slope 0.26 +/- 0.037 and 0.16 +/- 0.034; median
+ratio by bin-GC fifth 0.990 to 1.011 before, 0.996 to 1.003 after) and moves segment
+ratios by at most 1%; that is enough to reorder these two genomes, which 0.2.0 already
+flagged `ambiguous;alt_higher_ploidy_explains_subclonal`. Not a defect; no restriction
+of the refit was made, since the slopes are 5 to 7 SE from zero and correct a residual
+GC effect. The new first solutions carry `mostly_subclonal` and `alt_higher_*`.

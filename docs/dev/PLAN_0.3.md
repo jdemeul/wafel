@@ -427,3 +427,20 @@ allowances was not the cause of the three V3 losses.
   refit is on by default and the failure of F3 on V3 is reported as its price. If not, it
   is off by default. The V9 genomes are the ones with megabase GC waves, which is what
   the refit is for; V3 has none.
+- `robust_pieces` tests the deviation only, as section 4 words it. The first
+  implementation also re-tested significance after leaving a phase set out; that vetoes
+  every borderline call whatever its size, since the most supportive phase set always
+  lowers the likelihood ratio, and it turned four whole-chromosome events of V9b dev (34
+  to 93 Mb) into `one_phase_set`. Seen in the dev run `p3` of the earlier code; changed
+  before the corrected code's V9 results were read.
+- F5 is reported as written and, beside it, against the SD of what is left of the
+  simulated field after the correction that was applied: where the refit removes the
+  part of the field that follows 1 Mb GC, the field's own SD is the wrong yardstick. The
+  gate as written is not replaced; if it fails it is reported as failed.
+- Not changed, though the dev run suggests it: the depth SD is not shrunk with segment
+  length, and `floor_z` stays 3. On the real HG008 counts the wave inside long segments
+  shrinks from 0.024 at 1 Mb to 0.010 at 10 Mb, but the 5 to 30 Mb domains that the
+  segmenter cuts out, at 5 to 12% from their neighbours, do not, and they are what the
+  allowance is for. The price shows in V9b: whole-chromosome events in under about 12%
+  of all cells (f times purity) that 0.2.0 found on depth are missed unless the
+  haplotypes show them.

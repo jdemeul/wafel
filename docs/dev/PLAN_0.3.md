@@ -343,3 +343,8 @@ Changes to the design:
   not expected to meet it without a timing track; that is reported as it comes out.
 - Gates F1 to F5, C1, H1, R1, R2, S1 and W1 stand as written. F4 now tests the interval
   that comes out of the likelihood.
+- Decision on the switch model, fixed here: it becomes the default of 0.3.0 if W1 holds
+  and D1 is not worse with it than without (purity and ploidy right in both lines; no
+  more megabases of the target set still called). This replaces "not made the default on
+  simulations alone": D1 is real data, if only two undiluted samples, and the cluster's
+  mixtures remain the confirmation. If either fails, it stays off and `flip_frac` is 0.06.

@@ -380,3 +380,25 @@ Changes:
 - With the measured structure in place nothing is tuned further; a missed target is
   reported. This matters most for W1: a model of phase switches can only be judged on
   errors that are contiguous inversions, as the real ones are.
+
+**24 December 2026, after the first gate run of WP3 and WP4 on V1 to V6 (switch model
+off) and before WP6.** Results, matched by design to the 0.2.0 tables: F1 holds on V1
+(5.7 to 0.0 Mb). F2 fails with `sigma_wave` as amended (852 of 1,024; needed 943): on
+V3 the planted copy-number steps inflate the estimate from windows 5 Mb apart, most at
+CCF 0.7 (169 of 256). F3 fails on V3 (124 to 121 right fits) and on V1 (47 to 45).
+
+- `sigma_wave`: the pairs of windows 5 Mb apart are taken inside one segment of the
+  final segmentation (`Config.wave_lag_pairs` "segment"; "chromosome" keeps the earlier
+  definition). With it F2 gives 975. Both are reported for F5 and D1; "segment" becomes
+  the default unless D1 shows that it lets the depth-only calls of the real lines back
+  in, in which case that is reported and decided in a further amendment.
+- Ranking of solutions without allowances. The three V3 fits are lost in the ranking:
+  the tie-break, the lattice rule and the flags that compare solutions used each
+  candidate's subclonal fraction computed with the allowances, which forgive a wrong
+  lattice as much as the right one. They now use the fraction from calls without the
+  allowances, as 0.2.0 and the purity restarts do (`Config.rank_with_allowance`, default
+  False). The reported calls and their fraction keep the allowances.
+- The two V1 fits are lost to the covariate refit in tumour-only mode at purity 0.3;
+  without the refit both are right. The cause is looked for before anything is changed;
+  the outcome is logged in `LOG_0.3_caller.md`.
+- The gates stand as written and are run again after these changes.

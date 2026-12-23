@@ -1,0 +1,12 @@
+line	fraction	hets	normal_depth	wafel_commit	purity	ploidy	fit_ok	frac_subclonal	flags
+COLO829	0.7	from normal	yes	g827e594	0.672	3.054	True	0.28	
+COLO829	0.7	from normal	no	g827e594	0.678	3.102	True	0.621	
+COLO829	0.7	tumour-only	yes	g827e594	0.78	3.11	False	0.545	
+COLO829	0.7	tumour-only	no	g827e594	0.72	3.12	True	0.524	
+COLO829	0.7	tumour-only, hetaf	no	g827e594	0.645	3.11	False	0.649	
+COLO829	0.4	from normal	yes	g827e594	0.39	3.07	True	0.289	
+COLO829	0.4	from normal	no	g827e594	0.664	5.117	False	0.728	
+COLO829	0.4	tumour-only	yes	g827e594	0.7	5.021	False	0.185	
+COLO829	0.4	tumour-only	no	g827e594	0.74	5.026	False	0.377	
+COLO829	0.4	tumour-only, hetaf	yes	g827e594	0.39	3.079	True	0.26	
+COLO829	0.4	tumour-only, hetaf	no	g827e594	0.74	5.176	False	0.806	

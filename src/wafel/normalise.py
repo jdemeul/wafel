@@ -796,7 +796,7 @@ def _sampling_var(agg: pd.DataFrame, kappa: float) -> np.ndarray:
     return kappa * (1.0 / agg["n"].to_numpy(float) + inv_m)
 
 
-def estimate_waves(bins: pd.DataFrame, segments: pd.DataFrame, noise: dict, lag_pairs: str = "chromosome") -> dict:
+def estimate_waves(bins: pd.DataFrame, segments: pd.DataFrame, noise: dict, lag_pairs: str = "segment") -> dict:
     """Relative SD of systematic depth variation between megabases (``sigma_wave``).
 
     The larger of two estimates, each net of the sampling variance that ``kappa``

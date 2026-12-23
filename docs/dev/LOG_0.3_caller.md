@@ -181,3 +181,9 @@ always lowers the likelihood ratio, so a call near the cut-off failed the re-tes
 whatever its size. The rule is now the plan's: a call that rests on haplotypes fails
 only with a single phase set, or when leaving out one phase set brings the deviation of
 the haplotype estimate from the allowed fractions of its clonal state under `margin_baf`.
+
+**`wave_lag_pairs` default "segment" (the lead's decision, 24 December).** On the
+standard benchmark V3 events found with the true purity were 852 of 1,024 with
+"chromosome" and 975 with "segment" (results_030_p3, results_030_p3seg); D1 target
+megabases still called 0 of 183 and 4.5 of 192 with "chromosome", 0 and 5.0 with
+"segment".

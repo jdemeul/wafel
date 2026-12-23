@@ -212,12 +212,13 @@ class Config:
     """With systematic_allowance, a depth deviation must exceed floor_z * sigma_wave (and
     margin_r) to count. 3 rather than 2: with Gaussian waves 4.6% of a clonal genome lies
     beyond 2 SD and would be called on depth alone, 0.3% beyond 3 SD."""
-    wave_lag_pairs: str = "chromosome"
+    wave_lag_pairs: str = "segment"
     """Which pairs of 1 Mb windows 5 Mb apart the lag estimate of sigma_wave uses:
-    "chromosome" (default, as the plan defines it): any two on one chromosome, which a
+    "segment" (default): only pairs inside one segment of the final segmentation;
+    "chromosome" (the plan's first definition): any two on one chromosome, which a
     copy-number step between them inflates once many pairs straddle steps (0.029 on a
-    simulated 240 Mb genome with five steps and no waves); "segment": only pairs inside
-    one segment of the final segmentation. Under trial (gate F5)."""
+    simulated 240 Mb genome with five steps and no waves; V3 events found with the true
+    purity 852 of 1,024 against 975 with "segment")."""
     flip_frac: float | None = None
     """Share of the distance of a haplotype fraction from 0.5 that switched labels may
     remove (systematic_allowance). None (default): 0.03 with switch_rate > 0 and 0.06

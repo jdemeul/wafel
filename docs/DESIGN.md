@@ -199,7 +199,9 @@ and `estimate_noise(bins, hap, cfg) -> dict(kappa, rho_bb)`.
   rescaled to an autosomal median of 1. Then noise and segmentation once more.
 - Depth waves (`systematic_allowance`): after the final segmentation,
   `estimate_waves` gives `sigma_wave`, the larger of the relative SD of 1 Mb windows 5 Mb
-  apart on one chromosome (MAD of the differences of their logs, variance halved) and of
+  apart inside one segment of the final segmentation (`wave_lag_pairs = "segment"`;
+  "chromosome", any two on one chromosome, was the first definition, which copy-number
+  steps between the windows inflate) (MAD of the differences of their logs, variance halved) and of
   1 Mb windows around the median of their segment (segments of 10 Mb or more, MAD), each
   minus the sampling variance kappa predicts, floored at 0.
   `estimate_flip_share` is a diagnostic only (see 4.6).

@@ -285,6 +285,15 @@ def _filter_ok(value: str) -> bool:
     return value in PASS_FILTERS
 
 
+def _parse_hp(value) -> int:
+    """Germline haplotype of an HP tag; 0 for anything but haplotype 1 or 2.
+
+    LongPhase-S and LongPhase-TO write strings: ``1-1`` (``2-1``) marks a read with somatic
+    variants on germline haplotype 1 (2), ``3`` one whose germline haplotype is unknown."""
+    head = str(value).split("-", 1)[0]
+    return int(head) if head in ("1", "2") else 0
+
+
 def _parse_het_lines(lines, sample_idx: int, contig_filter: str | None = None,
                      pass_only: bool = True) -> dict[str, PhasedHets]:
     """Parse VCF data lines into per-contig phased het SNVs (PASS / missing FILTER
@@ -550,7 +559,7 @@ def _count_contig(task: _Task) -> dict:
             hp = 0
             ps = PS_NONE
             if r.has_tag("HP"):
-                hp = int(r.get_tag("HP"))
+                hp = _parse_hp(r.get_tag("HP"))
                 if hp not in (1, 2):
                     hp_bad += 1
                     hp = 0

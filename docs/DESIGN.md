@@ -118,6 +118,14 @@ Phase-switch errors inside a phaselet need no special handling: a switch shows u
 sign change in pass 1, splits the phaselet into two atoms, and each gets its own
 orientation.
 
+That holds where the imbalance is strong enough to see. Where it is faint (low purity,
+small subclones) a switch goes unseen and pulls b towards 0.5. `Config.switch_rate` > 0
+(default 0) lets the orientation change along a phaselet instead: the pieces are then its
+50 kb windows, linked by a two-state chain whose switch probability follows from the
+distance and the rate, and all paths are summed (`lik.chains_grid`). In that mode the
+pieces and phaselets tables have one row per window, and the rho_bb prior becomes a design
+effect on the phaselet's total count.
+
 Kernel: `src/wafel/lik.py`. All modules must use it; none re-implements a likelihood.
 
 ## 4. Modules and contracts

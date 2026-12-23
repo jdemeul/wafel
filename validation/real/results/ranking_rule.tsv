@@ -1,0 +1,30 @@
+mixture	variant	wafel_commit	purity_true	ploidy_true	purity_with	ploidy_with	sub_with	ok_with	purity_without	ploidy_without	sub_without	ok_without	effect	same_solution	ambiguous	control_identical	flags_without
+HG008 undiluted TN	HG008_TN_conservative	b527b40	1.0	1.504	0.995	1.486	0.368	True	0.995	1.486	0.368	True	both right	True	False	True	ambiguous
+HG008 0.4 dilution TNf	conservative	b527b40	0.4	1.504	0.256	2.985	0.139	False	0.409	1.492	0.209	True	harms	False	True	True	ambiguous;alt_higher_ploidy_explains_subclonal
+HG008 0.5 dilution TNf	default	b527b40	0.5	1.504	0.498	1.489	0.273	True	0.334	2.986	0.361	False	helps	False	True	True	ambiguous;alt_higher_ploidy_explains_subclonal
+HG008 0.5 dilution TNf	no_breakpoints	b527b40	0.5	1.504	0.496	1.49	0.277	True	0.333	2.986	0.305	False	helps	False	True	True	ambiguous;alt_higher_ploidy_explains_subclonal
+HG008 0.5 dilution TNf	no_restarts	b527b40	0.5	1.504	0.499	1.489	0.273	True	0.334	2.986	0.361	False	helps	False	True	True	ambiguous;alt_higher_ploidy_explains_subclonal
+HG008 0.7 dilution TNf	default	b527b40	0.7	1.504	0.523	2.969	0.281	False	0.691	1.469	0.382	True	harms	False	True	True	ambiguous
+HG008 0.7 dilution TNf	no_breakpoints	b527b40	0.7	1.504	0.524	2.966	0.297	False	0.692	1.468	0.386	True	harms	False	True	True	ambiguous
+HG008 0.7 dilution TNf	no_restarts	b527b40	0.7	1.504	0.523	2.969	0.281	False	0.691	1.469	0.382	True	harms	False	True	True	ambiguous
+HG008 0.7 dilution TNu	no_breakpoints	b527b40	0.7	1.504	0.68	1.491	0.282	True	0.67	1.558	0.59	True	both right	False	True	True	purity_restart;ambiguous;mostly_subclonal
+COLO829 0.4 30x f0.5X	default	b527b40	0.4	3.004	0.377	3.041	0.348	True	0.402	3.065	0.539	True	both right	False	True	True	ambiguous;mostly_subclonal
+COLO829 0.4 30x f0.5X	no_restarts	b527b40	0.4	3.004	0.377	3.041	0.348	True	0.402	3.065	0.539	True	both right	False	True	True	ambiguous;mostly_subclonal
+COLO829 0.4 30x f0.5Z	conservative	b527b40	0.4	2.871	0.377	2.95	0.482	True	0.68	1.605	0.763	False	helps	False	True	True	relaxed_gof;purity_restart;ambiguous;mostly_subclonal
+COLO829 0.4 30x f0.5Z	no_breakpoints	b527b40	0.4	2.871	0.38	2.99	0.677	True	0.843	1.651	0.787	False	helps	False	True	True	div2;purity_restart;preferred_over_x2;ambiguous;mostly_subclonal
+HG008 0.4 20x f0.7X	conservative	b527b40	0.4	1.525	0.227	3.052	0.179	False	0.382	1.5	0.256	True	harms	False	True	True	purity_restart;ambiguous
+HG008 0.4 20x f0.7X	no_restarts	b527b40	0.4	1.525	0.277	3.145	0.63	False	0.42	1.708	0.889	True	harms	False	True	True	ambiguous;mostly_subclonal
+HG008 0.7 20x f0.1X	no_breakpoints	b527b40	0.7	1.568	0.51	3.123	0.334	False	0.68	1.547	0.366	True	harms	False	True	True	purity_restart;ambiguous
+HG008 0.7 20x f0.1X	no_restarts	b527b40	0.7	1.568	0.56	3.145	0.646	False	0.72	1.574	0.666	True	harms	False	True	True	ambiguous;mostly_subclonal
+HG008 0.7 20x f0.2X	default	b527b40	0.7	1.561	0.69	1.542	0.386	True	0.67	1.577	0.501	True	both right	False	True	True	purity_restart;ambiguous;mostly_subclonal
+HG008 0.7 20x f0.7X	no_breakpoints	b527b40	0.7	1.525	0.7	1.513	0.392	True	0.531	3.04	0.432	False	helps	False	True	True	doubled;ambiguous
+HG008 0.7 20x f0	conservative	b527b40	0.7	1.504	0.7	1.491	0.245	True	0.538	2.986	0.267	False	helps	False	True	True	ambiguous;alt_higher_ploidy_explains_subclonal
+HG008 0.7 20x f0	no_restarts	b527b40	0.7	1.504	0.72	1.545	0.695	True	0.72	1.545	0.695	True	both right	True	True	True	ambiguous;mostly_subclonal
+HG008 0.4 20x f0.7X	switch	b527b40	0.4	1.525	0.235	3.069	0.279	False	0.392	1.508	0.308	True	harms	False	True	True	purity_restart;ambiguous
+HG008 0.7 20x f0.1X	switch	b527b40	0.7	1.568	0.69	1.552	0.393	True	0.67	1.6	0.536	True	both right	False	True	True	purity_restart;ambiguous;mostly_subclonal
+HG008 0.7 20x f0.3X	switch	b527b40	0.7	1.554	0.7	1.537	0.387	True	0.68	1.551	0.398	True	both right	False	True	True	purity_restart;ambiguous
+HG008 0.7 20x f0.7X	switch	b527b40	0.7	1.525	0.7	1.516	0.388	True	0.531	3.043	0.436	False	helps	False	True	True	doubled;ambiguous
+COLO829 0.4 30x f0.5Z	vote_switch	b527b40	0.4	2.871	0.608	1.551	0.771	False	0.608	1.551	0.771	False	both wrong	True	True	True	relaxed_gof;purity_restart;ambiguous;mostly_subclonal
+COLO829 0.7 30x f0.5Z	vote_switch	b527b40	0.7	2.871	0.82	1.51	0.683	False	0.82	1.51	0.683	False	both wrong	True	True	True	relaxed_gof;purity_restart;preferred_over_x3;ambiguous;mostly_subclonal
+HG008 0.4 20x f0.7X	vote	b527b40	0.4	1.525	0.235	3.045	0.236	False	0.393	1.509	0.293	True	harms	False	True	True	purity_restart;ambiguous
+HG008 0.4 20x f0.7X	vote_switch	b527b40	0.4	1.525	0.235	3.051	0.246	False	0.398	1.503	0.29	True	harms	False	True	True	purity_restart;ambiguous

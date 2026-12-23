@@ -1,0 +1,21 @@
+line	fraction	hets	depth_reference	wafel_commit	purity	ploidy	fit_ok	rank_true	clonal_correct	main_state_correct	sub_mb_on_clonal_truth	n_seg	kappa	phi_b	flags
+COLO829	undiluted	af0595	none	g827e594	0.9383	3.0277	False	-	0.5499	0.9856	924.28	1593	1.4756	2.4195	
+COLO829	undiluted	af0595	other line's normal	g827e594	0.9219	3.0821	False	-	0.6408	0.988	731.83	1272	2.4495	2.418	
+COLO829	undiluted	hetcount	none	g827e594	0.9501	3.0329	True	1	0.6162	0.9768	784.8	1914	1.4756	1.493	
+COLO829	undiluted	hetcount	other line's normal	g827e594	0.95	3.0826	True	-	0.7491	0.9857	507.28	1582	2.4495	1.495	
+COLO829	0.7	af0595	none	g827e594	0.81	3.126	False	-	0.3455	0.9844	1349.34	1295	1.389	1.9095	mostly_subclonal
+COLO829	0.7	af0595	other line's normal	g827e594	0.69	3.0958	True	1	0.8417	0.9875	308.55	966	2.1447	1.9037	purity_restart
+COLO829	0.7	af0595	matched normal's depth	g827e594	0.69	3.0636	True	1	0.8404	0.989	319.86	814	1.1361	1.9051	purity_restart;alt_lower_ploidy_subclonal
+COLO829	0.7	hetcount	none	g827e594	0.6695	3.1419	True	1	0.3339	0.9867	1374.69	701	1.389	1.2098	purity_restart;mostly_subclonal
+COLO829	0.7	hetcount	other line's normal	g827e594	0.6959	3.0781	True	1	0.6897	0.995	638.71	358	2.1447	1.2063	purity_restart
+COLO829	0.7	hetcount	matched normal's depth	g827e594	0.6668	3.0549	True	1	0.8952	0.9966	211.98	251	1.1361	1.2076	
+COLO829	0.4	af0595	none	g827e594	0.7	5.0545	False	-	0.0015	0.0029	997.99	1173	1.405	2.2244	purity_restart
+COLO829	0.4	af0595	other line's normal	g827e594	0.67	5.0784	False	-	0.0006	0.0006	272.6	854	2.2471	2.218	purity_restart
+COLO829	0.4	af0595	matched normal's depth	g827e594	0.66	5.022	False	-	0.0001	0.0001	164.79	767	1.1836	2.2152	purity_restart
+COLO829	0.4	hetcount	none	g827e594	0.7005	5.0927	False	-	0.001	0.0026	1561.97	619	1.405	1.4389	relaxed_zero;mostly_subclonal
+COLO829	0.4	hetcount	other line's normal	g827e594	0.5508	1.6366	False	2	0.0006	0.0236	1858.1	292	2.2471	1.431	div2;preferred_over_x2;mostly_subclonal
+COLO829	0.4	hetcount	matched normal's depth	g827e594	0.3891	3.0762	True	1	0.8087	0.9965	392.56	207	1.1836	1.4344	purity_restart
+HG008	undiluted	af0595	none	g827e594	0.9651	1.4849	True	1	0.6784	0.9361	671.26	1737	1.2802	2.5776	
+HG008	undiluted	af0595	other line's normal	g827e594	0.9597	1.4867	True	1	0.7091	0.9411	606.9	1470	2.0165	2.5784	
+HG008	undiluted	hetcount	none	g827e594	0.9382	1.5188	False	4	0.6087	0.9368	845.98	2648	1.2802	1.4544	
+HG008	undiluted	hetcount	other line's normal	g827e594	0.87	1.582	False	-	0.5715	0.9291	944.1	2354	2.0165	1.4508	

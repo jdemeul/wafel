@@ -96,6 +96,12 @@ class Config:
     """Beta-binomial intra-piece correlation, a fixed prior and not an estimate: however
     many molecules one phase-set piece has, its fraction is not trusted to better than
     0.5 * sqrt(rho_bb) = 0.005 (allelic mapping bias and the like). 0 disables it."""
+    switch_rate: float = 0.0
+    """Phase switch errors per Mb inside a phase set. 0 (default): the haplotype labels of
+    a phase set are taken as consistent and a switch is only cut where segmentation sees
+    it. Above 0 the haplotype likelihood lets the orientation change along a phase set, in
+    windows of 50 kb, at this rate (lik.chains_grid): in a mixture a switch is too faint
+    to be seen, and pulls the haplotype fraction towards 0.5."""
     phi_min: float = 1.0
     """Floor for the dispersion factor of the haplotype fraction between adjacent
     100 kb windows (1 = binomial molecule sampling), which IS estimated from the data

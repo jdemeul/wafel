@@ -1,0 +1,3 @@
+line,tumour_bam,normal_bam,phased_vcf,breakpoints
+COLO829,/path/COLO829_tumor.bam,/path/COLO829_normal.bam,/path/COLO829_germline_phased.vcf.gz,/path/COLO829_severus_somatic.vcf.gz
+HG008,/path/HG008_tumor.bam,/path/HG008_normal.bam,/path/HG008_germline_phased.vcf.gz,/path/HG008_severus_somatic.vcf.gz

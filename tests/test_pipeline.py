@@ -417,3 +417,37 @@ def test_run_checks_inputs_before_counting(bam_data, tmp_path):
         pipeline.run(bam_data["tumour_bam"], vcf=tmp_path / "missing.vcf.gz", outdir=tmp_path)
     with pytest.raises(ValueError, match="tag_mode"):
         pipeline.run(bam_data["tumour_bam"], tag_mode="vcf", outdir=tmp_path)
+
+
+def test_switch_rate_corrects_faint_loh_under_switch_errors():
+    """Phase switches that are too faint to be cut pull the haplotype fraction of a
+    subclonal LOH towards 0.5 (b = 0.57 here). Config.switch_rate removes at least half of
+    that, adds no false call, and keeps pieces and segments consistent."""
+    g = S.genome("hg38")
+    prof = S.with_event(S.flat_profile(g), "chr3", 0, 87_000_000, cn_a1=1, cn_b1=0)
+    chrom, start, end = "chr10", 60_000_000, 120_000_000
+    prof = S.with_event(prof, chrom, start, end, cn_a1=1, cn_b1=1, frac1=0.8, cn_a2=2, cn_b2=0, frac2=0.2)
+    res = S.simulate(prof, g, seed=6, purity=0.7, depth=30, normal_depth=30.0, switch_rate_per_mb=1.0)
+    err, false_bins = {}, {}
+    for rate in (0.0, 0.15):
+        out = pipeline.run_from_tables(res.bins, res.hap, normal_bins=res.normal_bins,
+                                       cfg=Config(switch_rate=rate), purity=0.7, ploidy=1.97)
+        c = out.calls
+        k = c[(c.chrom == chrom) & (c.start < end) & (c.end > start)]
+        w = np.minimum(k.end, end) - np.maximum(k.start, start)
+        err[rate] = np.average(k.b, weights=w) - 0.5 * (1 + 0.7 * 0.2)
+        false_bins[rate] = c[(c.chrom != chrom) & (c.call == "subclonal")].n_bins.sum()
+        n = (out.pieces.n_h1 + out.pieces.n_h2).groupby(out.pieces.segment_id).sum()
+        seg = c.set_index("segment_id").loc[n.index]
+        np.testing.assert_allclose(n.to_numpy(), seg.n_tagged, rtol=1e-9)
+        assert (seg.n_pieces <= out.pieces.groupby("segment_id").size()).all()
+    assert err[0.0] < -0.01
+    assert abs(err[0.15]) < 0.5 * abs(err[0.0])
+    assert false_bins[0.0] == false_bins[0.15] == 0
+
+
+def test_negative_switch_rate_is_refused():
+    g = S.genome("mini")
+    res = S.simulate(S.flat_profile(g), g, seed=1, purity=0.7, depth=20)
+    with pytest.raises(ValueError, match="switch_rate"):
+        pipeline.run_from_tables(res.bins, res.hap, cfg=Config(switch_rate=-1.0))

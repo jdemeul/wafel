@@ -1,0 +1,191 @@
+line	purity_true	depth	f	set	variant	wafel_commit	purity	ploidy	ploidy_true	fit_ok	rank_true	flags	sub_outside_x	sub_mb_outside_x	sub_on_x	kappa	phi_b
+COLO829	0.4	30	0.0	0	default	g827e594	0.39	3.0748	3.0484	True	1	purity_restart	0.1621	299.71	0.0	1.1876	1.1674
+COLO829	0.4	30	0.0	0	conservative	g827e594	0.3757	3.0698	3.0484	True	1	purity_restart;alt_lower_ploidy_subclonal	0.0348	64.37	0.0	1.1876	1.1674
+COLO829	0.4	30	0.0	0	no_restarts	g827e594	0.61	1.5805	3.0484	False	2	preferred_over_x2;ambiguous;mostly_subclonal	0.7637	1411.97	0.7533	1.1876	1.1674
+COLO829	0.4	30	0.0	0	no_breakpoints	g827e594	0.39	3.0791	3.0484	True	1	purity_restart	0.1621	299.71	0.0	1.1876	1.1674
+COLO829	0.4	30	0.0	0	fixed	g827e594	0.4	3.0638	3.0484	True	1	manual	0.3894	719.84	0.3737	1.1876	1.1674
+COLO829	0.4	30	0.1	X	default	g827e594	0.39	3.0104	2.9685	True	1	purity_restart	0.1621	299.71	0.8488	1.1836	1.15
+COLO829	0.4	30	0.1	X	conservative	g827e594	0.39	2.9976	2.9685	True	1	purity_restart	0.1357	250.93	0.3737	1.1836	1.15
+COLO829	0.4	30	0.1	X	no_restarts	g827e594	0.6611	1.5972	2.9685	False	-	div2;preferred_over_x2;mostly_subclonal	0.7649	1414.16	0.9957	1.1836	1.15
+COLO829	0.4	30	0.1	X	no_breakpoints	g827e594	0.3764	2.997	2.9685	True	1		0.1447	267.58	0.5108	1.1836	1.15
+COLO829	0.4	30	0.1	X	fixed	g827e594	0.4	2.9841	2.9685	True	1	manual	0.3839	709.8	0.5108	1.1836	1.15
+COLO829	0.4	30	0.2	X	default	g827e594	0.3761	3.0066	2.9774	True	1		0.1447	267.58	0.9957	1.1833	1.1541
+COLO829	0.4	30	0.2	X	conservative	g827e594	0.39	3.0121	2.9774	True	1	purity_restart	0.1357	250.93	0.9064	1.1833	1.1541
+COLO829	0.4	30	0.2	X	no_restarts	g827e594	0.3761	3.0066	2.9774	True	1		0.1447	267.58	0.9957	1.1833	1.1541
+COLO829	0.4	30	0.2	X	no_breakpoints	g827e594	0.3763	3.0083	2.9774	True	1		0.1447	267.58	0.9957	1.1833	1.1541
+COLO829	0.4	30	0.2	X	fixed	g827e594	0.4	2.9965	2.9774	True	1	manual	0.4027	744.43	0.9957	1.1833	1.1541
+COLO829	0.4	30	0.3	X	default	g827e594	0.3766	3.0134	2.9862	True	1		0.1447	267.58	0.9955	1.1781	1.1589
+COLO829	0.4	30	0.3	X	conservative	g827e594	0.39	3.0267	2.9862	True	1	purity_restart	0.1348	249.27	0.9982	1.1781	1.1589
+COLO829	0.4	30	0.3	X	no_restarts	g827e594	0.3766	3.0134	2.9862	True	1		0.1447	267.58	0.9955	1.1781	1.1589
+COLO829	0.4	30	0.3	X	no_breakpoints	g827e594	0.4025	3.0476	2.9862	True	1	mostly_subclonal	0.4583	847.38	0.9955	1.1781	1.1589
+COLO829	0.4	30	0.3	X	fixed	g827e594	0.4	3.0031	2.9862	True	1	manual	0.4025	744.11	0.9955	1.1781	1.1589
+COLO829	0.4	30	0.5	X	default	g827e594	0.3765	3.0409	3.004	True	1	fewer_subclonal;ambiguous	0.1447	267.58	0.9955	1.1849	1.1596
+COLO829	0.4	30	0.5	X	conservative	g827e594	0.37	3.0323	3.004	True	1	purity_restart	0.0348	64.37	0.9982	1.1849	1.1596
+COLO829	0.4	30	0.5	X	no_restarts	g827e594	0.3765	3.0409	3.004	True	1	fewer_subclonal;ambiguous	0.1447	267.58	0.9955	1.1849	1.1596
+COLO829	0.4	30	0.5	X	no_breakpoints	g827e594	0.377	3.0422	3.004	True	1		0.1447	267.58	0.9955	1.1849	1.1596
+COLO829	0.4	30	0.5	X	fixed	g827e594	0.4	3.0162	3.004	True	1	manual	0.4025	744.11	0.9955	1.1849	1.1596
+COLO829	0.4	30	0.7	X	default	g827e594	0.38	3.0645	3.0218	True	1	purity_restart	0.1761	325.48	0.9924	1.1869	1.1659
+COLO829	0.4	30	0.7	X	conservative	g827e594	0.38	3.0503	3.0218	True	1	purity_restart	0.0779	143.99	0.999	1.1869	1.1659
+COLO829	0.4	30	0.7	X	no_restarts	g827e594	0.6514	1.6346	3.0218	False	-	div2;preferred_over_x2;mostly_subclonal	0.7923	1464.8	0.9965	1.1869	1.1659
+COLO829	0.4	30	0.7	X	no_breakpoints	g827e594	0.3771	3.0602	3.0218	True	1		0.1761	325.48	0.9924	1.1869	1.1659
+COLO829	0.4	30	0.7	X	fixed	g827e594	0.4	3.0349	3.0218	True	1	manual	0.3894	719.84	0.9924	1.1869	1.1659
+COLO829	0.4	30	0.5	Z	default	g827e594	0.84	1.6603	2.8706	False	4	relaxed_gof;purity_restart;ambiguous;mostly_subclonal	0.6755	789.71	0.9982	1.2031	1.1353
+COLO829	0.4	30	0.5	Z	conservative	g827e594	0.3768	2.9504	2.8706	True	1	doubled;purity_restart;fewer_subclonal;ambiguous	0.0553	64.67	0.9976	1.2031	1.1353
+COLO829	0.4	30	0.5	Z	no_restarts	g827e594	0.6077	1.1019	2.8706	False	5	div2;preferred_over_x2;ambiguous;mostly_subclonal	0.9863	1153.05	0.9994	1.2031	1.1353
+COLO829	0.4	30	0.5	Z	no_breakpoints	g827e594	0.3803	2.9898	2.8706	True	1	relaxed_gof;purity_restart;fewer_subclonal;ambiguous;mostly_subclonal	0.4482	524.0	0.9964	1.2031	1.1353
+COLO829	0.4	30	0.5	Z	fixed	g827e594	0.4	2.8973	2.8706	True	1	manual	0.4468	522.39	0.9976	1.2031	1.1353
+COLO829	0.7	30	0.0	0	default	g827e594	0.6849	3.0608	3.0484	True	1		0.1783	329.69	0.0	1.1578	1.2505
+COLO829	0.7	30	0.0	0	conservative	g827e594	0.6866	3.0533	3.0484	True	1		0.1402	259.24	0.0015	1.1578	1.2505
+COLO829	0.7	30	0.0	0	no_restarts	g827e594	0.6849	3.0608	3.0484	True	1		0.1783	329.69	0.0	1.1578	1.2505
+COLO829	0.7	30	0.0	0	no_breakpoints	g827e594	0.6854	3.0611	3.0484	True	1		0.1797	332.14	0.0	1.1578	1.2505
+COLO829	0.7	30	0.0	0	fixed	g827e594	0.7	3.057	3.0484	True	1	manual	0.2933	542.26	0.0237	1.1578	1.2505
+COLO829	0.7	30	0.1	X	default	g827e594	0.6864	2.9904	2.9685	True	1	purity_restart	0.1848	341.59	0.9063	1.1593	1.2174
+COLO829	0.7	30	0.1	X	conservative	g827e594	0.6911	2.9817	2.9685	True	1		0.1402	259.23	0.6748	1.1593	1.2174
+COLO829	0.7	30	0.1	X	no_restarts	g827e594	0.6906	2.9927	2.9685	True	1		0.2183	403.52	0.9981	1.1593	1.2174
+COLO829	0.7	30	0.1	X	no_breakpoints	g827e594	0.6869	2.9906	2.9685	True	1	purity_restart	0.1861	344.04	0.9063	1.1593	1.2174
+COLO829	0.7	30	0.1	X	fixed	g827e594	0.7	2.9813	2.9685	True	1	manual	0.2933	542.2	0.9063	1.1593	1.2174
+COLO829	0.7	30	0.2	X	default	g827e594	0.6889	2.9988	2.9774	True	1		0.2141	395.79	0.9951	1.1591	1.2227
+COLO829	0.7	30	0.2	X	conservative	g827e594	0.6922	3.0011	2.9774	True	1		0.1749	323.32	0.9991	1.1591	1.2227
+COLO829	0.7	30	0.2	X	no_restarts	g827e594	0.6889	2.9988	2.9774	True	1		0.2141	395.79	0.9951	1.1591	1.2227
+COLO829	0.7	30	0.2	X	no_breakpoints	g827e594	0.6901	2.9993	2.9774	True	1		0.2196	405.97	0.9951	1.1591	1.2227
+COLO829	0.7	30	0.2	X	fixed	g827e594	0.7	2.9891	2.9774	True	1	manual	0.2933	542.2	0.9951	1.1591	1.2227
+COLO829	0.7	30	0.3	X	default	g827e594	0.689	3.0046	2.9862	True	1		0.2141	395.79	0.998	1.1658	1.2287
+COLO829	0.7	30	0.3	X	conservative	g827e594	0.6922	3.0065	2.9862	True	1		0.1729	319.61	0.9992	1.1658	1.2287
+COLO829	0.7	30	0.3	X	no_restarts	g827e594	0.689	3.0046	2.9862	True	1		0.2141	395.79	0.998	1.1658	1.2287
+COLO829	0.7	30	0.3	X	no_breakpoints	g827e594	0.6868	3.0048	2.9862	True	1	purity_restart	0.1861	344.04	0.998	1.1658	1.2287
+COLO829	0.7	30	0.3	X	fixed	g827e594	0.7	2.9966	2.9862	True	1	manual	0.3103	573.61	0.998	1.1658	1.2287
+COLO829	0.7	30	0.5	X	default	g827e594	0.6853	3.0185	3.004	True	1		0.1783	329.69	0.9952	1.1596	1.2378
+COLO829	0.7	30	0.5	X	conservative	g827e594	0.67	3.0215	3.004	True	1	purity_restart	0.096	177.45	0.9992	1.1596	1.2378
+COLO829	0.7	30	0.5	X	no_restarts	g827e594	0.6853	3.0185	3.004	True	1		0.1783	329.69	0.9952	1.1596	1.2378
+COLO829	0.7	30	0.5	X	no_breakpoints	g827e594	0.6866	3.0188	3.004	True	1		0.1861	344.04	0.9952	1.1596	1.2378
+COLO829	0.7	30	0.5	X	fixed	g827e594	0.7	3.0117	3.004	True	1	manual	0.2933	542.26	0.9952	1.1596	1.2378
+COLO829	0.7	30	0.7	X	default	g827e594	0.6863	3.0374	3.0218	True	1		0.1848	341.59	0.9936	1.1616	1.2465
+COLO829	0.7	30	0.7	X	conservative	g827e594	0.6906	3.0293	3.0218	True	1		0.1402	259.24	0.9952	1.1616	1.2465
+COLO829	0.7	30	0.7	X	no_restarts	g827e594	0.6863	3.0374	3.0218	True	1		0.1848	341.59	0.9936	1.1616	1.2465
+COLO829	0.7	30	0.7	X	no_breakpoints	g827e594	0.6879	3.0359	3.0218	True	1		0.1841	340.33	0.9936	1.1616	1.2465
+COLO829	0.7	30	0.7	X	fixed	g827e594	0.7	3.0308	3.0218	True	1	manual	0.2933	542.26	0.9936	1.1616	1.2465
+COLO829	0.7	30	0.5	Z	default	g827e594	0.8176	1.5041	2.8706	False	8	div3;preferred_over_x3;ambiguous;mostly_subclonal	0.4209	492.07	0.9983	1.1602	1.2195
+COLO829	0.7	30	0.5	Z	conservative	g827e594	0.6	4.4234	2.8706	False	7	relaxed_gof;ambiguous;mostly_subclonal	0.4066	475.32	0.9976	1.1602	1.2195
+COLO829	0.7	30	0.5	Z	no_restarts	g827e594	0.8176	1.5041	2.8706	False	-	div3;preferred_over_x3;ambiguous;mostly_subclonal	0.4209	492.07	0.9983	1.1602	1.2195
+COLO829	0.7	30	0.5	Z	no_breakpoints	g827e594	0.8183	1.5046	2.8706	False	8	div3;preferred_over_x3;ambiguous;mostly_subclonal	0.4209	492.08	0.9983	1.1602	1.2195
+COLO829	0.7	30	0.5	Z	fixed	g827e594	0.7	2.8921	2.8706	True	1	manual	0.4051	473.62	0.9976	1.1602	1.2195
+COLO829	0.4	20	0.0	0	default	g827e594	0.3751	3.076	3.0484	True	1	purity_restart	0.1593	294.47	0.0	1.1722	1.1423
+COLO829	0.4	20	0.0	0	conservative	g827e594	0.3742	3.1028	3.0484	True	1	purity_restart;alt_lower_ploidy_subclonal	0.1317	243.53	0.0	1.1722	1.1423
+COLO829	0.4	20	0.0	0	no_restarts	g827e594	0.7078	1.1689	3.0484	False	-	div2;preferred_over_x2;mostly_subclonal	0.9971	1843.46	0.9963	1.1722	1.1423
+COLO829	0.4	20	0.0	0	no_breakpoints	g827e594	0.378	3.0751	3.0484	True	1	purity_restart	0.1593	294.46	0.0001	1.1722	1.1423
+COLO829	0.4	20	0.0	0	fixed	g827e594	0.4	3.0611	3.0484	True	1	manual	0.3956	731.44	0.2315	1.1722	1.1423
+COLO829	0.4	20	0.1	X	default	g827e594	0.3755	3.0057	2.9685	True	1	purity_restart	0.1593	294.47	0.8509	1.185	1.1177
+COLO829	0.4	20	0.1	X	conservative	g827e594	0.3808	3.0607	2.9685	True	1	purity_restart	0.2317	428.43	0.8509	1.185	1.1177
+COLO829	0.4	20	0.1	X	no_restarts	g827e594	0.5611	1.5215	2.9685	False	-	div2;preferred_over_x2;mostly_subclonal	0.5334	986.21	0.9978	1.185	1.1177
+COLO829	0.4	20	0.1	X	no_breakpoints	g827e594	0.3761	3.0005	2.9685	True	1	purity_restart	0.1584	292.78	0.5105	1.185	1.1177
+COLO829	0.4	20	0.1	X	fixed	g827e594	0.4	2.986	2.9685	True	1	manual	0.3769	696.81	0.8509	1.185	1.1177
+COLO829	0.4	20	0.2	X	default	g827e594	0.3767	3.0117	2.9774	True	1	purity_restart	0.1593	294.47	0.906	1.1852	1.1193
+COLO829	0.4	20	0.2	X	conservative	g827e594	0.39	3.0108	2.9774	True	1	purity_restart	0.1348	249.15	0.906	1.1852	1.1193
+COLO829	0.4	20	0.2	X	no_restarts	g827e594	0.5611	1.5259	2.9774	False	-	div2;preferred_over_x2;mostly_subclonal	0.5334	986.21	0.9978	1.1852	1.1193
+COLO829	0.4	20	0.2	X	no_breakpoints	g827e594	0.3756	3.0109	2.9774	True	1	purity_restart	0.1593	294.46	0.906	1.1852	1.1193
+COLO829	0.4	20	0.2	X	fixed	g827e594	0.4	2.9921	2.9774	True	1	manual	0.3769	696.81	0.906	1.1852	1.1193
+COLO829	0.4	20	0.3	X	default	g827e594	0.297	4.6415	2.9862	False	3	mostly_subclonal	0.5297	979.34	0.3784	1.1833	1.1275
+COLO829	0.4	20	0.3	X	conservative	g827e594	0.39	3.0222	2.9862	True	1	purity_restart	0.1348	249.15	0.9981	1.1833	1.1275
+COLO829	0.4	20	0.3	X	no_restarts	g827e594	0.297	4.6415	2.9862	False	-	mostly_subclonal	0.5297	979.34	0.3784	1.1833	1.1275
+COLO829	0.4	20	0.3	X	no_breakpoints	g827e594	0.3756	3.0207	2.9862	True	1	purity_restart;not_accepted	0.1593	294.46	0.9981	1.1833	1.1275
+COLO829	0.4	20	0.3	X	fixed	g827e594	0.4	3.001	2.9862	True	1	manual	0.3769	696.81	0.9981	1.1833	1.1275
+COLO829	0.4	20	0.5	X	default	g827e594	0.37	3.0446	3.004	True	1	purity_restart	0.1329	245.77	0.9968	1.1826	1.1381
+COLO829	0.4	20	0.5	X	conservative	g827e594	0.39	3.0421	3.004	True	1	purity_restart	0.1348	249.15	0.9968	1.1826	1.1381
+COLO829	0.4	20	0.5	X	no_restarts	g827e594	0.3758	3.0522	3.004	True	1	ambiguous	0.176	325.39	0.9968	1.1826	1.1381
+COLO829	0.4	20	0.5	X	no_breakpoints	g827e594	0.37	3.0439	3.004	True	1	purity_restart	0.1329	245.76	0.9968	1.1826	1.1381
+COLO829	0.4	20	0.5	X	fixed	g827e594	0.4	3.0156	3.004	True	1	manual	0.3956	731.44	0.9968	1.1826	1.1381
+COLO829	0.4	20	0.7	X	default	g827e594	0.55	1.5582	3.0218	False	-	purity_restart;mostly_subclonal	0.5244	969.42	0.998	1.1783	1.1404
+COLO829	0.4	20	0.7	X	conservative	g827e594	0.38	3.0509	3.0218	True	1	purity_restart;ambiguous	0.0778	143.87	0.9982	1.1783	1.1404
+COLO829	0.4	20	0.7	X	no_restarts	g827e594	0.6167	1.173	3.0218	False	-	div2;preferred_over_x2;mostly_subclonal	0.992	1834.06	0.998	1.1783	1.1404
+COLO829	0.4	20	0.7	X	no_breakpoints	g827e594	0.6	1.5798	3.0218	False	-	purity_restart;mostly_subclonal	0.7526	1391.32	0.998	1.1783	1.1404
+COLO829	0.4	20	0.7	X	fixed	g827e594	0.4	3.0332	3.0218	True	1	manual	0.3956	731.44	0.998	1.1783	1.1404
+COLO829	0.7	20	0.0	0	default	g827e594	0.6869	3.0501	3.0484	True	1	purity_restart	0.2018	373.02	0.0	1.1696	1.1896
+COLO829	0.7	20	0.0	0	conservative	g827e594	0.6878	3.0529	3.0484	True	1		0.1403	259.45	0.0	1.1696	1.1896
+COLO829	0.7	20	0.0	0	no_restarts	g827e594	0.9071	1.5785	3.0484	False	2	div2;preferred_over_x2;ambiguous;mostly_subclonal	0.734	1357.01	0.753	1.1696	1.1896
+COLO829	0.7	20	0.0	0	no_breakpoints	g827e594	0.6866	3.0474	3.0484	True	1	purity_restart	0.2006	370.8	0.0	1.1696	1.1896
+COLO829	0.7	20	0.0	0	fixed	g827e594	0.7	3.052	3.0484	True	1	manual	0.3778	698.48	0.0	1.1696	1.1896
+COLO829	0.7	20	0.1	X	default	g827e594	0.6697	2.9847	2.9685	True	1	purity_restart	0.1353	250.17	0.9073	1.1809	1.1715
+COLO829	0.7	20	0.1	X	conservative	g827e594	0.6902	2.981	2.9685	True	1	purity_restart	0.1409	260.47	0.6758	1.1809	1.1715
+COLO829	0.7	20	0.1	X	no_restarts	g827e594	0.7197	3.0207	2.9685	True	1	mostly_subclonal	0.4972	919.22	0.9991	1.1809	1.1715
+COLO829	0.7	20	0.1	X	no_breakpoints	g827e594	0.69	2.9803	2.9685	True	1	purity_restart	0.2032	375.67	0.9073	1.1809	1.1715
+COLO829	0.7	20	0.1	X	fixed	g827e594	0.7	2.9787	2.9685	True	1	manual	0.3434	634.87	0.9073	1.1809	1.1715
+COLO829	0.7	20	0.2	X	default	g827e594	0.6907	2.9917	2.9774	True	1	purity_restart	0.1848	341.67	0.9968	1.1755	1.1736
+COLO829	0.7	20	0.2	X	conservative	g827e594	0.696	2.9954	2.9774	True	1		0.2986	552.02	0.9991	1.1755	1.1736
+COLO829	0.7	20	0.2	X	no_restarts	g827e594	0.9071	1.5514	2.9774	False	2	div2;preferred_over_x2;mostly_subclonal	0.734	1357.01	0.9991	1.1755	1.1736
+COLO829	0.7	20	0.2	X	no_breakpoints	g827e594	0.6905	2.989	2.9774	True	1	purity_restart	0.2032	375.67	0.9968	1.1755	1.1736
+COLO829	0.7	20	0.2	X	fixed	g827e594	0.7	2.9859	2.9774	True	1	manual	0.3434	634.87	0.9991	1.1755	1.1736
+COLO829	0.7	20	0.3	X	default	g827e594	0.7	3.0192	2.9862	True	1	purity_restart;mostly_subclonal	0.3704	684.72	0.9968	1.1749	1.1858
+COLO829	0.7	20	0.3	X	conservative	g827e594	0.6986	3.0025	2.9862	True	1		0.298	551.0	0.9968	1.1749	1.1858
+COLO829	0.7	20	0.3	X	no_restarts	g827e594	0.9071	1.5554	2.9862	False	2	div2;preferred_over_x2;ambiguous;mostly_subclonal	0.734	1357.01	0.9992	1.1749	1.1858
+COLO829	0.7	20	0.3	X	no_breakpoints	g827e594	0.7	3.0222	2.9862	True	1	purity_restart;mostly_subclonal	0.4173	771.46	0.9968	1.1749	1.1858
+COLO829	0.7	20	0.3	X	fixed	g827e594	0.7	2.9935	2.9862	True	1	manual	0.3679	680.15	0.9968	1.1749	1.1858
+COLO829	0.7	20	0.5	X	default	g827e594	0.6982	3.027	3.004	True	1		0.3221	595.41	0.9981	1.1699	1.1867
+COLO829	0.7	20	0.5	X	conservative	g827e594	0.67	3.0189	3.004	True	1	purity_restart	0.094	173.72	0.9981	1.1699	1.1867
+COLO829	0.7	20	0.5	X	no_restarts	g827e594	0.6982	3.027	3.004	True	1		0.3221	595.41	0.9981	1.1699	1.1867
+COLO829	0.7	20	0.5	X	no_breakpoints	g827e594	0.6597	3.0271	3.004	True	1	purity_restart	0.1365	252.3	0.9981	1.1699	1.1867
+COLO829	0.7	20	0.5	X	fixed	g827e594	0.7	3.0078	3.004	True	1	manual	0.3778	698.48	0.9981	1.1699	1.1867
+COLO829	0.7	20	0.7	X	default	g827e594	0.69	3.0241	3.0218	True	1	purity_restart	0.1998	369.31	0.9934	1.1729	1.1949
+COLO829	0.7	20	0.7	X	conservative	g827e594	0.6966	3.0334	3.0218	True	1		0.298	551.0	0.9979	1.1729	1.1949
+COLO829	0.7	20	0.7	X	no_restarts	g827e594	0.8257	1.5402	3.0218	False	2	preferred_over_x2;mostly_subclonal	0.472	872.69	0.9964	1.1729	1.1949
+COLO829	0.7	20	0.7	X	no_breakpoints	g827e594	0.69	3.0241	3.0218	True	1	purity_restart	0.2012	371.96	0.9934	1.1729	1.1949
+COLO829	0.7	20	0.7	X	fixed	g827e594	0.7	3.0259	3.0218	True	1	manual	0.3778	698.48	0.9934	1.1729	1.1949
+HG008	0.4	20	0.0	0	default	g827e594	0.3782	1.4919	1.5041	True	1	purity_restart	0.0853	194.33	0.0	1.0446	1.1237
+HG008	0.4	20	0.0	0	conservative	g827e594	0.3767	1.5219	1.5041	True	1	purity_restart	0.1049	239.04	0.0	1.0446	1.1237
+HG008	0.4	20	0.0	0	no_restarts	g827e594	0.43	1.7414	1.5041	False	-	mostly_subclonal	0.8964	2042.72	0.863	1.0446	1.1237
+HG008	0.4	20	0.0	0	no_breakpoints	g827e594	0.3843	1.4924	1.5041	True	1	purity_restart	0.0853	194.33	0.0	1.0446	1.1237
+HG008	0.4	20	0.0	0	fixed	g827e594	0.4	1.4953	1.5041	True	1	manual	0.1745	397.78	0.3909	1.0446	1.1237
+HG008	0.4	20	0.1	X	default	g827e594	0.3838	1.5461	1.568	True	1	purity_restart	0.0853	194.33	0.0	1.0454	1.1142
+HG008	0.4	20	0.1	X	conservative	g827e594	0.3852	1.5378	1.568	True	1	purity_restart	0.0661	150.55	0.0211	1.0454	1.1142
+HG008	0.4	20	0.1	X	no_restarts	g827e594	0.44	1.7451	1.568	True	1	mostly_subclonal	0.8603	1960.45	0.0	1.0454	1.1142
+HG008	0.4	20	0.1	X	no_breakpoints	g827e594	0.4285	1.6138	1.568	True	1	mostly_subclonal	0.5875	1338.89	0.0	1.0454	1.1142
+HG008	0.4	20	0.1	X	fixed	g827e594	0.4	1.5523	1.568	True	1	manual	0.1745	397.78	0.0	1.0454	1.1142
+HG008	0.4	20	0.2	X	default	g827e594	0.3847	1.5376	1.5609	True	1	purity_restart	0.0853	194.33	0.8585	1.045	1.1096
+HG008	0.4	20	0.2	X	conservative	g827e594	0.3855	1.5921	1.5609	True	1	purity_restart	0.1527	348.04	0.6019	1.045	1.1096
+HG008	0.4	20	0.2	X	no_restarts	g827e594	0.44	1.7679	1.5609	False	-	mostly_subclonal	0.875	1994.06	0.5808	1.045	1.1096
+HG008	0.4	20	0.2	X	no_breakpoints	g827e594	0.3855	1.5373	1.5609	True	1	purity_restart	0.0853	194.33	0.8585	1.045	1.1096
+HG008	0.4	20	0.2	X	fixed	g827e594	0.4	1.5387	1.5609	True	1	manual	0.1745	397.78	0.8585	1.045	1.1096
+HG008	0.4	20	0.3	X	default	g827e594	0.3835	1.5315	1.5538	True	1	purity_restart	0.0853	194.33	0.8585	1.0456	1.1111
+HG008	0.4	20	0.3	X	conservative	g827e594	0.4	1.5757	1.5538	True	1	purity_restart	0.1802	410.68	0.8986	1.0456	1.1111
+HG008	0.4	20	0.3	X	no_restarts	g827e594	0.45	1.76	1.5538	False	-	mostly_subclonal	0.8977	2045.78	0.8585	1.0456	1.1111
+HG008	0.4	20	0.3	X	no_breakpoints	g827e594	0.3852	1.5313	1.5538	True	1	purity_restart	0.0853	194.33	0.8585	1.0456	1.1111
+HG008	0.4	20	0.3	X	fixed	g827e594	0.4	1.5365	1.5538	True	1	manual	0.1745	397.78	0.8585	1.0456	1.1111
+HG008	0.4	20	0.5	X	default	g827e594	0.3853	1.5224	1.5396	True	1	purity_restart	0.0853	194.33	0.8494	1.045	1.1137
+HG008	0.4	20	0.5	X	conservative	g827e594	0.38	1.6376	1.5396	True	1	purity_restart;mostly_subclonal	0.4572	1042.01	0.8974	1.045	1.1137
+HG008	0.4	20	0.5	X	no_restarts	g827e594	0.3853	1.5224	1.5396	True	1	ambiguous	0.0853	194.33	0.8494	1.045	1.1137
+HG008	0.4	20	0.5	X	no_breakpoints	g827e594	0.38	1.5235	1.5396	True	1	purity_restart;ambiguous	0.1	228.0	0.8494	1.045	1.1137
+HG008	0.4	20	0.5	X	fixed	g827e594	0.4	1.5245	1.5396	True	1	manual	0.1745	397.78	0.8785	1.045	1.1137
+HG008	0.4	20	0.7	X	default	g827e594	0.37	1.5116	1.5254	True	1	purity_restart;ambiguous	0.1107	252.21	0.8689	1.0454	1.1166
+HG008	0.4	20	0.7	X	conservative	g827e594	0.2269	3.0524	1.5254	False	2	doubled;purity_restart;fewer_subclonal;ambiguous;alt_lower_ploidy_subclonal	0.0603	137.35	0.8178	1.0454	1.1166
+HG008	0.4	20	0.7	X	no_restarts	g827e594	0.277	3.1449	1.5254	False	2	doubled;fewer_subclonal;ambiguous;mostly_subclonal	0.557	1269.43	0.8178	1.0454	1.1166
+HG008	0.4	20	0.7	X	no_breakpoints	g827e594	0.3801	1.5048	1.5254	True	1	purity_restart;ambiguous	0.0939	214.04	0.8689	1.0454	1.1166
+HG008	0.4	20	0.7	X	fixed	g827e594	0.4	1.5137	1.5254	True	1	manual	0.1745	397.78	0.8689	1.0454	1.1166
+HG008	0.7	20	0.0	0	default	g827e594	0.68	1.5014	1.5041	True	1	purity_restart;ambiguous	0.2238	509.96	0.013	1.041	1.2228
+HG008	0.7	20	0.0	0	conservative	g827e594	0.7004	1.4905	1.5041	True	1	fewer_subclonal;ambiguous;alt_higher_ploidy_explains_subclonal	0.1095	249.5	0.0173	1.041	1.2228
+HG008	0.7	20	0.0	0	no_restarts	g827e594	0.72	1.5453	1.5041	True	1	preferred_over_x2;ambiguous;mostly_subclonal	0.6109	1392.25	0.6191	1.041	1.2228
+HG008	0.7	20	0.0	0	no_breakpoints	g827e594	0.68	1.5001	1.5041	True	1	purity_restart;ambiguous	0.2209	503.51	0.013	1.041	1.2228
+HG008	0.7	20	0.0	0	fixed	g827e594	0.7	1.4922	1.5041	True	1	manual	0.1813	413.18	0.0343	1.041	1.2228
+HG008	0.7	20	0.1	X	default	g827e594	0.68	1.5486	1.568	True	1	purity_restart;ambiguous	0.2166	493.61	0.6828	1.0422	1.1961
+HG008	0.7	20	0.1	X	conservative	g827e594	0.5332	3.0994	1.568	False	2	ambiguous;alt_lower_ploidy_subclonal	0.1624	370.19	0.2764	1.0422	1.1961
+HG008	0.7	20	0.1	X	no_restarts	g827e594	0.56	3.1448	1.568	False	2	fewer_subclonal;ambiguous;mostly_subclonal	0.6097	1389.48	0.6828	1.0422	1.1961
+HG008	0.7	20	0.1	X	no_breakpoints	g827e594	0.51	3.123	1.568	False	2	purity_restart;fewer_subclonal;ambiguous;alt_lower_ploidy_subclonal	0.224	510.52	0.6828	1.0422	1.1961
+HG008	0.7	20	0.1	X	fixed	g827e594	0.7	1.5474	1.568	True	1	manual	0.2146	488.97	0.6828	1.0422	1.1961
+HG008	0.7	20	0.2	X	default	g827e594	0.69	1.5421	1.5609	True	1	purity_restart;fewer_subclonal;ambiguous	0.2018	459.85	0.8775	1.0437	1.2013
+HG008	0.7	20	0.2	X	conservative	g827e594	0.68	1.5429	1.5609	True	1	purity_restart;ambiguous	0.1064	242.55	0.8986	1.0437	1.2013
+HG008	0.7	20	0.2	X	no_restarts	g827e594	0.72	1.5676	1.5609	True	1	ambiguous;mostly_subclonal	0.5618	1280.34	0.8775	1.0437	1.2013
+HG008	0.7	20	0.2	X	no_breakpoints	g827e594	0.67	1.5481	1.5609	True	1	purity_restart;ambiguous	0.2141	487.88	0.8775	1.0437	1.2013
+HG008	0.7	20	0.2	X	fixed	g827e594	0.7	1.5385	1.5609	True	1	manual	0.2038	464.46	0.8775	1.0437	1.2013
+HG008	0.7	20	0.3	X	default	g827e594	0.69	1.5376	1.5538	True	1	purity_restart	0.2019	460.18	0.8585	1.0444	1.1979
+HG008	0.7	20	0.3	X	conservative	g827e594	0.69	1.5367	1.5538	True	1	purity_restart	0.113	257.55	0.8986	1.0444	1.1979
+HG008	0.7	20	0.3	X	no_restarts	g827e594	0.79	1.6044	1.5538	False	-	mostly_subclonal	0.5823	1326.92	0.8769	1.0444	1.1979
+HG008	0.7	20	0.3	X	no_breakpoints	g827e594	0.69	1.5326	1.5538	True	1	purity_restart	0.1897	432.22	0.8769	1.0444	1.1979
+HG008	0.7	20	0.3	X	fixed	g827e594	0.7	1.5321	1.5538	True	1	manual	0.189	430.7	0.8769	1.0444	1.1979
+HG008	0.7	20	0.5	X	default	g827e594	0.51	3.1309	1.5396	False	3	purity_restart;alt_lower_ploidy_subclonal	0.3639	829.25	0.1946	1.0432	1.2088
+HG008	0.7	20	0.5	X	conservative	g827e594	0.51	3.0617	1.5396	False	3	purity_restart;alt_lower_ploidy_subclonal	0.1274	290.39	0.0	1.0432	1.2088
+HG008	0.7	20	0.5	X	no_restarts	g827e594	0.56	3.1068	1.5396	False	3	mostly_subclonal	0.6097	1389.48	0.7158	1.0432	1.2088
+HG008	0.7	20	0.5	X	no_breakpoints	g827e594	0.51	3.1011	1.5396	False	3	purity_restart	0.3635	828.33	0.1946	1.0432	1.2088
+HG008	0.7	20	0.5	X	fixed	g827e594	0.7	1.5223	1.5396	True	1	manual	0.2055	468.23	0.8916	1.0432	1.2088
+HG008	0.7	20	0.7	X	default	g827e594	0.5315	3.0408	1.5254	False	2	doubled;ambiguous	0.276	628.99	0.863	1.0396	1.2159
+HG008	0.7	20	0.7	X	conservative	g827e594	0.5345	3.0273	1.5254	False	2	ambiguous;alt_lower_ploidy_subclonal	0.1365	311.18	0.863	1.0396	1.2159
+HG008	0.7	20	0.7	X	no_restarts	g827e594	0.5315	3.0408	1.5254	False	2	doubled;ambiguous	0.276	628.99	0.863	1.0396	1.2159
+HG008	0.7	20	0.7	X	no_breakpoints	g827e594	0.7	1.5133	1.5254	True	1	fewer_subclonal;ambiguous	0.2086	475.29	0.8857	1.0396	1.2159
+HG008	0.7	20	0.7	X	fixed	g827e594	0.7	1.5105	1.5254	True	1	manual	0.189	430.7	0.8857	1.0396	1.2159

@@ -1,0 +1,51 @@
+wafel_commit	line	fraction	tags	depth_reference	purity	ploidy	fit_ok	rank_true	clonal_correct	false_sub_mb	n_seg	phi_b	kappa	flags
+g827e594	COLO829	undiluted	LRSomatic	normal	0.9918	3.0511	True	1	0.8345	335.66	986	1.1912	1.14	
+g827e594	HG008	undiluted	LRSomatic	normal	0.9959	1.4897	True	1	0.699	627.34	1374	1.0	1.1358	ambiguous
+g827e594	COLO829	undiluted	LRSomatic TO	none	0.81	3.0751	False	-	0.3901	1232.81	1605	5.4354	1.4756	purity_restart;ambiguous;mostly_subclonal
+g827e594	HG008	undiluted	LRSomatic TO	none	0.96	1.485	True	1	0.6189	819.63	1727	5.6019	1.2802	
+g827e594	COLO829	undiluted	LRSomatic TO	pon	0.895	3.0712	False	-	0.4069	1220.58	1234	5.444	2.4495	mostly_subclonal
+g827e594	HG008	undiluted	LRSomatic TO	pon	0.95	1.4847	on_limit	-	0.6486	756.47	1450	5.6069	2.0165	
+g827e594	COLO829	0.7	LRSomatic	normal	0.6715	3.0543	True	1	0.8455	317.27	200	1.2495	1.1361	
+g827e594	COLO829	0.7	LRSomatic TO	none	0.72	3.1196	True	1	0.4614	1088.23	1632	3.1002	1.389	purity_restart;mostly_subclonal
+g827e594	COLO829	0.7	LRSomatic TO	pon	0.69	3.1271	True	1	0.7155	560.32	1304	3.0989	2.1447	purity_restart
+g827e594	COLO829	0.4	LRSomatic	normal	0.39	3.0701	True	1	0.8335	342.14	142	1.1663	1.1836	purity_restart;alt_lower_ploidy_subclonal
+g827e594	COLO829	0.4	LRSomatic TO	none	0.74	5.0265	False	-	0.001	759.4	1541	3.5	1.405	purity_restart
+g827e594	COLO829	0.4	LRSomatic TO	pon	0.71	5.0695	False	-	0.0014	364.32	1212	3.494	2.2471	purity_restart
+5e77a4e	COLO829	undiluted	renorm	normal	0.9967	3.0507	True	1	0.85	305.65	501	1.0	1.14	
+5e77a4e	COLO829	undiluted	joint	normal	0.9966	3.0503	True	1	0.8525	300.75	432	1.0	1.14	
+5e77a4e	COLO829	undiluted	lps	normal	0.9966	3.0511	True	1	0.8515	301.47	652	1.0	1.14	
+5e77a4e	COLO829	undiluted	lpto	none	0.9595	3.0877	True	1	0.6393	708.04	5472	1.0	1.4756	
+5e77a4e	COLO829	undiluted	lpto	pon	0.9567	3.141	True	1	0.6412	694.69	5169	1.0	2.4495	
+5e77a4e	COLO829	undiluted	lpto	normal	0.9572	3.0911	True	1	0.6941	593.57	5085	1.0	1.14	
+5e77a4e	HG008	undiluted	renorm	normal	0.9981	1.4881	True	1	0.6864	663.83	627	1.0	1.1358	ambiguous
+5e77a4e	HG008	undiluted	joint	normal	0.9984	1.4829	True	1	0.7045	620.1	555	1.0	1.1358	ambiguous
+5e77a4e	HG008	undiluted	lps	normal	0.9979	1.486	True	1	0.6811	676.26	881	1.0	1.1358	ambiguous
+5e77a4e	HG008	undiluted	lpto	none	0.978	1.4986	True	1	0.7453	499.19	5001	1.0	1.2802	
+5e77a4e	HG008	undiluted	lpto	pon	0.9744	1.5187	True	1	0.6359	779.17	4786	1.0	2.0165	
+5e77a4e	HG008	undiluted	lpto	normal	0.9724	1.5209	True	1	0.6677	693.53	4704	1.0	1.1358	
+5e77a4e	COLO829	undiluted	lrsvcf	normal	0.9968	3.0508	True	1	0.8489	307.97	501	1.0	1.14	
+5e77a4e	HG008	undiluted	lrsvcf	normal	0.9981	1.4879	True	1	0.6846	668.43	628	1.0	1.1358	ambiguous
+5e77a4e	COLO829	0.7	renorm	normal	0.6892	3.0565	True	1	0.8739	257.89	173	1.1346	1.1361	
+5e77a4e	COLO829	0.7	joint	normal	0.6908	3.05	True	1	0.8589	289.32	191	1.1211	1.1361	
+5e77a4e	COLO829	0.7	lps	normal	0.6843	3.0612	True	1	0.8831	239.42	176	1.1584	1.1361	
+5e77a4e	COLO829	0.7	lpto	none	0.76	3.1169	False	-	0.4988	1011.68	2152	2.2663	1.389	purity_restart;mostly_subclonal
+5e77a4e	COLO829	0.7	lpto	pon	0.74	3.1271	True	1	0.7671	449.23	1807	2.264	2.1447	purity_restart
+5e77a4e	COLO829	0.7	lpto	normal	0.81	3.1238	False	-	0.5339	947.65	1735	2.2646	1.1361	
+5e77a4e	COLO829	0.4	renorm	normal	0.4	3.0689	True	1	0.8307	345.41	153	1.0904	1.1836	purity_restart
+5e77a4e	COLO829	0.4	joint	normal	0.3905	3.0666	True	1	0.8768	250.19	161	1.0907	1.1836	
+5e77a4e	COLO829	0.4	lps	normal	0.4	3.0702	True	1	0.8153	377.36	145	1.1331	1.1836	purity_restart;alt_lower_ploidy_subclonal
+5e77a4e	COLO829	0.4	lpto	none	0.79	5.0322	False	-	0.0013	601.79	2101	2.4126	1.405	purity_restart
+5e77a4e	COLO829	0.4	lpto	pon	0.85	5.1026	False	-	0.0006	500.87	1795	2.4072	2.2471	
+5e77a4e	COLO829	0.4	lpto	normal	0.74	5.0405	False	-	0.0004	209.35	1732	2.4072	1.1836	purity_restart
+5e77a4e	COLO829	undiluted	lptof	none	0.9586	3.0759	True	1	0.5472	915.88	2755	1.0	1.4756	
+5e77a4e	COLO829	undiluted	lptof	pon	0.962	3.1228	True	1	0.5879	828.91	2422	1.0	2.4495	
+5e77a4e	COLO829	undiluted	lptof	normal	0.95	3.0844	True	1	0.6145	775.9	2323	1.0	1.14	
+5e77a4e	HG008	undiluted	lptof	none	0.9746	1.4951	True	1	0.7129	583.14	2485	1.0	1.2802	
+5e77a4e	HG008	undiluted	lptof	pon	0.9523	1.5123	True	1	0.6227	820.42	2271	1.0	2.0165	
+5e77a4e	HG008	undiluted	lptof	normal	0.9477	1.5157	False	-	0.6644	714.68	2148	1.0	1.1358	
+5e77a4e	COLO829	0.7	lptof	none	0.82	3.1581	False	-	0.3115	1418.14	1318	1.3709	1.389	mostly_subclonal
+5e77a4e	COLO829	0.7	lptof	pon	0.7	3.093	True	1	0.8338	325.57	983	1.3699	2.1447	purity_restart
+5e77a4e	COLO829	0.7	lptof	normal	0.72	3.075	True	1	0.571	881.12	859	1.3677	1.1361	purity_restart;alt_lower_ploidy_subclonal
+5e77a4e	COLO829	0.4	lptof	none	0.79	5.0855	False	-	0.0006	1235.06	1177	1.5447	1.405	not_accepted;mostly_subclonal
+5e77a4e	COLO829	0.4	lptof	pon	0.48	3.3575	False	-	0.2264	1567.11	857	1.5346	2.2471	not_accepted;mostly_subclonal
+5e77a4e	COLO829	0.4	lptof	normal	0.68	3.3436	False	-	0.2977	1435.48	750	1.5373	1.1836	purity_restart;mostly_subclonal

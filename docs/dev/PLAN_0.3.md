@@ -210,3 +210,19 @@ gates are met; otherwise it stays in the code switched off, and the report says 
 Commits on `dev-0.3`; `docs/dev/LOG_0.3.md`; the benchmark rerun with V9 and V10 and a
 regenerated `docs/VALIDATION.md`; a table of every gate with its numbers; and a request
 to fit the real counts again with 0.3.0, with the same gates stated on the real tables.
+
+## 10. Amendments
+
+**23 December 2026, before any code of WP3 was written or run.**
+
+- `floor_z` is 3, not 2. If the depth waves are roughly Gaussian, 4.6% of a clonal genome
+  lies beyond 2 SD and would still be called on depth alone; beyond 3 SD it is 0.3%. The
+  price is stated: in a sample with waves of 2.7% SD, depth alone no longer shows changes
+  under 8%; such a sample needs the timing correction of WP4 to get them back.
+- `sigma_wave` is the larger of two estimates: the one of section 4 (1 Mb windows 5 Mb
+  apart, which misses structure longer than about 10 Mb), and, after segmentation, the
+  robust SD of 1 Mb window means around the median of their segment, for segments of
+  10 Mb or more, minus the sampling variance.
+- Gate F5 (WP3): on V9a `dev`, `sigma_wave` lies within 30% of the SD of the simulated
+  timing field in at least 20 of the 24 genomes; on the clonal genomes of V1 it is under
+  0.01, so that their depth margin stays at 3%.

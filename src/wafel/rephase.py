@@ -161,7 +161,13 @@ def rephase(calls: pd.DataFrame, pieces: pd.DataFrame, noise: dict,
     post = np.full(len(pc), 0.5)
     if on.any():
         a_eff, n_eff = lik.effective_counts(a[on], n[on], phi_b)
-        post[on] = lik.orientation_posterior(a_eff, n_eff, b_seg[on], rho_bb, cfg.eps_tag)
+        if cfg.switch_rate > 0:
+            chain = pc.loc[on].groupby(["_seg", "chrom", "ps"], sort=False).ngroup()
+            mid = (pc["start"] + pc["end"]).to_numpy(float)[on] / 2
+            post[on] = lik.chain_orientation_posterior(a_eff, n_eff, b_seg[on], chain, mid, rho_bb,
+                                                       cfg.eps_tag, cfg.switch_rate)
+        else:
+            post[on] = lik.orientation_posterior(a_eff, n_eff, b_seg[on], rho_bb, cfg.eps_tag)
     conf = on & ((post > CONFIDENT_POSTERIOR) | (post < 1.0 - CONFIDENT_POSTERIOR))
     sign = np.where(post > 0.5, 0, 1)   # 0: H1 is the segment's major haplotype
 

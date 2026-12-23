@@ -365,6 +365,7 @@ print(config_markdown())"`) and a test checks that it matches the code.
 | `max_del_as_covered` | `50` | Deletions shorter than this inside an alignment count as covered bases; longer ones are gaps (50 bp is the usual SV size cut-off). |
 | `eps_tag` | `0.005` | Haplotagging error rate. Keeps the expected fraction off 0/1 in clonal LOH. |
 | `rho_bb` | `0.0001` | Beta-binomial intra-piece correlation, a fixed prior and not an estimate: however many molecules one phase-set piece has, its fraction is not trusted to better than 0.5 * sqrt(rho_bb) = 0.005 (allelic mapping bias and the like). 0 disables it. |
+| `switch_rate` | `0.0` | Phase switch errors per Mb inside a phase set. 0 (default): the haplotype labels of a phase set are taken as consistent and a switch is only cut where segmentation sees it. Above 0 the haplotype likelihood lets the orientation change along a phase set, in windows of 50 kb, at this rate (lik.chains_grid): in a mixture a switch is too faint to be seen, and pulls the haplotype fraction towards 0.5. |
 | `phi_min` | `1.0` | Floor for the dispersion factor of the haplotype fraction between adjacent 100 kb windows (1 = binomial molecule sampling), which IS estimated from the data and applied at every scale by dividing counts (lik.effective_counts). |
 | `kappa_min` | `1.0` | Floor for the depth overdispersion (1 = Poisson molecule sampling). |
 | `max_lowmapq_frac` | `0.25` | Bins where more than a quarter of alignments fail MAPQ are masked. |

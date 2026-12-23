@@ -21,7 +21,9 @@ phi      dispersion factor of the haplotype fraction between ~100 kb windows,
 from __future__ import annotations
 
 import numpy as np
+import pandas as pd
 from scipy.optimize import minimize_scalar
+from numba import njit
 from scipy.special import betaln, expit
 from scipy.stats import chi2
 
@@ -184,10 +186,16 @@ def baf_mle(a, n, rho_bb, eps, grid=B_GRID):
     if a.size == 0 or n.sum() <= 0:
         return dict(b=np.nan, ll=0.0, ll_half=0.0, lrt_balanced=0.0, se=np.nan, p_balanced=1.0)
 
-    def nll(b):
-        return -segment_baf_loglik(a, n, b, rho_bb, eps)
+    return _mle(lambda b: segment_baf_loglik(a, n, b, rho_bb, eps), grid,
+                balanced_pvalue(a, n, rho_bb))
 
-    ll_grid = pieces_grid(a, n, rho_bb, eps, grid).sum(axis=0)
+
+def _mle(loglik, grid, p_balanced):
+    """Maximise ``loglik`` (scalar or array of b) over [0.5, 1]; see :func:`baf_mle`."""
+    def nll(b):
+        return -loglik(b)
+
+    ll_grid = loglik(np.asarray(grid, float))
     g = int(np.argmax(ll_grid))
     lo = grid[max(g - 1, 0)]
     hi = grid[min(g + 1, len(grid) - 1)]
@@ -207,13 +215,135 @@ def baf_mle(a, n, rho_bb, eps, grid=B_GRID):
         curv = 2.0 * (nll(0.5 + h) - nll(0.5)) / h**2
     se = float(1.0 / np.sqrt(curv)) if curv > 0 else np.nan
     return dict(b=b_hat, ll=ll, ll_half=ll_half, lrt_balanced=2.0 * (ll - ll_half), se=se,
-                p_balanced=balanced_pvalue(a, n, rho_bb))
+                p_balanced=p_balanced)
 
 
 def orientation_posterior(a, n, b, rho_bb, eps):
     """Posterior probability that H1 is the major haplotype of each piece."""
     p = p_obs(b, eps)
     return expit(bb_logkernel(a, n, p, rho_bb) - bb_logkernel(a, n, 1.0 - p, rho_bb))
+
+
+# --------------------------------------------------------------------------- #
+# haplotype likelihood with phase switches inside a phase set (Config.switch_rate > 0)
+# --------------------------------------------------------------------------- #
+#: width of the windows between which the orientation of a phase set may change
+SWITCH_WINDOW_BP = 50_000
+
+
+@njit(cache=True)
+def _logaddexp(x, y):
+    m = max(x, y)
+    return m + np.log1p(np.exp(-abs(x - y)))
+
+
+@njit(cache=True)
+def _forward(a, n, first, lstay, lmove, lp, lq):
+    """Log-likelihood [chain, grid] of windows in chain order; ``first`` marks chain starts."""
+    G = lp.size
+    out = np.zeros((int(first.sum()), G))
+    f = np.zeros(G)
+    r = np.zeros(G)
+    c = -1
+    for i in range(a.size):
+        x, y = a[i], n[i] - a[i]
+        if first[i]:
+            c += 1
+        for g in range(G):
+            e1 = x * lp[g] + y * lq[g]
+            e2 = x * lq[g] + y * lp[g]
+            if first[i]:
+                f[g], r[g] = _LOG_HALF + e1, _LOG_HALF + e2
+            else:
+                u, v = f[g], r[g]
+                f[g] = _logaddexp(u + lstay[i], v + lmove[i]) + e1
+                r[g] = _logaddexp(v + lstay[i], u + lmove[i]) + e2
+            out[c, g] = _logaddexp(f[g], r[g])
+    return out
+
+
+@njit(cache=True)
+def _smooth(first, lstay, lmove, e1, e2):
+    """Posterior log-odds of 'H1 is major' per window (forward-backward)."""
+    m = e1.size
+    f = np.zeros(m)
+    r = np.zeros(m)
+    out = np.zeros(m)
+    for i in range(m):
+        if first[i]:
+            f[i], r[i] = e1[i], e2[i]
+        else:
+            f[i] = _logaddexp(f[i - 1] + lstay[i], r[i - 1] + lmove[i]) + e1[i]
+            r[i] = _logaddexp(r[i - 1] + lstay[i], f[i - 1] + lmove[i]) + e2[i]
+    bf = br = 0.0
+    for i in range(m - 1, -1, -1):
+        out[i] = f[i] + bf - r[i] - br
+        if first[i]:
+            bf = br = 0.0
+        else:
+            x, y = bf + e1[i], br + e2[i]
+            bf = _logaddexp(x + lstay[i], y + lmove[i])
+            br = _logaddexp(y + lstay[i], x + lmove[i])
+    return out
+
+
+def _chains(a, n, chain, pos, rho_bb, rate):
+    """Windows in chain order: (order, a, n, first, log stay, log switch, chain keys).
+
+    A piece's fraction is not trusted beyond ``rho_bb`` however many molecules it has.
+    That prior holds for the whole chain, so its counts are divided by the design effect
+    1 + (N - 1) * rho_bb of the chain's total N, and the windows are binomial.
+    """
+    chain, pos = np.asarray(chain, np.int64), np.asarray(pos, float)
+    o = np.lexsort((pos, chain))
+    a, n, chain, pos = np.asarray(a, float)[o], np.asarray(n, float)[o], chain[o], pos[o]
+    first = np.r_[True, chain[1:] != chain[:-1]][: o.size]
+    at = np.flatnonzero(first)
+    if o.size:
+        deff = 1.0 + np.maximum(np.add.reduceat(n, at) - 1.0, 0.0) * max(rho_bb, 0.0)
+        deff = np.repeat(deff, np.diff(np.r_[at, o.size]))
+        a, n = a / deff, n / deff
+    d = np.where(first, 0.0, np.diff(pos, prepend=pos[:1])) / 1e6
+    move = 0.5 * -np.expm1(-2.0 * rate * d)    # odd number of switches over the distance
+    with np.errstate(divide="ignore"):
+        return o, a, n, first, np.log1p(-move), np.log(np.maximum(move, 1e-300)), chain[at]
+
+
+def chains_grid(a, n, chain, pos, rho_bb, eps, rate, grid=B_GRID):
+    """(chain keys, [n_chains, len(grid)] log-likelihoods) with switches at ``rate`` per Mb.
+
+    Rows are windows (``windows``) at ``pos`` (bp); rows with one ``chain`` key belong to
+    one phase set in one segment. Both starting orientations are equally likely and all
+    paths of switches are summed.
+    """
+    _, a, n, first, stay, move, keys = _chains(a, n, chain, pos, rho_bb, rate)
+    p = np.clip(p_obs(np.asarray(grid, float), eps), _TINY, 1.0 - _TINY)
+    return keys, _forward(a, n, first, stay, move, np.log(p), np.log1p(-p))
+
+
+def chain_baf_mle(a, n, chain, pos, rho_bb, eps, rate, grid=B_GRID):
+    """:func:`baf_mle` with phase switches. ``p_balanced`` is the same score test on the
+    phase-set totals: under b = 0.5 a switch changes nothing, so it stays calibrated."""
+    n = np.atleast_1d(np.asarray(n, float))
+    if n.size == 0 or n.sum() <= 0:
+        return baf_mle(a, n, rho_bb, eps, grid)
+    tot = pd.DataFrame({"c": chain, "a": a, "n": n}).groupby("c")[["a", "n"]].sum()
+
+    def loglik(b):
+        out = chains_grid(a, n, chain, pos, rho_bb, eps, rate, np.atleast_1d(b))[1].sum(axis=0)
+        return out if np.ndim(b) else float(out[0])
+
+    return _mle(loglik, grid, balanced_pvalue(tot["a"], tot["n"], rho_bb))
+
+
+def chain_orientation_posterior(a, n, b, chain, pos, rho_bb, eps, rate):
+    """Posterior probability that H1 is the major haplotype in each window (input order)."""
+    o, a, n, first, stay, move, _ = _chains(a, n, chain, pos, rho_bb, rate)
+    p = np.clip(p_obs(np.broadcast_to(np.asarray(b, float), o.shape)[o], eps), _TINY, 1.0 - _TINY)
+    lp, lq = np.log(p), np.log1p(-p)
+    out = np.empty(o.size)
+    out[o] = expit(_smooth(first, stay, move, a * lp + (n - a) * lq, a * lq + (n - a) * lp))
+    return out
 
 
 # --------------------------------------------------------------------------- #

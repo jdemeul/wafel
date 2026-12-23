@@ -201,7 +201,11 @@ class BafCurve:
 
     @classmethod
     def from_pieces(cls, a: np.ndarray, n: np.ndarray, rho_bb: float, eps: float) -> "BafCurve":
-        vals = lik.pieces_grid(a, n, rho_bb, eps, B_SPLINE_GRID).sum(axis=0)
+        return cls.from_values(lik.pieces_grid(a, n, rho_bb, eps, B_SPLINE_GRID).sum(axis=0))
+
+    @classmethod
+    def from_values(cls, vals: np.ndarray) -> "BafCurve":
+        """From the log-likelihood at the nodes B_SPLINE_GRID."""
         spline = CubicSpline(B_SPLINE_GRID, vals)
         fine = spline(B_MLE_FINE)
         g = int(np.argmax(fine))
@@ -289,7 +293,12 @@ def prepare(segments: pd.DataFrame, pieces: pd.DataFrame, noise: dict, cfg: Conf
                                     g["n_h1"].to_numpy(float) + g["n_h2"].to_numpy(float), phi_b)
         key = (row["segment_id"], row["start"], row["end"], len(a), float(n.sum()), phi_b, rho_bb)
         if key not in cache:
-            cache[key] = BafCurve.from_pieces(a, n, rho_bb, eps)
+            if cfg.switch_rate > 0:
+                vals = lik.chains_grid(a, n, g["ps"], (g["start"] + g["end"]) / 2, rho_bb, eps,
+                                       cfg.switch_rate, B_SPLINE_GRID)[1].sum(axis=0)
+                cache[key] = BafCurve.from_values(vals)
+            else:
+                cache[key] = BafCurve.from_pieces(a, n, rho_bb, eps)
         curves.append(cache[key])
     tested = seg["n_reads"].to_numpy(float) >= MIN_READS_TESTED
     return Prepared(seg=seg, pieces=pcs, kind=kind, base_flags=base_flags, curves=curves,
@@ -807,11 +816,16 @@ def merge_calls(prep: Prepared, calls: pd.DataFrame, cfg: Config) -> tuple[pd.Da
         if row["phased"] and g is not None:
             a, nt = lik.effective_counts(g["n_h1"].to_numpy(float),
                                          g["n_h1"].to_numpy(float) + g["n_h2"].to_numpy(float), prep.phi_b)
-            mle = lik.baf_mle(a, nt, prep.rho_bb, prep.eps)
+            if cfg.switch_rate > 0:
+                mle = lik.chain_baf_mle(a, nt, g["ps"], (g["start"] + g["end"]) / 2, prep.rho_bb,
+                                        prep.eps, cfg.switch_rate)
+            else:
+                mle = lik.baf_mle(a, nt, prep.rho_bb, prep.eps)
             row["b"], row["se_b"] = mle["b"], mle["se"]
             row["lrt_balanced"], row["p_balanced"] = mle["lrt_balanced"], mle["p_balanced"]
-            g = _rejoin_pieces(g, prep, row["b"])
-        row["n_pieces"] = 0 if g is None else len(g)
+            if not cfg.switch_rate > 0:
+                g = _rejoin_pieces(g, prep, row["b"])
+        row["n_pieces"] = 0 if g is None else (g["ps"].nunique() if cfg.switch_rate > 0 else len(g))
         if g is not None:
             new_pieces.append(g)
         rows.append(row)

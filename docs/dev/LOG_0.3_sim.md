@@ -78,3 +78,38 @@ amendment of commit eb7c57f).
   200 to 1,000 molecules 6,309 sets, median 0.22 Mb; 1,000 to 5,000: 1,422, 0.65 Mb; over
   5,000: 3, 2.0 Mb (real normals: 2,730 / 3,024, 2,106 / 1,687 and 127 / 25 sets): the
   simulated phase sets are more often short.
+
+**23 December, late night: measured label-error structure replaces the bursts** (plan
+amendment of commit 80e80bb, instructions of the main session). The 50 kb / 0.5 bursts and
+the baseline run that used them were stopped before any result was kept.
+
+- `real_tags`: whole inversions (`tag_burst_flip` 1.0) with lengths from a table of the
+  measured length classes, a class drawn by its measured rate and the length uniform
+  inside it: 5 to 15 kb (the one-bin class), 15 to 35, 35 to 105, 105 to 305, 305 to 1,000
+  and 1,000 to 2,000 kb, rates 0.585, 0.23, 0.145, 0.066, 0.022 and 0.0005 per Mb (mean of
+  COLO829 and HG008; `simulate.STRETCH_CLASSES`). The bounds are the reported classes
+  widened by half a bin; that is a choice. The switches stay at 0.15 per Mb and make
+  stretches of their own, so the burst rates are the measured rates times 0.85 (total
+  0.891 per Mb); 0.85 is 1 - 0.15 / 1.05, set once and not tuned. `eps_tag` 0.010.
+- Check with `real_tags` on the two V9a `dev` genomes at purity 1, timing 0.008 (tri /
+  hypo; `calibration/stretch1.tsv`; real COLO829 / HG008 in brackets): minority by cut,
+  uncut 5.03 / 4.65% (3.9 / 5.6), 500 kb 4.24 / 3.92% (2.9 / 3.9), 50 kb 2.40 / 2.27% (1.5 /
+  2.2), 10 kb 1.47 / 1.42% (0.9 / 1.4); molecules against their own bin 1.45 / 1.36% (0.77 /
+  1.07); stretches 0.96 / 0.83 per Mb (1.05 / 1.05) holding 4.39 / 3.80% of the molecules
+  (3.3 / 4.6), 27 / 32% at a piece edge (22 / 25); one-bin stretches 41 / 40% of them (60 /
+  52), 20 to 30 kb 29 / 26% (20 / 24), 40 to 100 kb 19 / 22% (13 / 14), 110 to 300 kb 10 /
+  11% (5 / 7); mixed 100 kb windows 7.04 / 6.50%; pieces of 500 molecules or more above 10%
+  minority 14.2 / 12.6% (8 / 12) holding 70 / 67% of the minority molecules (70 / 78). All
+  targets of the amendment are met (uncut, 50 kb and 10 kb shares, mixed windows, pieces
+  above 10%, the last two as pooled values). The simulated stretch count is 10 to 20% low
+  and its one-bin class under-represented: a burst of 5 to 15 kb often does not turn the
+  majority of a 10 kb bin. Not tuned further, as instructed.
+- `real_vote`: `eps_tag` 0.003, the stretches of 40 kb or more at the same rates, and the
+  rate of the shorter ones as the free parameter (a factor on their measured rate).
+  Mixed windows, tri / hypo: 3.49 / 3.53% at 0.25 (`stretch1.tsv`), 3.18 / 2.98% at 0.1,
+  2.82 / 2.77% at 0 (`vote_short.tsv`). Chosen 0: target 2 to 3%; even without short
+  stretches the vote's mixed windows sit near the top of the range, from the switches and
+  the long stretches.
+- T1 amended as in the plan; the scoring gained `mb_fp_towards_half` (subclonal call on an
+  imbalanced clonal truth state, haplotype fraction more than the margin below the
+  truth's). All V9 and V10 caches were deleted and simulated again with these profiles.

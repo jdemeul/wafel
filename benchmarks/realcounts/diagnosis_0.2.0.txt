@@ -1,0 +1,104 @@
+COLO829: purity 0.9919, ploidy 3.053
+HG008: purity 0.9960, ploidy 1.489
+
+## 1. Subclonal calls of 5 Mb or more with most of their length on clonal truth (cluster's 0.2.0 calls)
+   f_r, f_b: share of cells in the one-copy neighbour state that depth alone and haplotypes alone ask for
+
+COLO829: 10 calls, 256 Mb
+chrom     start       end     Mb truth     r     b  depth_only  dev_r  dev_b neighbour   f_r   f_b  b_misfit_at_f_r
+ chr6  64600000 170670000 106.07   2+1 0.948 0.647       False -0.014 -0.019  loss_maj 0.042 0.160            0.014
+chr18  20650000  56870000  36.22   2+1 0.834 0.772       False -0.133  0.107  loss_min 0.401 0.416            0.005
+chr18  56990000  80260000  23.27   2+1 0.836 0.773       False -0.131  0.107  loss_min 0.394 0.417            0.007
+chr19  27240000  48260000  21.02   2+1 0.940 0.686       False -0.022  0.020  loss_min 0.067 0.090            0.005
+chr19     90000  20880000  20.79   2+1 0.899 0.682       False -0.065  0.017  loss_min 0.196 0.073            0.030
+ chr7  62550000  76560000  14.01   2+2 1.248 0.517        True -0.025  0.017  loss_maj 0.101 0.132            0.004
+chr12  46990000  58830000  11.84   2+1 0.923 0.663       False -0.040 -0.003  loss_maj 0.120 0.023            0.011
+ chr7   7890000  17870000   9.98   2+2 1.352 0.509        True  0.056  0.009  gain_min 0.226 0.073            0.018
+ chr4 158710000 166380000   7.67   2+2 1.230 0.500        True -0.040  0.000  loss_maj 0.159 0.000            0.021
+chr18   9870000  15470000   5.60   2+1 0.832 0.777       False -0.134  0.111  loss_min 0.405 0.432            0.008
+
+HG008: 38 calls, 456 Mb
+chrom     start       end    Mb truth     r     b  depth_only  dev_r  dev_b neighbour   f_r   f_b  b_misfit_at_f_r
+chr15  50630000  98350000 47.72   1+1 1.450 0.527       False -0.007  0.027  loss_maj 0.013 0.104            0.024
+chr14  31250000  60070000 28.82   1+1 1.376 0.505        True -0.058  0.005  loss_maj 0.116 0.019            0.026
+ chrX  95210000 119850000 24.64   1+1 1.276 0.556       False -0.126  0.056  loss_maj 0.253 0.201            0.016
+ chrX  36840000  58450000 21.61   1+1 1.403 0.515        True -0.039  0.015  loss_maj 0.079 0.058            0.005
+chr20  43620000  64330000 20.71   2+1 2.379 0.676       False  0.088  0.009  gain_maj 0.265 0.087            0.018
+ chr3 161480000 181770000 20.29   1+1 1.363 0.514        True -0.066  0.014  loss_maj 0.133 0.054            0.022
+ chrX   8500000  25480000 16.98   1+1 1.433 0.518       False -0.018  0.018  loss_maj 0.036 0.069            0.009
+ chr3 144590000 161450000 16.86   1+1 1.407 0.510        True -0.036  0.010  loss_min 0.072 0.039            0.009
+ chrX 124850000 141700000 16.85   1+1 1.273 0.556       False -0.128  0.055  loss_maj 0.257 0.201            0.018
+chr18     40000  15820000 15.78   1+1 1.403 0.551       False -0.039  0.051  loss_maj 0.078 0.186            0.031
+ chrX 141750000 156030000 14.28   1+1 1.234 0.562       False -0.155  0.062  loss_maj 0.310 0.220            0.030
+chr13  81330000  94530000 13.20   1+1 1.327 0.513       False -0.091  0.013  loss_maj 0.183 0.051            0.037
+ chrX  62600000  75360000 12.76   1+1 1.404 0.519       False -0.038  0.019  loss_maj 0.077 0.072            0.001
+ chr7   7800000  20090000 12.29   1+1 1.385 0.500        True -0.051  0.000  loss_min 0.102 0.000            0.027
+ chrX  25480000  36810000 11.33   1+1 1.312 0.513        True -0.101  0.013  loss_maj 0.204 0.051            0.044
+chr13  51730000  63050000 11.32   1+1 1.356 0.507        True -0.071  0.007  loss_maj 0.143 0.028            0.031
+chr11  59060000  69210000 10.15   1+1 1.529 0.512        True  0.047  0.012  gain_min 0.095 0.051            0.010
+chr12     20000   9710000  9.69   1+1 1.524 0.508        True  0.044  0.008  gain_min 0.088 0.034            0.013
+chr15  22630000  31500000  8.87   1+1 1.380 0.520       False -0.055  0.020  loss_maj 0.110 0.078            0.009
+chr15  31640000  40050000  8.41   1+1 1.386 0.522       False -0.050  0.022  loss_maj 0.101 0.085            0.004
+ chrX  75400000  83770000  8.37   1+1 1.355 0.524       False -0.072  0.023  loss_maj 0.144 0.090            0.015
+ chr5  18830000  26970000  8.14   1+1 1.384 0.517       False -0.052  0.017  loss_maj 0.104 0.066            0.010
+chr20  30460000  38430000  7.97   1+1 1.621 0.530       False  0.111  0.030  gain_maj 0.222 0.130            0.019
+chr22  22450000  29520000  7.07   1+0 0.785 0.995       False  0.071 -0.001  gain_maj 0.072 0.000            0.002
+chr14  24000000  30940000  6.94   1+1 1.365 0.512        True -0.065  0.012  loss_min 0.130 0.046            0.023
+ chrX  83770000  90630000  6.86   1+1 1.272 0.500        True -0.129  0.000  loss_min 0.258 0.000            0.074
+ chr2  49680000  56290000  6.61   1+1 1.383 0.500        True -0.053  0.000  loss_maj 0.106 0.000            0.028
+ chr5 155570000 161860000  6.29   1+0 0.783 0.999       False  0.068  0.003  gain_maj 0.069 1.000            0.003
+chr20   1710000   7910000  6.20   1+0 0.831 0.994       False  0.133 -0.002  gain_maj 0.135 0.000            0.002
+ chr4  60940000  66990000  6.05   1+0 0.683 1.000       False -0.068  0.004  loss_maj 0.068 0.000            0.004
+chr14  82050000  87730000  5.68   1+1 1.325 0.500        True -0.093  0.000  loss_maj 0.186 0.000            0.051
+chr15  44980000  50630000  5.65   1+1 1.322 0.528       False -0.095  0.028  loss_maj 0.190 0.106            0.024
+chr11  22330000  27780000  5.45   1+1 1.286 0.500        True -0.119  0.000  loss_maj 0.239 0.000            0.068
+chr11  37290000  42590000  5.30   1+1 1.326 0.510        True -0.091  0.010  loss_min 0.184 0.040            0.040
+chr11  72130000  77390000  5.26   1+1 1.565 0.512        True  0.072  0.012  gain_maj 0.144 0.048            0.022
+chr18  23220000  28450000  5.23   1+1 1.348 0.564       False -0.076  0.064  loss_maj 0.153 0.229            0.023
+ chr7  69420000  74590000  5.17   1+0 0.782 0.948       False  0.068 -0.048  gain_min 0.068 0.050            0.015
+chr20  38430000  43440000  5.01   2+1 2.357 0.682       False  0.078  0.015  gain_maj 0.235 0.145            0.009
+
+================ COLO829
+## 2. sigma_wave, relative SD of 1 Mb window means: windows 5 Mb apart 0.0229, within segments of 10 Mb or more 0.0156; sampling SD of one window 0.0280
+## 3. haplotype balance per phase set
+   normal, 200 to 1000 tagged molecules: 2730 phase sets, median length 0.18 Mb, SD of z by MAD 1.18 (binomial: 1)
+   normal, 1000 to 5000 tagged molecules: 2106 phase sets, median length 0.65 Mb, SD of z by MAD 1.01 (binomial: 1)
+   normal, 5000 to 1000000000 tagged molecules: 127 phase sets, median length 2.01 Mb, SD of z by MAD 0.90 (binomial: 1)
+   tumour, balanced segments called clonal: 505 pieces of 1,000 molecules or more; mean distance from 0.5 0.0086 (binomial 0.0085); the normal in the same pieces 0.0091 (binomial 0.0090); correlation tumour with normal 0.11
+   tumour, balanced segments called subclonal: 307 pieces of 1,000 molecules or more; mean distance from 0.5 0.0302 (binomial 0.0091); the normal in the same pieces 0.0105 (binomial 0.0092); correlation tumour with normal 0.04
+## 4. share of tagged molecules on the minority side of their piece, segments with an LOH state
+   all (567 segments): uncut 3.92%; 2000 kb 3.42%; 1000 kb 3.29%; 500 kb 2.85%; 250 kb 2.37%; 100 kb 1.85%; 50 kb 1.53%; 10 kb 0.90%
+   10 Mb or more (3 segments): uncut 1.79%; 2000 kb 1.57%; 1000 kb 1.56%; 500 kb 1.56%; 250 kb 1.44%; 100 kb 1.13%; 50 kb 0.89%; 10 kb 0.51%
+   under 3 Mb (495 segments): uncut 3.89%; 2000 kb 3.57%; 1000 kb 3.49%; 500 kb 3.11%; 250 kb 2.76%; 100 kb 2.21%; 50 kb 1.85%; 10 kb 1.09%
+## 5. log depth ratio against 1 Mb GC: within segments of 5 Mb or more (1916 windows of 1 Mb) slope -0.160 per unit GC, r -0.15 (segments of 3 Mb or more: slope -0.154); between segments of 3 Mb or more with b within 0.01 of a clonal value (113 segments, 1485 Mb) r -0.16, SD of their depth deviation 0.0285
+## 6. after a linear correction for 1 Mb GC: sigma_wave 0.0225 (5 Mb apart), 0.0151 (within segments)
+
+================ HG008
+## 2. sigma_wave, relative SD of 1 Mb window means: windows 5 Mb apart 0.0422, within segments of 10 Mb or more 0.0235; sampling SD of one window 0.0332
+## 3. haplotype balance per phase set
+   normal, 200 to 1000 tagged molecules: 3024 phase sets, median length 0.23 Mb, SD of z by MAD 1.04 (binomial: 1)
+   normal, 1000 to 5000 tagged molecules: 1687 phase sets, median length 0.76 Mb, SD of z by MAD 1.06 (binomial: 1)
+   normal, 5000 to 1000000000 tagged molecules: 25 phase sets, median length 2.65 Mb, SD of z by MAD 0.97 (binomial: 1)
+   tumour, balanced segments called clonal: 380 pieces of 1,000 molecules or more; mean distance from 0.5 0.0098 (binomial 0.0081); the normal in the same pieces 0.0103 (binomial 0.0097); correlation tumour with normal 0.14
+   tumour, balanced segments called subclonal: 420 pieces of 1,000 molecules or more; mean distance from 0.5 0.0710 (binomial 0.0089); the normal in the same pieces 0.0111 (binomial 0.0097); correlation tumour with normal 0.08
+## 4. share of tagged molecules on the minority side of their piece, segments with an LOH state
+   all (1036 segments): uncut 5.58%; 2000 kb 5.12%; 1000 kb 4.57%; 500 kb 3.91%; 250 kb 3.33%; 100 kb 2.64%; 50 kb 2.17%; 10 kb 1.37%
+   10 Mb or more (7 segments): uncut 5.82%; 2000 kb 5.34%; 1000 kb 4.72%; 500 kb 3.99%; 250 kb 3.64%; 100 kb 3.14%; 50 kb 2.80%; 10 kb 2.23%
+   under 3 Mb (893 segments): uncut 6.53%; 2000 kb 6.15%; 1000 kb 5.63%; 500 kb 4.95%; 250 kb 4.32%; 100 kb 3.50%; 50 kb 2.96%; 10 kb 1.85%
+## 5. log depth ratio against 1 Mb GC: within segments of 5 Mb or more (1493 windows of 1 Mb) slope 0.689 per unit GC, r 0.48 (segments of 3 Mb or more: slope 0.685); between segments of 3 Mb or more with b within 0.01 of a clonal value (171 segments, 1244 Mb) r 0.76, SD of their depth deviation 0.0483
+## 6. after a linear correction for 1 Mb GC: sigma_wave 0.0311 (5 Mb apart), 0.0167 (within segments)
+
+## 6. megabases still called subclonal / called by 0.2.0, by class (autosomes, phased segments)
+   line                         rule  margin_r  subclonal_Mb depth_only towards_half   other not_on_clonal_truth real_chr1 real_chr10 real_chr18 real_chr8 real_chr2
+COLO829                        0.2.0     0.030           835      26/26      157/157 146/146             506/506     89/89      29/29      65/65   142/142       NaN
+COLO829                  wave margin     0.069           808      16/26      145/157 146/146             500/506     89/89      29/29      65/65   142/142       NaN
+COLO829             GC + wave margin     0.068           808      16/26      145/157 146/146             500/506     89/89      29/29      65/65   142/142       NaN
+COLO829 GC + wave margin + flip 0.03     0.068           672      16/26       18/157 141/146             496/506     87/89      27/29      65/65   142/142       NaN
+COLO829 GC + wave margin + flip 0.06     0.068           661      16/26       12/157 137/146             495/506     87/89      26/29      65/65   142/142       NaN
+  HG008                        0.2.0     0.030           922    160/160        32/32 292/292             438/438   105/105    132/132        NaN       NaN   147/147
+  HG008                  wave margin     0.127           744     76/160        32/32 205/292             431/438   105/105    132/132        NaN       NaN   147/147
+  HG008             GC + wave margin     0.093           747     82/160        32/32 202/292             431/438   105/105    132/132        NaN       NaN   147/147
+  HG008 GC + wave margin + flip 0.03     0.093           745     82/160        30/32 202/292             431/438   105/105    132/132        NaN       NaN   147/147
+  HG008 GC + wave margin + flip 0.06     0.093           681     82/160        17/32 192/292             390/438   105/105    132/132        NaN       NaN   147/147
+
+wrote 563 target segments to /home/claude/realdata/d1/d1_targets_check.tsv

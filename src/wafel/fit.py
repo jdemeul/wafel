@@ -578,6 +578,12 @@ def _evaluate(prep: Prepared, inp: _GridInput, rho: float, psi: float, cfg: Conf
         rho, psi = _refine_prepared(prep, rho, psi, cfg)
     calls, pcs, alts = call_prepared(prep, rho, psi, cfg, noise)
     rank = {}
+    if not getattr(cfg, "rank_with_allowance", True) and (cfg.systematic_allowance or cfg.robust_pieces):
+        # solutions are compared on calls made as in 0.2.0 (no allowances); the calls
+        # reported for a solution keep them (Config.rank_with_allowance)
+        plain = replace(cfg, systematic_allowance=False, robust_pieces=False)
+        rcalls, _, _ = call_prepared(prep, rho, psi, plain, noise)
+        rank = dict(rank_calls=rcalls, rank_frac_subclonal=_call_metrics(rcalls)["frac_subclonal"])
     dist = float(_distance(inp, np.asarray(rho), np.asarray(psi), cfg))
     # ASCAT's distance chooses between lattices; within a lattice it is biased by subclonal
     # segments, which is what a restart corrects. A restarted solution is therefore ranked

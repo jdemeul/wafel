@@ -224,6 +224,12 @@ class Config:
     without, the minority share of molecules in clonal LOH measured in the real COLO829
     and HG008 counts for pieces cut at 50 kb (1.5 and 2.2%) and uncut (3.9 and 5.6%). A
     number overrides; 0 has no allowance."""
+    rank_with_allowance: bool = False
+    """Whether solutions are compared (parsimony tie-break, lattice rule, the alt_* flags)
+    on calls made with the systematic allowances. False (default): on calls made as in
+    0.2.0, while the calls reported for the chosen solution keep the allowances. The
+    allowances forgive a wrong lattice as much as the right one: with True three V3
+    genomes moved to a wrong lattice (124 to 121 right fits)."""
     robust_pieces: bool = True
     """A subclonal call whose depth deviation is under its minimum (so it rests on the
     haplotype fraction) must survive leaving out any one phase set; otherwise, or with a

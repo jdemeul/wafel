@@ -432,3 +432,21 @@ def test_exact_distance_ties_go_to_the_lower_ploidy():
     sols = sorted([a, b, c], key=fit._rank_key)
     assert sols[0] is b and sols[1] is a and sols[2] is c
 
+
+def test_ranking_uses_calls_without_allowances():
+    # the tie-break reads rank_frac_subclonal when present, frac_subclonal otherwise
+    a = dict(accepted=True, distance=0.020, frac_subclonal=0.05, rank_frac_subclonal=0.30, ploidy=2.0, flags="")
+    b = dict(accepted=True, distance=0.021, frac_subclonal=0.20, rank_frac_subclonal=0.05, ploidy=2.1, flags="")
+    sols = [a, b]
+    fit._parsimony_tiebreak(sols, "down")
+    assert sols[0] is b
+    rng = np.random.default_rng(12)
+    seg, pcs, noise, truth = synth_realistic(rng, 0.7, n_segments=120, frac_subclonal=0.2, tau=0.3)
+    noise = dict(noise, sigma_wave=0.03)
+    res = fit.fit_and_call(seg, pcs, noise)                    # rank_with_allowance False (default)
+    res_t = fit.fit_and_call(seg, pcs, noise, replace(Config(), rank_with_allowance=True))
+    # the reported calls carry the allowances either way
+    assert res.solutions["frac_subclonal"].iloc[0] == pytest.approx(
+        (res.calls["n_bins"] * (res.calls["call"] == "subclonal")).sum() / res.calls["n_bins"].sum())
+    assert abs(res.rho - 0.7) <= 0.02 and abs(res_t.rho - 0.7) <= 0.02
+    assert Config().rank_with_allowance is False

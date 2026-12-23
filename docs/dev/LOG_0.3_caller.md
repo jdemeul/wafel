@@ -162,3 +162,14 @@ ratios by at most 1%; that is enough to reorder these two genomes, which 0.2.0 a
 flagged `ambiguous;alt_higher_ploidy_explains_subclonal`. Not a defect; no restriction
 of the refit was made, since the slopes are 5 to 7 SE from zero and correct a residual
 GC effect. The new first solutions carry `mostly_subclonal` and `alt_higher_*`.
+
+**`Config.rank_with_allowance` (asked for by the lead, 24 December).** Default False:
+each evaluated solution is called twice, once with the allowances (the calls reported)
+and once as in 0.2.0 (`systematic_allowance` and `robust_pieces` off), and the second
+gives the subclonal fraction and the clonal states that the parsimony tie-break, the
+lattice rule (odd fraction, clonal homozygous deletions) and the comparing flags
+(`alt_*`) use. `mostly_subclonal` and the `frac_subclonal` column stay on the reported
+calls. The plain call is a full call (two-state fits included), because a segment with a
+fraction outside `tau_min` is reported clonal, which only the two-state fit can tell.
+On the three V3 genomes it was asked for it changes nothing: of the three, one was an
+exact distance tie (fixed in 4576acb) and two come from the covariate refit (above).

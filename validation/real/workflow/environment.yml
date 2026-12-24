@@ -11,4 +11,4 @@ dependencies:
       - pysam==0.24.1
       - numba==0.68.1
       - matplotlib==3.11.2
-      - "wafel @ git+https://github.com/jdemeul/wafel@827e594"
+      - "wafel @ git+https://github.com/jdemeul/wafel@64e41a99eae3a768d38ed95c3550b6cef042f583"

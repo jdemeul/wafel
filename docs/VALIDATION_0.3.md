@@ -94,7 +94,18 @@ were built for; they are not a test. `benchmarks/realcounts/d1/`.
 | `wafel fit`, seconds | 44 | 63 | 61 | 78 |
 
 Step by step in HG008, megabases of `depth_only` still called: 160, then 48 with the
-covariates alone, 5.5 with the depth wave added, 4.3 with everything.
+covariates alone, 5.5 with the depth wave added, 4.3 with everything (the two middle
+values are from an earlier state of the code).
+
+![Subclonal calls of 0.2.0, kept or dropped](figures/real_calls_kept_or_dropped.png)
+
+Every phased autosomal segment that 0.2.0 called subclonal, by its deviation from the
+nearest clonal state in depth and in haplotype fraction. Squares are still called by
+0.3.0rc1 (33 calls, 575 Mb, and 135 calls, 500 Mb), open circles are not (172 calls,
+260 Mb, and 313 calls, 422 Mb). The calls that go lie around zero in depth and below
+zero in haplotype fraction, where switched labels put them, or on the zero line of the
+haplotype fraction, where only depth moved. Those that stay have both channels moving
+together. Drawn by `benchmarks/realcounts/plot_kept_dropped.py`.
 
 ## 5. Gates on simulated genomes
 

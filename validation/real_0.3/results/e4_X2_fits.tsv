@@ -1,0 +1,241 @@
+line	purity_true	depth	f	set	variant	fit_ok	purity	ploidy	ploidy_true	flags	sub_mb_outside
+COLO829	0.4	30	0.1	X2w1	default	True	0.39	3.0444	3.02	purity_restart	0.21
+COLO829	0.4	30	0.1	X2w1	fixed	True	0.4	3.0323	3.02	manual	0.21
+COLO829	0.4	30	0.1	X2w1	no_allowance	True	0.39	3.0524	3.02	purity_restart	255.06
+COLO829	0.4	30	0.1	X2w1	no_refit	True	0.39	3.0448	3.02	purity_restart	0.21
+COLO829	0.4	30	0.1	X2w1	v020	True	0.39	3.0515	3.02	purity_restart	235.58
+COLO829	0.4	30	0.2	X2w1	default	True	0.39	3.0495	3.0231	purity_restart	0.37
+COLO829	0.4	30	0.2	X2w1	fixed	True	0.4	3.0363	3.0231	manual	0.37
+COLO829	0.4	30	0.2	X2w1	no_allowance	True	0.39	3.0596	3.0231	purity_restart	255.2
+COLO829	0.4	30	0.2	X2w1	no_refit	True	0.39	3.0491	3.0231	purity_restart	0.37
+COLO829	0.4	30	0.2	X2w1	v020	True	0.39	3.0546	3.0231	purity_restart	235.72
+COLO829	0.4	30	0.3	X2w1	default	True	0.39	3.0518	3.0263	purity_restart	0.33
+COLO829	0.4	30	0.3	X2w1	fixed	True	0.4	3.0387	3.0263	manual	0.33
+COLO829	0.4	30	0.3	X2w1	no_allowance	True	0.39	3.0619	3.0263	purity_restart	255.16
+COLO829	0.4	30	0.3	X2w1	no_refit	True	0.39	3.0531	3.0263	purity_restart	0.33
+COLO829	0.4	30	0.3	X2w1	v020	True	0.39	3.0625	3.0263	purity_restart	235.68
+COLO829	0.4	30	0.5	X2w1	default	True	0.39	3.0584	3.0326	purity_restart	0.75
+COLO829	0.4	30	0.5	X2w1	fixed	True	0.4	3.0436	3.0326	manual	0.75
+COLO829	0.4	30	0.5	X2w1	no_allowance	True	0.39	3.0732	3.0326	purity_restart	299.17
+COLO829	0.4	30	0.5	X2w1	no_refit	True	0.39	3.0569	3.0326	purity_restart	0.75
+COLO829	0.4	30	0.5	X2w1	v020	True	0.39	3.063	3.0326	purity_restart	236.1
+COLO829	0.7	30	0.1	X2w1	default	True	0.6842	3.033	3.02		0.24
+COLO829	0.7	30	0.1	X2w1	fixed	True	0.7	3.0311	3.02	manual	0.24
+COLO829	0.7	30	0.1	X2w1	no_allowance	True	0.6842	3.0338	3.02		249.14
+COLO829	0.7	30	0.1	X2w1	no_refit	True	0.6837	3.033	3.02		31.59
+COLO829	0.7	30	0.1	X2w1	v020	True	0.6837	3.0397	3.02		264.96
+COLO829	0.7	30	0.2	X2w1	default	True	0.6839	3.0372	3.0231		0.26
+COLO829	0.7	30	0.2	X2w1	fixed	True	0.7	3.0354	3.0231	manual	0.26
+COLO829	0.7	30	0.2	X2w1	no_allowance	True	0.6839	3.036	3.0231		234.82
+COLO829	0.7	30	0.2	X2w1	no_refit	True	0.6835	3.0369	3.0231		31.61
+COLO829	0.7	30	0.2	X2w1	v020	True	0.6835	3.0418	3.0231		264.92
+COLO829	0.7	30	0.3	X2w1	default	True	0.684	3.04	3.0263		0.26
+COLO829	0.7	30	0.3	X2w1	fixed	True	0.7	3.0381	3.0263	manual	0.26
+COLO829	0.7	30	0.3	X2w1	no_allowance	True	0.684	3.0387	3.0263		234.82
+COLO829	0.7	30	0.3	X2w1	no_refit	True	0.6836	3.0398	3.0263		31.61
+COLO829	0.7	30	0.3	X2w1	v020	True	0.6836	3.0446	3.0263		264.92
+COLO829	0.7	30	0.5	X2w1	default	True	0.6838	3.0448	3.0326		0.27
+COLO829	0.7	30	0.5	X2w1	fixed	True	0.7	3.043	3.0326	manual	0.27
+COLO829	0.7	30	0.5	X2w1	no_allowance	True	0.6838	3.044	3.0326		243.57
+COLO829	0.7	30	0.5	X2w1	no_refit	True	0.6844	3.0446	3.0326		31.64
+COLO829	0.7	30	0.5	X2w1	v020	True	0.6844	3.0495	3.0326		264.95
+COLO829	0.4	30	0.1	X2w2	default	True	0.39	3.0417	3.0173	purity_restart	0.21
+COLO829	0.4	30	0.1	X2w2	fixed	True	0.4	3.0296	3.0173	manual	0.21
+COLO829	0.4	30	0.1	X2w2	no_allowance	True	0.39	3.0513	3.0173	purity_restart	256.31
+COLO829	0.4	30	0.1	X2w2	no_refit	True	0.39	3.0421	3.0173	purity_restart	0.21
+COLO829	0.4	30	0.1	X2w2	v020	True	0.39	3.0504	3.0173	purity_restart	236.83
+COLO829	0.4	30	0.2	X2w2	default	True	0.39	3.0498	3.0207	purity_restart	1.55
+COLO829	0.4	30	0.2	X2w2	fixed	True	0.4	3.0349	3.0207	manual	1.57
+COLO829	0.4	30	0.2	X2w2	no_allowance	True	0.39	3.0638	3.0207	purity_restart	299.99
+COLO829	0.4	30	0.2	X2w2	no_refit	True	0.39	3.049	3.0207	purity_restart	1.57
+COLO829	0.4	30	0.2	X2w2	v020	True	0.39	3.0553	3.0207	purity_restart	236.92
+COLO829	0.4	30	0.3	X2w2	default	False	0.61	1.5656	3.0242	mostly_subclonal	1257.71
+COLO829	0.4	30	0.3	X2w2	fixed	True	0.4	3.0375	3.0242	manual	1.67
+COLO829	0.4	30	0.3	X2w2	no_allowance	False	0.61	1.571	3.0242	mostly_subclonal	1523.76
+COLO829	0.4	30	0.3	X2w2	no_refit	True	0.39	3.0515	3.0242	purity_restart	1.62
+COLO829	0.4	30	0.3	X2w2	v020	True	0.39	3.0579	3.0242	purity_restart	236.97
+COLO829	0.4	30	0.5	X2w2	default	True	0.39	3.0583	3.0311	purity_restart	3.42
+COLO829	0.4	30	0.5	X2w2	fixed	True	0.4	3.0431	3.0311	manual	3.42
+COLO829	0.4	30	0.5	X2w2	no_allowance	True	0.39	3.0744	3.0311	purity_restart	325.55
+COLO829	0.4	30	0.5	X2w2	no_refit	True	0.39	3.0572	3.0311	purity_restart	3.42
+COLO829	0.4	30	0.5	X2w2	v020	True	0.39	3.0635	3.0311	purity_restart	238.77
+COLO829	0.7	30	0.1	X2w2	default	True	0.6839	3.0307	3.0173		0.24
+COLO829	0.7	30	0.1	X2w2	fixed	True	0.7	3.0289	3.0173	manual	0.24
+COLO829	0.7	30	0.1	X2w2	no_allowance	True	0.6839	3.0316	3.0173		234.84
+COLO829	0.7	30	0.1	X2w2	no_refit	True	0.6837	3.0311	3.0173		31.59
+COLO829	0.7	30	0.1	X2w2	v020	True	0.6837	3.0387	3.0173		264.95
+COLO829	0.7	30	0.2	X2w2	default	True	0.6841	3.0359	3.0207		0.83
+COLO829	0.7	30	0.2	X2w2	fixed	True	0.7	3.0339	3.0207	manual	0.83
+COLO829	0.7	30	0.2	X2w2	no_allowance	True	0.6841	3.0347	3.0207		235.39
+COLO829	0.7	30	0.2	X2w2	no_refit	True	0.6839	3.0363	3.0207		32.18
+COLO829	0.7	30	0.2	X2w2	v020	True	0.6839	3.0411	3.0207		265.49
+COLO829	0.7	30	0.3	X2w2	default	True	0.6842	3.0386	3.0242		1.58
+COLO829	0.7	30	0.3	X2w2	fixed	True	0.7	3.0366	3.0242	manual	1.58
+COLO829	0.7	30	0.3	X2w2	no_allowance	True	0.6842	3.0374	3.0242		248.11
+COLO829	0.7	30	0.3	X2w2	no_refit	True	0.6839	3.0387	3.0242		32.93
+COLO829	0.7	30	0.3	X2w2	v020	True	0.6839	3.0435	3.0242		266.24
+COLO829	0.7	30	0.5	X2w2	default	True	0.6842	3.0436	3.0311		1.83
+COLO829	0.7	30	0.5	X2w2	fixed	True	0.7	3.0418	3.0311	manual	1.83
+COLO829	0.7	30	0.5	X2w2	no_allowance	True	0.6842	3.0423	3.0311		248.36
+COLO829	0.7	30	0.5	X2w2	no_refit	True	0.6839	3.0437	3.0311		33.18
+COLO829	0.7	30	0.5	X2w2	v020	True	0.6839	3.0485	3.0311		266.49
+COLO829	0.4	30	0.1	X2w3	default	True	0.39	3.0549	3.0333	purity_restart	0.21
+COLO829	0.4	30	0.1	X2w3	fixed	True	0.4	3.0435	3.0333	manual	0.21
+COLO829	0.4	30	0.1	X2w3	no_allowance	True	0.39	3.0619	3.0333	purity_restart	255.05
+COLO829	0.4	30	0.1	X2w3	no_refit	True	0.39	3.0555	3.0333	purity_restart	0.21
+COLO829	0.4	30	0.1	X2w3	v020	True	0.39	3.061	3.0333	purity_restart	235.57
+COLO829	0.4	30	0.2	X2w3	default	True	0.39	3.0547	3.035	purity_restart	0.25
+COLO829	0.4	30	0.2	X2w3	fixed	True	0.4	3.0435	3.035	manual	0.25
+COLO829	0.4	30	0.2	X2w3	no_allowance	True	0.39	3.0631	3.035	purity_restart	255.09
+COLO829	0.4	30	0.2	X2w3	no_refit	True	0.39	3.0554	3.035	purity_restart	0.25
+COLO829	0.4	30	0.2	X2w3	v020	True	0.39	3.0623	3.035	purity_restart	235.61
+COLO829	0.4	30	0.3	X2w3	default	True	0.39	3.057	3.0366	purity_restart	0.25
+COLO829	0.4	30	0.3	X2w3	fixed	True	0.4	3.0454	3.0366	manual	0.25
+COLO829	0.4	30	0.3	X2w3	no_allowance	True	0.39	3.0649	3.0366	purity_restart	255.08
+COLO829	0.4	30	0.3	X2w3	no_refit	True	0.39	3.0578	3.0366	purity_restart	0.25
+COLO829	0.4	30	0.3	X2w3	v020	True	0.39	3.0642	3.0366	purity_restart	235.6
+COLO829	0.4	30	0.5	X2w3	default	True	0.39	3.0627	3.04	purity_restart	0.35
+COLO829	0.4	30	0.5	X2w3	fixed	True	0.4	3.0497	3.04	manual	0.35
+COLO829	0.4	30	0.5	X2w3	no_allowance	True	0.39	3.0729	3.04	purity_restart	255.18
+COLO829	0.4	30	0.5	X2w3	no_refit	True	0.39	3.0625	3.04	purity_restart	0.35
+COLO829	0.4	30	0.5	X2w3	v020	True	0.39	3.0688	3.04	purity_restart	235.7
+COLO829	0.7	30	0.1	X2w3	default	True	0.6841	3.0431	3.0333		0.26
+COLO829	0.7	30	0.1	X2w3	fixed	True	0.7	3.0422	3.0333	manual	0.26
+COLO829	0.7	30	0.1	X2w3	no_allowance	True	0.6841	3.0418	3.0333		234.82
+COLO829	0.7	30	0.1	X2w3	no_refit	True	0.6837	3.0432	3.0333		31.61
+COLO829	0.7	30	0.1	X2w3	v020	True	0.6837	3.0417	3.0333		264.92
+COLO829	0.7	30	0.2	X2w3	default	True	0.6843	3.0446	3.035		0.27
+COLO829	0.7	30	0.2	X2w3	fixed	True	0.7	3.0436	3.035	manual	0.27
+COLO829	0.7	30	0.2	X2w3	no_allowance	True	0.6843	3.0438	3.035		234.83
+COLO829	0.7	30	0.2	X2w3	no_refit	True	0.6839	3.0447	3.035		31.62
+COLO829	0.7	30	0.2	X2w3	v020	True	0.6839	3.0502	3.035		264.93
+COLO829	0.7	30	0.3	X2w3	default	True	0.6844	3.0464	3.0366		0.27
+COLO829	0.7	30	0.3	X2w3	fixed	True	0.7	3.0452	3.0366	manual	0.27
+COLO829	0.7	30	0.3	X2w3	no_allowance	True	0.6844	3.0455	3.0366		234.84
+COLO829	0.7	30	0.3	X2w3	no_refit	True	0.6841	3.0466	3.0366		31.62
+COLO829	0.7	30	0.3	X2w3	v020	True	0.6841	3.0519	3.0366		264.94
+COLO829	0.7	30	0.5	X2w3	default	True	0.6844	3.0495	3.04		0.38
+COLO829	0.7	30	0.5	X2w3	fixed	True	0.7	3.0484	3.04	manual	0.38
+COLO829	0.7	30	0.5	X2w3	no_allowance	True	0.6844	3.0483	3.04		234.94
+COLO829	0.7	30	0.5	X2w3	no_refit	True	0.684	3.0497	3.04	purity_restart	31.73
+COLO829	0.7	30	0.5	X2w3	v020	True	0.684	3.0546	3.04	purity_restart	265.04
+HG008	0.4	20	0.1	X2w1	default	True	0.3846	1.5078	1.5156	purity_restart	119.36
+HG008	0.4	20	0.1	X2w1	fixed	True	0.4	1.5089	1.5156	manual	119.36
+HG008	0.4	20	0.1	X2w1	no_allowance	True	0.3846	1.4974	1.5156	purity_restart	119.36
+HG008	0.4	20	0.1	X2w1	no_refit	True	0.3843	1.5079	1.5156	purity_restart	119.36
+HG008	0.4	20	0.1	X2w1	v020	True	0.3843	1.5006	1.5156	purity_restart	203.05
+HG008	0.4	20	0.2	X2w1	default	True	0.3844	1.508	1.5143	purity_restart	119.36
+HG008	0.4	20	0.2	X2w1	fixed	True	0.4	1.5062	1.5143	manual	93.54
+HG008	0.4	20	0.2	X2w1	no_allowance	True	0.3844	1.4977	1.5143	purity_restart	119.36
+HG008	0.4	20	0.2	X2w1	no_refit	True	0.384	1.508	1.5143	purity_restart	119.36
+HG008	0.4	20	0.2	X2w1	v020	True	0.384	1.5025	1.5143	purity_restart	183.34
+HG008	0.4	20	0.3	X2w1	default	True	0.3841	1.5059	1.5131	purity_restart	119.39
+HG008	0.4	20	0.3	X2w1	fixed	True	0.4	1.5069	1.5131	manual	119.39
+HG008	0.4	20	0.3	X2w1	no_allowance	True	0.3841	1.4961	1.5131	purity_restart	119.39
+HG008	0.4	20	0.3	X2w1	no_refit	True	0.3838	1.5059	1.5131	purity_restart	119.39
+HG008	0.4	20	0.3	X2w1	v020	True	0.3838	1.5007	1.5131	purity_restart	183.37
+HG008	0.4	20	0.5	X2w1	default	True	0.384	1.5032	1.5105	purity_restart	119.65
+HG008	0.4	20	0.5	X2w1	fixed	True	0.4	1.5041	1.5105	manual	119.65
+HG008	0.4	20	0.5	X2w1	no_allowance	True	0.384	1.4933	1.5105	purity_restart	119.65
+HG008	0.4	20	0.5	X2w1	no_refit	True	0.3836	1.5034	1.5105	purity_restart	119.65
+HG008	0.4	20	0.5	X2w1	v020	True	0.3836	1.4986	1.5105	purity_restart	183.63
+HG008	0.7	20	0.1	X2w1	default	True	0.67	1.5184	1.5156	purity_restart;fewer_subclonal;ambiguous	303.1
+HG008	0.7	20	0.1	X2w1	fixed	True	0.7	1.5102	1.5156	manual	178.45
+HG008	0.7	20	0.1	X2w1	no_allowance	True	0.67	1.5218	1.5156	purity_restart;fewer_subclonal;ambiguous	533.56
+HG008	0.7	20	0.1	X2w1	no_refit	True	0.68	1.5185	1.5156	purity_restart;ambiguous	264.53
+HG008	0.7	20	0.1	X2w1	v020	True	0.68	1.5117	1.5156	purity_restart;ambiguous	508.26
+HG008	0.7	20	0.2	X2w1	default	True	0.6957	1.5081	1.5143	fewer_subclonal;ambiguous	178.45
+HG008	0.7	20	0.2	X2w1	fixed	True	0.7	1.5082	1.5143	manual	178.45
+HG008	0.7	20	0.2	X2w1	no_allowance	True	0.6957	1.4985	1.5143	fewer_subclonal;ambiguous	235.97
+HG008	0.7	20	0.2	X2w1	no_refit	True	0.68	1.5177	1.5143	purity_restart;ambiguous	264.53
+HG008	0.7	20	0.2	X2w1	v020	True	0.68	1.5156	1.5143	purity_restart;ambiguous	512.64
+HG008	0.7	20	0.3	X2w1	default	True	0.707	1.5078	1.5131		178.45
+HG008	0.7	20	0.3	X2w1	fixed	True	0.7	1.507	1.5131	manual	178.45
+HG008	0.7	20	0.3	X2w1	no_allowance	True	0.707	1.5033	1.5131		414.61
+HG008	0.7	20	0.3	X2w1	no_refit	True	0.68	1.5159	1.5131	purity_restart;ambiguous	264.53
+HG008	0.7	20	0.3	X2w1	v020	True	0.68	1.5106	1.5131	purity_restart;ambiguous	496.29
+HG008	0.7	20	0.5	X2w1	default	False	0.52	2.985	1.5105	purity_restart;ambiguous	167.98
+HG008	0.7	20	0.5	X2w1	fixed	True	0.7	1.5048	1.5105	manual	178.46
+HG008	0.7	20	0.5	X2w1	no_allowance	False	0.52	3.001	1.5105	purity_restart;ambiguous	365.6
+HG008	0.7	20	0.5	X2w1	no_refit	True	0.68	1.5134	1.5105	purity_restart;fewer_subclonal;ambiguous	264.54
+HG008	0.7	20	0.5	X2w1	v020	True	0.68	1.5089	1.5105	purity_restart;fewer_subclonal;ambiguous	512.65
+HG008	0.4	20	0.1	X2w2	default	True	0.383	1.5095	1.5174	purity_restart	119.36
+HG008	0.4	20	0.1	X2w2	fixed	True	0.4	1.5107	1.5174	manual	119.36
+HG008	0.4	20	0.1	X2w2	no_allowance	True	0.383	1.5008	1.5174	purity_restart	142.62
+HG008	0.4	20	0.1	X2w2	no_refit	True	0.3827	1.5126	1.5174	purity_restart	142.62
+HG008	0.4	20	0.1	X2w2	v020	True	0.3827	1.5052	1.5174	purity_restart	194.33
+HG008	0.4	20	0.2	X2w2	default	True	0.3829	1.5084	1.5159	purity_restart	119.36
+HG008	0.4	20	0.2	X2w2	fixed	True	0.4	1.508	1.5159	manual	119.36
+HG008	0.4	20	0.2	X2w2	no_allowance	True	0.3829	1.4983	1.5159	purity_restart	142.62
+HG008	0.4	20	0.2	X2w2	no_refit	True	0.3828	1.5127	1.5159	purity_restart	142.62
+HG008	0.4	20	0.2	X2w2	v020	True	0.3828	1.5042	1.5159	purity_restart	194.33
+HG008	0.4	20	0.3	X2w2	default	True	0.3829	1.5056	1.5145	purity_restart	119.4
+HG008	0.4	20	0.3	X2w2	fixed	True	0.4	1.5069	1.5145	manual	119.4
+HG008	0.4	20	0.3	X2w2	no_allowance	True	0.3829	1.4973	1.5145	purity_restart	142.66
+HG008	0.4	20	0.3	X2w2	no_refit	True	0.3827	1.5093	1.5145	purity_restart	142.66
+HG008	0.4	20	0.3	X2w2	v020	True	0.3827	1.5022	1.5145	purity_restart	194.37
+HG008	0.4	20	0.5	X2w2	default	True	0.3834	1.5031	1.5115	purity_restart	123.05
+HG008	0.4	20	0.5	X2w2	fixed	True	0.4	1.5015	1.5115	manual	97.23
+HG008	0.4	20	0.5	X2w2	no_allowance	True	0.3834	1.495	1.5115	purity_restart	146.31
+HG008	0.4	20	0.5	X2w2	no_refit	True	0.383	1.5067	1.5115	purity_restart	146.31
+HG008	0.4	20	0.5	X2w2	v020	True	0.383	1.4998	1.5115	purity_restart	198.02
+HG008	0.7	20	0.1	X2w2	default	True	0.6807	1.5099	1.5174	ambiguous	218.92
+HG008	0.7	20	0.1	X2w2	fixed	True	0.7	1.5097	1.5174	manual	178.46
+HG008	0.7	20	0.1	X2w2	no_allowance	True	0.6807	1.499	1.5174	ambiguous	233.86
+HG008	0.7	20	0.1	X2w2	no_refit	True	0.68	1.5198	1.5174	purity_restart;ambiguous	244.48
+HG008	0.7	20	0.1	X2w2	v020	True	0.68	1.5128	1.5174	purity_restart;ambiguous	486.95
+HG008	0.7	20	0.2	X2w2	default	True	0.67	1.5136	1.5159	purity_restart;fewer_subclonal;ambiguous	283.06
+HG008	0.7	20	0.2	X2w2	fixed	True	0.7	1.5088	1.5159	manual	178.46
+HG008	0.7	20	0.2	X2w2	no_allowance	True	0.67	1.5225	1.5159	purity_restart;fewer_subclonal;ambiguous	546.62
+HG008	0.7	20	0.2	X2w2	no_refit	True	0.68	1.5172	1.5159	purity_restart;ambiguous	244.49
+HG008	0.7	20	0.2	X2w2	v020	True	0.68	1.5113	1.5159	purity_restart;ambiguous	486.96
+HG008	0.7	20	0.3	X2w2	default	True	0.6806	1.5078	1.5145	purity_restart;ambiguous	218.99
+HG008	0.7	20	0.3	X2w2	fixed	True	0.7	1.5076	1.5145	manual	178.53
+HG008	0.7	20	0.3	X2w2	no_allowance	True	0.6806	1.4971	1.5145	purity_restart;ambiguous	233.93
+HG008	0.7	20	0.3	X2w2	no_refit	True	0.68	1.5156	1.5145	purity_restart;ambiguous	244.53
+HG008	0.7	20	0.3	X2w2	v020	True	0.68	1.5092	1.5145	purity_restart;ambiguous	487.0
+HG008	0.7	20	0.5	X2w2	default	True	0.6806	1.5049	1.5115	fewer_subclonal;ambiguous	219.05
+HG008	0.7	20	0.5	X2w2	fixed	True	0.7	1.5047	1.5115	manual	178.59
+HG008	0.7	20	0.5	X2w2	no_allowance	True	0.6806	1.4945	1.5115	fewer_subclonal;ambiguous	233.99
+HG008	0.7	20	0.5	X2w2	no_refit	False	0.51	3.0259	1.5115	purity_restart;ambiguous;alt_lower_ploidy_subclonal	219.08
+HG008	0.7	20	0.5	X2w2	v020	False	0.51	3.0321	1.5115	purity_restart;ambiguous;alt_lower_ploidy_subclonal	469.04
+HG008	0.4	20	0.1	X2w3	default	True	0.3766	1.5052	1.5138	purity_restart	119.36
+HG008	0.4	20	0.1	X2w3	fixed	True	0.4	1.5075	1.5138	manual	119.36
+HG008	0.4	20	0.1	X2w3	no_allowance	True	0.3766	1.4949	1.5138	purity_restart	119.36
+HG008	0.4	20	0.1	X2w3	no_refit	True	0.384	1.5067	1.5138	purity_restart	119.36
+HG008	0.4	20	0.1	X2w3	v020	True	0.384	1.5001	1.5138	purity_restart	171.07
+HG008	0.4	20	0.2	X2w3	default	True	0.3841	1.5057	1.5127	purity_restart	120.79
+HG008	0.4	20	0.2	X2w3	fixed	True	0.4	1.5067	1.5127	manual	120.79
+HG008	0.4	20	0.2	X2w3	no_allowance	True	0.3841	1.4958	1.5127	purity_restart	120.79
+HG008	0.4	20	0.2	X2w3	no_refit	True	0.3838	1.5068	1.5127	purity_restart	120.79
+HG008	0.4	20	0.2	X2w3	v020	True	0.3838	1.5003	1.5127	purity_restart	172.5
+HG008	0.4	20	0.3	X2w3	default	True	0.3841	1.5038	1.5117	purity_restart	120.83
+HG008	0.4	20	0.3	X2w3	fixed	True	0.4	1.5048	1.5117	manual	120.83
+HG008	0.4	20	0.3	X2w3	no_allowance	True	0.3841	1.4941	1.5117	purity_restart	120.83
+HG008	0.4	20	0.3	X2w3	no_refit	True	0.3838	1.5039	1.5117	purity_restart	120.83
+HG008	0.4	20	0.3	X2w3	v020	True	0.3838	1.4976	1.5117	purity_restart	172.54
+HG008	0.4	20	0.5	X2w3	default	True	0.3841	1.502	1.5095	purity_restart	120.81
+HG008	0.4	20	0.5	X2w3	fixed	True	0.4	1.5029	1.5095	manual	120.81
+HG008	0.4	20	0.5	X2w3	no_allowance	True	0.3841	1.4925	1.5095	purity_restart	120.81
+HG008	0.4	20	0.5	X2w3	no_refit	True	0.3837	1.5026	1.5095	purity_restart	120.81
+HG008	0.4	20	0.5	X2w3	v020	True	0.3837	1.4975	1.5095	purity_restart	180.56
+HG008	0.7	20	0.1	X2w3	default	True	0.67	1.5154	1.5138	purity_restart;fewer_subclonal;ambiguous	274.68
+HG008	0.7	20	0.1	X2w3	fixed	True	0.7	1.5086	1.5138	manual	178.45
+HG008	0.7	20	0.1	X2w3	no_allowance	True	0.67	1.52	1.5138	purity_restart;fewer_subclonal;ambiguous	529.34
+HG008	0.7	20	0.1	X2w3	no_refit	True	0.68	1.5163	1.5138	purity_restart;ambiguous	254.77
+HG008	0.7	20	0.1	X2w3	v020	True	0.68	1.509	1.5138	purity_restart;ambiguous	497.71
+HG008	0.7	20	0.2	X2w3	default	True	0.6963	1.5068	1.5127	fewer_subclonal;ambiguous	178.48
+HG008	0.7	20	0.2	X2w3	fixed	True	0.7	1.506	1.5127	manual	178.48
+HG008	0.7	20	0.2	X2w3	no_allowance	True	0.6963	1.4975	1.5127	fewer_subclonal;ambiguous	251.49
+HG008	0.7	20	0.2	X2w3	no_refit	True	0.68	1.5159	1.5127	purity_restart	255.22
+HG008	0.7	20	0.2	X2w3	v020	True	0.68	1.5148	1.5127	purity_restart	541.31
+HG008	0.7	20	0.3	X2w3	default	True	0.6963	1.5056	1.5117	fewer_subclonal;ambiguous	178.51
+HG008	0.7	20	0.3	X2w3	fixed	True	0.7	1.5057	1.5117	manual	178.51
+HG008	0.7	20	0.3	X2w3	no_allowance	True	0.6963	1.4963	1.5117	fewer_subclonal;ambiguous	251.52
+HG008	0.7	20	0.3	X2w3	no_refit	True	0.68	1.5142	1.5117	purity_restart;ambiguous	255.25
+HG008	0.7	20	0.3	X2w3	v020	True	0.68	1.513	1.5117	purity_restart;ambiguous	540.6
+HG008	0.7	20	0.5	X2w3	default	True	0.6813	1.5034	1.5095	purity_restart;fewer_subclonal;ambiguous	202.78
+HG008	0.7	20	0.5	X2w3	fixed	True	0.7	1.504	1.5095	manual	178.52
+HG008	0.7	20	0.5	X2w3	no_allowance	True	0.6813	1.4923	1.5095	purity_restart;fewer_subclonal;ambiguous	215.54
+HG008	0.7	20	0.5	X2w3	no_refit	False	0.52	3.0129	1.5095	purity_restart;ambiguous;alt_lower_ploidy_subclonal	205.75
+HG008	0.7	20	0.5	X2w3	v020	False	0.52	3.016	1.5095	purity_restart;ambiguous;alt_lower_ploidy_subclonal	508.29

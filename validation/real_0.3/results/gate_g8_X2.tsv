@@ -1,0 +1,26 @@
+part	variant	right	right in both	G8 found	G8 without bg	Mb outside	2 Mb f>=0.2	2 Mb f=0.1	5 Mb f>=0.2	5 Mb f=0.1	10 Mb f>=0.2	10 Mb f=0.1	20 Mb f>=0.2	20 Mb f=0.1	exact states	covers	mean error
+X	default	45 of 48	38	54 of 81	54 of 81	92.6	10 of 27	0 of 11	16 of 27	1 of 11	17 of 27	1 of 11	21 of 27	2 of 11	62 of 68	64 of 67	0.02
+X	v020	40 of 48	38	59 of 81	59 of 81	298.2	11 of 27	0 of 11	16 of 27	1 of 11	18 of 27	1 of 11	25 of 27	2 of 11	71 of 74	68 of 74	-0.0042
+X	no_allowance	45 of 48	38	57 of 81	57 of 81	212.6	12 of 27	0 of 11	16 of 27	1 of 11	18 of 27	1 of 11	23 of 27	3 of 11	71 of 74	69 of 77	-0.0007
+X	no_refit	41 of 48	38	55 of 81	55 of 81	125.1	10 of 27	0 of 11	16 of 27	1 of 11	16 of 27	1 of 11	23 of 27	2 of 11	64 of 69	64 of 67	0.0204
+X	fixed	48 of 48	38	77 of 108	77 of 108	84.8	12 of 36	0 of 12	24 of 36	1 of 12	23 of 36	1 of 12	30 of 36	2 of 12	79 of 93	83 of 85	0.0156
+X2	default	46 of 48	44	79 of 96	69 of 82	78.8	12 of 32	0 of 12	18 of 25	0 of 9	22 of 25	0 of 9	29 of 32	2 of 12	78 of 83	68 of 78	0.0199
+X2	v020	46 of 48	44	83 of 96	72 of 82	285.7	14 of 32	1 of 12	20 of 25	2 of 9	22 of 25	3 of 9	30 of 32	6 of 12	93 of 98	70 of 93	0.0112
+X2	no_allowance	46 of 48	44	83 of 96	73 of 82	240.9	14 of 32	1 of 12	20 of 25	1 of 9	23 of 25	3 of 9	30 of 32	6 of 12	93 of 98	68 of 93	0.0134
+X2	no_refit	46 of 48	44	77 of 96	67 of 82	95.8	13 of 32	0 of 12	18 of 25	0 of 9	20 of 25	0 of 9	29 of 32	1 of 12	75 of 81	67 of 75	0.0188
+X2	fixed	48 of 48	44	92 of 108	78 of 90	68.4	17 of 36	0 of 12	20 of 27	0 of 9	24 of 27	0 of 9	34 of 36	2 of 12	91 of 97	82 of 91	0.0059
+X and X2	default	91 of 96	82	133 of 177	123 of 163	85.2	22 of 59	0 of 23	34 of 52	1 of 20	39 of 52	1 of 20	50 of 59	4 of 23	140 of 151	132 of 145	0.02
+X and X2	v020	86 of 96	82	142 of 177	131 of 163	291.5	25 of 59	1 of 23	36 of 52	3 of 20	40 of 52	4 of 20	55 of 59	8 of 23	164 of 172	138 of 167	0.0044
+X and X2	no_allowance	91 of 96	82	140 of 177	130 of 163	227.8	26 of 59	1 of 23	36 of 52	2 of 20	41 of 52	4 of 20	53 of 59	9 of 23	164 of 172	137 of 170	0.007
+X and X2	no_refit	87 of 96	82	132 of 177	122 of 163	109.4	23 of 59	0 of 23	34 of 52	1 of 20	36 of 52	1 of 20	52 of 59	3 of 23	139 of 150	131 of 142	0.0196
+X and X2	fixed	96 of 96	82	169 of 216	155 of 198	76.0	29 of 72	0 of 24	44 of 63	1 of 21	47 of 63	1 of 21	64 of 72	4 of 24	170 of 190	165 of 176	0.0106
+X2 COLO829	default	23 of 24	23	46 of 51	46 of 51	0.6	9 of 17	0 of 6	13 of 17	0 of 6	16 of 17	0 of 6	17 of 17	1 of 6	51 of 56	45 of 51	0.0225
+X2 COLO829	v020	24 of 24	23	49 of 51	49 of 51	251.3	11 of 17	1 of 6	15 of 17	2 of 6	17 of 17	3 of 6	17 of 17	5 of 6	67 of 71	50 of 67	0.0203
+X2 COLO829	no_allowance	23 of 24	23	49 of 51	49 of 51	253.7	11 of 17	1 of 6	15 of 17	1 of 6	17 of 17	3 of 6	17 of 17	5 of 6	65 of 70	52 of 65	0.0175
+X2 COLO829	no_refit	24 of 24	23	46 of 51	46 of 51	17.0	10 of 17	0 of 6	13 of 17	0 of 6	16 of 17	0 of 6	17 of 17	1 of 6	52 of 57	45 of 52	0.0282
+X2 COLO829	fixed	24 of 24	23	49 of 54	49 of 54	0.6	11 of 18	0 of 6	14 of 18	0 of 6	17 of 18	0 of 6	18 of 18	1 of 6	55 of 61	50 of 55	0.0074
+X2 HG008	default	23 of 24	21	33 of 45	23 of 31	164.4	3 of 15	0 of 6	5 of 8	0 of 3	6 of 8	0 of 3	12 of 15	1 of 6	27 of 27	23 of 27	0.0152
+X2 HG008	v020	22 of 24	21	34 of 45	23 of 31	323.3	3 of 15	0 of 6	5 of 8	0 of 3	5 of 8	0 of 3	13 of 15	1 of 6	26 of 27	20 of 26	-0.012
+X2 HG008	no_allowance	23 of 24	21	34 of 45	24 of 31	226.9	3 of 15	0 of 6	5 of 8	0 of 3	6 of 8	0 of 3	13 of 15	1 of 6	28 of 28	16 of 28	0.0039
+X2 HG008	no_refit	22 of 24	21	31 of 45	21 of 31	182.2	3 of 15	0 of 6	5 of 8	0 of 3	4 of 8	0 of 3	12 of 15	0 of 6	23 of 24	22 of 23	-0.0023
+X2 HG008	fixed	24 of 24	21	43 of 54	29 of 36	142.6	6 of 18	0 of 6	6 of 9	0 of 3	7 of 9	0 of 3	16 of 18	1 of 6	36 of 36	32 of 36	0.0036

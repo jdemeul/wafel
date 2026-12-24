@@ -6,11 +6,11 @@ Commit 64e41a9. COLO829 and HG008: the stored count tables of round 1, and E3 (t
 - **G1:** 10 of 12 dilutions right, 11 asked. HG008 at purity 0.9 is now fitted at twice the ploidy (flagged, truth at rank 2). Stage 3: 33 of 38 (0.2.0: 32).
 - **G5:** mean fraction error in 2+1 -0.0226, at most 0.0192 asked. 2+0 meets it (-0.0052).
 - **G7:** the timing track lowers `sigma_wave` in HG008 by 4% (20% asked).
-- **G8:** 54 small events found where the 0.2.0 settings find 59 (57 asked).
+- **G8:** 54 small events found where the 0.2.0 settings find 59 (57 asked). On the second chromosome set 79 against 83, met by a fraction of one event (78.85 asked); both sets together 133 against 142, not met (134.9 asked).
 - **What improved:** clonal genome called subclonal 336 to 97 Mb per mixture; intervals cover the fraction in 132 of 138 (0.2.0: 107 of 152).
 - **What it costs:** planted events in 10% of cells found: 12 of 40 (0.2.0: 27).
 - **E3:** pooled over seeds and sets, default is right in 130 of 144 stage 3 mixtures (0.2.0: 126), and G1 (stage 3 part) to G6 are met, G5 only because errors of opposite sign cancel. Between three draws 2 of 38 mixtures change verdict with default, 6 of 38 with the 0.2.0 settings.
-- **DR1 and DR3: no recommendation as written.** With E3 the two lines disagree. Jonas keeps the refit on (DR1); for DR3 a choice per sample is proposed below. **DR2:** `switch_rate` stays off, in both lines. **DR4:** no release of this commit: G1 and G5 fail on seed 1.
+- **DR1 and DR3: no recommendation as written.** With E3 the two lines disagree. Decided by Jonas: the refit stays on, and the BAM's tags are used for now. **DR2:** `switch_rate` stays off, in both lines. **DR4:** no release of this commit: G1 and G5 fail on seed 1.
 
 ## Gates, seed 1
 
@@ -130,6 +130,29 @@ Asked by Jonas after DR3. Six rules that use no truth were committed before thei
 - **Not caught:** 7 mixtures are wrong with both sources and the two agree (5 in HG008, at twice the ploidy).
 - **Limit:** the 10 mixtures come from 5 draws of base reads, and the best of six rules was picked on them. This is a proposal to test, not a result. Megabases here with chr18 out, over mixtures right with both.
 
+## E4 on the second chromosome set
+
+48 mixtures, 240 fits with the BAM's tags, truth without chr18. Every window has at least 90% usable bins. Mixtures right in both versions: 44.
+
+| | default | 0.2.0 settings | no_allowance |
+|---|---|---|---|
+| Right fits | 46 of 48 | 46 of 48 | 46 of 48 |
+| **G8**, 5 Mb or more, f of 0.2 or more | 79 of 96 | 83 of 96 | 83 of 96 |
+| - COLO829 | 46 of 51 | 49 of 51 | 49 of 51 |
+| - HG008 | 33 of 45 | 34 of 45 | 34 of 45 |
+| - without windows called unplanted | 69 of 82 | 72 of 82 | 73 of 82 |
+| 2 Mb, f of 0.2 or more | 12 of 32 | 14 of 32 | 14 of 32 |
+| All sizes, f of 0.1, without windows called unplanted | 2 of 42 | 12 of 42 | 11 of 42 |
+| Clonal genome called subclonal, Mb | 78.8 | 285.7 | 240.9 |
+| Interval covers f | 68 of 78 | 70 of 93 | 68 of 93 |
+
+- The three events lost in COLO829 are all 2+2 windows on chr3 at f of 0.2 or 0.3, a state where the haplotypes say little. The same state lost events at f of 0.1 on the first set.
+- Four HG008 windows (chr1 from 8 to 18 Mb, chr19 from 12 to 24 Mb) are already called subclonal in a base mixture without planting, at one or both purities; an event found there is weak evidence.
+- No 2+1 window was drawn, so this says nothing about 2+1.
+- COLO829 has 0.6 Mb of clonal genome called subclonal here, HG008 164 Mb.
+
+Tables: `results/gate_g8_X2.tsv`, `results/e4_X2_*.tsv`.
+
 ## Readings asked for by name
 
 - **f = 0.1, purity 0.4** (found, 0.2.0 / default / no_allowance): COLO829 2+0 2 / 2 / 2 of 4; 2+1 4 / 0 / 4 of 6; 2+2 4 / 0 / 3 of 4; HG008 1+0 0 / 0 / 2 of 4; 2+0 0 / 0 / 2 of 2. At 0.7 the loss is in 2+1 (4 / 0 / 5 of 6) and 2+2 (4 / 1 / 4 of 4): the states where the haplotypes say little or nothing.
@@ -152,12 +175,12 @@ Asked by Jonas after DR3. Six rules that use no truth were committed before thei
 
 95 of 946 fits rerun at random: all identical. A separate agent, which had not seen these numbers, wrote its own scoring: same verdict for every gate and rule, and no difference from `score.py` in 1,078 fits. 0 of 946 fits failed.
 
-E3: 0 of 954 fits failed, 95 rerun at random and identical. The same agent recomputed the E3 gates, the flips and the pooled rules from the raw fits, again without sight of the scripts: same verdicts. It found one error, in the first version of `rules_pooled.py`: the megabases of DR1 left out E4 (92.8 / 96.3 instead of 96.4 / 103.4). Corrected; no verdict changed.
+E3: 0 of 954 fits failed, 95 rerun at random and identical. E4 on X2: 0 of 240 fits failed, 24 rerun at random and identical; G8 recounted from the segment files with separate code, by the same agent as wrote the report: same counts. The separate agent recomputed the E3 gates, the flips and the pooled rules from the raw fits, again without sight of the scripts: same verdicts. It found one error, in the first version of `rules_pooled.py`: the megabases of DR1 left out E4 (92.8 / 96.3 instead of 96.4 / 103.4). Corrected; no verdict changed.
 
 ## For Jonas
 
 1. Do not release this commit. Evidence: G1 (dilutions) and G5 on seed 1; the loss at f of 0.1 holds in every draw.
 2. Decided by Jonas, 24 December 2026: COLO829 chr18 is left out of the clonal truth; `covariate_refit` stays on (DR1).
-3. DR3, proposed: `auto` fits both sources when there is a phased VCF and a tagged BAM, keeps the one with fewer warning flags (the vote when equal), and sets a new flag when the two solutions differ. To be tested on an independent line before it becomes the default.
+3. Decided by Jonas, 24 December 2026: the BAM's tags are the haplotype source for now (DR3). A choice per sample goes to the building agent as a suggestion (`SUGGESTIONS.md`).
 4. Keep HCC1395 unseen until a candidate passes on this material. It is the only independent line, and it can be used as a first look once.
 5. Look at the lost warning flags before the next candidate.

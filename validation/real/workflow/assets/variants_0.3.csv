@@ -1,0 +1,11 @@
+variant,config,breakpoints,fixed,covariates
+default,0.3/default.json,yes,no,no
+v020,0.3/v020.json,yes,no,no
+no_refit,0.3/no_refit.json,yes,no,no
+no_allowance,0.3/no_allowance.json,yes,no,no
+switch,0.3/switch.json,yes,no,no
+tiebreak_any,0.3/tiebreak_any.json,yes,no,no
+no_breakpoints,0.3/default.json,no,no,no
+fixed,0.3/default.json,yes,yes,no
+switch_fixed,0.3/switch.json,yes,yes,no
+timing,0.3/default.json,yes,no,yes

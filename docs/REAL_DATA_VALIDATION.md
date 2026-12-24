@@ -1,10 +1,83 @@
-# Real-data validation plan
+# Validation on real data: where it stands
 
-Nothing in this repository has been run on a real BAM. The simulations in
-`docs/VALIDATION.md` share the caller's model, so they show that the implementation does
-what the model says, not that the model fits HiFi tumour data. This is the plan to find
-out, in the order that gives the most information per CPU hour. Patient data stays on
-the lab's systems; steps 1 to 3 need only public cell lines.
+Status on 24 December 2026. The plan this file used to hold, written before wafel had
+read a real BAM, is kept below from "0. First look" on, because
+`docs/HANDOFF_REAL_DATA.md` refers to its sections.
+
+## Status
+
+| What | Version | Material | State | Where |
+|---|---|---|---|---|
+| Simulations | 0.2.0 | 412 genomes | done | `docs/VALIDATION.md` |
+| Real data, round 1: stages 0 to 3 | 0.2.0 | COLO829 and HG008 with normals: undiluted, 12 dilutions, 38 mixtures with or without planted subclones; tumour-only | done | `validation/real/REPORT.md` |
+| Other callers on the same BAMs | ASCAT, Wakhan, SAVANA | the two undiluted pairs | done; not on the mixtures; Battenberg not run | `validation/real/REPORT.md` |
+| Changes against round 1 | 0.3.0rc1 | simulations with the measured errors; count tables of the two undiluted lines | done; not every gate met (sections 5 and 6 there) | `docs/VALIDATION_0.3.md` |
+| Real data, round 2 | 0.3.0rc1 | round 1 mixtures, replicate draws, small planted events, a timing track, an independent line | planned, not run | `docs/HANDOFF_REAL_DATA_0.3.md` |
+| Lab cohorts (stage 4) | | patient samples, local only | not run; only on Jonas's word | |
+| Container and Nextflow module (stage 5) | | | not run | |
+
+No version has been run on a patient sample. 0.3.0rc1 has not been run on any real
+sample other than the two whose count tables it was built on.
+
+## Round 1 in five lines (0.2.0)
+
+- Matched: purity and ploidy right in both undiluted lines, in 11 of 12 dilutions at
+  30x and in 26 of 30 mixtures with planted subclones (10 of 10 at 30x, 16 of 20 at 20x).
+- 133 of 134 planted events in 20% of the tumour cells or more were found, all of 7 Mb
+  or more; 27 of 40 at 10%.
+- 336 of 2,090 Mb (COLO829) and 627 of 2,500 Mb (HG008) of clonal truth was called
+  subclonal, and the 95% intervals covered the planted fraction in 107 of 152 calls.
+- Tumour-only: purity 0.81 for undiluted COLO829, and 0.74 at ploidy 5.0 at a tumour
+  fraction of 0.4.
+- Counting a tumour at about 41x took 169 s on 8 workers and 2.9 GB.
+
+## The first look, as it came out
+
+The table of section 0 below, with the simulated value I expected and what the two
+matched, undiluted runs gave (COLO829, HG008).
+
+| Quantity | Expected from simulation | COLO829 | HG008 | Reading |
+|---|---|---|---|---|
+| Tagged fraction | about 0.95 | 0.83 | 0.87 | lower than simulated, enough |
+| Phase-set piece N50 | 0.4 Mb | 600 kb | 550 kb | above the 150 kb below which weak copy-neutral subclones are out of reach |
+| `kappa` | 1.05 to 1.15 | 1.14 | 1.14 | as simulated |
+| `phi_b` | 1.0 | 1.19 | 1.00 | as simulated when matched; 5.4 and 5.6 tumour-only |
+| Phase sets that overlap | none | 0% of tagged molecules | not reported | assumption holds |
+| `roh` segments (matched) | few, long | 7, median 0.9 Mb | 7, median 0.7 Mb | fine |
+| Depth wave, `sigma_wave` (0.3.0rc1) | 1% | 0.019 | 0.025 | larger than simulated |
+| GC over 1 Mb within segments (0.3.0rc1) | none | slope -0.30, 7% of the variance of 1 Mb windows | slope +0.96, 33% | present in HG008; the simulator had none |
+| Minor haplotype in clonal LOH, uncut pieces | 0.5% (tag error) | 3.9% | 5.6% | switched stretches; the simulator had none |
+| Wall time of `count` | 2 to 6 min on 8 threads | 169 s | not reported | as extrapolated |
+
+## What each finding led to
+
+The list of section 5 below, against what happened.
+
+| If found (section 5) | Found? | Done |
+|---|---|---|
+| `phi_b` clearly above 1, or bias per piece | Matched no; but pieces are pulled towards 0.5 by switched labels | One-sided allowance in the likelihood (`flip_frac`), and `robust_pieces`; a chain model (`switch_rate`) exists and is off |
+| Depth waves beyond the 3% margin | Yes, in HG008 (15 of 15 depth-only calls followed replication timing) | GC over 1 Mb and `--covariates` fitted within segments; the remaining wave measured per sample and allowed for (`systematic_allowance`). A timing track itself has not been tried on real data |
+| Phase-set N50 well below 150 kb | No | Nothing |
+| Wrong rank 1 with the right answer listed | Yes: the tie-break for fewer subclones harmed 11 real fits and helped 8 | It may no longer raise the ploidy (`parsimony_tiebreak: "down"`); ambiguity flags are now printed as warnings |
+| Not foreseen: tumour-only LOH not recognised as a het desert | Yes | Nothing yet. The read vote repaired undiluted COLO829, not the 0.4 mixture |
+| Not foreseen: `count` stopped on LongPhase's string tags | Yes | Fixed with a test (5e77a4e) |
+
+## Documents
+
+| File | What it is |
+|---|---|
+| `docs/HANDOFF_REAL_DATA.md` | The handoff for round 1, as given to the cluster agents on 21 December 2026 |
+| `validation/real/REPORT.md`, `LOG.md`, `results/`, `workflow/` | What round 1 ran and found |
+| `benchmarks/realcounts/` | My diagnosis of the two undiluted count tables, and 0.3.0rc1 on them |
+| `docs/dev/PLAN_0.3.md` | The plan for 0.3.0 with gates fixed in advance and dated amendments |
+| `docs/VALIDATION_0.3.md` | What changed in 0.3.0rc1 and how every gate came out |
+| `docs/HANDOFF_REAL_DATA_0.3.md` | The handoff for round 2: experiments, gates and decision rules |
+
+# The plan as written before round 1
+
+Kept unchanged below. Read it for the reasoning and the mixing recipe; for what
+actually happened, read the report. HCC1395, named here, was replaced by HG008 in round 1
+and is the proposed independent line of round 2.
 
 ## 0. First look (one sample, one hour)
 

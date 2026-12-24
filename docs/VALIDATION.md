@@ -4,6 +4,11 @@
      python3 benchmarks/make_report.py ; every number below comes from the TSVs in
      benchmarks/results via benchmarks/wbench/summarise.py. -->
 
+> **This report is for wafel 0.2.0** and is kept as the record of that version. What
+> changed in 0.3.0rc1, and how the same benchmarks came out with it, is in
+> `docs/VALIDATION_0.3.md` (tables in `benchmarks/results_0.3/`). wafel 0.2.0 on real
+> data is in `validation/real/REPORT.md`.
+
 Results of the following runs (412 simulated genomes, 2952
 CPU seconds in total):
 

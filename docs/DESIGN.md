@@ -3,8 +3,10 @@
 Subclonal allele-specific copy number from bulk long-read tumour sequencing.
 Working name (a Belgian waffle has Battenberg's grid); rename at will.
 
-Status: v0.2, built and validated on simulations only. Sections 1 to 10 are the design;
-section 11 records where the code departs from it and why. Results: docs/VALIDATION.md.
+Status: 0.3.0rc1. Sections 1 to 10 are the design; section 11 records where the code
+departs from it and why, and what the first test on real data changed. Results:
+docs/VALIDATION.md (0.2.0, simulations), validation/real/REPORT.md (0.2.0, two cell
+lines), docs/VALIDATION_0.3.md (0.3.0rc1). Where things stand: docs/REAL_DATA_VALIDATION.md.
 
 ## 1. What it is, in one paragraph
 
@@ -426,11 +428,17 @@ On simulations (this build):
 4. Ablations: phaselet N50 from 10 kb (no phasing) to 5 Mb; folding vs marginalising.
 5. BAM-level end-to-end on a small synthetic genome.
 
-On real data (not done here; needs the lab's compute): COLO829 and HCC1395 HiFi
-tumour/normal against published copy number; in-silico tumour/normal mixtures with a
-different mixing fraction on chosen chromosomes, which creates subclonal copy number
-with known fractions; head-to-head with ASCAT, Battenberg (matched short reads where
-available), Wakhan and SAVANA.
+On real data: COLO829 and a second line with their normals against published copy
+number; in-silico tumour/normal mixtures with a different mixing fraction on chosen
+chromosomes, which creates subclonal copy number with known fractions; head-to-head with
+ASCAT, Battenberg (matched short reads where available), Wakhan and SAVANA.
+
+Done for 0.2.0 on the lab's cluster (validation/real/): COLO829 and HG008 (in place of
+HCC1395), undiluted, 12 dilutions and 38 mixtures with or without planted subclones;
+ASCAT, Wakhan and SAVANA on the undiluted pairs only; Battenberg not run. Not done:
+lab cohorts, the container and the Nextflow module. 0.3.0rc1 has been run on the count
+tables of the two undiluted lines only; the plan for the rest is
+docs/HANDOFF_REAL_DATA_0.3.md.
 
 ## 11. As built: departures from the design, and what review and validation changed
 
@@ -531,6 +539,74 @@ describes the corrected behaviour, and this section records what was wrong.
 The second benchmark run used the same designs and seeds that exposed these problems, so
 it shows the fixes work there, not that nothing else is wrong.
 
+**Found on real data, and changed in 0.3.0rc1**
+
+wafel 0.2.0 on COLO829 and HG008 (validation/real/REPORT.md) had purity and ploidy right
+with a matched normal and found the planted subclones, but called 336 of 2,090 Mb and 627
+of 2,500 Mb of clonal genome subclonal, gave intervals that covered the planted fraction
+in 107 of 152 calls, and underestimated the fraction where the call rests on haplotypes
+(-0.036 in 2+0, -0.038 in 2+1). The count tables of the two undiluted lines
+(benchmarks/realcounts/) showed three causes, none of which the simulator had:
+
+- Labels are switched in stretches. In clonal LOH the minor haplotype held 3.9 and 5.6%
+  of the molecules of an uncut phase-set piece, against a single-molecule error of 0.8
+  and 1.1%. The excess sits in about one inverted stretch per Mb, half of them within one
+  10 kb bin, a quarter at the edge of a piece. The normals' counts are binomial per phase
+  set, so this is not a haplotype bias of the reference. It pulls every haplotype
+  fraction towards 0.5: a clonal segment looks like a mixture with 1+1, and a real
+  mixture looks smaller than it is.
+- Depth has waves that the bin-scale GC curve does not remove. In HG008 depth follows GC
+  over 1 Mb within segments (r = 0.48); in COLO829 it does not (r = -0.15). The 3% margin
+  was the only protection, and the sampling SD of a 1 Mb window was already 0.03.
+- Some of the calls are real. COLO829 chr18 (65 Mb) and the 1p, 10p and 18 group behave
+  as one subclone, as the report found.
+
+Changes, each with a setting that restores 0.2.0 (sections 3, 4.3, 4.5 and 4.6):
+
+- `covariate_refit`: after a first segmentation the GC curve, GC over 1 Mb and any
+  column of `--covariates` are fitted within segments, and segmentation is repeated.
+- `systematic_allowance`: the sample's own depth wave (`sigma_wave`, from pairs of 1 Mb
+  windows inside segments) enters the subclonal test as variance and as a minimum
+  deviation of `floor_z` = 3 SD; and the haplotype fraction may lie anywhere between its
+  state and a point `2 * flip_frac` of the way to 0.5 (`flip_frac` 0.06).
+- `robust_pieces`: a call made by the haplotypes alone must survive leaving out any one
+  phase set (flag `one_phase_set`).
+- `parsimony_tiebreak: "down"`: the tie-break for fewer subclones no longer moves to a
+  higher ploidy (the report's count: it had harmed 11 real fits and helped 8). Exact
+  ties of the distance go to the lower ploidy.
+- `--tag-mode auto` uses wafel's own read vote when a phased VCF is given.
+
+Four of my own design choices were wrong on first test and are corrected in the code:
+`flip_frac` was first taken from 500 kb pieces (uncut pieces lose twice as much); the
+wave was first estimated from neighbouring windows along a chromosome, which copy-number
+steps inflate; the first form of `robust_pieces` repeated the significance test and
+vetoed weak whole-chromosome events; and the losses in the subclonal benchmark came
+from exact distance ties and the refit, not from ranking with the allowances as I had
+assumed. The record is docs/dev/PLAN_0.3.md with its dated amendments.
+
+Result on simulated genomes built to fail like the real ones (the simulator now has the
+measured stretches and megabase GC; benchmarks/realike/): megabases falsely called
+subclonal 5,009 to 0.8 over 24 clonal genomes (2,155 to 5.0 in a holdout set), interval
+coverage 73 to 96.0% (63 to 96.5%); the standard benchmark's right fits changed by at
+most one per design. On the two real count tables
+purity and ploidy are unchanged, subclonal segments go from 206 to 29 and from 467 to
+138, and every region the report judged real is kept. Those tables were development
+data, so that is not a test.
+
+What it costs, and what failed its gate (docs/VALIDATION_0.3.md):
+
+- A whole-chromosome event in under about 12% of all cells that 0.2.0 found on depth
+  alone is no longer called without haplotype support: 16 of 48 simulated events at 10%
+  of tumour cells, against 22.
+- With megabase GC in the simulation, the refit lost 2 of 34 right fits in the holdout
+  set (both fitted at three times the ploidy). It is on by default on the strength of
+  HG008 and is the first thing the next real-data round decides.
+- `sigma_wave` does not estimate the planted wave well (within 30% in 11 of 24 genomes).
+  It is used as an allowance, not as a measurement.
+- The chain model for phase switches (`switch_rate`, written during the real-data test)
+  failed its gate there and in simulation and is off.
+- `wafel fit` takes 1.3 to 1.4 times as long on the real tables.
+
 **Other departures**
 
 - chrY is excluded from segmentation when sex is XX. In ratio mode the normal is put on
@@ -555,9 +631,16 @@ it shows the fixes work there, not that nothing else is wrong.
 - A large subclonal burden at one cell fraction near 1/2 or 1/3 is, on distance alone,
   as well explained by a doubled or tripled clonal genome. The 5% rule decides; both
   solutions are listed and flagged.
-- Pieces are joined across an undetected phase switch, which biases b towards 0.5 in
-  exactly the low-signal regime. An orientation HMM with a switch probability is the
-  principled fix and is not implemented.
-- Depth below about 20x: fits become unreliable.
-- No replication-timing correction; the 3% depth margin is the only protection against
-  depth waves, and nothing here has seen real data.
+- Pieces are joined across an undetected phase switch, which biases b towards 0.5.
+  Since 0.3.0rc1 the likelihood allows for it with a fixed one-sided interval
+  (`flip_frac`); a chain model with a switch probability exists (`switch_rate`) and is
+  off, because it did not pass its gates. The allowance is one number for all samples:
+  where labels are cleaner than assumed, fractions run high by about 0.015.
+- Depth below about 20x: fits become unreliable. On real mixtures all four wrong fits
+  with planted subclones were at 20x.
+- Replication timing is corrected only as far as it follows GC over 1 Mb, or through a
+  track given with `--covariates`. The rest is allowed for, not removed, which is why
+  small subclones now need their haplotypes.
+- Tumour-only at low purity failed on real data (purity 0.74 and ploidy 5.0 for COLO829
+  at a tumour fraction of 0.4) and nothing has been changed for it.
+- 0.3.0rc1 has not been run on any real sample other than the two it was built on.

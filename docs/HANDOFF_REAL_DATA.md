@@ -1,5 +1,11 @@
 # Handoff: testing wafel on real HiFi data
 
+> **Carried out.** This is the handoff for round 1 as given on 21 December 2026, kept
+> unchanged below. Stages 0 to 3 were run on wafel 0.2.0 with COLO829 and HG008 (in
+> place of HCC1395): see `validation/real/REPORT.md`. Stages 4 and 5 were not run. The
+> handoff for round 2, on wafel 0.3.0rc1, is `docs/HANDOFF_REAL_DATA_0.3.md`; where things
+> stand is in `docs/REAL_DATA_VALIDATION.md`.
+
 Written 21 December 2026 for the agent that takes over. Repository:
 https://github.com/jdemeul/wafel, branch `main`, commit `827e594`. Owner: Jonas
 Demeulemeester.

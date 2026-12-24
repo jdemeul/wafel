@@ -13,7 +13,7 @@ Public: :class:`FitResult`, :func:`grid_search`, :func:`refine`, :func:`fit_and_
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import numpy as np
 import pandas as pd
@@ -89,6 +89,18 @@ LATTICE_DIVISORS = (2, 3)
 PARSIMONY_MIN_DIFF = 0.01
 """The near-tie tie-break moves a solution forward only if it calls at least 1% less of
 the genome subclonal."""
+PARSIMONY_MAX_PLOIDY_RATIO = 1.25
+"""With Config.parsimony_tiebreak "down", the tie-break may only move forward a solution
+whose ploidy is at most 1.25 times the leader's: lower ploidies and small differences
+pass, the x2 and x3 lattice jumps (and the x1.5 jump from a tripled to a doubled
+reading) do not."""
+PARSIMONY_MODES = ("down", "any", "off")
+DISTANCE_TIE_DIGITS = 6
+"""Distances equal to 6 significant digits are a tie, broken by the lower ploidy. Below
+purity 0.5 the solution at purity rho / (1 - rho) with one more copy of every allele has
+exactly the same distance when nothing breaks the equivalence; 0.2.0 ordered such ties by
+rounding noise in the last digits (two V1 genomes flipped with the covariate refit's
+changes of 0.02% in depth)."""
 MIN_ABERRANT_FRAC = 0.03
 MIN_ABERRANT_REGION = 0.005
 """Nonaberrant (ASCAT): at most 3% of the genome aberrant and no aberrant segment longer
@@ -565,6 +577,13 @@ def _evaluate(prep: Prepared, inp: _GridInput, rho: float, psi: float, cfg: Conf
     elif do_refine:
         rho, psi = _refine_prepared(prep, rho, psi, cfg)
     calls, pcs, alts = call_prepared(prep, rho, psi, cfg, noise)
+    rank = {}
+    if not getattr(cfg, "rank_with_allowance", True) and (cfg.systematic_allowance or cfg.robust_pieces):
+        # solutions are compared on calls made as in 0.2.0 (no allowances); the calls
+        # reported for a solution keep them (Config.rank_with_allowance)
+        plain = replace(cfg, systematic_allowance=False, robust_pieces=False)
+        rcalls, _, _ = call_prepared(prep, rho, psi, plain, noise)
+        rank = dict(rank_calls=rcalls, rank_frac_subclonal=_call_metrics(rcalls)["frac_subclonal"])
     dist = float(_distance(inp, np.asarray(rho), np.asarray(psi), cfg))
     # ASCAT's distance chooses between lattices; within a lattice it is biased by subclonal
     # segments, which is what a restart corrects. A restarted solution is therefore ranked
@@ -572,8 +591,26 @@ def _evaluate(prep: Prepared, inp: _GridInput, rho: float, psi: float, cfg: Conf
     m = dict(purity=rho, psi=psi, distance=dist, goodness_of_fit=100.0 * (1.0 - dist / 0.25),
              restarted=restarted, rank_distance=dist if rank_dist is None else rank_dist)
     m.update(_call_metrics(calls))
-    m.update(calls=calls, pieces=pcs, alternatives=alts)
+    m.update(calls=calls, pieces=pcs, alternatives=alts, **rank)
     return m
+
+
+def _rank_frac(s: dict) -> float:
+    """Subclonal fraction on which solutions are compared (Config.rank_with_allowance)."""
+    return float(s.get("rank_frac_subclonal", s["frac_subclonal"]))
+
+
+def _rank_calls(s: dict) -> pd.DataFrame:
+    """Calls on which the lattice rule judges a solution (Config.rank_with_allowance)."""
+    return s.get("rank_calls", s["calls"])
+
+
+def _rank_key(s: dict) -> tuple:
+    """Accepted first, then distance to DISTANCE_TIE_DIGITS significant digits, then the
+    lower ploidy."""
+    d = _rank_distance(s)
+    dq = float(f"{d:.{DISTANCE_TIE_DIGITS}g}") if np.isfinite(d) else d
+    return (not s["accepted"], dq, s["ploidy"])
 
 
 def _rank_distance(s: dict) -> float:
@@ -658,29 +695,29 @@ def fit_and_call(segments: pd.DataFrame, pieces: pd.DataFrame, noise: dict, cfg:
         s["flags"] = _origin_flags(s, tag)
         _add_solution(sols, s, inp, cfg, pred)
     # ASCAT ranking: accepted (same stage rules, on the refined metrics) by distance
-    sols.sort(key=lambda s: (not s["accepted"], _rank_distance(s)))
+    sols.sort(key=_rank_key)
     _restart_leaders(sols, prep, inp, cfg, noise, pred)
-    sols.sort(key=lambda s: (not s["accepted"], _rank_distance(s)))
-    _parsimony_tiebreak(sols)
+    sols.sort(key=_rank_key)
+    _parsimony_tiebreak(sols, cfg.parsimony_tiebreak)
     demoted = _lattice_rule(sols, prep, inp, cfg, noise, pred, rho_axis, psi_axis)
     best = sols[0]
     flags = []
     acc = [s for s in sols if s["accepted"] and id(s) not in demoted]
     if len(acc) > 1 and _rank_distance(acc[1]) <= _rank_distance(acc[0]) * (1.0 + AMBIGUOUS_REL):
         flags.append("ambiguous")
-    if best["frac_subclonal"] >= ALT_MIN_SUBCLONAL:
+    if _rank_frac(best) >= ALT_MIN_SUBCLONAL:
         for s in sols[1:]:
             if id(s) in demoted:  # judged not credible by the lattice rule
                 continue
             if s["ploidy"] > best["ploidy"] and s["goodness_of_fit"] >= cfg.min_goodness_of_fit \
-                    and s["frac_subclonal"] <= ALT_REDUCTION * best["frac_subclonal"]:
+                    and _rank_frac(s) <= ALT_REDUCTION * _rank_frac(best):
                 flags.append("alt_higher_ploidy_explains_subclonal")
                 break
     for k, name in ((2, "alt_lower_ploidy_subclonal"), (3, "alt_lower_ploidy_subclonal_x3")):
         h = _divided_partner(best, sols, k)  # the same ambiguity seen from the other side
         if h is not None and id(h) not in demoted \
                 and cfg.ploidy_range[0] <= h["ploidy"] <= cfg.ploidy_range[1] \
-                and best["frac_subclonal"] + ALT_MIN_SUBCLONAL <= h["frac_subclonal"] <= ALT_MAX_HALVED_SUBCLONAL:
+                and _rank_frac(best) + ALT_MIN_SUBCLONAL <= _rank_frac(h) <= ALT_MAX_HALVED_SUBCLONAL:
             flags.append(name)
     if best["frac_subclonal"] > MOSTLY_SUBCLONAL_FRAC:
         flags.append("mostly_subclonal")
@@ -729,20 +766,31 @@ def _restart_leaders(sols: list[dict], prep: Prepared, inp: _GridInput, cfg: Con
         _add_solution(sols, t, inp, cfg, pred)
 
 
-def _parsimony_tiebreak(sols: list[dict]) -> None:
+def _parsimony_tiebreak(sols: list[dict], mode: str = "down") -> None:
     """Among accepted solutions whose distances are within AMBIGUOUS_REL of the best,
     move the one that calls the least genome subclonal to the front (in place).
 
     When segments are not clean (under-segmentation, residual noise) the distance has a
     floor that different lattices reach almost equally; the distance then does not
     discriminate, while the number of segments that need a subclonal explanation does.
+
+    ``mode`` (Config.parsimony_tiebreak): "any" considers every such solution (wafel
+    0.2.0); "down" only those whose ploidy is at most PARSIMONY_MAX_PLOIDY_RATIO times
+    that of the leader (the first accepted solution), since a doubled lattice never
+    leaves more genome off the lattice than the single one; "off" does nothing.
     """
+    if mode not in PARSIMONY_MODES:
+        raise ValueError(f"parsimony_tiebreak must be one of {PARSIMONY_MODES}, not {mode!r}")
+    if mode == "off":
+        return
     acc = [s for s in sols if s["accepted"]]
     if len(acc) < 2:
         return
     near = [s for s in acc if _rank_distance(s) <= _rank_distance(acc[0]) * (1.0 + AMBIGUOUS_REL)]
-    pick = min(near, key=lambda s: (s["frac_subclonal"], _rank_distance(s)))
-    if pick is not acc[0] and acc[0]["frac_subclonal"] - pick["frac_subclonal"] > PARSIMONY_MIN_DIFF:
+    if mode == "down":
+        near = [s for s in near if s is acc[0] or s["ploidy"] <= PARSIMONY_MAX_PLOIDY_RATIO * acc[0]["ploidy"]]
+    pick = min(near, key=lambda s: (_rank_frac(s), _rank_distance(s)))
+    if pick is not acc[0] and _rank_frac(acc[0]) - _rank_frac(pick) > PARSIMONY_MIN_DIFF:
         sols.remove(pick)
         sols.insert(0, pick)
         pick["flags"] = ";".join([f for f in (pick["flags"], "fewer_subclonal") if f])
@@ -820,12 +868,12 @@ def _lattice_rule(sols: list[dict], prep: Prepared, inp: _GridInput, cfg: Config
                 partners[k] = h
         promoted = False
         for k, h in partners.items():
-            frac = _nonmultiple_fraction(best["calls"], k)
+            frac = _nonmultiple_fraction(_rank_calls(best), k)
             if frac >= cfg.min_odd_frac:
                 continue
             rm = _rounded_metrics(inp, h["purity"], h["psi"], cfg)
             m = {**h, "frac_zero": rm["frac_zero"], "goodness_of_fit": 100.0,
-                 "frac_homdel": _clonal_homdel(h["calls"])}
+                 "frac_homdel": _clonal_homdel(_rank_calls(h))}
             if not pred(m):
                 continue
             best["flags"] = ";".join([f for f in (best["flags"], "demoted", f"odd_frac={frac:.3f}") if f])

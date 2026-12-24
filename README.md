@@ -49,9 +49,10 @@ wafel run --tumour-bam tumour.bam --normal-bam normal.bam --vcf phased.vcf.gz \
           --reference ref.fa --prefix T1 --outdir results/ --threads 8
 ```
 
-From an LRSomatic run: give the LongPhase-haplotagged tumour BAM (its HP/PS tags are
-used directly), the LongPhase-phased germline VCF (used for `n_het` and to fill missing
-PS tags) and the Severus SV VCF (breakpoints offered to the segmentation), plus the
+From an LRSomatic run: give the LongPhase-haplotagged tumour BAM, the LongPhase-phased
+germline VCF (reads are haplotagged by wafel's own vote over its phased hets, see
+`--tag-mode` below; `--tag-mode tags` uses the BAM's HP/PS tags instead) and the
+Severus SV VCF (breakpoints offered to the segmentation), plus the
 normal BAM if there is one. With a normal, wafel assumes the phased VCF was called in
 the normal, as LRSomatic does (`--het-source normal`, the default in matched mode); if
 it was called in the tumour, say `--het-source tumour`:
@@ -106,12 +107,13 @@ that calls `pipeline.run` must protect its entry point with `if __name__ == "__m
 | input | required | notes |
 |---|---|---|
 | tumour BAM/CRAM | yes | coordinate-sorted and indexed. Primary and supplementary alignments are used; secondary, duplicate, QC-fail and unmapped reads are skipped. |
-| haplotypes | strongly recommended | either HP/PS tags in the BAM (LongPhase, WhatsHap, HiPhase) or a phased VCF (`--vcf`, GT `0\|1` or `1\|0`, FORMAT/PS) from which reads are haplotagged by voting over the phased het SNVs they cover. `--tag-mode auto` (default) uses tags when it finds HP tags at several places in the BAM, else the VCF. Without either, only total copy number is possible. Only VCF records with FILTER `PASS` or `.` are used (Clair3 and ClairS-TO mark reference and low-quality calls `RefCall`/`LowQual`); `--vcf-all-filters` uses every record. `--het-source tumour\|normal` says which sample the hets were called in (default: `normal` with a matched normal, else `tumour`); it decides how het deserts are read (below). |
+| haplotypes | strongly recommended | either HP/PS tags in the BAM (LongPhase, WhatsHap, HiPhase) or a phased VCF (`--vcf`, GT `0\|1` or `1\|0`, FORMAT/PS) from which reads are haplotagged by voting over the phased het SNVs they cover. `--tag-mode auto` (default) uses the vote whenever `--vcf` is given, and the BAM's HP/PS tags only without a VCF (when it finds HP tags at several places in the BAM). Since 0.3.0: in 0.2.0 `auto` preferred the BAM's tags; `--tag-mode tags` restores that. Reason: on two real cell lines the vote halved the 100 kb windows of clonal LOH that mix both haplotypes, and it does not depend on how the BAM was tagged. Without either, only total copy number is possible. Only VCF records with FILTER `PASS` or `.` are used (Clair3 and ClairS-TO mark reference and low-quality calls `RefCall`/`LowQual`); `--vcf-all-filters` uses every record. `--het-source tumour\|normal` says which sample the hets were called in (default: `normal` with a matched normal, else `tumour`); it decides how het deserts are read (below). |
 | reference FASTA (+ `.fai`) | recommended; required for CRAM | gives GC content and N-base counts per bin; without it there is no GC correction (a warning is recorded). |
 | matched normal BAM/CRAM | no | depth is then normalised as tumour/normal per bin (`--normal-mode ratio`, default) or the normal only masks outlier bins (`mask`). |
 | SV breakpoints | no | Severus/SAVANA/Sniffles VCF (POS, END, BND mates) or BED (start and end). Offered as candidate segment boundaries; a boundary is kept only if copy number changes there. |
 | panel of normals | no | TSV with `chrom start end expected` on the same bins; depth is divided by its relative expected depth. |
 | blacklist | no | BED of regions to mask. |
+| covariates | no | `--covariates FILE` (`wafel run`, `wafel fit`): tab-separated with a header, `chrom start end` and one numeric column per covariate (for example replication timing), mapped to the bins by overlap. Fitted next to GC within segments (below, `covariate_refit`). |
 
 Contigs default to chr1-22, X and Y (either naming); `--contigs` overrides. `--genome`
 (hg38, hs1, hg19) only sets the pseudo-autosomal regions used for male X/Y.
@@ -202,6 +204,7 @@ Segment flags:
 | `low_conf` | fewer than 100 molecules: not tested for subclonality |
 | `margin` | significantly non-clonal, but the best two-state fit has a fraction below `tau_min` (or above 1 - `tau_min`): reported clonal |
 | `below_min_deviation` | significantly different from the clonal state, but by less than the margins: reported clonal |
+| `one_phase_set` | the call rested on the haplotype fraction alone (depth within its minimum deviation) and its haplotype deviation fell under `margin_baf` when one of its phase sets was left out, or the segment has only one (`robust_pieces`): reported clonal |
 | `complex` | even the best two-state fit is poor: probably more than two cell populations (or a segmentation error) |
 | `ambiguous_pair` | another pair of states fits as well (within 2 units of 2 x log-likelihood), e.g. 50% (1,1)+(2,0) equals 50% (1,0)+(2,1); see `alternatives.tsv` |
 | `high_cn` | total copy number above `max_cn`: clonal total only (`n_tot1`) |
@@ -228,7 +231,7 @@ Solution flags, and what to do about them:
 | `alt_lower_ploidy_subclonal`, `alt_lower_ploidy_subclonal_x3` | the ploidy/2 (ploidy/3) counterpart is credible: it reads some segments as subclones at 1/2 (1/3, 2/3) | the same ambiguity seen from the other side; check the lattice plot |
 | `preferred_over_x2`, `preferred_over_x3` | this solution replaced its x2 (x3) counterpart, because under that counterpart fewer than `min_odd_frac` of the genome had clonal copy numbers not divisible by 2 (3) (ASCAT's odd/even rule) | usually right; override if you know the tumour is genome-doubled |
 | `demoted;odd_frac=x` | on the counterpart that lost by that rule, with its fraction | none (informative) |
-| `fewer_subclonal` | among near-equal fits, this one calls the least genome subclonal and was moved forward | none; if it carries other ambiguity flags, see above |
+| `fewer_subclonal` | among near-equal fits, this one calls the least genome subclonal and was moved forward; since 0.3.0 only a solution whose ploidy is at most 1.25 times the leader's can be moved (`parsimony_tiebreak`) | none; if it carries other ambiguity flags, see above |
 | `purity_restart` | the purity refinement was restarted from a shifted purity and ended on a lattice that explains more of the genome, or avoids negative copy numbers (see docs/DESIGN.md 4.5); the solution is ranked on the distance of its first refinement, so its `distance` can exceed that of a lower rank | none; `--config` with `purity_restarts: []` disables it |
 | `mostly_subclonal` | more than half of the genome is called subclonal | usually a wrong lattice rather than biology: inspect the sunrise plot and consider an override |
 | `nonaberrant` | no copy-number signal to estimate purity from; purity is `NaN` | give purity/ploidy if known, else treat the sample as diploid/normal-like |
@@ -277,13 +280,24 @@ modification time, the full configuration, the mode (`tumour_only` / `tumour_nor
 sex and how it was determined (`argument`, `config`, `inferred_from_normal`,
 `inferred_from_tumour`), `het_source` and whether it came from the mode or was given,
 whether VCF records were FILTER-restricted (`vcf_pass_only`), the noise estimates
-(`kappa`: depth overdispersion relative to molecule counting; `phi_b`: dispersion of the
+(`kappa`: depth overdispersion relative to molecule counting, floored at `kappa_min`,
+with the estimate before the floor in `kappa_raw`; `sigma_wave`, `sigma_wave_lag` and
+`sigma_wave_seg`: relative SD of systematic depth variation between megabases, see
+"Systematic error" below; `flip_frac_est`: a diagnostic share of tagged molecules with
+switched-looking labels; `phi_b`: dispersion of the
 haplotype fraction relative to binomial sampling; `rho_bb`: the fixed per-piece prior), the counting QC (reads,
 tagged fraction, read length, depth per contig, X/Y depth), the chosen purity, ploidy,
-psi and solution flags, segmentation and phasing statistics, **every manual override**
+psi and solution flags, segmentation and phasing statistics, the covariates fitted within
+segments under `normalisation.covariates` (names, slopes with SE on the log scale,
+variance explained between 1 Mb windows, number of windows), **every manual override**
 under `overrides` (purity, ploidy, sex, het_source when given, and each configuration
 value that differs from the default, with the default), the wall time of each step, and every warning raised
-during the run. NaN values are written as `null`.
+during the run. Two warnings come from wafel itself: a chosen solution flagged
+`ambiguous`, `mostly_subclonal`, `alt_lower_ploidy_subclonal(_x3)` or
+`alt_higher_ploidy_explains_subclonal` (compare the listed solutions in `solutions.tsv`;
+on the real matched mixtures of COLO829 and HG008 all 7 wrong fits carried one, and 11
+of 43 right ones), and a raw `kappa` below 1, which sampling alone cannot give (seen on
+real data when the normal shared reads with the tumour). NaN values are written as `null`.
 
 ## Reading the plots
 
@@ -301,7 +315,43 @@ at their total copy number (`n_tot1`/`n_tot2`); subclonal segments shaded green,
   size by number of bins, over the grid of integer states (major+minor) expected at the
   fitted purity and ploidy. Clonal segments sit on lattice points; subclonal ones lie on
   the green line between their two states, at a position set by the fraction. A cloud of
-  segments consistently off the lattice means the purity/ploidy solution is wrong.
+  segments consistently off the lattice means the purity/ploidy solution is wrong. The
+  depth axis ends at the 99.5th percentile of the segments' depth ratios (plus a margin),
+  so that one extreme segment cannot squeeze the rest; the plot says how many segments
+  lie beyond it.
+
+## Systematic error (since 0.3.0)
+
+wafel's error model is sampling noise plus two minimum effects, 3% on depth and 0.01 on
+the haplotype fraction. On real HiFi data (COLO829, HG008) systematic error exceeds both,
+and 0.2.0 called a sixth to a quarter of the clonal genome subclonal. Four changes, each
+behind a `Config` field whose other value restores 0.2.0:
+
+- **Covariates within segments** (`covariate_refit`, default on). After a first
+  segmentation, the bin-scale GC curve, GC averaged over 1 Mb (`gc_1mb`) and the columns
+  of `--covariates` are fitted to the residuals of log depth ratio from the median of
+  their segment (segments of 3 Mb or more, 1 Mb windows, Huber regression weighted by
+  molecules), applied to all bins, and the genome is segmented again. The GC curve of the
+  first pass is fitted against a 1 Mb running median, which hides megabase-scale GC
+  effects; in the real HG008 counts depth followed 1 Mb GC within segments (r = 0.48).
+- **Depth waves** (`systematic_allowance`, default on). `sigma_wave` is the larger of two
+  estimates of the relative SD of 1 Mb windows net of sampling noise: windows 5 Mb apart
+  inside one segment (`wave_lag_pairs`; "chromosome" takes any two on one chromosome, which
+  copy-number steps between them inflate), and windows around the median of their segment (segments of 10 Mb
+  or more). In the subclonal stage (not the purity/ploidy fit) a segment's depth SD is
+  `sqrt(se_r^2 + (sigma_wave r)^2)`, not shrunk by length, and a depth deviation must
+  exceed `max(margin_r, floor_z sigma_wave)`, `floor_z` = 3.
+- **Switched haplotype labels** (`systematic_allowance`). Labels switched inside a phase
+  set can only pull a haplotype fraction towards 0.5. A state's expected fraction b may
+  therefore lie anywhere in `[0.5 + (b - 0.5)(1 - 2 flip_frac), b]`, and the likelihood
+  takes its maximum there. `flip_frac` is 0.06 by default (0.03 with `switch_rate` > 0),
+  the minority share of molecules measured in clonal LOH of the two cell lines. A
+  balanced state (b = 0.5) gets no allowance, so small subclones on 1+1 are found as
+  before. A warning says when the diagnostic `flip_frac_est` is above twice `flip_frac`.
+- **One phase set is not enough** (`robust_pieces`, default on). A call that rests on the
+  haplotype fraction alone must keep a haplotype deviation of at least `margin_baf` when
+  any one of its phase sets is left out; otherwise it is reported clonal with the flag
+  `one_phase_set`.
 
 ## Choosing between purity/ploidy solutions
 
@@ -310,8 +360,14 @@ clonal states looks much like an undoubled one with ~50% subclones (x2), and sub
 at 1/3 and 2/3 look like clonal states of a tripled genome (x3). wafel ranks solutions
 by ASCAT's distance, prefers the lower-ploidy reading unless at least `min_odd_frac` of
 the genome has clonal copy numbers that the higher one cannot produce, and breaks near
-ties in favour of fewer subclonal calls. It flags what it could not settle (table above)
-and lists the x2/x3 counterparts in `solutions.tsv`.
+ties in favour of fewer subclonal calls, but never by moving to a ploidy more than 1.25
+times that of the best fit (`parsimony_tiebreak`, since 0.3.0): a doubled lattice has
+half the spacing and so never leaves more of the genome off it, which makes "fewer
+subclonal calls" favour the higher ploidy whatever the truth. `--config` with
+`{"parsimony_tiebreak": "any"}` restores 0.2.0, `"off"` drops the tie-break. wafel flags
+what it could not settle (table above), lists the x2/x3 counterparts in `solutions.tsv`
+and, when the chosen solution carries `ambiguous`, `mostly_subclonal` or an `alt_*`
+flag, ends the run with a warning (also in `run.json`) to compare the listed solutions.
 
 To check a solution: in `lattice.png` clonal segments should sit on lattice points; in
 `sunrise.png` look for a second dark valley; in `solutions.tsv` compare `distance`,
@@ -365,10 +421,12 @@ print(config_markdown())"`) and a test checks that it matches the code.
 | `max_del_as_covered` | `50` | Deletions shorter than this inside an alignment count as covered bases; longer ones are gaps (50 bp is the usual SV size cut-off). |
 | `eps_tag` | `0.005` | Haplotagging error rate. Keeps the expected fraction off 0/1 in clonal LOH. |
 | `rho_bb` | `0.0001` | Beta-binomial intra-piece correlation, a fixed prior and not an estimate: however many molecules one phase-set piece has, its fraction is not trusted to better than 0.5 * sqrt(rho_bb) = 0.005 (allelic mapping bias and the like). 0 disables it. |
+| `switch_rate` | `0.0` | Phase switch errors per Mb inside a phase set. 0 (default): the haplotype labels of a phase set are taken as consistent and a switch is only cut where segmentation sees it. Above 0 the haplotype likelihood lets the orientation change along a phase set, in windows of 50 kb, at this rate (lik.chains_grid): in a mixture a switch is too faint to be seen, and pulls the haplotype fraction towards 0.5. |
 | `phi_min` | `1.0` | Floor for the dispersion factor of the haplotype fraction between adjacent 100 kb windows (1 = binomial molecule sampling), which IS estimated from the data and applied at every scale by dividing counts (lik.effective_counts). |
 | `kappa_min` | `1.0` | Floor for the depth overdispersion (1 = Poisson molecule sampling). |
 | `max_lowmapq_frac` | `0.25` | Bins where more than a quarter of alignments fail MAPQ are masked. |
 | `min_valid_frac` | `0.9` | Bins with more than 10% N bases are masked. |
+| `covariate_refit` | `True` | After a first segmentation, refit the depth covariates to the residuals of log depth ratio from the median of their segment (segments of 3 Mb or more): the bin-scale GC curve, and linear terms in GC over 1 Mb and in the columns of --covariates (for example replication timing), fitted robustly to 1 Mb windows; then segment and estimate the noise again. The GC curve of normalise is fitted against a 1 Mb running median, which takes megabase-scale GC effects with it: in the real HG008 counts, depth followed 1 Mb GC within segments (r = 0.48). False restores wafel 0.2.0. |
 | `normal_mode` | `'ratio'` | With a matched normal: 'ratio' divides tumour by normal depth per bin (the ASCAT/Battenberg convention); 'mask' only uses the normal to mask outlier bins and avoids adding the normal's sampling noise. |
 | `pcf_penalty` | `25.0` | Pass-1 penalty per breakpoint in chi-square units. Deliberately liberal: pass 1 only proposes candidates, pass 2 decides. |
 | `seg_penalty` | `0.5` | Multiplier on the pass-2 penalty beta = seg_penalty * 2 * 2 * log(n_atoms). At 1.0 (BIC-like, two parameters per segment) an interior event must gain about 70 chi-square units on a whole genome and weak subclonal events are never segmented; Battenberg's PCF at gamma = 10 charges about 20. 0.5 is the most liberal value that produced no false subclonal call in clonal simulations; 0.35 produced some. |
@@ -389,6 +447,13 @@ print(config_markdown())"`) and a test checks that it matches the code.
 | `min_odd_frac` | `0.05` | A solution is only preferred over its ploidy / k counterpart (k = 2, 3) if at least 5% of the genome sits at clonal states where an allele copy number is not a multiple of k (for k = 2 this is ASCAT's MINPERCODDEVEN). Otherwise the lower-ploidy solution with subclones at 1/k steps is chosen. |
 | `purity_restarts` | `(-0.15, -0.1, -0.05, 0.0, 0.05, 0.1, 0.15)` | Purity offsets from which the refinement of the leading solutions is restarted, at the same ploidy. The refinement is a local search from the grid minimum, and ASCAT's squared distance is pulled towards purities at which subclonal segments look more nearly integer; from such a start the true clonal segments fail the clonality test, are left out of the refit, and the refit cannot move. Every restart is refined in the same way; end points that need negative copy numbers are discarded and the one that leaves the least genome off the lattice is kept (see restart_min_gain). Each refinement may move purity by 0.05, so these starts cover +/- 0.20 with overlap; 0 refines again from the first end point. An empty tuple disables restarts. |
 | `restart_min_gain` | `0.05` | A restart replaces the first refinement only if it lowers the fraction of the genome that differs significantly from its clonal state by at least this much (or if the first refinement needed negative copy numbers). |
+| `parsimony_tiebreak` | `'down'` | Which accepted solutions within 10% of the smallest distance the tie-break may move to the front for calling less of the genome subclonal. "down" (default): only those with a ploidy of at most 1.25 times the leader's, because doubling the ploidy halves the lattice spacing and so never leaves more genome off the lattice, which makes the rule favour the higher ploidy whatever the truth; on two real cell lines its 11 harmful moves (of 29 firings) were all to about twice the ploidy. "any": all of them (wafel 0.2.0). "off": no tie-break, the smallest distance leads. |
+| `systematic_allowance` | `True` | Allow for systematic error in the subclonal stage (not in the purity/ploidy fit). Depth: the SD of a segment's depth ratio becomes sqrt(se_r^2 + (sigma_wave r)^2), not shrunk by segment length (real depth waves are correlated over tens of megabases), and the minimum depth deviation becomes max(margin_r, floor_z sigma_wave); sigma_wave is estimated per sample after the covariate refit (noise record of run.json). Haplotypes: the expected fraction of a state may lie anywhere between its value and a share flip_frac of its distance from 0.5 closer to 0.5 (switched labels can only pull towards 0.5). False restores wafel 0.2.0. |
+| `floor_z` | `3.0` | With systematic_allowance, a depth deviation must exceed floor_z * sigma_wave (and margin_r) to count. 3 rather than 2: with Gaussian waves 4.6% of a clonal genome lies beyond 2 SD and would be called on depth alone, 0.3% beyond 3 SD. |
+| `wave_lag_pairs` | `'segment'` | Which pairs of 1 Mb windows 5 Mb apart the lag estimate of sigma_wave uses: "segment" (default): only pairs inside one segment of the final segmentation; "chromosome" (the plan's first definition): any two on one chromosome, which a copy-number step between them inflates once many pairs straddle steps (0.029 on a simulated 240 Mb genome with five steps and no waves; V3 events found with the true purity 852 of 1,024 against 975 with "segment"). |
+| `flip_frac` | `None` | Share of the distance of a haplotype fraction from 0.5 that switched labels may remove (systematic_allowance). None (default): 0.03 with switch_rate > 0 and 0.06 without, the minority share of molecules in clonal LOH measured in the real COLO829 and HG008 counts for pieces cut at 50 kb (1.5 and 2.2%) and uncut (3.9 and 5.6%). A number overrides; 0 has no allowance. |
+| `rank_with_allowance` | `False` | Whether solutions are compared (parsimony tie-break, lattice rule, the alt_* flags) on calls made with the systematic allowances. False (default): on calls made as in 0.2.0, while the calls reported for the chosen solution keep the allowances. The allowances forgive a wrong lattice as much as the right one: with True three V3 genomes moved to a wrong lattice (124 to 121 right fits). |
+| `robust_pieces` | `True` | A subclonal call whose depth deviation is under its minimum (so it rests on the haplotype fraction) must keep a haplotype deviation of at least margin_baf when any one phase set is left out; otherwise, or with a single phase set, the segment is called clonal and flagged one_phase_set. False restores wafel 0.2.0. |
 | `clonal_rule` | `'min_deviation'` | How the margins below enter the clonality test. "min_deviation" (default; Battenberg's rule): a segment is subclonal when it differs significantly from its best clonal state AND its estimate lies at least a margin away from that state (b by margin_baf, or the depth ratio by margin_r). "interval" (wafel 0.1.0): the clonal state may move within the margins and the segment must be significantly beyond them. Much less sensitive: in simulation a one-copy gain in 10% of cells at purity 0.7 was found in 4/30 events against 19/30. |
 | `margin_baf` | `0.01` | Minimum deviation of the major-haplotype fraction from the clonal state's value. Same value and role as Battenberg's `maxdist`. |
 | `margin_r` | `0.03` | Minimum relative deviation of the depth ratio. Absorbs low-frequency depth waviness (replication timing, residual GC) that averaging cannot remove. |

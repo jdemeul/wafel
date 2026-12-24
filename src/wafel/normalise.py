@@ -464,3 +464,444 @@ def estimate_noise(bins: pd.DataFrame, hap: pd.DataFrame, cfg: Config | None = N
                 kappa_raw=kappa_raw, kappa_mad=kappa_mad, kappa_corr=corr, phi_b_raw=phi_raw,
                 n_pairs_depth=int(d.size), n_pairs_hap=n_hpairs, superbin_bp=k * bin_size,
                 mean_aligned_len=lbar, ratio_mode=bool(np.any(inv_m > 0)))
+
+
+# --------------------------------------------------------------------------- #
+# covariates fitted within segments (Config.covariate_refit, docs/DESIGN.md 4.3)
+# --------------------------------------------------------------------------- #
+#: GC is also used averaged over this centred window (ASCAT corrects GC at several
+#: scales: GC content is correlated over megabases and so is its effect on depth)
+COV_GC_WINDOW_BP = 1_000_000
+#: covariates are fitted on window means of this width, where the sampling SD of the
+#: depth ratio (about 3% at 30x) no longer dominates the effects sought (a few %)
+COV_WINDOW_BP = 1_000_000
+#: a window enters the fit only if at least half of its bins are unmasked in one segment
+COV_MIN_WINDOW_FRAC = 0.5
+#: only segments of this length or more are used: their median is a stable level, and
+#: there are several windows to centre within
+COV_MIN_SEGMENT_BP = 3_000_000
+#: Huber's constant (in robust SDs of the window residuals): windows of a subclone or
+#: a missed breakpoint inside a segment get less weight, not none
+COV_HUBER_K = 1.345
+#: iterations of the Huber fit (IRLS) and of the alternation between the bin-scale GC
+#: curve and the linear window-scale terms (each converges in a few)
+COV_IRLS_ITER = 20
+COV_BACKFIT_ITER = 3
+#: no linear fit with fewer windows than this
+COV_MIN_WINDOWS = 20
+
+
+def window_mean(values: np.ndarray, weights: np.ndarray, chrom_codes: np.ndarray, starts: np.ndarray,
+                bin_size: int, window_bp: int) -> np.ndarray:
+    """Weighted mean of ``values`` over a centred window of ``window_bp`` per chromosome
+    (bins with a non-finite value or zero weight are left out); NaN where none is left."""
+    k = max(1, int(round(window_bp / bin_size)))
+    half = k // 2
+    out = np.full(values.size, np.nan)
+    ok = np.isfinite(values) & (weights > 0)
+    for c in np.unique(chrom_codes):
+        idx = np.flatnonzero(chrom_codes == c)
+        pos = (starts[idx] // bin_size).astype(np.int64)
+        pos -= pos.min()
+        m = int(pos.max()) + 1
+        vw = np.zeros(m)
+        ww = np.zeros(m)
+        o = ok[idx]
+        np.add.at(vw, pos[o], values[idx][o] * weights[idx][o])
+        np.add.at(ww, pos[o], weights[idx][o])
+        cv = np.r_[0.0, np.cumsum(vw)]
+        cw = np.r_[0.0, np.cumsum(ww)]
+        lo = np.clip(pos - half, 0, m)
+        hi = np.clip(pos - half + k, 0, m)
+        num, den = cv[hi] - cv[lo], cw[hi] - cw[lo]
+        with np.errstate(invalid="ignore", divide="ignore"):
+            out[idx] = np.where(den > 0, num / den, np.nan)
+    return out
+
+
+def bin_covariates(bins: pd.DataFrame, table: pd.DataFrame) -> pd.DataFrame:
+    """Covariates of a (chrom, start, end, value columns...) table on the bins: the mean
+    of the intervals overlapping each bin, weighted by the overlap; NaN where none does."""
+    for c in ("chrom", "start", "end"):
+        if c not in table.columns:
+            raise ValueError(f"covariate table lacks column {c!r}")
+    names = [c for c in table.columns if c not in ("chrom", "start", "end")]
+    if not names:
+        raise ValueError("covariate table has no value columns after chrom, start, end")
+    b = bins.reset_index(drop=True)
+    out = {nm: np.full(len(b), np.nan) for nm in names}
+    t = table.assign(chrom=table["chrom"].astype(str))
+    for chrom, grp in t.groupby("chrom", sort=False):
+        idx = np.flatnonzero((b["chrom"] == chrom).to_numpy())
+        if idx.size == 0:
+            continue
+        bs, be = b["start"].to_numpy(np.int64)[idx], b["end"].to_numpy(np.int64)[idx]
+        ts, te = grp["start"].to_numpy(np.int64), grp["end"].to_numpy(np.int64)
+        i0 = np.searchsorted(be, ts, side="right")
+        i1 = np.searchsorted(bs, te, side="left")
+        cnt = np.maximum(i1 - i0, 0)
+        row = np.repeat(np.arange(len(grp)), cnt)
+        rel = np.arange(cnt.sum()) - np.repeat(np.cumsum(cnt) - cnt, cnt)
+        bi = np.repeat(i0, cnt) + rel
+        ov = (np.minimum(be[bi], te[row]) - np.maximum(bs[bi], ts[row])).astype(float)
+        for nm in names:
+            v = pd.to_numeric(grp[nm], errors="coerce").to_numpy(float)[row]
+            ok = np.isfinite(v) & (ov > 0)
+            num = np.zeros(idx.size)
+            den = np.zeros(idx.size)
+            np.add.at(num, bi[ok], v[ok] * ov[ok])
+            np.add.at(den, bi[ok], ov[ok])
+            with np.errstate(invalid="ignore", divide="ignore"):
+                out[nm][idx] = np.where(den > 0, num / den, np.nan)
+    return pd.DataFrame(out)
+
+
+def _huber_wls(y: np.ndarray, x: np.ndarray, w: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Huber regression without intercept (columns of x centred): (beta, SE, final weights).
+
+    Weights ``w`` are relative precisions (molecules); the robust scale is the MAD of the
+    weighted residuals. SEs are those of the final weighted least-squares step.
+    """
+    p = x.shape[1]
+    wn = w / np.mean(w)
+    hw = np.ones_like(y)
+    beta = np.zeros(p)
+    for _ in range(COV_IRLS_ITER):
+        ww = wn * hw
+        xtw = x.T * ww
+        beta_new = np.linalg.lstsq(xtw @ x, xtw @ y, rcond=None)[0]
+        res = (y - x @ beta_new) * np.sqrt(wn)
+        s = _MAD_TO_SD * np.median(np.abs(res - np.median(res)))
+        s = s if s > 0 else (np.std(res) if np.std(res) > 0 else 1.0)
+        u = np.abs(res) / (COV_HUBER_K * s)
+        hw = np.where(u <= 1.0, 1.0, 1.0 / np.maximum(u, 1e-12))
+        done = np.max(np.abs(beta_new - beta)) < 1e-6
+        beta = beta_new
+        if done:
+            break
+    ww = wn * hw
+    xtw = x.T * ww
+    res = y - x @ beta
+    dof = max(y.size - p, 1)
+    s2 = float(np.sum(ww * res**2) / dof)
+    try:
+        cov = s2 * np.linalg.inv(xtw @ x)
+        se = np.sqrt(np.clip(np.diag(cov), 0.0, None))
+    except np.linalg.LinAlgError:
+        se = np.full(p, np.nan)
+    return beta, se, ww
+
+
+def _segment_index(bins: pd.DataFrame, segments: pd.DataFrame) -> np.ndarray:
+    """Row of ``segments`` containing each bin (by start), -1 if none."""
+    out = np.full(len(bins), -1, np.int64)
+    seg = segments.reset_index(drop=True)
+    for chrom, grp in seg.groupby("chrom", sort=False):
+        idx = np.flatnonzero((bins["chrom"] == chrom).to_numpy())
+        if idx.size == 0:
+            continue
+        g = grp.sort_values("start")
+        st, en = g["start"].to_numpy(np.int64), g["end"].to_numpy(np.int64)
+        pos = bins["start"].to_numpy(np.int64)[idx]
+        k = np.searchsorted(st, pos, side="right") - 1
+        ok = (k >= 0) & (pos < en[np.maximum(k, 0)])
+        out[idx[ok]] = g.index.to_numpy()[k[ok]]
+    return out
+
+
+def covariate_refit(bins: pd.DataFrame, segments: pd.DataFrame, cfg: Config | None = None,
+                    covariates: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Refit the depth covariates within segments; returns a copy of normalised ``bins``.
+
+    ``normalise`` fits its GC curve to depth over a 1 Mb running median, which takes part
+    of a megabase-scale GC effect with it. Here the effects are fitted to the residuals of
+    log depth ratio from the median of their segment (segments of COV_MIN_SEGMENT_BP or
+    more; autosomes; unmasked bins), where copy number is constant by construction:
+
+    1. the bin-scale GC curve, as in ``normalise`` (medians in GC strata), refitted to the
+       bin residuals;
+    2. linear terms on the log scale in GC averaged over a centred 1 Mb window
+       (``gc_1mb``) and in each column of ``covariates`` (already on the bins, e.g. from
+       :func:`bin_covariates`), fitted by Huber regression to 1 Mb window means weighted
+       by molecules, with window and covariate both centred per segment.
+
+    The two steps alternate COV_BACKFIT_ITER times. The correction is applied to every
+    bin, linear terms around the genome-wide mean of each covariate (bins without a
+    value are not corrected for it), and ``expected`` and ``ratio`` are rescaled so that
+    the unmasked autosomal median ratio is 1 again. ``attrs["covariates"]`` records the
+    names, slopes with SE, variance explained between windows and the window count.
+    """
+    cfg = cfg or Config()
+    out = bins.reset_index(drop=True).copy()
+    n = len(out)
+    blen = (out["end"] - out["start"]).to_numpy(float)
+    bin_size = int(np.median(blen))
+    chrom_codes = pd.factorize(out["chrom"])[0]
+    starts = out["start"].to_numpy(np.int64)
+    auto = _autosomal(out["chrom"])
+    mask = out["mask"].to_numpy(bool)
+    ratio = out["ratio"].to_numpy(float)
+    depth = out["depth"].to_numpy(float)
+    expected = out["expected"].to_numpy(float)
+    gc = out["gc"].to_numpy(float)
+    n_valid = out["n_valid"].to_numpy(float)
+    nreads = out["n_reads"].to_numpy(float)
+
+    seg = segments.reset_index(drop=True)
+    sidx = _segment_index(out, seg)
+    long_seg = ((seg["end"] - seg["start"]).to_numpy(float) >= COV_MIN_SEGMENT_BP)
+    use = (~mask) & auto & (sidx >= 0) & np.isfinite(ratio) & (ratio > 0)
+    use &= np.where(sidx >= 0, long_seg[np.maximum(sidx, 0)], False)
+
+    cov = {}
+    use_gc = bool(np.isfinite(gc[use]).sum() > 0)
+    if use_gc:
+        cov["gc_1mb"] = window_mean(gc, n_valid, chrom_codes, starts, bin_size, COV_GC_WINDOW_BP)
+    if covariates is not None:
+        cv = covariates.reset_index(drop=True)
+        if len(cv) != n:
+            raise ValueError("covariates must have one row per bin")
+        for c in cv.columns:
+            if c in cov:
+                raise ValueError(f"covariate name {c!r} is reserved")
+            cov[c] = cv[c].to_numpy(float)
+    names = list(cov)
+    means = {k: float(np.nanmean(v[~mask & np.isfinite(v)])) if np.isfinite(v[~mask]).any() else np.nan
+             for k, v in cov.items()}
+
+    y = np.full(n, np.nan)
+    y[use] = np.log(ratio[use])
+    # per-segment median of the bins' log ratio
+    seg_med = pd.Series(y[use]).groupby(sidx[use]).median()
+    yc = np.full(n, np.nan)
+    yc[use] = y[use] - seg_med.reindex(sidx[use]).to_numpy()
+
+    # windows: (segment, 1 Mb window)
+    win = np.where(use, sidx * 100_000 + (starts // COV_WINDOW_BP), -1)
+    k_win = max(1, int(round(COV_WINDOW_BP / bin_size)))
+
+    log_gc = np.zeros(n)
+    lin = np.zeros(n)
+    beta = np.zeros(len(names))
+    se = np.full(len(names), np.nan)
+    r2 = np.nan
+    n_windows = 0
+    gc_curve_ok = False
+    for _ in range(COV_BACKFIT_ITER):
+        # 1. bin-scale GC curve on the bin residuals without the linear part
+        if use_gc:
+            knots = _fit_curve(np.exp(yc - lin), gc, use & np.isfinite(gc))
+            if knots is not None:
+                curve = _eval_curve(np.where(np.isfinite(gc), gc, np.nanmedian(gc[use])), *knots)
+                ref = np.nanmedian(curve[use])
+                log_gc = np.log(np.clip(curve / ref, 1e-3, None))
+                gc_curve_ok = True
+        if not names:
+            break
+        # 2. linear terms on window means of the residual depth after the GC curve
+        wdf = pd.DataFrame({"win": win[use], "seg": sidx[use], "d": depth[use],
+                            "e": expected[use] * np.exp(log_gc[use]), "n": nreads[use], "one": 1})
+        for j, k in enumerate(names):
+            wdf[k] = cov[k][use]
+        agg = wdf.groupby("win").agg(seg=("seg", "first"), d=("d", "sum"), e=("e", "sum"), n=("n", "sum"),
+                                     cnt=("one", "sum"), **{k: (k, "mean") for k in names})
+        agg = agg[(agg["cnt"] >= COV_MIN_WINDOW_FRAC * k_win) & (agg["e"] > 0) & (agg["d"] > 0) & (agg["n"] > 0)]
+        agg = agg.dropna(subset=names)
+        if len(agg) < COV_MIN_WINDOWS:
+            break
+        ly = np.log(agg["d"] / agg["e"]).to_numpy(float)
+        w = agg["n"].to_numpy(float)
+        g = agg["seg"].to_numpy()
+        # centre per segment (weighted means): within-segment regression
+        sw = pd.Series(w).groupby(g).transform("sum").to_numpy()
+
+        def centre(v):
+            return v - pd.Series(v * w).groupby(g).transform("sum").to_numpy() / sw
+
+        yy = centre(ly)
+        xx = np.column_stack([centre(agg[k].to_numpy(float)) for k in names])
+        keep = np.ptp(xx, axis=0) > 0
+        beta = np.zeros(len(names))
+        se = np.full(len(names), np.nan)
+        if keep.any():
+            b_k, se_k, _ = _huber_wls(yy, xx[:, keep], w)
+            beta[keep], se[keep] = b_k, se_k
+        res = yy - xx @ beta
+        r2 = float(1.0 - np.sum(w * res**2) / np.sum(w * yy**2)) if np.sum(w * yy**2) > 0 else np.nan
+        n_windows = int(len(agg))
+        lin = np.zeros(n)
+        for j, k in enumerate(names):
+            v = cov[k]
+            lin += np.where(np.isfinite(v), beta[j] * (v - means[k]), 0.0)
+
+    factor = np.exp(log_gc + lin)
+    new_exp = expected * factor
+    sel = auto & ~mask & (new_exp > 0)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        med = float(np.median(depth[sel] / new_exp[sel])) if sel.any() else 1.0
+    new_exp = new_exp * med
+    with np.errstate(invalid="ignore", divide="ignore"):
+        out["expected"] = new_exp
+        out["ratio"] = np.where(new_exp > 0, depth / new_exp, np.nan)
+    info = dict(applied=True, gc_curve_refit=gc_curve_ok, names=names,
+                slopes={k: float(beta[j]) for j, k in enumerate(names)},
+                se={k: float(se[j]) for j, k in enumerate(names)},
+                means={k: means[k] for k in names},
+                variance_explained=r2, n_windows=n_windows,
+                n_segments_used=int(len(np.unique(sidx[use]))) if use.any() else 0,
+                window_bp=COV_WINDOW_BP, min_segment_bp=COV_MIN_SEGMENT_BP)
+    out.attrs = dict(bins.attrs)
+    out.attrs["covariates"] = info
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# depth waves (Config.systematic_allowance)
+# --------------------------------------------------------------------------- #
+#: windows of the wave estimates
+WAVE_WINDOW_BP = 1_000_000
+#: lag estimate: windows this far apart on one chromosome (about the shortest scale of
+#: replication-timing waves; copy-number steps between them are rare and the MAD is
+#: robust to them)
+WAVE_LAG_BP = 5_000_000
+#: within-segment estimate: only segments of this length or more
+WAVE_MIN_SEGMENT_BP = 10_000_000
+
+
+def _windows(bins: pd.DataFrame, sidx: np.ndarray | None = None) -> pd.DataFrame:
+    """1 Mb window sums of depth, expected depth and molecules over unmasked autosomal
+    bins: one row per (chromosome, window[, segment]) with at least half its bins."""
+    b = bins.reset_index(drop=True)
+    bin_size = int(np.median((b["end"] - b["start"]).to_numpy()))
+    k = max(1, int(round(WAVE_WINDOW_BP / bin_size)))
+    use = (~b["mask"].to_numpy(bool)) & _autosomal(b["chrom"]) & (b["expected"].to_numpy(float) > 0)
+    df = pd.DataFrame({"c": pd.factorize(b["chrom"])[0], "w": b["start"].to_numpy(np.int64) // WAVE_WINDOW_BP,
+                       "s": -1 if sidx is None else sidx,
+                       "d": b["depth"].to_numpy(float), "e": b["expected"].to_numpy(float),
+                       "n": b["n_reads"].to_numpy(float),
+                       "m": (b["n_reads_normal"].to_numpy(float) if "n_reads_normal" in b.columns
+                             else np.full(len(b), np.nan)), "one": 1})[use]
+    if sidx is not None:
+        df = df[df["s"] >= 0]
+    agg = df.groupby(["c", "w", "s"], sort=True).agg(
+        d=("d", "sum"), e=("e", "sum"), n=("n", "sum"), m=("m", lambda v: v.sum(min_count=1)),
+        cnt=("one", "sum")).reset_index()
+    agg = agg[(agg["cnt"] >= 0.5 * k) & (agg["d"] > 0) & (agg["e"] > 0) & (agg["n"] > 0)]
+    return agg.reset_index(drop=True)
+
+
+def _sampling_var(agg: pd.DataFrame, kappa: float) -> np.ndarray:
+    m = agg["m"].to_numpy(float)
+    inv_m = np.where(np.isfinite(m) & (m > 0), 1.0 / np.where(m > 0, m, 1.0), 0.0)
+    return kappa * (1.0 / agg["n"].to_numpy(float) + inv_m)
+
+
+def estimate_waves(bins: pd.DataFrame, segments: pd.DataFrame, noise: dict, lag_pairs: str = "segment") -> dict:
+    """Relative SD of systematic depth variation between megabases (``sigma_wave``).
+
+    The larger of two estimates, each net of the sampling variance that ``kappa``
+    predicts for a 1 Mb window (kappa / molecules, plus the normal's in ratio mode),
+    floored at 0:
+
+    - ``sigma_wave_lag``: log depth ratio of 1 Mb windows 5 Mb apart on one chromosome
+      (``lag_pairs`` "chromosome", Config.wave_lag_pairs) or inside one segment
+      ("segment"); (1.4826 MAD of the differences)^2 / 2. Blind to structure longer
+      than about 10 Mb. Across copy-number steps the MAD is robust only while few pairs
+      straddle one; the estimate of the other kind is kept as a diagnostic
+      (``sigma_wave_lag_chromosome`` / ``sigma_wave_lag_segment``).
+    - ``sigma_wave_seg``: 1 Mb windows of segments of 10 Mb or more, log ratio around the
+      median of their segment; (1.4826 MAD)^2.
+    """
+    if lag_pairs not in ("chromosome", "segment"):
+        raise ValueError(f"wave_lag_pairs must be 'chromosome' or 'segment', not {lag_pairs!r}")
+    kappa = float(noise["kappa"])
+    out = dict(sigma_wave_lag=np.nan, sigma_wave_seg=np.nan, n_windows_lag=0, n_windows_seg=0,
+               sigma_wave_lag_chromosome=np.nan, sigma_wave_lag_segment=np.nan, wave_lag_pairs=lag_pairs)
+    agg = _windows(bins)
+    if len(agg):
+        ly = np.log(agg["d"] / agg["e"]).to_numpy(float)
+        sv = _sampling_var(agg, kappa)
+        key = {(c, w): i for i, (c, w) in enumerate(zip(agg["c"], agg["w"]))}
+        lag = WAVE_LAG_BP // WAVE_WINDOW_BP
+        pairs = [(i, key[(c, w + lag)]) for i, (c, w) in enumerate(zip(agg["c"], agg["w"])) if (c, w + lag) in key]
+        if len(pairs) >= 10:
+            i, j = np.array(pairs).T
+            dd = ly[i] - ly[j]
+            sid = _segment_index(bins.reset_index(drop=True), segments.reset_index(drop=True))
+            b = bins.reset_index(drop=True)
+            key_s = pd.Series(sid, index=pd.MultiIndex.from_arrays(
+                [pd.factorize(b["chrom"])[0], b["start"].to_numpy(np.int64) // WAVE_WINDOW_BP])).groupby(level=[0, 1]).agg(
+                lambda x: int(x.iloc[0]) if (x == x.iloc[0]).all() else -1)
+            si = key_s.reindex(list(zip(agg["c"], agg["w"]))).to_numpy()
+            same = (si[i] == si[j]) & (si[i] >= 0)
+            for kind, sel in (("chromosome", np.ones(dd.size, bool)), ("segment", same)):
+                if sel.sum() < 10:
+                    continue
+                d2 = dd[sel]
+                sd = _MAD_TO_SD * np.median(np.abs(d2 - np.median(d2)))
+                v = sd**2 / 2.0 - float(np.median(0.5 * (sv[i][sel] + sv[j][sel])))
+                out[f"sigma_wave_lag_{kind}"] = float(np.sqrt(max(v, 0.0)))
+                if kind == lag_pairs:
+                    out.update(sigma_wave_lag=out[f"sigma_wave_lag_{kind}"], n_windows_lag=int(sel.sum()))
+    seg = segments.reset_index(drop=True)
+    long_seg = (seg["end"] - seg["start"]).to_numpy(float) >= WAVE_MIN_SEGMENT_BP
+    if long_seg.any():
+        sidx = _segment_index(bins.reset_index(drop=True), seg)
+        sidx = np.where((sidx >= 0) & long_seg[np.maximum(sidx, 0)], sidx, -1)
+        agg = _windows(bins, sidx)
+        if len(agg) >= 10:
+            ly = np.log(agg["d"] / agg["e"]).to_numpy(float)
+            res = ly - pd.Series(ly).groupby(agg["s"].to_numpy()).transform("median").to_numpy()
+            sd = _MAD_TO_SD * np.median(np.abs(res - np.median(res)))
+            v = sd**2 - float(np.median(_sampling_var(agg, kappa)))
+            out.update(sigma_wave_seg=float(np.sqrt(max(v, 0.0))), n_windows_seg=int(len(agg)))
+    vals = [x for x in (out["sigma_wave_lag"], out["sigma_wave_seg"]) if np.isfinite(x)]
+    out["sigma_wave"] = float(max(vals)) if vals else 0.0
+    return out
+
+
+#: flip-share diagnostic: windows of this width, of at least this many tagged molecules,
+#: show an orientation when one haplotype leads by this many binomial SDs (p < 0.01)
+FLIP_WINDOW_BP = 100_000
+FLIP_MIN_TAGGED = 20.0
+FLIP_Z = 2.576
+#: ... and a phase set counts when at least this many of its windows show one
+FLIP_MIN_WINDOWS = 3
+
+
+def estimate_flip_share(bins: pd.DataFrame, hap: pd.DataFrame) -> dict:
+    """Diagnostic share of tagged molecules whose labels look switched (not used in the
+    model; Config.flip_frac is a fixed setting).
+
+    In 100 kb windows of one phase set that show an orientation (one haplotype ahead by
+    FLIP_Z binomial SDs), the share of molecules in windows whose orientation is opposite
+    to the majority of their phase set (by molecules), over phase sets with at least
+    FLIP_MIN_WINDOWS such windows. A true change of the major haplotype at a breakpoint
+    inside a phase set counts too, so this is an upper bound on label switches.
+    """
+    out = dict(flip_frac_est=np.nan, flip_frac_est_phase_sets=0)
+    if hap is None or not len(hap):
+        return out
+    b = bins.reset_index(drop=True)
+    good = b.loc[~b["mask"].to_numpy(bool), ["chrom", "start"]]
+    h = hap.merge(good, on=["chrom", "start"], how="inner")
+    if not len(h):
+        return out
+    h = h.assign(w=h["start"].to_numpy(np.int64) // FLIP_WINDOW_BP)
+    a = h.groupby(["chrom", "ps", "w"], sort=False).agg(h1=("n_h1", "sum"), h2=("n_h2", "sum")).reset_index()
+    a["n"] = a["h1"] + a["h2"]
+    a = a[a["n"] >= FLIP_MIN_TAGGED]
+    z = (a["h1"] - a["h2"]) / np.sqrt(a["n"])
+    a = a[np.abs(z) > FLIP_Z].assign(o=np.sign(a["h1"] - a["h2"]))
+    if not len(a):
+        return out
+    cnt = a.groupby(["chrom", "ps"])["o"].transform("size")
+    a = a[cnt >= FLIP_MIN_WINDOWS]
+    if not len(a):
+        return out
+    pos = a.assign(np_=np.where(a["o"] > 0, a["n"], 0.0), nn_=np.where(a["o"] < 0, a["n"], 0.0))
+    g = pos.groupby(["chrom", "ps"]).agg(p=("np_", "sum"), q=("nn_", "sum"))
+    flipped = np.minimum(g["p"], g["q"]).sum()
+    total = (g["p"] + g["q"]).sum()
+    out.update(flip_frac_est=float(flipped / total) if total > 0 else np.nan, flip_frac_est_phase_sets=int(len(g)))
+    return out

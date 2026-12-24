@@ -1,0 +1,6 @@
+variant,config,breakpoints,fixed
+default,default.json,yes,no
+conservative,conservative.json,yes,no
+no_restarts,no_restarts.json,yes,no
+no_breakpoints,default.json,no,no
+fixed,default.json,yes,yes

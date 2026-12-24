@@ -1,0 +1,3 @@
+sample	mode	variant	wafel_commit	purity	ploidy	flags	tagged_fraction	piece_n50_kb	kappa	phi_b	n_segments	n_subclonal	subclonal_mb	subclonal_under_3mb	het_desert_segments	sex	warnings	count_wall_s	count_peak_rss_gb	fit_s
+COLO829	tumour_only	default	g827e594	0.81	3.075	purity_restart;ambiguous;mostly_subclonal	0.816	470.0	1.476	5.435	1605	356	1766.7	171	22	XX	0	165	2.84	46.9
+COLO829	matched	default	g827e594	0.992	3.051		0.826	600.0	1.14	1.191	986	211	844.0	176	0	XY	0	169	2.93	30.5

@@ -96,6 +96,12 @@ class Config:
     """Beta-binomial intra-piece correlation, a fixed prior and not an estimate: however
     many molecules one phase-set piece has, its fraction is not trusted to better than
     0.5 * sqrt(rho_bb) = 0.005 (allelic mapping bias and the like). 0 disables it."""
+    switch_rate: float = 0.0
+    """Phase switch errors per Mb inside a phase set. 0 (default): the haplotype labels of
+    a phase set are taken as consistent and a switch is only cut where segmentation sees
+    it. Above 0 the haplotype likelihood lets the orientation change along a phase set, in
+    windows of 50 kb, at this rate (lik.chains_grid): in a mixture a switch is too faint
+    to be seen, and pulls the haplotype fraction towards 0.5."""
     phi_min: float = 1.0
     """Floor for the dispersion factor of the haplotype fraction between adjacent
     100 kb windows (1 = binomial molecule sampling), which IS estimated from the data
@@ -108,6 +114,14 @@ class Config:
     """Bins where more than a quarter of alignments fail MAPQ are masked."""
     min_valid_frac: float = 0.9
     """Bins with more than 10% N bases are masked."""
+    covariate_refit: bool = True
+    """After a first segmentation, refit the depth covariates to the residuals of log depth
+    ratio from the median of their segment (segments of 3 Mb or more): the bin-scale GC
+    curve, and linear terms in GC over 1 Mb and in the columns of --covariates (for example
+    replication timing), fitted robustly to 1 Mb windows; then segment and estimate the
+    noise again. The GC curve of normalise is fitted against a 1 Mb running median, which
+    takes megabase-scale GC effects with it: in the real HG008 counts, depth followed 1 Mb
+    GC within segments (r = 0.48). False restores wafel 0.2.0."""
     normal_mode: str = "ratio"
     """With a matched normal: 'ratio' divides tumour by normal depth per bin (the
     ASCAT/Battenberg convention); 'mask' only uses the normal to mask outlier bins
@@ -175,8 +189,53 @@ class Config:
     """A restart replaces the first refinement only if it lowers the fraction of the
     genome that differs significantly from its clonal state by at least this much (or if
     the first refinement needed negative copy numbers)."""
+    parsimony_tiebreak: str = "down"
+    """Which accepted solutions within 10% of the smallest distance the tie-break may move
+    to the front for calling less of the genome subclonal. "down" (default): only those
+    with a ploidy of at most 1.25 times the leader's, because doubling the ploidy halves
+    the lattice spacing and so never leaves more genome off the lattice, which makes the
+    rule favour the higher ploidy whatever the truth; on two real cell lines its 11
+    harmful moves (of 29 firings) were all to about twice the ploidy. "any": all of them
+    (wafel 0.2.0). "off": no tie-break, the smallest distance leads."""
 
     # ---- subclonal calling ------------------------------------------------
+    systematic_allowance: bool = True
+    """Allow for systematic error in the subclonal stage (not in the purity/ploidy fit).
+    Depth: the SD of a segment's depth ratio becomes sqrt(se_r^2 + (sigma_wave r)^2), not
+    shrunk by segment length (real depth waves are correlated over tens of megabases), and
+    the minimum depth deviation becomes max(margin_r, floor_z sigma_wave); sigma_wave is
+    estimated per sample after the covariate refit (noise record of run.json).
+    Haplotypes: the expected fraction of a state may lie anywhere between its value and a
+    share flip_frac of its distance from 0.5 closer to 0.5 (switched labels can only pull
+    towards 0.5). False restores wafel 0.2.0."""
+    floor_z: float = 3.0
+    """With systematic_allowance, a depth deviation must exceed floor_z * sigma_wave (and
+    margin_r) to count. 3 rather than 2: with Gaussian waves 4.6% of a clonal genome lies
+    beyond 2 SD and would be called on depth alone, 0.3% beyond 3 SD."""
+    wave_lag_pairs: str = "segment"
+    """Which pairs of 1 Mb windows 5 Mb apart the lag estimate of sigma_wave uses:
+    "segment" (default): only pairs inside one segment of the final segmentation;
+    "chromosome" (the plan's first definition): any two on one chromosome, which a
+    copy-number step between them inflates once many pairs straddle steps (0.029 on a
+    simulated 240 Mb genome with five steps and no waves; V3 events found with the true
+    purity 852 of 1,024 against 975 with "segment")."""
+    flip_frac: float | None = None
+    """Share of the distance of a haplotype fraction from 0.5 that switched labels may
+    remove (systematic_allowance). None (default): 0.03 with switch_rate > 0 and 0.06
+    without, the minority share of molecules in clonal LOH measured in the real COLO829
+    and HG008 counts for pieces cut at 50 kb (1.5 and 2.2%) and uncut (3.9 and 5.6%). A
+    number overrides; 0 has no allowance."""
+    rank_with_allowance: bool = False
+    """Whether solutions are compared (parsimony tie-break, lattice rule, the alt_* flags)
+    on calls made with the systematic allowances. False (default): on calls made as in
+    0.2.0, while the calls reported for the chosen solution keep the allowances. The
+    allowances forgive a wrong lattice as much as the right one: with True three V3
+    genomes moved to a wrong lattice (124 to 121 right fits)."""
+    robust_pieces: bool = True
+    """A subclonal call whose depth deviation is under its minimum (so it rests on the
+    haplotype fraction) must keep a haplotype deviation of at least margin_baf when any
+    one phase set is left out; otherwise, or with a single phase set, the segment is
+    called clonal and flagged one_phase_set. False restores wafel 0.2.0."""
     clonal_rule: str = "min_deviation"
     """How the margins below enter the clonality test.
     "min_deviation" (default; Battenberg's rule): a segment is subclonal when it differs

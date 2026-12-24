@@ -118,6 +118,14 @@ Phase-switch errors inside a phaselet need no special handling: a switch shows u
 sign change in pass 1, splits the phaselet into two atoms, and each gets its own
 orientation.
 
+That holds where the imbalance is strong enough to see. Where it is faint (low purity,
+small subclones) a switch goes unseen and pulls b towards 0.5. `Config.switch_rate` > 0
+(default 0) lets the orientation change along a phaselet instead: the pieces are then its
+50 kb windows, linked by a two-state chain whose switch probability follows from the
+distance and the rate, and all paths are summed (`lik.chains_grid`). In that mode the
+pieces and phaselets tables have one row per window, and the rho_bb prior becomes a design
+effect on the phaselet's total count.
+
 Kernel: `src/wafel/lik.py`. All modules must use it; none re-implements a likelihood.
 
 ## 4. Modules and contracts
@@ -132,10 +140,13 @@ Kernel: `src/wafel/lik.py`. All modules must use it; none re-implements a likeli
   longer deletions and N do not.
 - Molecule weight w = query_alignment_length / infer_read_length() (1 if unknown).
   `n_reads` += w at the bin of the alignment's reference midpoint.
-- Haplotype: use HP and PS tags when present (LongPhase, WhatsHap, HiPhase). Otherwise,
-  with a phased VCF, vote over the phased het SNVs the alignment covers (base at the
-  site matches REF or ALT; indels ignored); assign the majority haplotype if votes
-  differ, PS = phase set of the majority of informative sites. Tagged molecules add w
+- Haplotype: with a phased VCF, vote over the phased het SNVs the alignment covers (base
+  at the site matches REF or ALT; indels ignored); assign the majority haplotype if
+  votes differ, PS = phase set of the majority of informative sites. Without a VCF, use
+  the HP and PS tags of the BAM (LongPhase, WhatsHap, HiPhase). `--tag-mode tags` uses
+  the tags even with a VCF, which was the default of 0.2.0; the vote became the default
+  in 0.3.0 because on COLO829 and HG008 it halved the 100 kb windows of clonal LOH that
+  mix both haplotypes, whatever tool had tagged the BAM. Tagged molecules add w
   to `n_h1`/`n_h2` in `bins` and in the `hap` row (bin, ps).
 - `gc`, `n_valid` from the reference; `n_het` from the VCF (NaN if none).
 - Parallel over contigs (processes). Default contigs: autosomes, X, Y under either
@@ -173,6 +184,27 @@ and `estimate_noise(bins, hap, cfg) -> dict(kappa, rho_bb)`.
   molecules enter the standardisation, so kappa is per sample and `lik.depth_se` adds the
   normal's term separately. phi_b (haplotype fraction) likewise from adjacent super-bins
   within a phase set. Both have floors of 1.
+- Covariates within segments (`covariate_refit`, since 0.3.0; `pipeline.segment_tables`
+  runs it between a first and a second segmentation). The GC curve above is fitted to
+  depth over a 1 Mb running median, which removes the copy-number level but also part of
+  any GC effect at the megabase scale, since GC content is itself correlated over that
+  distance. `covariate_refit` fits, on autosomal unmasked bins of segments of 3 Mb or
+  more, (a) the bin-scale GC curve again (medians in GC strata) to the residuals of log
+  depth ratio from the median of their segment, and (b) linear terms on the log scale in
+  GC averaged over a centred 1 Mb window and in each column of `--covariates`, by Huber
+  regression on 1 Mb window means weighted by molecules, window and covariates centred
+  per segment (a within-segment regression, so the segment levels, which carry copy
+  number, never enter). (a) and (b) alternate three times. The correction is applied to
+  all bins, linear terms around each covariate's genome-wide mean, and the ratio is
+  rescaled to an autosomal median of 1. Then noise and segmentation once more.
+- Depth waves (`systematic_allowance`): after the final segmentation,
+  `estimate_waves` gives `sigma_wave`, the larger of the relative SD of 1 Mb windows 5 Mb
+  apart inside one segment of the final segmentation (`wave_lag_pairs = "segment"`;
+  "chromosome", any two on one chromosome, was the first definition, which copy-number
+  steps between the windows inflate) (MAD of the differences of their logs, variance halved) and of
+  1 Mb windows around the median of their segment (segments of 10 Mb or more, MAD), each
+  minus the sampling variance kappa predicts, floored at 0.
+  `estimate_flip_share` is a diagnostic only (see 4.6).
 
 ### 4.4 `segment.py`
 
@@ -218,7 +250,13 @@ Lattice jumps are the main failure mode of any such search, so the counterparts 
 leading solution at ploidy / 2 and ploidy / 3 are always evaluated and listed, and a
 solution is preferred over its ploidy / k counterpart only if at least 5% of the genome
 is at clonal states not divisible by k (for k = 2 this is ASCAT's MINPERCODDEVEN). Among
-solutions within 10% of the best distance the one with least subclonal genome wins. Because a subclonal segment pulls an ASCAT fit towards
+solutions within 10% of the best distance the one with least subclonal genome wins, but
+only among those whose ploidy is at most 1.25 times that of the best
+(`parsimony_tiebreak = "down"`, since 0.3.0): a doubled lattice has half the spacing, so
+it never leaves more genome off the lattice than the single one, and an unrestricted
+tie-break (0.2.0, `"any"`) favours the higher ploidy whatever the truth. On the two real
+cell lines it fired in 29 of 495 fits, and all 11 fits it made wrong were moves to about
+twice the ploidy. Because a subclonal segment pulls an ASCAT fit towards
 making it integer, the best candidates are then refined: segments that are
 significantly non-integer are down-weighted and (rho, psi) re-optimised on the rest by
 weighted least squares in (r, b) space; repeat once.
@@ -286,6 +324,30 @@ Per segment, with l(n_maj, n_min) = depth log-lik + mixture BAF log-lik:
    fits poorly the segment is flagged `complex` (more than two populations).
 5. Adjacent segments with identical calls are merged and re-fitted (as Battenberg's
    merge_segments), once.
+
+Systematic allowances (`systematic_allowance`, since 0.3.0; `subclonal.systematic_view`).
+The purity/ploidy fit and its restarts keep the model above; the calls of steps 1 to 4
+use: (a) a depth SD of `sqrt(se_r^2 + (sigma_wave r)^2)` per segment, not shrunk by
+length, because real depth waves are correlated over tens of megabases, and a minimum
+depth deviation of `max(margin_r, floor_z sigma_wave)`; (b) for the haplotype fraction a
+one-sided interval inside the likelihood: switched labels can only pull a fraction
+towards 0.5, so a state or mixture with expected folded fraction b may have its expected
+value anywhere in `[0.5 + (b - 0.5)(1 - 2 flip_frac), b]`, and the haplotype
+log-likelihood is its maximum over that interval. The maximum is taken without assuming
+a unimodal curve (end points and every local maximum of the curve, `BafCurve.max_in`).
+It enters the clonal test, the two-state fit and the likelihood interval of the
+fraction, which widens by itself; `dev_b` is the distance of the estimate from the
+interval. `flip_frac` is 0.06, or 0.03 with the switch model (`switch_rate` > 0): the
+minority share of molecules in clonal LOH of COLO829 and HG008 was 3.9 and 5.6% for
+uncut pieces and 1.5 and 2.2% for pieces cut at 50 kb.
+
+`robust_pieces`: the haplotype log-likelihood of every segment is kept per phase set
+(per chain with the switch model). A subclonal call whose depth deviation is under its
+minimum must keep its haplotype estimate at least `margin_baf` from the allowed fractions
+of its clonal state when any one phase set is left out; otherwise, or with a single phase
+set, it is reported clonal with flag `one_phase_set`. Significance is not tested again:
+leaving out the most supportive phase set always lowers the likelihood ratio, so a
+re-test vetoes every call near the cut-off, whole-chromosome events included.
 
 Whether a segment is allelically balanced is decided by a calibrated score test
 (`lik.balanced_pvalue`), not by the likelihood ratio, whose null is far from chi-square;

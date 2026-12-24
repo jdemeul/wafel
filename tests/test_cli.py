@@ -115,6 +115,7 @@ def test_simulate_tumour_only(tmp_path):
     (["run", "--tumour-bam", "{bam}", "--purity", "1.5", "--ploidy", "2"], "purity"),
     (["run", "--tumour-bam", "{bam}", "--config", "{badcfg}"], "unknown Config field"),
     (["run", "--tumour-bam", "{bam}", "--normal-mode", "subtract"], "normal-mode"),
+    (["run", "--tumour-bam", "{bam}", "--config", "{badtie}"], "parsimony_tiebreak"),
     (["fit", "--bins", "{dir}/x.tsv.gz", "--hap", "{dir}/y.tsv.gz"], "bins table not found"),
     (["simulate", "--tumour-only", "--normal-depth", "30", "--outdir", "{dir}"], "mutually exclusive"),
     (["plot", "--outdir", "{dir}", "--prefix", "nothing"], "not found"),
@@ -124,7 +125,10 @@ def test_user_errors_exit_nonzero(argv, message, small_bam, tmp_path, capsys):
     noidx.write_bytes(small_bam["tumour_bam"].read_bytes())
     badcfg = tmp_path / "bad.json"
     badcfg.write_text(json.dumps({"no_such_threshold": 1}))
-    subs = dict(bam=str(small_bam["tumour_bam"]), dir=str(tmp_path), noidx=str(noidx), badcfg=str(badcfg))
+    badtie = tmp_path / "badtie.json"
+    badtie.write_text(json.dumps({"parsimony_tiebreak": "up"}))
+    subs = dict(bam=str(small_bam["tumour_bam"]), dir=str(tmp_path), noidx=str(noidx), badcfg=str(badcfg),
+                badtie=str(badtie))
     rc = cli.main([a.format(**subs) for a in argv])
     err = capsys.readouterr().err
     assert rc == cli.EXIT_USER_ERROR

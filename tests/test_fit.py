@@ -312,13 +312,52 @@ def test_pure_tumour_only_passes_strict_stage():
     assert (des["n_min1"] == 0).all()
 
 
+def _sol(distance, frac_subclonal, ploidy, accepted=True):
+    return dict(accepted=accepted, distance=distance, frac_subclonal=frac_subclonal, ploidy=ploidy, flags="")
+
+
 def test_parsimony_tiebreak():
-    a = dict(accepted=True, distance=0.0130, frac_subclonal=0.087, flags="")
-    b = dict(accepted=True, distance=0.0137, frac_subclonal=0.068, flags="")
-    c = dict(accepted=True, distance=0.0200, frac_subclonal=0.0, flags="")
-    sols = [a, b, c]
-    fit._parsimony_tiebreak(sols)
-    assert sols[0] is b and "fewer_subclonal" in b["flags"] and sols[2] is c
+    a, b, c = _sol(0.0130, 0.087, 2.0), _sol(0.0137, 0.068, 2.1), _sol(0.0200, 0.0, 2.0)
+    for mode in ("any", "down"):
+        sols = [dict(x) for x in (a, b, c)]
+        fit._parsimony_tiebreak(sols, mode)
+        assert sols[0]["distance"] == b["distance"] and "fewer_subclonal" in sols[0]["flags"]
+        assert sols[2]["distance"] == c["distance"]
+
+
+def _modes(sols):
+    out = {}
+    for mode in fit.PARSIMONY_MODES:
+        s = [dict(x, name=k) for k, x in enumerate(sols)]
+        fit._parsimony_tiebreak(s, mode)
+        out[mode] = [x["name"] for x in s]
+    return out
+
+
+def test_parsimony_tiebreak_modes_up_and_down():
+    # leader at ploidy 1.5; the doubled reading at 3.0 is within 10% and less subclonal
+    up = _modes([_sol(0.020, 0.30, 1.5), _sol(0.021, 0.05, 3.0), _sol(0.040, 0.0, 1.6)])
+    assert up["any"] == [1, 0, 2]             # 0.2.0: moves to twice the ploidy
+    assert up["down"] == [0, 1, 2]            # may not raise the ploidy
+    assert up["off"] == [0, 1, 2]
+    # leader at ploidy 3.1; the halved reading at 1.55 is within 10% and less subclonal
+    down = _modes([_sol(0.020, 0.30, 3.1), _sol(0.0215, 0.05, 1.55)])
+    assert down["any"] == down["down"] == [1, 0] and down["off"] == [0, 1]
+    # with "down", the least subclonal of the admissible ones is chosen, not the overall least
+    mixed = _modes([_sol(0.020, 0.30, 2.0), _sol(0.0205, 0.02, 4.0), _sol(0.021, 0.10, 2.4),
+                    _sol(0.0212, 0.15, 2.5)])
+    assert mixed["any"][0] == 1 and mixed["down"][0] == 2 and mixed["off"][0] == 0
+    # the bound is inclusive: 1.25 times the leader's ploidy may move
+    edge = _modes([_sol(0.020, 0.30, 2.0), _sol(0.021, 0.05, 2.5), _sol(0.021, 0.0, 2.5001)])
+    assert edge["down"][0] == 1 and edge["any"][0] == 2
+    # not accepted, too far, or gaining less than PARSIMONY_MIN_DIFF: nothing moves
+    for sols in ([_sol(0.020, 0.30, 2.0), _sol(0.021, 0.05, 2.0, accepted=False)],
+                 [_sol(0.020, 0.30, 2.0), _sol(0.0221, 0.05, 2.0)],
+                 [_sol(0.020, 0.30, 2.0), _sol(0.021, 0.295, 2.0)]):
+        assert all(v == [0, 1] for v in _modes(sols).values())
+    with pytest.raises(ValueError, match="parsimony_tiebreak"):
+        fit._parsimony_tiebreak([_sol(0.02, 0.3, 2.0), _sol(0.02, 0.1, 2.0)], "up")
+    assert Config().parsimony_tiebreak == "down"
 
 
 MB = 1_000_000
@@ -384,3 +423,30 @@ def test_restarts_leave_a_clonal_genome_alone():
     inp = fit._grid_input(prep.seg, cfg)
     plain = fit._refine_prepared(prep, 0.72, truth.attrs["psi"], cfg)
     assert fit._refine_with_restarts(prep, inp, 0.72, truth.attrs["psi"], cfg) == (plain[0], plain[1], plain[0], plain[1], False)
+
+
+def test_exact_distance_ties_go_to_the_lower_ploidy():
+    a = dict(accepted=True, distance=0.0021990001, ploidy=4.14, frac_subclonal=0.0)
+    b = dict(accepted=True, distance=0.0021990002, ploidy=2.14, frac_subclonal=0.0)
+    c = dict(accepted=True, distance=0.0021991, ploidy=1.5, frac_subclonal=0.0)
+    sols = sorted([a, b, c], key=fit._rank_key)
+    assert sols[0] is b and sols[1] is a and sols[2] is c
+
+
+def test_ranking_uses_calls_without_allowances():
+    # the tie-break reads rank_frac_subclonal when present, frac_subclonal otherwise
+    a = dict(accepted=True, distance=0.020, frac_subclonal=0.05, rank_frac_subclonal=0.30, ploidy=2.0, flags="")
+    b = dict(accepted=True, distance=0.021, frac_subclonal=0.20, rank_frac_subclonal=0.05, ploidy=2.1, flags="")
+    sols = [a, b]
+    fit._parsimony_tiebreak(sols, "down")
+    assert sols[0] is b
+    rng = np.random.default_rng(12)
+    seg, pcs, noise, truth = synth_realistic(rng, 0.7, n_segments=120, frac_subclonal=0.2, tau=0.3)
+    noise = dict(noise, sigma_wave=0.03)
+    res = fit.fit_and_call(seg, pcs, noise)                    # rank_with_allowance False (default)
+    res_t = fit.fit_and_call(seg, pcs, noise, replace(Config(), rank_with_allowance=True))
+    # the reported calls carry the allowances either way
+    assert res.solutions["frac_subclonal"].iloc[0] == pytest.approx(
+        (res.calls["n_bins"] * (res.calls["call"] == "subclonal")).sum() / res.calls["n_bins"].sum())
+    assert abs(res.rho - 0.7) <= 0.02 and abs(res_t.rho - 0.7) <= 0.02
+    assert Config().rank_with_allowance is False

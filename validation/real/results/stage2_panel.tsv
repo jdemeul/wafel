@@ -1,0 +1,29 @@
+line	fraction	hets	panel	wafel_commit	purity	ploidy	fit_ok	rank_true	clonal_correct	main_state_correct	sub_mb_on_clonal_truth	n_seg	kappa	phi_b	flags
+COLO829	undiluted	bamtag	none	g827e594	0.81	3.0751	False	-	0.3901	0.9192	1232.81	1605	1.4756	5.4354	purity_restart;ambiguous;mostly_subclonal
+COLO829	undiluted	bamtag	HG008 normal	g827e594	0.895	3.0712	False	-	0.4069	0.9537	1220.58	1234	2.4495	5.444	mostly_subclonal
+COLO829	undiluted	vcftag	none	g827e594	0.9754	3.0348	True	1	0.6487	0.9574	711.46	2633	1.4756	3.3487	
+COLO829	undiluted	vcftag	HG008 normal	g827e594	0.9719	3.081	True	1	0.7209	0.9649	554.94	2341	2.4495	3.3339	
+COLO829	undiluted	hetaf	none	g827e594	0.9544	3.0268	True	1	0.6332	0.9761	749.88	1732	1.4756	1.4437	
+COLO829	undiluted	hetaf	HG008 normal	g827e594	0.95	3.0753	True	-	0.8001	0.9866	401.93	1382	2.4495	1.4436	
+COLO829	0.7	bamtag	none	g827e594	0.72	3.1196	True	1	0.4614	0.9584	1088.23	1632	1.389	3.1002	purity_restart;mostly_subclonal
+COLO829	0.7	bamtag	HG008 normal	g827e594	0.69	3.1271	True	1	0.7155	0.9716	560.32	1304	2.1447	3.0989	purity_restart
+COLO829	0.7	vcftag	none	g827e594	0.75	3.1014	True	1	0.5287	0.9639	949.92	1985	1.389	2.9808	purity_restart
+COLO829	0.7	vcftag	HG008 normal	g827e594	0.73	3.1344	True	1	0.7067	0.9739	577.26	1635	2.1447	2.9755	purity_restart
+COLO829	0.7	hetaf	none	g827e594	0.6451	3.1096	False	-	0.3472	0.9851	1341.02	752	1.389	1.1242	mostly_subclonal
+COLO829	0.7	hetaf	HG008 normal	g827e594	0.66	3.102	True	1	0.7196	0.9943	574.97	411	2.1447	1.1166	purity_restart
+COLO829	0.4	bamtag	none	g827e594	0.74	5.0265	False	-	0.001	0.001	759.4	1541	1.405	3.5	purity_restart
+COLO829	0.4	bamtag	HG008 normal	g827e594	0.71	5.0695	False	-	0.0014	0.0014	364.32	1212	2.2471	3.494	purity_restart
+COLO829	0.4	vcftag	none	g827e594	0.84	5.0372	False	-	0.0007	0.0008	720.82	1745	1.405	3.5559	purity_restart
+COLO829	0.4	vcftag	HG008 normal	g827e594	0.74	5.0806	False	-	0.0009	0.0009	320.36	1445	2.2471	3.5517	purity_restart
+COLO829	0.4	hetaf	none	g827e594	0.74	5.1758	False	-	0.0007	0.0024	1781.87	614	1.405	1.4021	relaxed_zero;mostly_subclonal
+COLO829	0.4	hetaf	HG008 normal	g827e594	0.5467	1.6405	False	2	0.0004	0.0234	1881.58	292	2.2471	1.3977	div2;preferred_over_x2;mostly_subclonal
+HG008	undiluted	bamtag	none	g827e594	0.96	1.485	True	1	0.6189	0.9308	819.63	1727	1.2802	5.6019	
+HG008	undiluted	bamtag	COLO829 normal	g827e594	0.95	1.4847	False	-	0.6486	0.9363	756.47	1450	2.0165	5.6069	
+HG008	undiluted	vcftag	none	g827e594	0.9867	1.4889	True	1	0.7174	0.9351	573.28	2968	1.2802	2.928	
+HG008	undiluted	vcftag	COLO829 normal	g827e594	0.9869	1.495	True	1	0.7239	0.9386	566.44	2773	2.0165	2.9209	
+HG008	undiluted	hetaf	none	g827e594	0.9447	1.5154	False	4	0.6096	0.9372	842.97	2545	1.2802	1.5818	
+HG008	undiluted	hetaf	COLO829 normal	g827e594	0.8996	1.5505	False	-	0.5859	0.9303	911.68	2265	2.0165	1.5773	
+COLO829	0.7	normal	none	g827e594	0.678	3.1015	True	1	0.3857	0.9889	1269.48	645	1.389	1.2539	mostly_subclonal
+COLO829	0.7	normal	HG008 normal	g827e594	0.6927	3.0816	True	1	0.7842	0.9945	440.67	325	2.1447	1.2538	purity_restart
+COLO829	0.4	normal	none	g827e594	0.6637	5.1167	False	-	0.0005	0.0056	1629.6	562	1.405	1.169	relaxed_zero;mostly_subclonal
+COLO829	0.4	normal	HG008 normal	g827e594	0.3775	3.1025	True	1	0.8657	0.9955	271.84	214	2.2471	1.1666	purity_restart

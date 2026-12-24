@@ -37,6 +37,12 @@ THRESHOLD_FLAGS = [
 ]
 
 
+#: help of --tag-mode (run and count)
+TAG_MODE_HELP = ("haplotypes from the BAM's HP/PS tags ('tags'), from a vote over the phased hets of "
+                 "--vcf ('vcf'), or 'auto' (default): the vote when --vcf is given, else the tags "
+                 "if the BAM has them. 'tags' with --vcf restores the choice of wafel 0.2.0")
+
+
 #: reasons for the Config fields that carry no docstring in schema.py
 CONFIG_NOTES = {
     "purity_range": "Purity search range (ASCAT's default range).",
@@ -134,6 +140,10 @@ def build_config(args: argparse.Namespace) -> Config:
         raise UserError("--fdr must be in (0, 1)")
     if not 0 <= cfg.tau_min < 0.5:
         raise UserError("--tau-min must be in [0, 0.5)")
+    if cfg.parsimony_tiebreak not in ("down", "any", "off"):
+        raise UserError(f"parsimony_tiebreak must be 'down', 'any' or 'off', not {cfg.parsimony_tiebreak!r}")
+    if cfg.wave_lag_pairs not in ("chromosome", "segment"):
+        raise UserError(f"wave_lag_pairs must be 'chromosome' or 'segment', not {cfg.wave_lag_pairs!r}")
     if cfg.genome not in GENOMES:
         raise UserError(f"genome must be one of {GENOMES}, not {cfg.genome!r}")
     return cfg
@@ -179,7 +189,7 @@ def cmd_run(args: argparse.Namespace, argv: list[str]) -> int:
     for p, what in ((args.tumour_bam, "tumour BAM"), (args.normal_bam, "normal BAM"),
                     (args.vcf, "VCF"), (args.reference, "reference"),
                     (args.breakpoints, "breakpoints file"), (args.pon, "panel of normals"),
-                    (args.blacklist, "blacklist")):
+                    (args.blacklist, "blacklist"), (args.covariates, "covariate table")):
         _need_file(p, what)
     if args.tag_mode == "vcf" and args.vcf is None:
         raise UserError("--tag-mode vcf needs --vcf")
@@ -189,7 +199,7 @@ def cmd_run(args: argparse.Namespace, argv: list[str]) -> int:
                        ploidy=ploidy, sex=_sex_arg(args), pon=args.pon, blacklist=args.blacklist,
                        plots=not args.no_plots, contigs=args.contigs, tag_mode=args.tag_mode,
                        het_source=_het_source_arg(args, cfg), vcf_pass_only=not args.vcf_all_filters,
-                       command_line=["wafel"] + argv)
+                       covariates=args.covariates, command_line=["wafel"] + argv)
     _summary(res)
     return 0
 
@@ -222,7 +232,8 @@ def cmd_fit(args: argparse.Namespace, argv: list[str]) -> int:
     for p, what in ((args.bins, "bins table"), (args.hap, "hap table"),
                     (args.normal_bins, "normal bins table"), (args.qc, "count QC file"),
                     (args.normal_qc, "normal count QC file"), (args.breakpoints, "breakpoints file"),
-                    (args.pon, "panel of normals"), (args.blacklist, "blacklist")):
+                    (args.pon, "panel of normals"), (args.blacklist, "blacklist"),
+                    (args.covariates, "covariate table")):
         _need_file(p, what)
     bins = io.read_table(args.bins)
     hap = io.read_table(args.hap)
@@ -236,11 +247,11 @@ def cmd_fit(args: argparse.Namespace, argv: list[str]) -> int:
                                    breakpoints=args.breakpoints, pon=args.pon,
                                    blacklist=args.blacklist, purity=purity, ploidy=ploidy,
                                    sex=_sex_arg(args), qc=qc, het_source=_het_source_arg(args, cfg),
-                                   command_line=["wafel"] + argv)
+                                   covariates=args.covariates, command_line=["wafel"] + argv)
     res.info["inputs"] = {k: pipeline._file_info(v) for k, v in dict(
         bins=args.bins, hap=args.hap, normal_bins=args.normal_bins, qc=args.qc,
         normal_qc=args.normal_qc, breakpoints=args.breakpoints, pon=args.pon,
-        blacklist=args.blacklist).items()}
+        blacklist=args.blacklist, covariates=args.covariates).items()}
     pipeline.write_outputs(res, args.outdir, args.prefix, plots=not args.no_plots)
     _summary(res)
     return 0
@@ -359,6 +370,10 @@ def _add_fit_options(p: argparse.ArgumentParser) -> None:
     g.add_argument("--ploidy", type=float, help="fix ploidy (requires --purity)")
     g.add_argument("--pon", metavar="FILE", help="panel of normals: TSV with chrom, start, end, expected")
     g.add_argument("--blacklist", metavar="BED", help="regions to mask")
+    g.add_argument("--covariates", metavar="FILE",
+                   help="depth covariates (for example replication timing): TSV with a header, "
+                        "chrom, start, end, then one column per covariate; fitted within "
+                        "segments next to GC (Config.covariate_refit)")
     g.add_argument("--het-source", dest="het_source", choices=("tumour", "normal"), default=None,
                    help="sample in which the phased hets were called; decides whether a het "
                         "desert is read as LOH (tumour) or germline homozygosity (normal). "
@@ -382,15 +397,16 @@ def build_parser() -> argparse.ArgumentParser:
                                    "--normal-bam is given.")
     io_ = p.add_argument_group("inputs")
     io_.add_argument("--tumour-bam", "--tumor-bam", dest="tumour_bam", required=True,
-                     help="tumour BAM/CRAM, coordinate-sorted and indexed (HP/PS tags used if present)")
+                     help="tumour BAM/CRAM, coordinate-sorted and indexed (its HP/PS tags are used "
+                          "when no --vcf is given, see --tag-mode)")
     io_.add_argument("--normal-bam", dest="normal_bam",
                      help="matched normal BAM/CRAM (omit for tumour-only mode)")
-    io_.add_argument("--vcf", help="phased VCF (GT 0|1 / 1|0, optional PS): haplotags reads that "
-                                   "lack HP tags and counts phased hets")
+    io_.add_argument("--vcf", help="phased VCF (GT 0|1 / 1|0, optional PS): haplotags reads by a vote "
+                                   "over its phased hets (unless --tag-mode tags) and counts phased hets")
     io_.add_argument("--reference", help="reference FASTA with .fai (needed for GC correction and CRAM)")
     io_.add_argument("--threads", type=int, default=1, help="worker processes for counting")
     io_.add_argument("--tag-mode", choices=("auto", "tags", "vcf"), default="auto",
-                     help="haplotypes from HP/PS tags, from VCF voting, or auto-detect (default)")
+                     help=TAG_MODE_HELP)
     io_.add_argument("--vcf-all-filters", dest="vcf_all_filters", action="store_true",
                      help="use VCF records whatever their FILTER (default: PASS or '.' only; "
                           "Clair3/ClairS-TO mark RefCall and LowQual there)")
@@ -408,7 +424,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--vcf", help="phased VCF")
     p.add_argument("--reference", help="reference FASTA with .fai")
     p.add_argument("--threads", type=int, default=1, help="worker processes")
-    p.add_argument("--tag-mode", choices=("auto", "tags", "vcf"), default="auto")
+    p.add_argument("--tag-mode", choices=("auto", "tags", "vcf"), default="auto", help=TAG_MODE_HELP)
     p.add_argument("--vcf-all-filters", dest="vcf_all_filters", action="store_true",
                    help="use VCF records whatever their FILTER (default: PASS or '.' only; "
                         "Clair3/ClairS-TO mark RefCall and LowQual there)")

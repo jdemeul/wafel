@@ -1,0 +1,14 @@
+channels:
+  - conda-forge
+dependencies:
+  - conda-forge::python=3.12.2
+  - conda-forge::pip
+  - conda-forge::git
+  - pip:
+      - numpy==2.5.3
+      - scipy==1.18.1
+      - pandas==3.0.5
+      - pysam==0.24.1
+      - numba==0.68.1
+      - matplotlib==3.11.2
+      - "wafel @ git+https://github.com/jdemeul/wafel@827e594"

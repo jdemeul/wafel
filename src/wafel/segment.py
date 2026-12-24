@@ -333,6 +333,8 @@ def segment(
     cfg = cfg or Config()
     if sex not in ("XX", "XY"):
         raise ValueError("sex must be 'XX' or 'XY' (infer it with normalise.infer_sex)")
+    if not cfg.switch_rate >= 0:
+        raise ValueError(f"cfg.switch_rate must be 0 or more, not {cfg.switch_rate!r}")
     for c in ("expected", "ratio", "mask"):
         if c not in bins.columns:
             raise ValueError(f"bins lack column {c!r}; run normalise first")
@@ -482,7 +484,22 @@ def segment(
     ap_n = np.bincount(inv, weights=hn, minlength=uk.size)
     G = lik.B_GRID.size
     atom_ll = np.zeros((n_atoms, G))
-    if uk.size:
+    if uk.size and cfg.switch_rate > 0:
+        # windows (atom, phase set, 50 kb): the orientation may change between them
+        h_win = starts_arr[h_bin] // lik.SWITCH_WINDOW_BP
+        wk, w_inv = np.unique(np.c_[inv, h_win], axis=0, return_inverse=True)
+        w_inv = w_inv.ravel()
+        w_ap = wk[:, 0]                              # atom piece of each window
+        w_a = np.bincount(w_inv, weights=h.n_h1.to_numpy(float), minlength=len(wk))
+        w_n = np.bincount(w_inv, weights=hn, minlength=len(wk))
+        w_lo = np.full(len(wk), np.iinfo(np.int64).max)
+        w_hi = np.zeros(len(wk), np.int64)
+        np.minimum.at(w_lo, w_inv, starts_arr[h_bin])
+        np.maximum.at(w_hi, w_inv, ends_arr[h_bin])
+        keys, ll = lik.chains_grid(*lik.effective_counts(w_a, w_n, phi), w_ap, (w_lo + w_hi) / 2,
+                                   rho_bb, eps, cfg.switch_rate)
+        np.add.at(atom_ll, ap_atom[keys], ll)
+    elif uk.size:
         np.add.at(atom_ll, ap_atom, lik.pieces_grid(*lik.effective_counts(ap_a, ap_n, phi),
                                                      rho_bb, eps))
 
@@ -528,7 +545,17 @@ def segment(
         r = float(a_dep[i:j].sum() / a_exp[i:j].sum())
         phased = n_tagged >= cfg.min_tagged
         # pieces: merge same-phase-set atom pieces unless orientations disagree
-        if idx.size:
+        if idx.size and cfg.switch_rate > 0:
+            # pieces are the windows themselves; the likelihood links them along a phase set
+            w = np.concatenate([np.arange(u, v) for u, v in
+                                zip(np.searchsorted(w_ap, idx, "left"), np.searchsorted(w_ap, idx, "right"))])
+            w = w[np.lexsort((w_lo[w], ap_ps[w_ap[w]]))]
+            wps = ap_ps[w_ap[w]]
+            for k, q in zip(w, wps):
+                piece_rows.append((sid, chrom, int(w_lo[k]), int(w_hi[k]), int(ps_val[q]),
+                                   float(w_a[k]), float(w_n[k] - w_a[k])))
+            fa, fn = np.zeros(np.unique(wps).size), None     # number of phase sets
+        elif idx.size:
             b_first = (lik.baf_mle(*lik.effective_counts(pa, pn, phi), rho_bb, eps)["b"]
                        if phased else 0.5)
             idx2 = idx[np.lexsort((ap_atom[idx], ap_ps[idx]))]
@@ -555,7 +582,11 @@ def segment(
         else:
             fa = fn = np.zeros(0)
         if phased:
-            m = lik.baf_mle(*lik.effective_counts(fa, fn, phi), rho_bb, eps)
+            if fn is None:
+                m = lik.chain_baf_mle(*lik.effective_counts(w_a[w], w_n[w], phi), wps,
+                                      (w_lo[w] + w_hi[w]) / 2, rho_bb, eps, cfg.switch_rate)
+            else:
+                m = lik.baf_mle(*lik.effective_counts(fa, fn, phi), rho_bb, eps)
             bb, se_b, lrt, p_bal = m["b"], m["se"], m["lrt_balanced"], m["p_balanced"]
         else:
             bb, se_b, lrt, p_bal = np.nan, np.nan, 0.0, 1.0

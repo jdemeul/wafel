@@ -18,6 +18,7 @@ Public functions: :func:`classify_segments`, :func:`prepare`, :func:`clonal_test
 """
 from __future__ import annotations
 
+import copy
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -199,9 +200,46 @@ class BafCurve:
     def __call__(self, b) -> np.ndarray:
         return self.spline(np.clip(np.asarray(b, float), 0.5, 1.0))
 
+    def max_in(self, lo, hi) -> np.ndarray:
+        """Maximum of the curve over each interval [lo, hi] (elementwise, lo <= hi).
+
+        No shape is assumed: the maximum of a smooth curve on a closed interval lies at an
+        end point or at an interior local maximum, and every local maximum of the curve is
+        located once (on the grid B_MLE_FINE, polished), so only bumps narrower than its
+        step of 0.000125 can be missed.
+        """
+        lo = np.clip(np.asarray(lo, float), 0.5, 1.0)
+        hi = np.clip(np.asarray(hi, float), 0.5, 1.0)
+        ends = self.spline(np.stack(np.broadcast_arrays(lo, hi)))   # one spline call for both ends
+        best = np.maximum(ends[0], ends[1])
+        for x, m in self._local_maxima():
+            best = np.where((lo <= x) & (x <= hi), np.maximum(best, m), best)
+        return best
+
+    def _local_maxima(self) -> list[tuple[float, float]]:
+        """(position, value) of the curve's interior local maxima (found once)."""
+        lm = getattr(self, "_lm", None)
+        if lm is None:
+            v = self.spline(B_MLE_FINE)
+            idx = np.flatnonzero((v[1:-1] >= v[:-2]) & (v[1:-1] > v[2:])) + 1
+            lm = []
+            for g in idx:
+                lo_, hi_ = B_MLE_FINE[g - 1], B_MLE_FINE[g + 1]
+                res = minimize_scalar(lambda x: -float(self.spline(x)), bounds=(lo_, hi_), method="bounded",
+                                      options=dict(xatol=1e-7))
+                x, m = (float(res.x), -float(res.fun)) if -res.fun >= v[g] else (float(B_MLE_FINE[g]), float(v[g]))
+                lm.append((x, m))
+            lm.append((self.b_hat, self.ll_hat))   # the global maximum, also at an end of [0.5, 1]
+            self._lm = lm
+        return lm
+
     @classmethod
     def from_pieces(cls, a: np.ndarray, n: np.ndarray, rho_bb: float, eps: float) -> "BafCurve":
-        vals = lik.pieces_grid(a, n, rho_bb, eps, B_SPLINE_GRID).sum(axis=0)
+        return cls.from_values(lik.pieces_grid(a, n, rho_bb, eps, B_SPLINE_GRID).sum(axis=0))
+
+    @classmethod
+    def from_values(cls, vals: np.ndarray) -> "BafCurve":
+        """From the log-likelihood at the nodes B_SPLINE_GRID."""
         spline = CubicSpline(B_SPLINE_GRID, vals)
         fine = spline(B_MLE_FINE)
         g = int(np.argmax(fine))
@@ -229,6 +267,10 @@ class Prepared:
     kappa: float
     phi_b: float
     cache: dict = field(default_factory=dict)
+    ps_rows: list = field(default_factory=list)   # per segment: (phase-set keys, [k, grid] log-lik) or None
+    sigma_wave: float = 0.0                       # relative SD of depth waves (noise record)
+    flip_frac: float = 0.0                        # haplotype allowance in force (systematic view)
+    margin_r_eff: float | None = None             # minimum depth deviation in force (None: cfg.margin_r)
 
     r: np.ndarray = field(init=False)
     se_r: np.ndarray = field(init=False)
@@ -278,23 +320,94 @@ def prepare(segments: pd.DataFrame, pieces: pd.DataFrame, noise: dict, cfg: Conf
     cache = {} if cache is None else cache
     groups = {k: g for k, g in pcs.groupby("segment_id", sort=False)}
     curves: list[BafCurve | None] = []
+    ps_rows: list = []
     for i, row in seg.iterrows():
         if kind[i] not in BAF_KINDS:
             curves.append(None)
+            ps_rows.append(None)
             continue
         g = groups.get(row["segment_id"])
         if g is None or g["n_h1"].add(g["n_h2"]).sum() <= 0:
             raise ValueError(f"segment {row['segment_id']} is phased but has no haplotagged pieces")
         a, n = lik.effective_counts(g["n_h1"].to_numpy(float),
                                     g["n_h1"].to_numpy(float) + g["n_h2"].to_numpy(float), phi_b)
-        key = (row["segment_id"], row["start"], row["end"], len(a), float(n.sum()), phi_b, rho_bb)
+        key = (row["segment_id"], row["start"], row["end"], len(a), float(n.sum()), phi_b, rho_bb,
+               float(cfg.switch_rate))
         if key not in cache:
-            cache[key] = BafCurve.from_pieces(a, n, rho_bb, eps)
-        curves.append(cache[key])
+            if cfg.switch_rate > 0:
+                keys, rows = lik.chains_grid(a, n, g["ps"], (g["start"] + g["end"]) / 2, rho_bb, eps,
+                                             cfg.switch_rate, B_SPLINE_GRID)
+                total = rows.sum(axis=0)
+            else:
+                rows = lik.pieces_grid(a, n, rho_bb, eps, B_SPLINE_GRID)
+                total = rows.sum(axis=0)   # summed as in 0.2.0, before grouping
+                keys, inv = np.unique(g["ps"].to_numpy(np.int64), return_inverse=True)
+                if keys.size < len(rows):  # sum the pieces of one phase set
+                    summed = np.zeros((keys.size, rows.shape[1]))
+                    np.add.at(summed, inv, rows)
+                    rows = summed
+            cache[key] = (BafCurve.from_values(total), (np.asarray(keys), rows))
+        curves.append(cache[key][0])
+        ps_rows.append(cache[key][1])
     tested = seg["n_reads"].to_numpy(float) >= MIN_READS_TESTED
     return Prepared(seg=seg, pieces=pcs, kind=kind, base_flags=base_flags, curves=curves,
                     tested=tested, rho_bb=rho_bb, eps=eps, kappa=float(noise["kappa"]), phi_b=phi_b,
-                    cache=cache)
+                    cache=cache, ps_rows=ps_rows, sigma_wave=float(noise.get("sigma_wave", 0.0) or 0.0))
+
+
+# --------------------------------------------------------------------------- #
+# systematic allowances (Config.systematic_allowance)
+# --------------------------------------------------------------------------- #
+FLIP_FRAC_SWITCHES = 0.03
+"""flip_frac when phase switches are modelled (switch_rate > 0): minority share of the
+molecules in clonal LOH in pieces cut at 50 kb, real COLO829 and HG008 counts (1.5 and
+2.2%), rounded up."""
+FLIP_FRAC_PIECES = 0.06
+"""flip_frac without the switch model: the same share in uncut pieces (3.9 and 5.6%)."""
+
+
+def flip_frac_of(cfg: Config) -> float:
+    """The haplotype allowance in force: 0 without systematic_allowance, else
+    cfg.flip_frac, or by default FLIP_FRAC_SWITCHES / FLIP_FRAC_PIECES by switch_rate."""
+    if not getattr(cfg, "systematic_allowance", False):
+        return 0.0
+    f = getattr(cfg, "flip_frac", None)
+    if f is None:
+        return FLIP_FRAC_SWITCHES if cfg.switch_rate > 0 else FLIP_FRAC_PIECES
+    f = float(f)
+    if not 0.0 <= f < 0.5:
+        raise ValueError(f"flip_frac must be in [0, 0.5), not {f}")
+    return f
+
+
+def systematic_view(prep: Prepared, cfg: Config) -> Prepared:
+    """``prep`` as the subclonal stage sees it with cfg.systematic_allowance: depth SD
+    sqrt(se_r^2 + (sigma_wave r)^2), minimum depth deviation max(margin_r, floor_z
+    sigma_wave), and the haplotype allowance flip_frac. A shallow copy (curves and cache
+    shared); without the allowance ``prep`` itself. The purity/ploidy fit uses ``prep``."""
+    if not getattr(cfg, "systematic_allowance", False):
+        return prep
+    v = copy.copy(prep)
+    sw = float(prep.sigma_wave)
+    v.se_r = np.sqrt(prep.se_r**2 + (sw * prep.r) ** 2)
+    v.margin_r_eff = max(float(cfg.margin_r), float(cfg.floor_z) * sw)
+    v.flip_frac = flip_frac_of(cfg)
+    return v
+
+
+def b_allowed_low(b, flip: float):
+    """Lower end of the expected folded fraction b when a share ``flip`` of the molecules
+    may carry switched labels: 0.5 + (b - 0.5)(1 - 2 flip)."""
+    return 0.5 + (np.asarray(b, float) - 0.5) * (1.0 - 2.0 * flip)
+
+
+def _ll_hap(prep: Prepared, curve: BafCurve, b_exp) -> np.ndarray:
+    """Haplotype log-likelihood of expected folded fraction(s) b_exp, maximised over the
+    allowance interval [b_allowed_low(b), b] when prep.flip_frac > 0."""
+    if prep.flip_frac > 0:
+        b = np.clip(np.asarray(b_exp, float), 0.5, 1.0)
+        return curve.max_in(b_allowed_low(b, prep.flip_frac), b)
+    return curve(b_exp)
 
 
 # --------------------------------------------------------------------------- #
@@ -323,11 +436,14 @@ def _ll_margin(prep: Prepared, i: int, r_exp: np.ndarray, b_exp: np.ndarray, cfg
     return ll
 
 
-def _ll_exact(prep: Prepared, i: int, r_exp: np.ndarray, b_exp: np.ndarray) -> np.ndarray:
+def _ll_exact(prep: Prepared, i: int, r_exp: np.ndarray, b_exp: np.ndarray,
+              curve: BafCurve | None = None) -> np.ndarray:
+    """Log-likelihood of expected (r, b); ``curve`` replaces the segment's haplotype curve
+    (leave-one-out of robust_pieces). The haplotype allowance applies when in force."""
     ll = lik.depth_loglik(prep.r[i], prep.se_r[i], r_exp)
-    curve = prep.curves[i]
+    curve = prep.curves[i] if curve is None else curve
     if curve is not None:
-        ll = ll + curve(b_exp)
+        ll = ll + _ll_hap(prep, curve, b_exp)
     return ll
 
 
@@ -359,10 +475,10 @@ def _clonal_states(kind: int, n_tot: float, n_maj: float, n_min: float) -> np.nd
 
 
 def _free_ll(prep: Prepared, i: int, rho: float, psi: float, n_tot: float, n_maj: float,
-             n_min: float) -> float:
+             n_min: float, curve: BafCurve | None = None) -> float:
     """Maximum log-likelihood over continuous copy numbers with n_maj >= n_min >= 0."""
     r, se, ncn = prep.r[i], prep.se_r[i], prep.normal_cn[i]
-    curve = prep.curves[i]
+    curve = prep.curves[i] if curve is None else curve
     if curve is None:
         if n_tot >= 0:
             return float(lik.depth_loglik(r, se, r))
@@ -373,7 +489,7 @@ def _free_ll(prep: Prepared, i: int, rho: float, psi: float, n_tot: float, n_maj
 
     def nll(x: float) -> float:  # boundary n_min = 0
         r_e, b_e = expected_rb(x, 0.0, rho, psi, ncn)
-        return -float(_ll_exact(prep, i, r_e, b_e))
+        return -float(np.squeeze(_ll_exact(prep, i, r_e, b_e, curve)))
 
     hi = max(n_tot, n_maj, 1.0) + 2.0
     res = minimize_scalar(nll, bounds=(0.0, hi), method="bounded", options=dict(xatol=1e-6))
@@ -405,6 +521,9 @@ class ClonalTest:
     subclonal: np.ndarray    # the decision: significant, and far enough from the clonal state
     infeasible: np.ndarray   # the data lie significantly outside what any non-negative copy
                              # numbers can produce at this (rho, psi), by at least a margin
+    p_adj: np.ndarray = None  # p after the look-elsewhere factor (p itself with "bh")
+    p_cut: float = np.nan     # largest p_adj called significant (the multiplicity cut-off)
+    margin_r: float = np.nan  # minimum depth deviation in force
 
 
 #: Floor of the expected depth ratio when the depth deviation is expressed relative to it.
@@ -465,7 +584,7 @@ def clonal_test(prep: Prepared, rho: float, psi: float, cfg: Config) -> ClonalTe
             + (prep.curves[i].ll_hat if prep.curves[i] is not None else 0.0)
         dev_r[i] = abs(prep.r[i] - r_e[k]) / max(float(r_e[k]), DEV_R_FLOOR)
         if prep.curves[i] is not None:
-            dev_b[i] = abs(prep.curves[i].b_hat - float(_fold(np.atleast_1d(b_e[k]))[0]))
+            dev_b[i] = _dev_b(prep, prep.curves[i].b_hat, float(_fold(np.atleast_1d(b_e[k]))[0]))
     lrt = np.maximum(2.0 * (l_fr - l_cl), 0.0)
     p = chi2.sf(lrt, df)
     in_test = prep.tested & ~high
@@ -474,7 +593,8 @@ def clonal_test(prep: Prepared, rho: float, psi: float, cfg: Config) -> ClonalTe
     length = prep.seg["end"].to_numpy(float) - prep.seg["start"].to_numpy(float)
     q = _adjust(p, in_test, length, cfg)
     significant = in_test & (q <= cfg.fdr)
-    far = (np.nan_to_num(dev_b, nan=0.0) >= cfg.margin_baf) | (np.nan_to_num(dev_r, nan=0.0) >= cfg.margin_r)
+    margin_r = cfg.margin_r if prep.margin_r_eff is None else float(prep.margin_r_eff)
+    far = (np.nan_to_num(dev_b, nan=0.0) >= cfg.margin_baf) | (np.nan_to_num(dev_r, nan=0.0) >= margin_r)
     subclonal = significant if interval else significant & far
     # Infeasible: the unconstrained fit beats the best non-negative copy numbers. No mixture
     # of states explains such a segment; it says that purity (or psi) is wrong.
@@ -485,7 +605,35 @@ def clonal_test(prep: Prepared, rho: float, psi: float, cfg: Config) -> ClonalTe
                       l_clonal=l_cl, l_free=l_fr, lrt=np.where(high, np.nan, lrt), df=df,
                       p=np.where(high, np.nan, p), q=q, high_cn=high, in_test=in_test,
                       dev_b=dev_b, dev_r=dev_r, significant=significant, subclonal=subclonal,
-                      infeasible=infeasible)
+                      infeasible=infeasible, p_adj=_p_adjusted(p, length, in_test, cfg),
+                      p_cut=_p_cut(p, length, in_test, significant, cfg), margin_r=margin_r)
+
+
+def _dev_b(prep: Prepared, b_hat: float, b_state: float) -> float:
+    """Distance of the estimate from the state's allowed fractions: |b_hat - b| without
+    the allowance, else from the interval [b_allowed_low(b), b]."""
+    if prep.flip_frac > 0:
+        lo = float(b_allowed_low(b_state, prep.flip_frac))
+        return float(max(lo - b_hat, b_hat - b_state, 0.0))
+    return abs(b_hat - b_state)
+
+
+def _p_adjusted(p: np.ndarray, length: np.ndarray, in_test: np.ndarray, cfg: Config) -> np.ndarray:
+    """p after the look-elsewhere factor of cfg.clonal_multiplicity (p itself with "bh")."""
+    if cfg.clonal_multiplicity == "bh":
+        return np.asarray(p, float)
+    total = float(np.sum(length[in_test])) if cfg.scan_genome_length is None else float(cfg.scan_genome_length)
+    return np.minimum(1.0, p * total / np.maximum(length, 1.0))
+
+
+def _p_cut(p, length, in_test, significant, cfg: Config) -> float:
+    """The Benjamini-Hochberg cut-off on look-elsewhere-adjusted p of this test: with k of
+    m tested segments significant, any p_adj <= k fdr / m passes (with "scan": fdr)."""
+    if cfg.clonal_multiplicity == "scan":
+        return float(cfg.fdr)
+    m = int(np.sum(in_test & np.isfinite(p)))
+    k = int(np.sum(significant))
+    return float(k * cfg.fdr / m) if (m > 0 and k > 0) else float("nan")
 
 
 # --------------------------------------------------------------------------- #
@@ -620,9 +768,45 @@ def _report_state(kind: int, s, rho: float, cfg: Config, high_cn: bool = False) 
     return float(s[0]), float(s[1]), t
 
 
+def _robust_fail(prep: Prepared, rho: float, psi: float, ct: ClonalTest, cfg: Config) -> np.ndarray:
+    """Segments whose subclonal call does not survive leaving out one phase set
+    (cfg.robust_pieces).
+
+    Only calls whose depth deviation is under its minimum are checked: they rest on the
+    haplotype fraction, and one phase set with switched or biased labels can make one.
+    A call fails when the segment has a single phase set, or when leaving out any one
+    phase set (its stored row of the haplotype log-likelihood) brings the deviation of
+    the haplotype estimate from the allowed fractions of the clonal state under
+    margin_baf. Significance is not tested again: leaving out the most supportive phase
+    set always lowers the likelihood ratio, so a re-test would veto every call near the
+    cut-off whatever its size.
+    """
+    out = np.zeros(len(prep.seg), bool)
+    if not getattr(cfg, "robust_pieces", False):
+        return out
+    for i in np.flatnonzero(ct.subclonal):
+        curve = prep.curves[i]
+        if curve is None or prep.ps_rows[i] is None or not (ct.dev_r[i] < ct.margin_r):
+            continue
+        _, rows = prep.ps_rows[i]
+        if rows.shape[0] < 2:
+            out[i] = True
+            continue
+        b_state = float(_fold(np.atleast_1d(expected_rb(ct.state[i, 0], ct.state[i, 1], rho, psi,
+                                                         prep.normal_cn[i])[1]))[0])
+        whole = rows.sum(axis=0)
+        for j in range(rows.shape[0]):
+            c = BafCurve.from_values(whole - rows[j])
+            if _dev_b(prep, c.b_hat, b_state) < cfg.margin_baf:
+                out[i] = True
+                break
+    return out
+
+
 def _call_once(prep: Prepared, rho: float, psi: float, cfg: Config) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Call every segment of ``prep`` (no merging)."""
     ct = clonal_test(prep, rho, psi, cfg)
+    fragile = _robust_fail(prep, rho, psi, ct, cfg)
     n = len(prep.seg)
     out = {c: np.full(n, np.nan) for c in CALL_COLUMNS if c not in ("call", "flags")}
     call = np.array(["clonal"] * n, dtype=object)
@@ -645,7 +829,9 @@ def _call_once(prep: Prepared, rho: float, psi: float, cfg: Config) -> tuple[pd.
         out["frac2"][i] = 0.0
         if ct.in_test[i] and ct.q[i] <= cfg.fdr and not ct.subclonal[i]:
             flags.append("below_min_deviation")  # significant, but closer to the clonal state than the margins
-        if ct.subclonal[i]:
+        if fragile[i]:
+            flags.append("one_phase_set")  # rests on haplotypes and on one phase set
+        if ct.subclonal[i] and not fragile[i]:
             res = _two_state(prep, i, rho, psi, ct, cfg)
             flags.extend(res["flags"])
             if min(res["frac1"], 1.0 - res["frac1"]) < cfg.tau_min:
@@ -807,11 +993,16 @@ def merge_calls(prep: Prepared, calls: pd.DataFrame, cfg: Config) -> tuple[pd.Da
         if row["phased"] and g is not None:
             a, nt = lik.effective_counts(g["n_h1"].to_numpy(float),
                                          g["n_h1"].to_numpy(float) + g["n_h2"].to_numpy(float), prep.phi_b)
-            mle = lik.baf_mle(a, nt, prep.rho_bb, prep.eps)
+            if cfg.switch_rate > 0:
+                mle = lik.chain_baf_mle(a, nt, g["ps"], (g["start"] + g["end"]) / 2, prep.rho_bb,
+                                        prep.eps, cfg.switch_rate)
+            else:
+                mle = lik.baf_mle(a, nt, prep.rho_bb, prep.eps)
             row["b"], row["se_b"] = mle["b"], mle["se"]
             row["lrt_balanced"], row["p_balanced"] = mle["lrt_balanced"], mle["p_balanced"]
-            g = _rejoin_pieces(g, prep, row["b"])
-        row["n_pieces"] = 0 if g is None else len(g)
+            if not cfg.switch_rate > 0:
+                g = _rejoin_pieces(g, prep, row["b"])
+        row["n_pieces"] = 0 if g is None else (g["ps"].nunique() if cfg.switch_rate > 0 else len(g))
         if g is not None:
             new_pieces.append(g)
         rows.append(row)
@@ -824,13 +1015,17 @@ def merge_calls(prep: Prepared, calls: pd.DataFrame, cfg: Config) -> tuple[pd.Da
 
 def call_prepared(prep: Prepared, rho: float, psi: float, cfg: Config,
                   noise: dict) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
-    """Call, merge once, re-call. Returns (calls, pieces re-keyed, alternatives)."""
-    calls, alts = _call_once(prep, rho, psi, cfg)
+    """Call, merge once, re-call. Returns (calls, pieces re-keyed, alternatives).
+
+    With cfg.systematic_allowance the calls are made on :func:`systematic_view` of
+    ``prep``."""
+    sprep = systematic_view(prep, cfg)
+    calls, alts = _call_once(sprep, rho, psi, cfg)
     seg2, pcs2, merged = merge_calls(prep, calls, cfg)
     if not merged:
         return calls, prep.pieces.copy(), alts
     prep2 = prepare(seg2, pcs2, noise, cfg, cache=prep.cache)
-    calls2, alts2 = _call_once(prep2, rho, psi, cfg)
+    calls2, alts2 = _call_once(systematic_view(prep2, cfg), rho, psi, cfg)
     return calls2, prep2.pieces.copy(), alts2
 
 

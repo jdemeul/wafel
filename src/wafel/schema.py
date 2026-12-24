@@ -205,8 +205,9 @@ class Config:
     shrunk by segment length (real depth waves are correlated over tens of megabases), and
     the minimum depth deviation becomes max(margin_r, floor_z sigma_wave); sigma_wave is
     estimated per sample after the covariate refit (noise record of run.json).
-    Haplotypes: the expected fraction of a state may lie anywhere between its value and a
-    share flip_frac of its distance from 0.5 closer to 0.5 (switched labels can only pull
+    Haplotypes: when a share flip_frac of the molecules carries switched labels, a
+    fraction b is seen as 0.5 + (b - 0.5)(1 - 2 flip_frac); the expected fraction of a
+    state may lie anywhere between that value and b (switched labels can only pull
     towards 0.5). False restores wafel 0.2.0."""
     floor_z: float = 3.0
     """With systematic_allowance, a depth deviation must exceed floor_z * sigma_wave (and
@@ -220,8 +221,9 @@ class Config:
     simulated 240 Mb genome with five steps and no waves; V3 events found with the true
     purity 852 of 1,024 against 975 with "segment")."""
     flip_frac: float | None = None
-    """Share of the distance of a haplotype fraction from 0.5 that switched labels may
-    remove (systematic_allowance). None (default): 0.03 with switch_rate > 0 and 0.06
+    """Share of the tagged molecules that may carry switched labels (systematic_allowance);
+    it removes twice that share of the distance of a haplotype fraction from 0.5, so the
+    default allows 12% of that distance. None (default): 0.03 with switch_rate > 0 and 0.06
     without, the minority share of molecules in clonal LOH measured in the real COLO829
     and HG008 counts for pieces cut at 50 kb (1.5 and 2.2%) and uncut (3.9 and 5.6%). A
     number overrides; 0 has no allowance."""
@@ -229,8 +231,9 @@ class Config:
     """Whether solutions are compared (parsimony tie-break, lattice rule, the alt_* flags)
     on calls made with the systematic allowances. False (default): on calls made as in
     0.2.0, while the calls reported for the chosen solution keep the allowances. The
-    allowances forgive a wrong lattice as much as the right one: with True three V3
-    genomes moved to a wrong lattice (124 to 121 right fits)."""
+    allowances forgive a wrong lattice as much as the right one, and ranking as 0.2.0 did
+    is the behaviour the tie-break was tested with (572 simulated genomes). On the
+    benchmark genomes the two settings gave the same fits."""
     robust_pieces: bool = True
     """A subclonal call whose depth deviation is under its minimum (so it rests on the
     haplotype fraction) must keep a haplotype deviation of at least margin_baf when any

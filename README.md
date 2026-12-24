@@ -448,11 +448,11 @@ print(config_markdown())"`) and a test checks that it matches the code.
 | `purity_restarts` | `(-0.15, -0.1, -0.05, 0.0, 0.05, 0.1, 0.15)` | Purity offsets from which the refinement of the leading solutions is restarted, at the same ploidy. The refinement is a local search from the grid minimum, and ASCAT's squared distance is pulled towards purities at which subclonal segments look more nearly integer; from such a start the true clonal segments fail the clonality test, are left out of the refit, and the refit cannot move. Every restart is refined in the same way; end points that need negative copy numbers are discarded and the one that leaves the least genome off the lattice is kept (see restart_min_gain). Each refinement may move purity by 0.05, so these starts cover +/- 0.20 with overlap; 0 refines again from the first end point. An empty tuple disables restarts. |
 | `restart_min_gain` | `0.05` | A restart replaces the first refinement only if it lowers the fraction of the genome that differs significantly from its clonal state by at least this much (or if the first refinement needed negative copy numbers). |
 | `parsimony_tiebreak` | `'down'` | Which accepted solutions within 10% of the smallest distance the tie-break may move to the front for calling less of the genome subclonal. "down" (default): only those with a ploidy of at most 1.25 times the leader's, because doubling the ploidy halves the lattice spacing and so never leaves more genome off the lattice, which makes the rule favour the higher ploidy whatever the truth; on two real cell lines its 11 harmful moves (of 29 firings) were all to about twice the ploidy. "any": all of them (wafel 0.2.0). "off": no tie-break, the smallest distance leads. |
-| `systematic_allowance` | `True` | Allow for systematic error in the subclonal stage (not in the purity/ploidy fit). Depth: the SD of a segment's depth ratio becomes sqrt(se_r^2 + (sigma_wave r)^2), not shrunk by segment length (real depth waves are correlated over tens of megabases), and the minimum depth deviation becomes max(margin_r, floor_z sigma_wave); sigma_wave is estimated per sample after the covariate refit (noise record of run.json). Haplotypes: the expected fraction of a state may lie anywhere between its value and a share flip_frac of its distance from 0.5 closer to 0.5 (switched labels can only pull towards 0.5). False restores wafel 0.2.0. |
+| `systematic_allowance` | `True` | Allow for systematic error in the subclonal stage (not in the purity/ploidy fit). Depth: the SD of a segment's depth ratio becomes sqrt(se_r^2 + (sigma_wave r)^2), not shrunk by segment length (real depth waves are correlated over tens of megabases), and the minimum depth deviation becomes max(margin_r, floor_z sigma_wave); sigma_wave is estimated per sample after the covariate refit (noise record of run.json). Haplotypes: when a share flip_frac of the molecules carries switched labels, a fraction b is seen as 0.5 + (b - 0.5)(1 - 2 flip_frac); the expected fraction of a state may lie anywhere between that value and b (switched labels can only pull towards 0.5). False restores wafel 0.2.0. |
 | `floor_z` | `3.0` | With systematic_allowance, a depth deviation must exceed floor_z * sigma_wave (and margin_r) to count. 3 rather than 2: with Gaussian waves 4.6% of a clonal genome lies beyond 2 SD and would be called on depth alone, 0.3% beyond 3 SD. |
 | `wave_lag_pairs` | `'segment'` | Which pairs of 1 Mb windows 5 Mb apart the lag estimate of sigma_wave uses: "segment" (default): only pairs inside one segment of the final segmentation; "chromosome" (the plan's first definition): any two on one chromosome, which a copy-number step between them inflates once many pairs straddle steps (0.029 on a simulated 240 Mb genome with five steps and no waves; V3 events found with the true purity 852 of 1,024 against 975 with "segment"). |
-| `flip_frac` | `None` | Share of the distance of a haplotype fraction from 0.5 that switched labels may remove (systematic_allowance). None (default): 0.03 with switch_rate > 0 and 0.06 without, the minority share of molecules in clonal LOH measured in the real COLO829 and HG008 counts for pieces cut at 50 kb (1.5 and 2.2%) and uncut (3.9 and 5.6%). A number overrides; 0 has no allowance. |
-| `rank_with_allowance` | `False` | Whether solutions are compared (parsimony tie-break, lattice rule, the alt_* flags) on calls made with the systematic allowances. False (default): on calls made as in 0.2.0, while the calls reported for the chosen solution keep the allowances. The allowances forgive a wrong lattice as much as the right one: with True three V3 genomes moved to a wrong lattice (124 to 121 right fits). |
+| `flip_frac` | `None` | Share of the tagged molecules that may carry switched labels (systematic_allowance); it removes twice that share of the distance of a haplotype fraction from 0.5, so the default allows 12% of that distance. None (default): 0.03 with switch_rate > 0 and 0.06 without, the minority share of molecules in clonal LOH measured in the real COLO829 and HG008 counts for pieces cut at 50 kb (1.5 and 2.2%) and uncut (3.9 and 5.6%). A number overrides; 0 has no allowance. |
+| `rank_with_allowance` | `False` | Whether solutions are compared (parsimony tie-break, lattice rule, the alt_* flags) on calls made with the systematic allowances. False (default): on calls made as in 0.2.0, while the calls reported for the chosen solution keep the allowances. The allowances forgive a wrong lattice as much as the right one, and ranking as 0.2.0 did is the behaviour the tie-break was tested with (572 simulated genomes). On the benchmark genomes the two settings gave the same fits. |
 | `robust_pieces` | `True` | A subclonal call whose depth deviation is under its minimum (so it rests on the haplotype fraction) must keep a haplotype deviation of at least margin_baf when any one phase set is left out; otherwise, or with a single phase set, the segment is called clonal and flagged one_phase_set. False restores wafel 0.2.0. |
 | `clonal_rule` | `'min_deviation'` | How the margins below enter the clonality test. "min_deviation" (default; Battenberg's rule): a segment is subclonal when it differs significantly from its best clonal state AND its estimate lies at least a margin away from that state (b by margin_baf, or the depth ratio by margin_r). "interval" (wafel 0.1.0): the clonal state may move within the margins and the segment must be significantly beyond them. Much less sensitive: in simulation a one-copy gain in 10% of cells at purity 0.7 was found in 4/30 events against 19/30. |
 | `margin_baf` | `0.01` | Minimum deviation of the major-haplotype fraction from the clonal state's value. Same value and role as Battenberg's `maxdist`. |
@@ -486,12 +486,30 @@ Memory is dominated by the bins table (about 310,000 rows at 10 kb).
 
 ## Limitations and status
 
-- **Validated on simulations only.** The model, the purity/ploidy search and the
-  subclonal calls have been tested on simulated count tables and on small simulated BAMs.
-  wafel has **not yet been run on real tumour BAMs**; comparisons against published copy
-  number (COLO829, HCC1395) and against ASCAT, Battenberg and Wakhan are planned; the
-  protocol, including in-silico mixtures that create subclonal copy number with known
-  fractions, is in docs/REAL_DATA_VALIDATION.md.
+- **Tested on simulations and on two cell lines; 0.3.0 not yet on independent real data.**
+  wafel 0.2.0 was run on COLO829 and HG008 with their normals, undiluted, diluted and
+  with planted subclones (`validation/real/REPORT.md`). Matched, it had purity and
+  ploidy right in both lines, 11 of 12 dilutions at 30x and 26 of 30 mixtures, and found
+  133 of 134 planted events in 20% of cells or more, but it called 336 of 2,090 Mb and
+  627 of 2,500 Mb of clonal genome subclonal and its intervals covered the truth in 70%.
+  0.3.0 was built against that (section "Systematic error" above). The count tables of
+  the two undiluted lines were used in building it, so its results on them (subclonal
+  segments 206 to 29 and 467 to 138, with every region the report judged real kept;
+  `benchmarks/realcounts`) are not a test. The test on the mixtures and on other samples
+  is described in `docs/HANDOFF_REAL_DATA_0.3.md` and has not been run. Tumour-only at
+  purity 0.4 failed in 0.2.0 and nothing was changed for it.
+- **A small subclone needs its haplotypes.** With the allowances, a depth change under
+  three times the sample's own wave (`sigma_wave`, typically 2 to 2.5% in the two lines,
+  so 6 to 7.5%) no longer makes a call by itself. In real-like simulations this removed
+  the false calls (5,009 Mb to 1 Mb over 24 clonal genomes) and lost whole-chromosome
+  events in under about 12% of all cells (subclone fraction times purity) that 0.2.0
+  found on depth: at 10% of tumour cells 16 of 48 events are found, where 0.2.0 found
+  22. Unphased segments and the hemizygous X have only depth.
+- **The cell fraction assumes label errors of the usual size.** Switched labels pull
+  haplotype fractions towards 0.5, and the likelihood now allows for 6% of the molecules
+  being switched. Where labels are cleaner than that the fraction runs high (mean error
+  +0.016 in simulations with few label errors, -0.001 to +0.002 with realistic ones); the
+  interval covers it (94 to 96% in simulation, 86% and 73% before).
 - **PacBio HiFi only.** ONT data should work from a haplotagged BAM but is untested;
   no ONT-specific error model or tuning exists.
 - **Copy-neutral subclonal changes on a balanced background are hard.** With phase-set
@@ -501,13 +519,11 @@ Memory is dominated by the bins table (about 310,000 rows at 10 kb).
   subclonal copy-neutral LOH) are detected as "not balanced" before their boundaries can
   be placed, and small or low-fraction ones are missed. Longer phase sets move this limit
   (docs/DESIGN.md section 11).
-- **No replication-timing correction; short depth-only subclonal calls deserve suspicion.**
-  Local depth fluctuations are the main source of false subclonal calls. The 3% minimum
-  depth deviation (`margin_r`) and the look-elsewhere factor (`clonal_multiplicity`)
-  limit them: on simulated clonal genomes 3 of 48 still had one false subclonal segment
-  (0.3 to 3.4 Mb; a segment straddling an unplaced breakpoint, or depth alone), and
-  with depth waves of 3 to 5% 1 of 6. Real data have depth structure the simulator
-  lacks. For a conservative run use `--config` with `clonal_rule: "interval"`.
+- **Replication timing is corrected only as far as it follows GC.** GC over 1 Mb is
+  fitted within segments by default (in HG008 it explained a third of the variance of
+  1 Mb windows); a timing track can be added with `--covariates`. What is left is
+  measured per sample (`sigma_wave`) and allowed for, not removed. A fast-growing tumour
+  against a resting normal has the largest waves.
 - **A subclone in half of the cells is reported as a doubled genome.** It gives the same
   depth and haplotype fractions as a doubled genome in which those segments are clonal.
   In simulation, with such a subclone over a third of the genome, wafel reported the

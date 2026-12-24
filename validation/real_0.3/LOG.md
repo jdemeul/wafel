@@ -28,3 +28,4 @@
 - X2 comes from `scripts/pick_x2.py`, a fixed rule that reads the truth tables and the usable bins of the normal, no fit: COLO829 chr3 chr16 chr18 (14.5% of the known genome; 2+0, 2+2, 2+1), HG008 chr1 chr19 chr20 (9.8%; 2+0, 1+0, 2+1). The handoff has the referee both choose X2 (section 11) and take no part in choosing (rule 11); a rule without choice serves both. The usable-bin condition is added because of the two dead windows of E4.
 - Pilot: one round 1 mixture (seed 1, HG008 0.7 at 20x, f 0 and 0.3) rebuilt; the tables must be identical to round 1 for both tag sources, else nothing else starts.
 - Fits: `default`, `no_refit`, `switch`, `fixed` on both tag sources, `v020` on tags: 954.
+- `scripts/gates_e3.py` committed before any E3 fit; with the seed 1 tables in place of every part it gives the seed 1 figures of the interim report.

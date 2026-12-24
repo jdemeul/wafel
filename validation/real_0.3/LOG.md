@@ -29,3 +29,9 @@
 - Pilot: one round 1 mixture (seed 1, HG008 0.7 at 20x, f 0 and 0.3) rebuilt; the tables must be identical to round 1 for both tag sources, else nothing else starts.
 - Fits: `default`, `no_refit`, `switch`, `fixed` on both tag sources, `v020` on tags: 954.
 - `scripts/gates_e3.py` committed before any E3 fit; with the seed 1 tables in place of every part it gives the seed 1 figures of the interim report.
+- Pilot passed: the 8 tables (f 0 and 0.3, tags and vote, bins and hap) are identical to round 1.
+- 6 of 22 mixing jobs failed between 13:24 and 13:27 with "No such file or directory" while writing the mixed BAM to scratch, on two nodes; other jobs on the same nodes and in the same minutes finished. No table of a failed step was kept. The six were resubmitted with one retry per mix and with finished tables skipped; same seeds and fractions. The four jobs waiting behind them were cancelled by the scheduler and submitted again.
+- E3 done: 22 mixing jobs' worth of tables complete, 954 fits, 0 failed, 95 random fits rerun and identical. 85.1 core hours including the failed jobs (approved: about 85).
+- `scripts/rules_pooled.py` was written after the output of `gates_e3.py` had been read. It adds no choice: `gates_e3.py` read the rules on stage 3 only, the handoff (section 10) asks for all mixtures of E1 to E4. On that pooling DR1 and DR3 go different ways in the two lines, so the interim recommendations for them are withdrawn.
+- E3, rule 11: gates, flips and pooled rules recomputed by the separate agent from the raw fits: same verdicts. It found that `rules_pooled.py` left E4 out of the DR1 megabases (other column name); corrected, the script now stops on missing values.
+- E3, found after scoring: X2 holds COLO829 chr18 and parts of HG008 chr20, which are called subclonal in unplanted controls. X2 was not redrawn. Proposal: draw chromosomes from truth tables and from the controls of another seed.

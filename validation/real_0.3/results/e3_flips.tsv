@@ -1,0 +1,8 @@
+src	variant	mixtures	right seed 1	right seed 2	right seed 3	always right	always wrong	flip
+tags	default	38	33	35	35	33	3	2
+tags	no_refit	38	32	35	32	29	3	6
+tags	switch	38	35	34	31	30	3	5
+tags	v020	38	32	35	32	29	3	6
+vote	default	38	35	32	33	29	2	7
+vote	no_refit	38	35	36	33	33	2	3
+vote	switch	38	34	33	33	32	3	3

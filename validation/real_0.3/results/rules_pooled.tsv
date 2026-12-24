@@ -1,0 +1,10 @@
+rule	line	n	right_a	right_b	only_a	only_b	mb_a	mb_b	as written	cover_a	cover_b	err 2+0 default	err 2+1 default	err 2+0 switch	err 2+1 switch
+DR1 default | no_refit	COLO829	234	215	210	9	4	63.9	67.2	on						
+DR1 default | no_refit	HG008	130	113	116	3	6	157.2	171.4	off						
+DR1 default | no_refit	both	364	328	326	12	10	96.4	103.4	on						
+DR2 default | switch	COLO829	210	193	189	8	4	64.0	79.4	off	0.921	0.916	0.0085	0.015	-0.0058	0.0214
+DR2 default | switch	HG008	106	90	93	2	5	156.3	192.5	off	0.84	0.768	0.031	0.0779	0.0131	0.0771
+DR2 default | switch	both	316	283	282	10	9	93.8	115.9	off	0.896	0.871	0.0149	0.0191	-0.0004	0.0257
+DR3 tags | vote	COLO829	98	89	91	2	4	63.1	62.1	vote						
+DR3 tags | vote	HG008	46	41	37	4	0	152.9	162.6	tags						
+DR3 tags | vote	both	144	130	128	6	4	89.9	92.1	tags						

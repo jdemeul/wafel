@@ -1,6 +1,6 @@
-# wafel 0.3.0rc1 on real data, round 2: interim report
+# wafel 0.3.0rc1 on real data, round 2
 
-Commit 64e41a9. Stored count tables of round 1 only (COLO829, HG008). E3 (replicates, second chromosomes) and E7 (independent line) have not been run, so the decision rules are provisional.
+Commit 64e41a9. COLO829 and HG008: the stored count tables of round 1, and E3 (two new draws of the stage 3 mixtures and a second set of chromosomes). E7 (independent line) has not been run.
 
 - **Not met: G1, G5, G7, G8.** Met: G0, G2, G3, G4, G6, G9.
 - **G1:** 10 of 12 dilutions right, 11 asked. HG008 at purity 0.9 is now fitted at twice the ploidy (flagged, truth at rank 2). Stage 3: 33 of 38 (0.2.0: 32).
@@ -9,7 +9,8 @@ Commit 64e41a9. Stored count tables of round 1 only (COLO829, HG008). E3 (replic
 - **G8:** 54 small events found where the 0.2.0 settings find 59 (57 asked).
 - **What improved:** clonal genome called subclonal 336 to 97 Mb per mixture; intervals cover the fraction in 132 of 138 (0.2.0: 107 of 152).
 - **What it costs:** planted events in 10% of cells found: 12 of 40 (0.2.0: 27).
-- **DR1:** `covariate_refit` stays on. **DR2:** `switch_rate` stays off. **DR3:** `auto` goes back to the BAM's tags, on few fits. **DR4:** no release of this commit: G1 and G5 are read on this material and fail.
+- **E3:** pooled over seeds and sets, default is right in 130 of 144 stage 3 mixtures (0.2.0: 126), and G1 (stage 3 part) to G6 are met, G5 only because errors of opposite sign cancel. Between three draws 2 of 38 mixtures change verdict with default, 6 of 38 with the 0.2.0 settings.
+- **DR1 and DR3: no recommendation.** With E3 the two lines disagree. This replaces the interim reading (refit on, back to the BAM's tags). **DR2:** `switch_rate` stays off, in both lines. **DR4:** no release of this commit: G1 and G5 fail on seed 1.
 
 ## Gates, seed 1
 
@@ -28,21 +29,80 @@ Commit 64e41a9. Stored count tables of round 1 only (COLO829, HG008). E3 (replic
 
 All variants: `results/gates_e1.tsv`.
 
-## Decision rules, provisional
+## E3: gates per draw and pooled
 
-| Rule | Right fits | Mb, fits right in both | COLO829 Mb | HG008 Mb | As written |
+Stage 3 mixtures, BAM tags, default against the 0.2.0 settings. Seed 1 is the primary reading.
+
+| | seed 1 | seed 2 | seed 3 | X2 | all | COLO829 | HG008 |
+|---|---|---|---|---|---|---|---|
+| G1, right fits, default | 33 of 38 | 35 of 38 | 35 of 38 | 27 of 30 | 130 of 144 | 89 of 98 | 41 of 46 |
+| 0.2.0 | 32 | 35 | 32 | 27 | 126 | 87 | 39 |
+| G2, Mb, default / 0.2.0 | 97 / 336 | 94 / 347 | 123 / 332 | 47 / 297 | 92 / 330 | 63 / 340 | **156 / 307** |
+| G3, f of 0.2 or more, default | 138 of 140 | 148 of 154 | 151 of 154 | 141 of 146 | 578 of 594 | 404 of 412 | 174 of 182 |
+| 0.2.0 | 133 of 134 | 154 of 154 | 138 of 141 | 145 of 146 | 570 of 575 | 401 of 405 | 169 of 170 |
+| f of 0.1, default / 0.2.0 | 12 / 27 of 40 | 15 / 28 of 40 | 19 / 24 of 40 | 9 / 20 of 32 | 55 / 99 of 152 | 36 / 77 of 108 | 19 / 22 of 44 |
+| G4, default | 132 of 138 | 129 of 146 | 135 of 151 | 115 of 121 | 511 of 556 | 362 of 383 | 149 of 173 |
+| G5, 2+0 | -0.0052 | -0.0055 | +0.0004 | +0.0060 | -0.0005 | -0.0062 | +0.0149 |
+| G5, 2+1 | **-0.0226** | +0.0056 | -0.0138 | **+0.0619** | -0.0046 | -0.0102 | **+0.0619** |
+| G6 | 0 of 40 | 0 of 40 | 0 of 40 | no controls | 0 of 120 | 0 of 84 | 0 of 36 |
+
+Bold: not met.
+
+- **G5** pooled is met because COLO829 is slightly low and HG008 high in 2+1. The HG008 value rests on 12 events, all on chr20 of X2, which is also called subclonal in some controls (below). Without it the pooled 2+1 error is -0.0102 (141). 0.2.0 has no fits with purity given on the new material, so the limits are those from round 1.
+- **G2** in HG008 is just over half of 0.2.0 (ratio 0.51).
+- G6 for the 0.2.0 settings, pooled: 6 of 120.
+- With the read vote, pooled: 128 of 144 right, G6 not met (2 of 120, both HG008 chr9 at 22.9 Mb).
+
+### X2 holds chromosomes that are called subclonal without planting
+
+X2 was picked from the truth tables, without looking at calls. Two of its chromosomes are not clean:
+
+- **COLO829 chr18** (truth 2+1 from 20.7 to 80.3 Mb): called a mixture of 2+1 (57 to 65%) and 2+0 in all 16 new control fits, at both purities, both depths and both tag sources. It makes up most of the megabases left in COLO829 on seeds 1 to 3 (64.7 of 78.8 Mb, by the referee). Such a stable fraction does not look like noise; it may be a real subclone in this sequencing batch, or an error in the truth. Not settled here.
+- **HG008 chr20:** parts called subclonal in some controls.
+- So an event "found" on these two is weak evidence, and the low G2 megabases of X2 come partly from chr18 not being counted there. Without every X2 event that is ever called in a control, default finds 89 of 89 with f of 0.2 or more, 0.2.0 also 89 of 89 (referee).
+
+### Fits that change verdict between draws
+
+38 mixtures, three draws each, same settings.
+
+| Tags | Variant | Right, seeds 1 / 2 / 3 | Right in all | Wrong in all | Changes |
 |---|---|---|---|---|---|
-| DR1 default / no_refit (E1, E2, E4) | 138 / 135 of 152 | 111.6 / 124.3 | 70.8 / 77.1 | 166.3 / 187.6 | stays on |
-| DR2 default / switch (E1, E2) | 93 / 96 of 104 | 107.3 / 127.1 (118%) | 71.9 / 91.0 | 170.7 / 191.6 | stays off |
-| DR3 tags / vote (stage 3) | 33 / 35 of 38 | 99.2 / 116.3 | 64.8 / 73.2 | 168.1 / 202.6 | back to tags |
+| BAM | default | 33 / 35 / 35 | 33 | 3 | **2** |
+| BAM | 0.2.0 settings | 32 / 35 / 32 | 29 | 3 | **6** |
+| BAM | no_refit | 32 / 35 / 32 | 29 | 3 | 6 |
+| BAM | switch | 35 / 34 / 31 | 30 | 3 | 5 |
+| vote | default | 35 / 32 / 33 | 29 | 2 | 7 |
+| vote | no_refit | 35 / 36 / 33 | 33 | 2 | 3 |
+| vote | switch | 34 / 33 / 33 | 32 | 3 | 3 |
 
-The lines agree in every rule. DR3 rests on a few fits: the vote has more megabases in 15 of 33 pairs, the median difference is -0.2 Mb, and over all 38 fits instead of those right in both the order turns (tags 170.3, vote 139.9). The vote also brings the 2+1 error of G5 to -0.0100. DR1 turns on E2 alone (113.3 / 104.8 Mb).
+- The number right moves by 1 to 4 of 38 from draw to draw. A difference of one or two fits between versions on one draw says nothing.
+- That covers the stage 3 part of G1. The two lost dilutions were not redrawn, so whether they are chance is still open.
+- Three mixtures are wrong in every draw with default: HG008 0.7 with f 0.5 (twice the ploidy) and both with a third of the genome. HG008 0.7 with f 0.5 is wrong on X2 too. That is a property of the method, not of the draw.
+
+## Decision rules
+
+Pooled as the handoff asks, over all mixtures of E1 to E4 (`results/rules_pooled.tsv`).
+
+| Rule | | Right fits | Right in one only | Mb, fits right in both | As written |
+|---|---|---|---|---|---|
+| DR1 default / no_refit | COLO829 | 215 / 210 of 234 | 9 / 4 | 63.9 / 67.2 | on |
+| | HG008 | 113 / 116 of 130 | 3 / 6 | 157.2 / 171.4 | off |
+| | both | 328 / 326 of 364 | 12 / 10 | 96.4 / 103.4 | **lines disagree: none** |
+| DR2 default / switch | COLO829 | 193 / 189 of 210 | 8 / 4 | 64.0 / 79.4 | off |
+| | HG008 | 90 / 93 of 106 | 2 / 5 | 156.3 / 192.5 | off |
+| | both | 283 / 282 of 316 | 10 / 9 | 93.8 / 115.9 | **stays off** |
+| DR3 tags / vote | COLO829 | 89 / 91 of 98 | 2 / 4 | 63.1 / 62.1 | vote |
+| | HG008 | 41 / 37 of 46 | 4 / 0 | 152.9 / 162.6 | tags |
+| | both | 130 / 128 of 144 | 6 / 4 | 89.9 / 92.1 | **lines disagree: none** |
+
+- DR1 in HG008 misses by two fits (113, 115 needed), DR3 in HG008 by three (37, 40 needed). The fits are not independent: one draw of base reads is shared by up to 6 mixtures, and DR1 and DR2 count most mixtures twice, once per tag source.
+- DR2 fails on megabases (124% pooled, 110% allowed) and interval coverage falls (0.896 to 0.871), so it does not depend on single fits.
 
 ## Readings asked for by name
 
 - **f = 0.1, purity 0.4** (found, 0.2.0 / default / no_allowance): COLO829 2+0 2 / 2 / 2 of 4; 2+1 4 / 0 / 4 of 6; 2+2 4 / 0 / 3 of 4; HG008 1+0 0 / 0 / 2 of 4; 2+0 0 / 0 / 2 of 2. At 0.7 the loss is in 2+1 (4 / 0 / 5 of 6) and 2+2 (4 / 1 / 4 of 4): the states where the haplotypes say little or nothing.
 - **Six wrong stage 3 fits of 0.2.0:** HG008 0.7 f 0.7 is right with `default`. COLO829 0.4 at 20x: f 0.7 is right with `switch`, `tiebreak_any` and the vote, f 0.3 with `switch` and the vote. HG008 0.7 f 0.5 and both mixtures with a third of the genome stay wrong with every variant.
-- **Warning flags** (66 matched fits). 0.2.0: 8 of 8 wrong, 15 of 58 right fits flagged; default: 4 of 8 wrong, 11 of 58 right fits flagged. A wrong fit without a warning is more frequent than in 0.2.0.
+- **Warning flags** (66 matched fits, seed 1). 0.2.0: 8 of 8 wrong, 15 of 58 right fits flagged; default: 4 of 8 wrong, 11 of 58 right fits flagged. A wrong fit without a warning is more frequent than in 0.2.0. Stage 3 with E3 (144 mixtures): 17 of 18 wrong and 26 of 126 right fits flagged with 0.2.0, 10 of 14 and 21 of 130 with default.
 - **Undiluted lines, false calls of 0.2.0 still called:** `results/undiluted_classes.tsv`; the figures of `docs/VALIDATION_0.3.md` are reproduced.
 - **Tumour-only (E6)** was expected not to move. Fits right or wrong are the same, but the allowances cut the clonal genome called subclonal in all 8 fits (for example HG008 undiluted, BAM tags, 820 to 228 Mb). COLO829 at 0.4 stays wrong.
 
@@ -51,17 +111,21 @@ The lines agree in every rule. DR3 rests on a few fits: the vote has more megaba
 - E4: two of 24 windows (HG008, chr9 46.9 and chr17 21.1 Mb) lie in centromeric sequence with 0 and 29% usable bins: 12 of the 81 events cannot be found by any version. The script read only the truth table. Without them G8 is 54 against 59 of 69, still not met. Two of the five lost events are one window at the chr9 centromere covered to 49.5% where 50% counts as found.
 - E4: the event is clonal around the window, so the edges are easiest to find at low f, the reverse of a real subclone on 1+1. The handoff calls this the harder case; at low f it is not.
 - E4: v020 fits 40 of 48 mixtures right, default 45. G8 counts only mixtures right in both, which leaves one COLO829 mixture at purity 0.4 with f of 0.2 or more.
-- The 38 stage 3 mixtures share 6 sets of base reads, so the megabase means rest on far fewer than 32 independent values.
-- G1 with the fixed normal (TNf) is 13 of 14 in both versions; the lost fit is one draw of reads. E3 would say how often a fit flips between draws.
+- E3: X2 has one draw; G5 for 2+1 in HG008 rests on 12 events.
+- The 38 stage 3 mixtures of one seed share 6 sets of base reads, so the megabase means rest on far fewer than 32 independent values.
+- G1 with the fixed normal (TNf) is 13 of 14 in both versions; the dilutions have one draw of reads.
 - G2 per line: ratio 0.19 in COLO829, 0.53 in HG008.
 
 ## Checks
 
 95 of 946 fits rerun at random: all identical. A separate agent, which had not seen these numbers, wrote its own scoring: same verdict for every gate and rule, and no difference from `score.py` in 1,078 fits. 0 of 946 fits failed.
 
+E3: 0 of 954 fits failed, 95 rerun at random and identical. The same agent recomputed the E3 gates, the flips and the pooled rules from the raw fits, again without sight of the scripts: same verdicts. It found one error, in the first version of `rules_pooled.py`: the megabases of DR1 left out E4 (92.8 / 96.3 instead of 96.4 / 103.4). Corrected; no verdict changed.
+
 ## For Jonas
 
-1. Do not release this commit. Evidence: G1 and G5.
-2. Run E3 next: it measures how often one fit flips by chance, and DR3 and G1 hang on that.
-3. Keep HCC1395 unseen until a candidate passes on this material. It is the only independent line, and it can be used as a first look once.
-4. Look at the lost warning flags before the next candidate.
+1. Do not release this commit. Evidence: G1 (dilutions) and G5 on seed 1; the loss at f of 0.1 holds in every draw.
+2. Say whether COLO829 chr18 is a known subclone. If it is, it should be left out of G2 or added to the truth, for every version alike.
+3. Decide DR1 and DR3. The rules give no recommendation, because the lines disagree. The differences are of the size seen between draws.
+4. Keep HCC1395 unseen until a candidate passes on this material. It is the only independent line, and it can be used as a first look once.
+5. Look at the lost warning flags before the next candidate.

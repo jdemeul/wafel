@@ -21,3 +21,10 @@
 - 2026-12-24, rule 11: gates recomputed by a separate agent from the fit outputs with its own code, without sight of `gates.py` or its output: same verdicts. 95 random fits rerun: identical.
 - 2026-12-24, E4: two HG008 windows lie in centromeric sequence (`results/windows_callable.tsv`), found after scoring. The windows were not redrawn; both readings are in the report. Proposal: ask for 90% usable bins in the normal when windows are drawn for X2.
 - 2026-12-24: `scripts/readings.py` and `scripts/undiluted_classes.py` were written after the gates had been read; they decide nothing.
+
+## 2026-12-24, E3: plan, written before any run
+- Approved by Jonas ("Run E3"): about 32 jobs, 85 core hours.
+- Seeds 2 and 3: the 38 stage 3 mixtures (`e3/mixtures_seeds.csv`), new fixed normal per seed. X2, seed 1: 30 mixtures (`e3/mixtures_X2.csv`) on the round 1 base tables and normals. All counted twice, `--tag-mode tags` and `vcf`, with 0.3.0rc1.
+- X2 comes from `scripts/pick_x2.py`, a fixed rule that reads the truth tables and the usable bins of the normal, no fit: COLO829 chr3 chr16 chr18 (14.5% of the known genome; 2+0, 2+2, 2+1), HG008 chr1 chr19 chr20 (9.8%; 2+0, 1+0, 2+1). The handoff has the referee both choose X2 (section 11) and take no part in choosing (rule 11); a rule without choice serves both. The usable-bin condition is added because of the two dead windows of E4.
+- Pilot: one round 1 mixture (seed 1, HG008 0.7 at 20x, f 0 and 0.3) rebuilt; the tables must be identical to round 1 for both tag sources, else nothing else starts.
+- Fits: `default`, `no_refit`, `switch`, `fixed` on both tag sources, `v020` on tags: 954.

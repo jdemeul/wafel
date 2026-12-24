@@ -12,14 +12,14 @@ from wafel.simulate_bam import simulate_bam
 def test_version_subprocess():
     out = subprocess.run([sys.executable, "-m", "wafel.cli", "--version"], capture_output=True,
                          text=True, check=True)
-    assert out.stdout.strip() == "wafel 0.2.0" == f"wafel {__version__}"
+    assert out.stdout.strip() == "wafel 0.3.0rc1" == f"wafel {__version__}"
 
 
 def test_version_main(capsys):
     with pytest.raises(SystemExit) as e:
         cli.main(["--version"])
     assert e.value.code == 0
-    assert capsys.readouterr().out.strip() == "wafel 0.2.0"
+    assert capsys.readouterr().out.strip() == "wafel 0.3.0rc1"
 
 
 def test_help_texts(capsys):

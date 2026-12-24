@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "wafel"
-version = "0.2.0"
+version = "0.3.0rc1"
 description = "Subclonal allele-specific copy number from bulk long-read tumour sequencing"
 readme = "README.md"
 requires-python = ">=3.10"

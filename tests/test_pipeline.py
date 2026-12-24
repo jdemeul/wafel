@@ -1,4 +1,5 @@
 """End-to-end tests of wafel.pipeline: tables (simulate.py) and BAMs (simulate_bam.py)."""
+import wafel
 import json
 import warnings
 
@@ -164,7 +165,7 @@ def test_run_json(mini_run):
     out, d, _ = mini_run
     doc = json.loads((d / "m.run.json").read_text())   # strict JSON: no NaN tokens
     assert RUN_JSON_KEYS <= set(doc)
-    assert doc["wafel_version"] == "0.2.0"
+    assert doc["wafel_version"] == wafel.__version__
     assert set(doc["versions"]) >= {"python", "numpy", "scipy", "pandas", "pysam", "numba", "matplotlib"}
     assert doc["mode"] == "tumour_normal"
     assert doc["het_source"] == {"value": "normal", "source": "mode"}

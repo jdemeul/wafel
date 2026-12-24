@@ -27,7 +27,7 @@ matplotlib (matplotlib only for plots).
 ```bash
 git clone https://github.com/jdemeul/wafel && cd wafel
 pip install .            # or: pip install -e '.[dev]' to run the tests (pytest)
-wafel --version          # wafel 0.2.0
+wafel --version          # wafel 0.3.0rc1
 ```
 
 A container recipe with pinned versions is in `containers/Dockerfile`, and a Nextflow

@@ -4,7 +4,7 @@ channels:
   - conda-forge
   - bioconda
 dependencies:
-  # Versions are the ones the wafel 0.2.0 test suite was run against.
+  # Versions are the ones the wafel 0.3.0rc1 test suite was run against.
   - conda-forge::python=3.13
   - conda-forge::numpy=2.5.3
   - conda-forge::scipy=1.18.1

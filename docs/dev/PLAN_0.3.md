@@ -491,7 +491,8 @@ finer lattice of the tripled solution gains more from that than the true one, en
 leave the range in which the lattice rule prefers the lower ploidy. The same happened to
 two V3 genomes and to one dev genome of V9b (one other was won). Over dev and holdout
 together the refit costs three right fits and wins one among the 80 genomes of V9b, and
-wins one in V9a by removing megabase GC waves (1,835 Mb of false calls with it).
+wins one in V9a by removing megabase GC waves (that genome has 1,835 Mb of false calls
+without it).
 
 Consequence under section 7: a change whose gate is not met stays switched off. The
 branch nevertheless keeps the refit on, as version 0.3.0rc1 and not 0.3.0, for these

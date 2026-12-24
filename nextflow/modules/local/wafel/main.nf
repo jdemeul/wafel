@@ -6,8 +6,8 @@ process WAFEL {
     // wafel is not on bioconda/biocontainers yet. Build the image from containers/Dockerfile in the
     // wafel repository (python and every dependency pinned there) and set the two names below.
     container "${(workflow.containerEngine == 'singularity' || workflow.containerEngine == 'apptainer') && !task.ext.singularity_pull_docker_container
-        ? 'oras://docker.io/REPLACE_ME/wafel-sif:0.2.0'
-        : 'docker.io/REPLACE_ME/wafel:0.2.0'}"
+        ? 'oras://docker.io/REPLACE_ME/wafel-sif:0.3.0rc1'
+        : 'docker.io/REPLACE_ME/wafel:0.3.0rc1'}"
 
     input:
     // Same tuple as WAKHAN: normal_input/normal_index are [] for tumour-only samples, breakpoints is [] when no SV calls exist

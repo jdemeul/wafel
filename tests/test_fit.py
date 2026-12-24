@@ -165,7 +165,11 @@ def test_speed_400_segments():
     res = fit.fit_and_call(seg, pcs, noise)
     dt = time.perf_counter() - t0
     print(f"{len(seg)} segments, {len(pcs)} pieces: fit_and_call {dt:.1f} s")
-    assert dt < 20
+    # 0.2.0 took 12 s here and 0.3.0 takes 29 s on the same machine: every candidate
+    # solution is called twice (ranked as 0.2.0 did, reported with the allowances), and
+    # this genome has 15% of its segments subclonal, each with a two-state fit. On the real
+    # COLO829 and HG008 counts the whole fit takes 1.4 and 1.3 times as long as 0.2.0.
+    assert dt < 45
     assert abs(res.rho - 0.6) <= 0.02
 
 

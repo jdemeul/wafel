@@ -1,0 +1,10 @@
+factor	level	genomes	right_fits	mean_mb_fp	mean_pct_fp	mean_mb_fp_depth	mean_mb_fp_hap	mean_or_mb_fp
+archetype	hypo	12	12	0.1475	0.00515061	0	0.1475	0.494167
+archetype	tri	12	12	0.0325	0.00113488	0	0.0325	0.0725
+purity	0.4	8	8	0	0	0	0	0
+purity	0.7	8	8	0	0	0	0	0
+purity	1.0	8	8	0.27	0.00942823	0	0.27	0.85
+tags	real_tags	12	12	0.173333	0.00605269	0	0.173333	0.56
+tags	real_vote	12	12	0.00666667	0.000232796	0	0.00666667	0.00666667
+timing_sd	0.008	12	12	0.0991667	0.00346284	0	0.0991667	0.205833
+timing_sd	0.027	12	12	0.0808333	0.00282265	0	0.0808333	0.360833

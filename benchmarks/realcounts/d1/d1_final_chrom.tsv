@@ -1,0 +1,3 @@
+label	line	purity	ploidy	flags	n_seg	n_sub	sub_mb	n_sub_lt3	old_false_mb	old_false_still_mb	real_1p	real_1p_mb	real_10p	real_10p_mb	real_18	real_18_mb	real_8	real_8_mb	new_mb	T_depth_only_mb	T_depth_only_still	T_towards_half_mb	T_towards_half_still	T_other_mb	T_other_still	T_gate_share	kappa	phi_b	sigma_wave	flip_frac_est	fit_s	real_1q	real_1q_mb	real_2q	real_2q_mb	real_10	real_10_mb	real_Xp	real_Xp_mb
+final_chrom	COLO829	0.992	3.055		663	29	575.2	7	335.7	118.8	1.0	84.8	1.0	25.5		0.0	1.0	142.0	0.3	26.2	0.0	157.1	0.8	146.2	119.4	0.0	1.1418	1.1912	0.0209	0.0382	66.2								
+final_chrom	HG008	0.996	1.493	ambiguous	728	131	621.7	108	627.3	224.9									0.3	159.7	4.1	32.0	2.6	292.1	109.8	0.03	1.1446	1.0	0.031	0.042	83.4	1.0	105.3	1.0	147.8	1.0	131.9	1.0	8.5

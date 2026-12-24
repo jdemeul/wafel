@@ -1,0 +1,16 @@
+{
+  "wafel_file": "/home/claude/wafel_b/src/wafel/__init__.py",
+  "wafel_version": "0.2.0",
+  "set": "dev",
+  "experiments": [
+    "v10"
+  ],
+  "n_genomes": 48,
+  "config_overrides": {
+    "parsimony_tiebreak": "any"
+  },
+  "covariate": null,
+  "cache_dir": "/home/claude/wafel/benchmarks/cache/realike",
+  "wall_seconds": 432.5,
+  "jobs": 1
+}

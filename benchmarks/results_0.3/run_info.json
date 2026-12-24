@@ -1,0 +1,78 @@
+{
+  "finished": "2026-12-24T00:55:13",
+  "quick": false,
+  "jobs": 1,
+  "experiments": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5",
+    "v6"
+  ],
+  "n_tasks": 382,
+  "wall_seconds": 3342.9,
+  "error_rows": 0,
+  "tables": [
+    "v1.tsv",
+    "v2.tsv",
+    "v3_events.tsv",
+    "v3_genomes.tsv",
+    "v4_events.tsv",
+    "v4_genomes.tsv",
+    "v5_genomes.tsv",
+    "v5_regions.tsv",
+    "v6_events.tsv",
+    "v6_genomes.tsv"
+  ],
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "wafel_version": "0.2.0",
+  "config_overrides": [],
+  "by_experiment": {
+    "v1": {
+      "finished": "2026-12-24T00:55:13",
+      "n_tasks": 72,
+      "jobs": 1,
+      "quick": false,
+      "cpu_seconds": 145.6
+    },
+    "v2": {
+      "finished": "2026-12-24T00:55:13",
+      "n_tasks": 60,
+      "jobs": 1,
+      "quick": false,
+      "cpu_seconds": 1386.0
+    },
+    "v3": {
+      "finished": "2026-12-24T00:55:13",
+      "n_tasks": 160,
+      "jobs": 1,
+      "quick": false,
+      "cpu_seconds": 1130.7
+    },
+    "v4": {
+      "finished": "2026-12-24T00:55:13",
+      "n_tasks": 24,
+      "jobs": 1,
+      "quick": false,
+      "cpu_seconds": 460.6
+    },
+    "v5": {
+      "finished": "2026-12-24T00:55:13",
+      "n_tasks": 18,
+      "jobs": 1,
+      "quick": false,
+      "cpu_seconds": 60.0
+    },
+    "v6": {
+      "finished": "2026-12-24T00:55:13",
+      "n_tasks": 48,
+      "jobs": 1,
+      "quick": false,
+      "cpu_seconds": 160.1
+    }
+  },
+  "n_tasks_all": 382,
+  "cpu_seconds_all": 3343.0
+}

@@ -1,0 +1,41 @@
+{
+  "finished": "2026-12-24T01:54:34",
+  "quick": false,
+  "jobs": 1,
+  "experiments": [
+    "v7",
+    "v8"
+  ],
+  "n_tasks": 30,
+  "wall_seconds": 853.3,
+  "error_rows": 0,
+  "tables": [
+    "v7_events.tsv",
+    "v7_genomes.tsv",
+    "v8_genomes.tsv",
+    "v8_homdels.tsv",
+    "v8_subclonal.tsv"
+  ],
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "wafel_version": "0.2.0",
+  "config_overrides": [],
+  "by_experiment": {
+    "v7": {
+      "finished": "2026-12-24T01:54:34",
+      "n_tasks": 6,
+      "jobs": 1,
+      "quick": false,
+      "cpu_seconds": 72.2
+    },
+    "v8": {
+      "finished": "2026-12-24T01:54:34",
+      "n_tasks": 24,
+      "jobs": 1,
+      "quick": false,
+      "cpu_seconds": 781.1
+    }
+  },
+  "n_tasks_all": 30,
+  "cpu_seconds_all": 853.3
+}

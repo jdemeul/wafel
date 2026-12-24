@@ -1,0 +1,5 @@
+state	events	or_exact	or_mean_err	or_covered	exact_right_fits	mean_err_right_fits	covered_right_fits
+1+0	80	67	-0.00367356	63	34	-0.0031497	32
+2+0	80	57	0.0105557	56	49	0.0205956	47
+2+1	60	46	-0.00071839	45	44	-0.00780132	43
+2+2	20	17	-0.000848121	16	17	-0.00400582	17

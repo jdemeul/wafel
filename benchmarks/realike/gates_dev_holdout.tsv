@@ -1,0 +1,23 @@
+0.2.0 -> 0.3.0	dev	holdout
+V9a right fits	23 -> 24 of 24	24 -> 24 of 24
+F1 V9a clonal truth called subclonal, Mb	5009 -> 0.8	2155 -> 5.0
+F1 met	True	True
+V9a of which on depth alone, Mb	4544 -> 0.0	1755 -> 0.0
+V9a of which haplotype fraction towards 0.5, Mb	465 -> 0.8	369 -> 5.0
+V9b right fits	33 -> 33 of 40 (lost 1, won 1)	34 -> 32 of 40 (lost 2, won 0)
+F3 met	True	False
+V9b clonal truth called subclonal, Mb	4771 -> 6.2	3028 -> 6.8
+F2 events at f >= 0.2 found in right fits	148 of 150 -> 142 of 150 (95.9%)	153 of 156 -> 137 of 144 (89.5%)
+F2 met	True	False
+F2, within fits right in both	136 of 142 (95.8%)	137 of 141 (97.2%)
+F2, events of lost fits counted as missed	136 of 148 (91.9%)	137 of 153 (89.5%)
+events at f = 0.1 found in right fits	22 of 48 -> 16 of 48	22 of 48 -> 16 of 48
+F4 interval covers the planted fraction	120 of 164 (73%) -> 145 of 151 (96.0%)	107 of 170 (63%) -> 139 of 144 (96.5%)
+F4 met	True	True
+mean error of the fraction, right fits	-0.0159 -> +0.0015	-0.0150 -> +0.0034
+median width of the interval	0.055 -> 0.091	0.051 -> 0.096
+purity and ploidy given: events found	210 -> 192 of 240	213 -> 187 of 240
+purity and ploidy given: mean error	-0.0205 -> -0.0009	-0.0192 -> +0.0016
+purity and ploidy given: coverage	55% -> 97%	50% -> 96%
+V10 doubled right fits	20 -> 20 of 24	21 -> 21 of 24
+V10 near_diploid right fits	1 -> 1 of 24	0 -> 0 of 24

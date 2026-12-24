@@ -1,0 +1,6 @@
+f	events	events_in_right_fits	found_right_fits	exact_right_fits	covered_right_fits	mean_err_right_fits	or_found	or_exact	or_covered	or_mean_err
+0.1	48	48	15	16	15	0.00658247	18	18	17	0.00454305
+0.2	48	48	42	42	39	-0.00904086	46	46	45	-0.0087571
+0.3	48	42	41	42	40	-0.00981216	48	48	45	-0.0114209
+0.5	48	24	24	18	17	-0.00706657	48	34	33	-0.0106432
+0.7	48	24	24	24	23	0.0139212	48	48	48	0.00203488

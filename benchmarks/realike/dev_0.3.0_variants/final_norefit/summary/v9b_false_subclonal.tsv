@@ -1,0 +1,9 @@
+archetype	purity	depth	genomes	mean_mb_fp	mean_pct_fp	mean_mb_fp_depth	mean_mb_fp_hap
+hypo	0.4	20	5	9.164	0.353775	0	9.164
+hypo	0.4	30	5	0	0	0	0
+hypo	0.7	20	5	0	0	0	0
+hypo	0.7	30	5	0	0	0	0
+tri	0.4	20	5	0	0	0	0
+tri	0.4	30	5	0.272	0.0104807	0	0.272
+tri	0.7	20	5	0.174	0.00670458	0	0.174
+tri	0.7	30	5	0.116	0.00446972	0	0.116

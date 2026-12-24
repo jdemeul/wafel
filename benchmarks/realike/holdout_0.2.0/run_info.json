@@ -1,0 +1,15 @@
+{
+  "wafel_file": "/home/claude/wafel_ref/src/wafel/__init__.py",
+  "wafel_version": "0.2.0",
+  "set": "holdout",
+  "experiments": [
+    "v9a",
+    "v9b",
+    "v10"
+  ],
+  "n_genomes": 112,
+  "config_overrides": {},
+  "cache_dir": "/home/claude/wafel/benchmarks/cache/realike",
+  "wall_seconds": 2117.8,
+  "jobs": 1
+}

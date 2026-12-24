@@ -194,7 +194,7 @@ workers and 2.9 GB. Before each experiment give Jonas the number of jobs and cor
 | E8 | HG008 clones and passages (optional) | public short reads | none |
 | E9 | Other callers on the mixtures (optional) | BAMs of E3 | none |
 | E10 | Container, LRSomatic module, cost (optional) | one sample | none |
-| E11 | Lab cohorts (only on Jonas's word) | local data | none |
+| E11 | A patient cohort (only on Jonas's word; `docs/HANDOFF_COHORT.md`) | local data | signals, no gates |
 
 ### E0. `v020` reproduces 0.2.0
 
@@ -324,8 +324,10 @@ is. Worth it if the budget allows; no gate.
   `nextflow/` inside LRSomatic on one line with `wafel run`, compare with the command
   line, and record wall time and peak memory of `count` and `fit` at 30x. Tell the
   LRSomatic maintainers about the unphased modcall file of round 1 if nobody has.
-- **E11. Lab cohorts.** Unchanged from stage 4 of round 1: only on Jonas's word,
-  everything stays on the lab's systems, aggregate figures only.
+- **E11. A patient cohort.** Written out as its own handoff, `docs/HANDOFF_COHORT.md`:
+  only on Jonas's word, everything stays where the cohort is held, the agent works
+  blind, and only aggregate tables made by `validation/cohort/cohort.py` leave, after a
+  check and a reading by a lab member.
 
 ## 10. Decision rules
 

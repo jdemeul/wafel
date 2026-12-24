@@ -42,6 +42,9 @@ both real lines exactly.
   (`benchmarks/realcounts/`).
 - `validation/real/`: report, log, result tables and Nextflow workflow of the real-data
   test of 0.2.0, written on the lab's cluster.
+- `validation/cohort/` and `docs/HANDOFF_COHORT.md`: protocol and tools for running wafel
+  on a patient cohort where the data are held, with a fixed aggregate report as the only
+  thing that leaves. Not run.
 
 **Fixed**
 

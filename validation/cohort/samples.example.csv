@@ -1,0 +1,3 @@
+sample,patient,group,tumour_bam,normal_bam,phased_vcf,breakpoints,sex,to_bam,to_vcf,ortho_caller,ortho_format,ortho_purity,ortho_ploidy,ortho_segments,path_purity
+EXAMPLE-01-T,EXAMPLE-01,group A,/path/EXAMPLE-01/tumour.haplotagged.bam,/path/EXAMPLE-01/normal.bam,/path/EXAMPLE-01/phased.vcf.gz,/path/EXAMPLE-01/severus.vcf.gz,XY,/path/EXAMPLE-01/to/tumour.haplotagged.bam,/path/EXAMPLE-01/to/phased.vcf.gz,battenberg,battenberg,0.62,2.1,/path/EXAMPLE-01/sr/EXAMPLE-01_subclones.txt,0.6
+EXAMPLE-02-T,EXAMPLE-02,group A,/path/EXAMPLE-02/tumour.haplotagged.bam,,/path/EXAMPLE-02/phased.vcf.gz,,,,,,,,,,

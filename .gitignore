@@ -11,3 +11,8 @@ benchmarks/results_quick/
 benchmarks/figures_quick/
 benchmarks/cache/
 benchmarks/results_realike/
+
+# patient cohorts: nothing sample-level, and no aggregate, is committed (docs/HANDOFF_COHORT.md)
+validation/cohort/local/
+validation/cohort/aggregate/
+*.cohort_key.tsv

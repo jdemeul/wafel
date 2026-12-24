@@ -13,7 +13,7 @@ read a real BAM, is kept below from "0. First look" on, because
 | Other callers on the same BAMs | ASCAT, Wakhan, SAVANA | the two undiluted pairs | done; not on the mixtures; Battenberg not run | `validation/real/REPORT.md` |
 | Changes against round 1 | 0.3.0rc1 | simulations with the measured errors; count tables of the two undiluted lines | done; not every gate met (sections 5 and 6 there) | `docs/VALIDATION_0.3.md` |
 | Real data, round 2 | 0.3.0rc1 | round 1 mixtures, replicate draws, small planted events, a timing track, an independent line | planned, not run | `docs/HANDOFF_REAL_DATA_0.3.md` |
-| Lab cohorts (stage 4) | | patient samples, local only | not run; only on Jonas's word | |
+| A patient cohort (stage 4) | 0.3.0rc1 or later | patient samples, local only | protocol and tools written, rehearsal and run not done; only on Jonas's word | `docs/HANDOFF_COHORT.md`, `validation/cohort/` |
 | Container and Nextflow module (stage 5) | | | not run | |
 
 No version has been run on a patient sample. 0.3.0rc1 has not been run on any real
@@ -72,6 +72,7 @@ The list of section 5 below, against what happened.
 | `docs/dev/PLAN_0.3.md` | The plan for 0.3.0 with gates fixed in advance and dated amendments |
 | `docs/VALIDATION_0.3.md` | What changed in 0.3.0rc1 and how every gate came out |
 | `docs/HANDOFF_REAL_DATA_0.3.md` | The handoff for round 2: experiments, gates and decision rules |
+| `docs/HANDOFF_COHORT.md`, `validation/cohort/` | The protocol for a patient cohort: what is measured, what may leave, and the tools that make the aggregate report |
 
 # The plan as written before round 1
 

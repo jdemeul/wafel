@@ -436,7 +436,8 @@ ASCAT, Battenberg (matched short reads where available), Wakhan and SAVANA.
 Done for 0.2.0 on the lab's cluster (validation/real/): COLO829 and HG008 (in place of
 HCC1395), undiluted, 12 dilutions and 38 mixtures with or without planted subclones;
 ASCAT, Wakhan and SAVANA on the undiluted pairs only; Battenberg not run. Not done:
-lab cohorts, the container and the Nextflow module. 0.3.0rc1 has been run on the count
+a patient cohort (protocol: docs/HANDOFF_COHORT.md), the container and the Nextflow
+module. 0.3.0rc1 has been run on the count
 tables of the two undiluted lines only; the plan for the rest is
 docs/HANDOFF_REAL_DATA_0.3.md.
 

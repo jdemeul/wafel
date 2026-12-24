@@ -1,0 +1,28 @@
+line	rule	n	takes tags	right	right where sources differ	Mb, right with both
+both	always tags	144	144.0	130	6 of 10	54.4
+both	always vote	144	0.0	128	4 of 10	56.7
+both	flips	144	118.0	131	7 of 10	54.1
+both	phi_b	144	0.0	128	4 of 10	56.7
+both	tagged	144	144.0	130	6 of 10	54.4
+both	distance	144	37.0	130	6 of 10	49.1
+both	warnings	144	15.0	133	9 of 10	54.3
+both	subclonal	144	71.0	131	7 of 10	45.0
+both	best possible	144		134		44.9
+COLO829	always tags	98	98.0	89	2 of 6	12.6
+COLO829	always vote	98	0.0	91	4 of 6	11.6
+COLO829	flips	98	89.0	91	4 of 6	12.5
+COLO829	phi_b	98	0.0	91	4 of 6	11.6
+COLO829	tagged	98	98.0	89	2 of 6	12.6
+COLO829	distance	98	22.0	93	6 of 6	9.2
+COLO829	warnings	98	4.0	93	6 of 6	11.6
+COLO829	subclonal	98	51.0	93	6 of 6	6.7
+COLO829	best possible	98		93		6.6
+HG008	always tags	46	46.0	41	4 of 4	152.9
+HG008	always vote	46	0.0	37	0 of 4	162.6
+HG008	flips	46	29.0	40	3 of 4	151.9
+HG008	phi_b	46	0.0	37	0 of 4	162.6
+HG008	tagged	46	46.0	41	4 of 4	152.9
+HG008	distance	46	15.0	37	0 of 4	143.1
+HG008	warnings	46	11.0	40	3 of 4	154.8
+HG008	subclonal	46	20.0	38	1 of 4	135.1
+HG008	best possible	46		41		135.0

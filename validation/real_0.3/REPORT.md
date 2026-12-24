@@ -10,7 +10,7 @@ Commit 64e41a9. COLO829 and HG008: the stored count tables of round 1, and E3 (t
 - **What improved:** clonal genome called subclonal 336 to 97 Mb per mixture; intervals cover the fraction in 132 of 138 (0.2.0: 107 of 152).
 - **What it costs:** planted events in 10% of cells found: 12 of 40 (0.2.0: 27).
 - **E3:** pooled over seeds and sets, default is right in 130 of 144 stage 3 mixtures (0.2.0: 126), and G1 (stage 3 part) to G6 are met, G5 only because errors of opposite sign cancel. Between three draws 2 of 38 mixtures change verdict with default, 6 of 38 with the 0.2.0 settings.
-- **DR1 and DR3: no recommendation.** With E3 the two lines disagree. This replaces the interim reading (refit on, back to the BAM's tags). **DR2:** `switch_rate` stays off, in both lines. **DR4:** no release of this commit: G1 and G5 fail on seed 1.
+- **DR1 and DR3: no recommendation as written.** With E3 the two lines disagree. Jonas keeps the refit on (DR1); for DR3 a choice per sample is proposed below. **DR2:** `switch_rate` stays off, in both lines. **DR4:** no release of this commit: G1 and G5 fail on seed 1.
 
 ## Gates, seed 1
 
@@ -59,13 +59,16 @@ X2 was picked from the truth tables, without looking at calls. Two of its chromo
 
 - **COLO829 chr18** (truth 2+1 from 20.7 to 80.3 Mb): called a mixture of 2+1 (57 to 65%) and 2+0 in all 16 new control fits, at both purities, both depths and both tag sources. It makes up most of the megabases left in COLO829 on seeds 1 to 3 (64.7 of 78.8 Mb, by the referee). This is a known subclone, not a false call. The round 1 report already named it: 1p, 10p and 18 show the same states at the same fraction, and Velazquez-Villarreal et al. 2020 (doi:10.1038/s42003-020-1044-8) describe a derivative chromosome joining these three that is absent from 12% of their single cells; here about 40% lack it. The new draws show the same split on 1p (2+1 in 60 to 68%). The truth table leaves 1p and that part of 10p blank but lists 18 as clonal 2+1, so G2 counts it against every version.
 
-| G2, Mb, default / 0.2.0 settings | n | As written | Without chr18 |
-|---|---|---|---|
-| Seed 1 | 32 | 96.6 / 336.0 (0.29) | 54.9 / 294.4 (0.19) |
-| All | 126 | 91.8 / 329.7 (0.28) | 59.1 / 297.0 (0.20) |
-| COLO829, seeds 1 to 3 | 68 | 79.2 / 349.0 (0.23) | 18.6 / 288.4 (0.06) |
+On Jonas's decision chr18 from 9.9 Mb is now blank in the truth (`make_truth.py`), and everything was scored again. The tables above are those of the old truth; no verdict changes with the new one.
 
-  The gate stays as written; its verdict is the same either way (`results/g2_known_subclone.tsv`).
+| G2, Mb, default / 0.2.0 settings | n | Old truth | chr18 out |
+|---|---|---|---|
+| Seed 1 | 32 | 96.6 / 336.0 (0.29) | 52.2 / 291.7 (0.18) |
+| All | 126 | 91.8 / 329.7 (0.28) | 56.9 / 294.8 (0.19) |
+| COLO829 | 87 | 63.1 / 339.9 (0.19) | 12.6 / 289.3 (0.04) |
+| HG008 | 39 | 155.9 / 307.1 (0.51) | the same |
+
+  G3 pooled is then 563 of 579 (0.2.0: 555 of 560), as X2 loses its events on chr18. Tables: `results/*_without_chr18.tsv`.
 - **HG008 chr20:** parts called subclonal in some controls.
 - So an event "found" on these two is weak evidence, and the low G2 megabases of X2 come partly from chr18 not being counted there. Without every X2 event that is ever called in a control, default finds 89 of 89 with f of 0.2 or more, 0.2.0 also 89 of 89 (referee).
 
@@ -106,6 +109,27 @@ Pooled as the handoff asks, over all mixtures of E1 to E4 (`results/rules_pooled
 - DR1 in HG008 misses by two fits (113, 115 needed), DR3 in HG008 by three (37, 40 needed). The fits are not independent: one draw of base reads is shared by up to 6 mixtures, and DR1 and DR2 count most mixtures twice, once per tag source.
 - DR2 fails on megabases (124% pooled, 110% allowed) and interval coverage falls (0.896 to 0.871), so it does not depend on single fits.
 
+### Can the data choose the tag source?
+
+Asked by Jonas after DR3. Six rules that use no truth were committed before their results were seen (`scripts/tag_choice.py`); each picks one source per mixture, the vote when equal. 144 mixtures; the two sources differ in outcome in 10.
+
+| Rule: take the source with | Takes the BAM's tags | Right of 144 | Right of the 10 that differ | COLO829 / HG008 | Mb |
+|---|---|---|---|---|---|
+| always tags | 144 | 130 | 6 | 89 / 41 | 54.4 |
+| always vote | 0 | 128 | 4 | 91 / 37 | 56.7 |
+| fewer flipped pieces (expected to work) | 118 | 131 | 7 | 91 / 40 | 54.1 |
+| lower phi_b | 0 | 128 | 4 | 91 / 37 | 56.7 |
+| more tagged reads | 144 | 130 | 6 | 89 / 41 | 54.4 |
+| lower distance of the first solution | 37 | 130 | 6 | 93 / 37 | 49.1 |
+| **fewer warning flags** | 15 | **133** | **9** | 93 / 40 | 54.3 |
+| less of the genome subclonal | 71 | 131 | 7 | 93 / 38 | 45.0 |
+| best possible | | 134 | 10 | 93 / 41 | 44.9 |
+
+- **The tags themselves do not tell.** Flipped pieces differ in the third decimal at most; phi_b and tagged reads always point to the same source.
+- **Agreement tells more than any choice.** Where both sources give the same solution (130 mixtures) the fit is right in 123. Where they differ (14), at least one is wrong in 13, and both in 3.
+- **Not caught:** 7 mixtures are wrong with both sources and the two agree (5 in HG008, at twice the ploidy).
+- **Limit:** the 10 mixtures come from 5 draws of base reads, and the best of six rules was picked on them. This is a proposal to test, not a result. Megabases here with chr18 out, over mixtures right with both.
+
 ## Readings asked for by name
 
 - **f = 0.1, purity 0.4** (found, 0.2.0 / default / no_allowance): COLO829 2+0 2 / 2 / 2 of 4; 2+1 4 / 0 / 4 of 6; 2+2 4 / 0 / 3 of 4; HG008 1+0 0 / 0 / 2 of 4; 2+0 0 / 0 / 2 of 2. At 0.7 the loss is in 2+1 (4 / 0 / 5 of 6) and 2+2 (4 / 1 / 4 of 4): the states where the haplotypes say little or nothing.
@@ -133,7 +157,7 @@ E3: 0 of 954 fits failed, 95 rerun at random and identical. The same agent recom
 ## For Jonas
 
 1. Do not release this commit. Evidence: G1 (dilutions) and G5 on seed 1; the loss at f of 0.1 holds in every draw.
-2. Decided by Jonas, 24 December 2026: COLO829 chr18 stays in the truth table as clonal 2+1. G2 keeps counting the subclone there, for every version alike; the figure without chr18 is given beside it.
-3. Decide DR1 and DR3. The rules give no recommendation, because the lines disagree. The differences are of the size seen between draws.
+2. Decided by Jonas, 24 December 2026: COLO829 chr18 is left out of the clonal truth; `covariate_refit` stays on (DR1).
+3. DR3, proposed: `auto` fits both sources when there is a phased VCF and a tagged BAM, keeps the one with fewer warning flags (the vote when equal), and sets a new flag when the two solutions differ. To be tested on an independent line before it becomes the default.
 4. Keep HCC1395 unseen until a candidate passes on this material. It is the only independent line, and it can be used as a first look once.
 5. Look at the lost warning flags before the next candidate.

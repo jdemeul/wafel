@@ -4,7 +4,8 @@
 COLO829: BIC-seq ratios in COLO829_somaticSV_copynumber.zip (Zenodo 7515830, GRCh37), lifted with UCSC's
 hg38ToHg19.over.chain.gz. The ratios are scaled to the copies that best fit integers at purity 1; segments more
 than 0.15 from an integer get no truth. Major and minor copies need two callers' segments (--colo829-ascat,
---colo829-wakhan) and are set where both agree with each other and with the total.
+--colo829-wakhan) and are set where both agree with each other and with the total. chr18 from 9.9 Mb gets no truth:
+part of the cells lacks one copy there (Velazquez-Villarreal et al. 2020, doi:10.1038/s42003-020-1044-8).
 HG008: GIAB draft benchmark V0.6, CNV PASS BED (chrom, start, end, total, haplotype 1, haplotype 2, id).
 
 Writes {line}.truth.tsv.gz: chrom, pos, total, major, minor.
@@ -19,6 +20,7 @@ import pandas as pd
 
 AUT = [f"chr{i}" for i in range(1, 23)]
 STEP = 10_000
+COLO829_SUBCLONAL = [("chr18", 9_900_000, 80_373_285)]  # published subclone, not clonal truth
 
 
 def look(p, start, end):
@@ -38,6 +40,13 @@ def put(grid, table, cols):
         for c in cols:
             out[c][ix[hit]] = t[c].to_numpy(float)[k[hit]]
     return pd.DataFrame(out, index=grid.index)
+
+
+def blank(g, regions):
+    """No truth in these regions."""
+    for c, start, end in regions:
+        g.loc[(g.chrom == c) & (g.pos >= start) & (g.pos < end), ["total", "major", "minor"]] = np.nan
+    return g
 
 
 def make_grid(fai, chroms):
@@ -110,7 +119,7 @@ def colo829(a):
         x, y = (put(g, t, ["major", "minor"]) for t in (ascat(a.colo829_ascat), wakhan(a.colo829_wakhan)))
         ok = (x.major == y.major) & (x.minor == y.minor) & (x.major + x.minor == g.total)
         g["major"], g["minor"] = x.major.where(ok), x.minor.where(ok)
-    return g
+    return blank(g, COLO829_SUBCLONAL)
 
 
 def hg008(a):

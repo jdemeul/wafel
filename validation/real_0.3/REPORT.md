@@ -57,7 +57,15 @@ Bold: not met.
 
 X2 was picked from the truth tables, without looking at calls. Two of its chromosomes are not clean:
 
-- **COLO829 chr18** (truth 2+1 from 20.7 to 80.3 Mb): called a mixture of 2+1 (57 to 65%) and 2+0 in all 16 new control fits, at both purities, both depths and both tag sources. It makes up most of the megabases left in COLO829 on seeds 1 to 3 (64.7 of 78.8 Mb, by the referee). Such a stable fraction does not look like noise; it may be a real subclone in this sequencing batch, or an error in the truth. Not settled here.
+- **COLO829 chr18** (truth 2+1 from 20.7 to 80.3 Mb): called a mixture of 2+1 (57 to 65%) and 2+0 in all 16 new control fits, at both purities, both depths and both tag sources. It makes up most of the megabases left in COLO829 on seeds 1 to 3 (64.7 of 78.8 Mb, by the referee). This is a known subclone, not a false call. The round 1 report already named it: 1p, 10p and 18 show the same states at the same fraction, and Velazquez-Villarreal et al. 2020 (doi:10.1038/s42003-020-1044-8) describe a derivative chromosome joining these three that is absent from 12% of their single cells; here about 40% lack it. The new draws show the same split on 1p (2+1 in 60 to 68%). The truth table leaves 1p and that part of 10p blank but lists 18 as clonal 2+1, so G2 counts it against every version.
+
+| G2, Mb, default / 0.2.0 settings | n | As written | Without chr18 |
+|---|---|---|---|
+| Seed 1 | 32 | 96.6 / 336.0 (0.29) | 54.9 / 294.4 (0.19) |
+| All | 126 | 91.8 / 329.7 (0.28) | 59.1 / 297.0 (0.20) |
+| COLO829, seeds 1 to 3 | 68 | 79.2 / 349.0 (0.23) | 18.6 / 288.4 (0.06) |
+
+  The gate stays as written; its verdict is the same either way (`results/g2_known_subclone.tsv`).
 - **HG008 chr20:** parts called subclonal in some controls.
 - So an event "found" on these two is weak evidence, and the low G2 megabases of X2 come partly from chr18 not being counted there. Without every X2 event that is ever called in a control, default finds 89 of 89 with f of 0.2 or more, 0.2.0 also 89 of 89 (referee).
 
@@ -125,7 +133,7 @@ E3: 0 of 954 fits failed, 95 rerun at random and identical. The same agent recom
 ## For Jonas
 
 1. Do not release this commit. Evidence: G1 (dilutions) and G5 on seed 1; the loss at f of 0.1 holds in every draw.
-2. Say whether COLO829 chr18 is a known subclone. If it is, it should be left out of G2 or added to the truth, for every version alike.
+2. Agree to blank COLO829 chr18 (12.2 to 79.9 Mb) in the truth table from the next round on, as 1p already is, and not to plant events there.
 3. Decide DR1 and DR3. The rules give no recommendation, because the lines disagree. The differences are of the size seen between draws.
 4. Keep HCC1395 unseen until a candidate passes on this material. It is the only independent line, and it can be used as a first look once.
 5. Look at the lost warning flags before the next candidate.

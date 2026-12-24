@@ -12,3 +12,7 @@
 - 2026-12-24, deviation: the handoff says the tests must pass; E0 was started on the evidence above.
 - 2026-12-24, **E0, G0 met**: 66 of 66 fits, purity, ploidy and subclonal megabases without any difference, all 66 segment tables identical; no tie was resolved differently. 0 failed, 1.0 core hour. Table: `results/e0_g0.tsv`.
 - 2026-12-24: `score.py` on the stored fits gives the 0.2.0 column of section 8.1 for G1: 2 of 2, 11 of 12, 32 of 38.
+- 2026-12-24, approved by Jonas: E1, E2, E4 on the chromosomes of X, E5 and E6 from stored counts, about 8 jobs and 22 core hours, cap 35.
+- 2026-12-24, deviation: the fits run through batch scripts of the round 1 kind, not through the workflow; same command line, one process per fit.
+- 2026-12-24, E4: windows drawn by `windows/pick_windows.py` (seed 20261224, truth tables only) and committed with `scripts/score_windows.py` before the first E4 fit; nobody chose them by hand. All three sets lie on X, as X2 does not exist yet; windows of different sets overlap in places, so the sets are not independent.
+- 2026-12-24, E5: the track is the hg38 replication timing table distributed with Battenberg, mean of its 15 cell lines in 10 kb bins, column `timing`; chromosomes 1 to 22 and X.

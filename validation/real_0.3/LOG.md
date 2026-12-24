@@ -16,3 +16,4 @@
 - 2026-12-24, deviation: the fits run through batch scripts of the round 1 kind, not through the workflow; same command line, one process per fit.
 - 2026-12-24, E4: windows drawn by `windows/pick_windows.py` (seed 20261224, truth tables only) and committed with `scripts/score_windows.py` before the first E4 fit; nobody chose them by hand. All three sets lie on X, as X2 does not exist yet; windows of different sets overlap in places, so the sets are not independent.
 - 2026-12-24, E5: the track is the hg38 replication timing table distributed with Battenberg, mean of its 15 cell lines in 10 kb bins, column `timing`; chromosomes 1 to 22 and X.
+- 2026-12-24: `scripts/gates.py` committed before any 0.3.0rc1 fit was scored; on the stored 0.2.0 fits it gives the 0.2.0 column of section 8.1 for G1 to G6.

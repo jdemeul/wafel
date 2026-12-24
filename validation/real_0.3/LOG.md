@@ -17,3 +17,7 @@
 - 2026-12-24, E4: windows drawn by `windows/pick_windows.py` (seed 20261224, truth tables only) and committed with `scripts/score_windows.py` before the first E4 fit; nobody chose them by hand. All three sets lie on X, as X2 does not exist yet; windows of different sets overlap in places, so the sets are not independent.
 - 2026-12-24, E5: the track is the hg38 replication timing table distributed with Battenberg, mean of its 15 cell lines in 10 kb bins, column `timing`; chromosomes 1 to 22 and X.
 - 2026-12-24: `scripts/gates.py` committed before any 0.3.0rc1 fit was scored; on the stored 0.2.0 fits it gives the 0.2.0 column of section 8.1 for G1 to G6.
+- 2026-12-24, E1, E2, E4, E5, E6 done: 946 fits, 0 failed; with scoring and a rerun of 95 fits 8 jobs, 16.4 core hours (approved: 35).
+- 2026-12-24, rule 11: gates recomputed by a separate agent from the fit outputs with its own code, without sight of `gates.py` or its output: same verdicts. 95 random fits rerun: identical.
+- 2026-12-24, E4: two HG008 windows lie in centromeric sequence (`results/windows_callable.tsv`), found after scoring. The windows were not redrawn; both readings are in the report. Proposal: ask for 90% usable bins in the normal when windows are drawn for X2.
+- 2026-12-24: `scripts/readings.py` and `scripts/undiluted_classes.py` were written after the gates had been read; they decide nothing.

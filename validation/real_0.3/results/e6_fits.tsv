@@ -1,0 +1,17 @@
+line	purity_true	depth	f	set	variant	wafel_version	purity	ploidy	ploidy_true	fit_ok	rank_true	flags	clonal_correct	main_state_correct	sub_outside_x	sub_mb_outside_x	sub_on_x	kappa	phi_b
+COLO829	1.0	0	0.0	TObamtag	default	0.3.0rc1	0.86	3.0561	3.1263	False	-	purity_restart;ambiguous	0.6964	0.9438	0.2879	601.66	0.0	1.5044	5.4354
+COLO829	1.0	0	0.0	TObamtag	v020	0.3.0rc1	0.81	3.0751	3.1263	False	-	purity_restart;ambiguous;mostly_subclonal	0.3901	0.9192	0.59	1232.81	0.0	1.4756	5.4354
+COLO829	1.0	0	0.0	TOvcftag	default	0.3.0rc1	0.9745	3.056	3.1263	True	1		0.801	0.9546	0.1878	392.34	0.0	1.5071	3.3487
+COLO829	1.0	0	0.0	TOvcftag	v020	0.3.0rc1	0.9754	3.0348	3.1263	True	1		0.6487	0.9574	0.3405	711.46	0.0	1.4756	3.3487
+COLO829	0.7	0	0.0	TObamtag	default	0.3.0rc1	0.71	3.0893	3.1263	True	1	purity_restart	0.8436	0.94	0.1388	290.02	0.0	1.4053	3.1002
+COLO829	0.7	0	0.0	TObamtag	v020	0.3.0rc1	0.72	3.1196	3.1263	True	1	purity_restart;mostly_subclonal	0.4614	0.9584	0.5208	1088.23	0.0	1.389	3.1002
+COLO829	0.7	0	0.0	TOvcftag	default	0.3.0rc1	0.74	3.0793	3.1263	True	1	purity_restart	0.892	0.9639	0.0921	192.37	0.0	1.4048	2.9808
+COLO829	0.7	0	0.0	TOvcftag	v020	0.3.0rc1	0.75	3.1014	3.1263	True	1	purity_restart	0.5287	0.9639	0.4546	949.92	0.0	1.389	2.9808
+COLO829	0.4	0	0.0	TObamtag	default	0.3.0rc1	0.76	5.0247	3.1263	False	-	purity_restart	0.0008	0.0008	0.0543	113.55	0.0	1.4272	3.5
+COLO829	0.4	0	0.0	TObamtag	v020	0.3.0rc1	0.74	5.0265	3.1263	False	-	purity_restart	0.001	0.001	0.3634	759.4	0.0	1.405	3.5
+COLO829	0.4	0	0.0	TOvcftag	default	0.3.0rc1	0.87	5.0276	3.1263	False	-		0.0003	0.0003	0.0529	110.6	0.0	1.4281	3.5559
+COLO829	0.4	0	0.0	TOvcftag	v020	0.3.0rc1	0.84	5.0372	3.1263	False	-	purity_restart	0.0007	0.0008	0.345	720.82	0.0	1.405	3.5559
+HG008	1.0	0	0.0	TObamtag	default	0.3.0rc1	0.96	1.4879	1.5041	True	1		0.8544	0.9359	0.0911	227.85	0.0	1.2748	5.6019
+HG008	1.0	0	0.0	TObamtag	v020	0.3.0rc1	0.96	1.485	1.5041	True	1		0.6189	0.9308	0.3278	819.63	0.0	1.2802	5.6019
+HG008	1.0	0	0.0	TOvcftag	default	0.3.0rc1	0.987	1.4907	1.5041	True	1		0.8857	0.9395	0.0598	149.47	0.0	1.2759	2.928
+HG008	1.0	0	0.0	TOvcftag	v020	0.3.0rc1	0.9867	1.4889	1.5041	True	1		0.7174	0.9351	0.2293	573.28	0.0	1.2802	2.928

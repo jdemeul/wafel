@@ -1,0 +1,1073 @@
+line	purity_true	depth	f	set	variant	fit_ok	chrom	start	end	mb	state	two_state	detected	cov_subclonal	state_class	frac_hat	frac_lo	frac_hi	frac_err	covered	frac_width	frac_se	bnd_err_kb	n_edges_found	call_n_maj1	call_n_min1	call_n_maj2	call_n_min2	call_frac1	call_flags	mid_call	mid_state	mid_flags	any_complex
+COLO829	0.4	30	0.0	control	default	True	chr10	50000	7590000	7.54	2+0	True	False	0.0	none									1							clonal	2+0	nan	False
+COLO829	0.4	30	0.0	control	default	True	chr10	42100000	133620000	91.52	2+0	True	False	0.0	none									0							clonal	2+0	nan	False
+COLO829	0.4	30	0.0	control	default	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.4	30	0.0	control	default	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.4	30	0.0	control	default	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.4	30	0.0	control	default	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									1							clonal	2+2	balanced	False
+COLO829	0.4	30	0.0	control	default	True	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									2							clonal	2+2	balanced	False
+COLO829	0.4	30	0.0	control	fixed	True	chr10	50000	7590000	7.54	2+0	True	False	0.0	none									1							clonal	2+0	nan	False
+COLO829	0.4	30	0.0	control	fixed	True	chr10	42100000	133620000	91.52	2+0	True	False	0.0	none									0							clonal	2+0	nan	False
+COLO829	0.4	30	0.0	control	fixed	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.4	30	0.0	control	fixed	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.4	30	0.0	control	fixed	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.4	30	0.0	control	fixed	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									1							clonal	2+2	balanced	False
+COLO829	0.4	30	0.0	control	fixed	True	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									2							clonal	2+2	balanced	False
+COLO829	0.4	30	0.0	control	no_refit	True	chr10	50000	7590000	7.54	2+0	True	False	0.0	none									1							clonal	2+0	nan	False
+COLO829	0.4	30	0.0	control	no_refit	True	chr10	42100000	133620000	91.52	2+0	True	False	0.0	none									0							clonal	2+0	nan	False
+COLO829	0.4	30	0.0	control	no_refit	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.4	30	0.0	control	no_refit	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.4	30	0.0	control	no_refit	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.4	30	0.0	control	no_refit	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									1							clonal	2+2	balanced	False
+COLO829	0.4	30	0.0	control	no_refit	True	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									2							clonal	2+2	balanced	False
+COLO829	0.4	30	0.0	control	switch	True	chr10	50000	7590000	7.54	2+0	True	False	0.0	none									1							clonal	2+0	nan	False
+COLO829	0.4	30	0.0	control	switch	True	chr10	42100000	133620000	91.52	2+0	True	False	0.0	none									0							clonal	2+0	nan	False
+COLO829	0.4	30	0.0	control	switch	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.4	30	0.0	control	switch	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.4	30	0.0	control	switch	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.4	30	0.0	control	switch	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									1							clonal	2+2	balanced	False
+COLO829	0.4	30	0.0	control	switch	True	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									2							clonal	2+2	balanced	False
+COLO829	0.4	30	0.1	X	default	True	chr10	50000	7590000	7.54	2+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	30	0.1	X	default	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.11	0.0913	0.1414	0.01	True	0.0501		280.0	1	1.0	1.0	2.0	0.0	0.89	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.1	X	default	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	30	0.1	X	default	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	30	0.1	X	default	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	30	0.1	X	default	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									1							clonal	1+1	balanced	False
+COLO829	0.4	30	0.1	X	default	True	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	30	0.1	X	fixed	True	chr10	50000	7590000	7.54	2+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	30	0.1	X	fixed	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.11	0.0913	0.1414	0.01	True	0.0501		280.0	1	1.0	1.0	2.0	0.0	0.89	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.1	X	fixed	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	30	0.1	X	fixed	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	30	0.1	X	fixed	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	30	0.1	X	fixed	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									1							clonal	1+1	balanced	False
+COLO829	0.4	30	0.1	X	fixed	True	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	30	0.1	X	no_refit	True	chr10	50000	7590000	7.54	2+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	30	0.1	X	no_refit	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.1147	0.0944	0.1463	0.0147	True	0.0519		280.0	1	1.0	1.0	2.0	0.0	0.8853	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.1	X	no_refit	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	30	0.1	X	no_refit	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	30	0.1	X	no_refit	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	30	0.1	X	no_refit	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									1							clonal	1+1	balanced	False
+COLO829	0.4	30	0.1	X	no_refit	True	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	30	0.1	X	switch	True	chr10	50000	7590000	7.54	2+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	30	0.1	X	switch	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.1176	0.0946	0.1371	0.0176	True	0.0425		280.0	1	1.0	1.0	2.0	0.0	0.8824	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.1	X	switch	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	30	0.1	X	switch	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	30	0.1	X	switch	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	30	0.1	X	switch	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									1							clonal	1+1	balanced	False
+COLO829	0.4	30	0.1	X	switch	True	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	30	0.2	X	default	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.13	0.103	0.1721	-0.07	False	0.0691		15990.0	0	1.0	1.0	2.0	0.0	0.87	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.2	X	default	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.21	0.1829	0.2419	0.01	True	0.059		360.0	0	1.0	1.0	2.0	0.0	0.79	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.2	X	default	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.1866	0.1047	0.2621	-0.0134	True	0.1574	0.0392	685.0	0	1.0	1.0	2.0	1.0	0.8134	balanced;ambiguous_pair	subclonal	1+1	balanced;ambiguous_pair	False
+COLO829	0.4	30	0.2	X	default	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.2127	0.1527	0.2641	0.0127	True	0.1114	0.0265	20645.0	0	1.0	1.0	2.0	1.0	0.7873	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.2	X	default	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.2127	0.1527	0.2641	0.0127	True	0.1114	0.0265	11375.0	0	1.0	1.0	2.0	1.0	0.7873	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.2	X	default	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.2246	0.1545	0.2947	0.0246	True	0.1402	0.0358	375.0	1	1.0	1.0	2.0	2.0	0.7754	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	30	0.2	X	default	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.2434	0.1749	0.3119	0.0434	True	0.1371	0.035	895.0	0	1.0	1.0	2.0	2.0	0.7566	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	30	0.2	X	fixed	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.13	0.103	0.1721	-0.07	False	0.0691		15990.0	0	1.0	1.0	2.0	0.0	0.87	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.2	X	fixed	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.21	0.1829	0.2419	0.01	True	0.059		360.0	0	1.0	1.0	2.0	0.0	0.79	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.2	X	fixed	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	30	0.2	X	fixed	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.1989	0.1342	0.2506	-0.0011	True	0.1164	0.0268	20645.0	0	1.0	1.0	2.0	1.0	0.8011	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.2	X	fixed	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.1989	0.1342	0.2506	-0.0011	True	0.1164	0.0268	11375.0	0	1.0	1.0	2.0	1.0	0.8011	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.2	X	fixed	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.1834	0.1143	0.2524	-0.0166	True	0.1381	0.0352	375.0	1	1.0	1.0	2.0	2.0	0.8166	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	30	0.2	X	fixed	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.2019	0.1344	0.2694	0.0019	True	0.135	0.0344	895.0	0	1.0	1.0	2.0	2.0	0.7981	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	30	0.2	X	no_refit	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.1347	0.1067	0.1782	-0.0653	False	0.0715		15990.0	0	1.0	1.0	2.0	0.0	0.8653	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.2	X	no_refit	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.22	0.1893	0.2504	0.02	True	0.0611		360.0	0	1.0	1.0	2.0	0.0	0.78	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.2	X	no_refit	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	30	0.2	X	no_refit	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.2012	0.132	0.2554	0.0012	True	0.1234	0.0281	20645.0	0	1.0	1.0	2.0	1.0	0.7988	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.2	X	no_refit	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.2012	0.132	0.2554	0.0012	True	0.1234	0.0281	11375.0	0	1.0	1.0	2.0	1.0	0.7988	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.2	X	no_refit	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.1923	0.1172	0.2674	-0.0077	True	0.1503	0.0383	375.0	1	1.0	1.0	2.0	2.0	0.8077	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	30	0.2	X	no_refit	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.1958	0.1225	0.269	-0.0042	True	0.1465	0.0374	895.0	0	1.0	1.0	2.0	2.0	0.8042	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	30	0.2	X	switch	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.1453	0.1137	0.1748	-0.0547	False	0.0611		15990.0	0	1.0	1.0	2.0	0.0	0.8547	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.2	X	switch	True	chr10	42100000	133620000	91.52	2+0	True	True	0.9924	exact	0.2047	0.1868	0.2327	0.0047	True	0.0458		280.0	1	1.0	1.0	2.0	0.0	0.7953	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.2	X	switch	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.1876	0.107	0.2638	-0.0124	True	0.1568	0.0392	685.0	0	1.0	1.0	2.0	1.0	0.8124	balanced;ambiguous_pair	subclonal	1+1	balanced;ambiguous_pair	False
+COLO829	0.4	30	0.2	X	switch	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.2017	0.1467	0.2513	0.0017	True	0.1046	0.0256	20645.0	0	1.0	1.0	2.0	1.0	0.7983	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.2	X	switch	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.2017	0.1467	0.2513	0.0017	True	0.1046	0.0256	11375.0	0	1.0	1.0	2.0	1.0	0.7983	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.2	X	switch	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.2243	0.1532	0.2954	0.0243	True	0.1422	0.0363	375.0	1	1.0	1.0	2.0	2.0	0.7757	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	30	0.2	X	switch	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.2432	0.1737	0.3128	0.0432	True	0.1392	0.0355	895.0	0	1.0	1.0	2.0	2.0	0.7568	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	30	0.3	X	default	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.21	0.1753	0.2531	-0.09	False	0.0778		15990.0	0	1.0	1.0	2.0	0.0	0.79	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.3	X	default	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.32	0.2819	0.3547	0.02	True	0.0728		360.0	0	1.0	1.0	2.0	0.0	0.68	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.3	X	default	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.2851	0.1942	0.361	-0.0149	True	0.1668	0.0388	685.0	0	1.0	1.0	2.0	1.0	0.7149	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.3	X	default	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.3015	0.2287	0.3537	0.0015	True	0.125	0.0266	20645.0	0	1.0	1.0	2.0	1.0	0.6985	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.3	X	default	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.3015	0.2287	0.3537	0.0015	True	0.125	0.0266	11375.0	0	1.0	1.0	2.0	1.0	0.6985	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.3	X	default	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.2969	0.2172	0.3766	-0.0031	True	0.1594	0.0407	375.0	1	1.0	1.0	2.0	2.0	0.7031	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	30	0.3	X	default	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.3204	0.242	0.3987	0.0204	True	0.1567	0.04	870.0	1	1.0	1.0	2.0	2.0	0.6796	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	30	0.3	X	fixed	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.2	0.1695	0.2448	-0.1	False	0.0753		15990.0	0	1.0	1.0	2.0	0.0	0.8	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.3	X	fixed	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.31	0.2726	0.343	0.01	True	0.0704		360.0	0	1.0	1.0	2.0	0.0	0.69	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.3	X	fixed	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.2738	0.1855	0.3472	-0.0262	True	0.1617	0.0375	685.0	0	1.0	1.0	2.0	1.0	0.7262	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.3	X	fixed	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.2905	0.2195	0.3409	-0.0095	True	0.1214	0.0257	20645.0	0	1.0	1.0	2.0	1.0	0.7095	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.3	X	fixed	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.2905	0.2195	0.3409	-0.0095	True	0.1214	0.0257	11375.0	0	1.0	1.0	2.0	1.0	0.7095	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.3	X	fixed	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.2827	0.2058	0.3597	-0.0173	True	0.1538	0.0392	375.0	1	1.0	1.0	2.0	2.0	0.7173	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	30	0.3	X	fixed	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.3054	0.2298	0.381	0.0054	True	0.1513	0.0386	870.0	1	1.0	1.0	2.0	2.0	0.6946	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	30	0.3	X	no_refit	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.21	0.1752	0.2531	-0.09	False	0.0778		15990.0	0	1.0	1.0	2.0	0.0	0.79	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.3	X	no_refit	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.32	0.2818	0.3546	0.02	True	0.0728		360.0	0	1.0	1.0	2.0	0.0	0.68	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.3	X	no_refit	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.2774	0.1841	0.3538	-0.0226	True	0.1698	0.0391	685.0	0	1.0	1.0	2.0	1.0	0.7226	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.3	X	no_refit	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.2975	0.2222	0.3499	-0.0025	True	0.1277	0.0267	20645.0	0	1.0	1.0	2.0	1.0	0.7025	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.3	X	no_refit	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.2975	0.2222	0.3499	-0.0025	True	0.1277	0.0267	11375.0	0	1.0	1.0	2.0	1.0	0.7025	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.3	X	no_refit	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.2977	0.2148	0.3806	-0.0023	True	0.1657	0.0423	375.0	1	1.0	1.0	2.0	2.0	0.7023	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	30	0.3	X	no_refit	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.3052	0.224	0.3864	0.0052	True	0.1624	0.0414	870.0	1	1.0	1.0	2.0	2.0	0.6948	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	30	0.3	X	switch	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.22	0.1958	0.2588	-0.08	False	0.0629	0.0274	15990.0	0	1.0	1.0	2.0	0.0	0.78	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.3	X	switch	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.3	0.2831	0.3328	0.0	True	0.0497		360.0	0	1.0	1.0	2.0	0.0	0.7	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.3	X	switch	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.3029	0.2236	0.3769	0.0029	True	0.1533	0.0376	685.0	0	1.0	1.0	2.0	1.0	0.6971	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.3	X	switch	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.2933	0.2371	0.3428	-0.0067	True	0.1057	0.0251	20645.0	0	1.0	1.0	2.0	1.0	0.7067	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.3	X	switch	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.2933	0.2371	0.3428	-0.0067	True	0.1057	0.0251	11375.0	0	1.0	1.0	2.0	1.0	0.7067	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.3	X	switch	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.3326	0.254	0.4112	0.0326	True	0.1572	0.0401	375.0	1	1.0	1.0	2.0	2.0	0.6674	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	30	0.3	X	switch	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.3557	0.2783	0.433	0.0557	True	0.1547	0.0395	870.0	1	1.0	1.0	2.0	2.0	0.6443	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	30	0.5	X	default	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	equivalent								35.0	1	1.0	0.0	2.0	1.0	0.5473	ambiguous_pair	subclonal	1+0	ambiguous_pair	False
+COLO829	0.4	30	0.5	X	default	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.56	0.4923	0.5935	0.06	True	0.1013		360.0	0	2.0	0.0	1.0	1.0	0.56	ambiguous_pair	subclonal	2+0	ambiguous_pair	False
+COLO829	0.4	30	0.5	X	default	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.5008	0.4066	0.5774	0.0008	True	0.1708	0.0388	685.0	0	2.0	1.0	1.0	1.0	0.5008	nan	subclonal	2+1	nan	False
+COLO829	0.4	30	0.5	X	default	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.5037	0.4378	0.5566	0.0037	True	0.1188	0.0269	20645.0	0	2.0	1.0	1.0	1.0	0.5037	nan	subclonal	2+1	nan	False
+COLO829	0.4	30	0.5	X	default	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.5037	0.4378	0.5566	0.0037	True	0.1188	0.0269	11375.0	0	2.0	1.0	1.0	1.0	0.5037	nan	subclonal	2+1	nan	False
+COLO829	0.4	30	0.5	X	default	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.5459	0.4643	0.6276	0.0459	True	0.1634	0.0417	375.0	1	2.0	2.0	1.0	1.0	0.5459	balanced	subclonal	2+2	balanced	False
+COLO829	0.4	30	0.5	X	default	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.557	0.4773	0.6367	0.057	True	0.1594	0.0407	845.0	1	2.0	2.0	1.0	1.0	0.557	balanced	subclonal	2+2	balanced	False
+COLO829	0.4	30	0.5	X	fixed	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	equivalent								35.0	1	1.0	0.0	2.0	1.0	0.5606	ambiguous_pair	subclonal	1+0	ambiguous_pair	False
+COLO829	0.4	30	0.5	X	fixed	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	equivalent								360.0	0	2.0	1.0	1.0	0.0	0.5056	ambiguous_pair	subclonal	2+1	ambiguous_pair	False
+COLO829	0.4	30	0.5	X	fixed	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.4654	0.3676	0.5378	-0.0346	True	0.1702	0.0367	685.0	0	1.0	1.0	2.0	1.0	0.5346	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.5	X	fixed	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.4723	0.3983	0.5225	-0.0277	True	0.1241	0.0255	20645.0	0	1.0	1.0	2.0	1.0	0.5277	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.5	X	fixed	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.4723	0.3983	0.5225	-0.0277	True	0.1241	0.0255	11375.0	0	1.0	1.0	2.0	1.0	0.5277	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.5	X	fixed	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.4926	0.4156	0.5697	-0.0074	True	0.154	0.0393	375.0	1	1.0	1.0	2.0	2.0	0.5074	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	30	0.5	X	fixed	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.503	0.4279	0.5782	0.003	True	0.1503	0.0383	845.0	1	2.0	2.0	1.0	1.0	0.503	balanced	subclonal	2+2	balanced	False
+COLO829	0.4	30	0.5	X	no_refit	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	equivalent								35.0	1	1.0	0.0	2.0	1.0	0.5505	ambiguous_pair	subclonal	1+0	ambiguous_pair	False
+COLO829	0.4	30	0.5	X	no_refit	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	equivalent								360.0	0	2.0	1.0	1.0	0.0	0.518	ambiguous_pair	subclonal	2+1	ambiguous_pair	False
+COLO829	0.4	30	0.5	X	no_refit	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.482	0.3836	0.5562	-0.018	True	0.1725	0.0375	685.0	0	1.0	1.0	2.0	1.0	0.518	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.5	X	no_refit	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.4899	0.42	0.5414	-0.0101	True	0.1214	0.0261	20645.0	0	1.0	1.0	2.0	1.0	0.5101	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.5	X	no_refit	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.4899	0.42	0.5414	-0.0101	True	0.1214	0.0261	11375.0	0	1.0	1.0	2.0	1.0	0.5101	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.5	X	no_refit	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.5294	0.4524	0.6065	0.0294	True	0.1541	0.0393	375.0	1	2.0	2.0	1.0	1.0	0.5294	balanced	subclonal	2+2	balanced	False
+COLO829	0.4	30	0.5	X	no_refit	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.5221	0.4475	0.5967	0.0221	True	0.1492	0.0381	845.0	1	2.0	2.0	1.0	1.0	0.5221	balanced	subclonal	2+2	balanced	False
+COLO829	0.4	30	0.5	X	switch	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	equivalent								35.0	1	1.0	0.0	2.0	1.0	0.5398	ambiguous_pair	subclonal	1+0	ambiguous_pair	False
+COLO829	0.4	30	0.5	X	switch	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	equivalent								360.0	0	2.0	1.0	1.0	0.0	0.5164	ambiguous_pair	subclonal	2+1	ambiguous_pair	False
+COLO829	0.4	30	0.5	X	switch	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.5156	0.4244	0.5929	0.0156	True	0.1685	0.0392	685.0	0	2.0	1.0	1.0	1.0	0.5156	nan	subclonal	2+1	nan	False
+COLO829	0.4	30	0.5	X	switch	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.5133	0.4466	0.5644	0.0133	True	0.1177	0.026	20645.0	0	2.0	1.0	1.0	1.0	0.5133	nan	subclonal	2+1	nan	False
+COLO829	0.4	30	0.5	X	switch	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.5133	0.4466	0.5644	0.0133	True	0.1177	0.026	11375.0	0	2.0	1.0	1.0	1.0	0.5133	nan	subclonal	2+1	nan	False
+COLO829	0.4	30	0.5	X	switch	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.5303	0.4486	0.612	0.0303	True	0.1633	0.0417	375.0	1	2.0	2.0	1.0	1.0	0.5303	balanced	subclonal	2+2	balanced	False
+COLO829	0.4	30	0.5	X	switch	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.541	0.4612	0.6208	0.041	True	0.1596	0.0407	845.0	1	2.0	2.0	1.0	1.0	0.541	balanced	subclonal	2+2	balanced	False
+COLO829	0.4	30	0.7	X	default	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.78	0.6495	0.8531	0.08	True	0.2037		30.0	1	2.0	0.0	1.0	1.0	0.78	nan	subclonal	2+0	nan	False
+COLO829	0.4	30	0.7	X	default	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.7876	0.6825	0.8082	0.0876	True	0.1258		360.0	0	2.0	0.0	1.0	1.0	0.7876	nan	subclonal	2+0	nan	False
+COLO829	0.4	30	0.7	X	default	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.7364	0.6299	0.8145	0.0364	True	0.1846	0.0395	685.0	0	2.0	1.0	1.0	1.0	0.7364	nan	subclonal	2+1	nan	False
+COLO829	0.4	30	0.7	X	default	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.711	0.6487	0.7644	0.011	True	0.1157	0.0271	20645.0	0	2.0	1.0	1.0	1.0	0.711	nan	subclonal	2+1	nan	False
+COLO829	0.4	30	0.7	X	default	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.711	0.6487	0.7644	0.011	True	0.1157	0.0271	11375.0	0	2.0	1.0	1.0	1.0	0.711	nan	subclonal	2+1	nan	False
+COLO829	0.4	30	0.7	X	default	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.7489	0.667	0.8307	0.0489	True	0.1637	0.0418	375.0	1	2.0	2.0	1.0	1.0	0.7489	balanced	subclonal	2+2	balanced	False
+COLO829	0.4	30	0.7	X	default	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.7552	0.6754	0.835	0.0552	True	0.1596	0.0407	435.0	2	2.0	2.0	1.0	1.0	0.7552	balanced	subclonal	2+2	balanced	False
+COLO829	0.4	30	0.7	X	fixed	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.76	0.6332	0.8318	0.06	True	0.1986		30.0	1	2.0	0.0	1.0	1.0	0.76	nan	subclonal	2+0	nan	False
+COLO829	0.4	30	0.7	X	fixed	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.7676	0.6654	0.788	0.0676	True	0.1226		360.0	0	2.0	0.0	1.0	1.0	0.7676	nan	subclonal	2+0	nan	False
+COLO829	0.4	30	0.7	X	fixed	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.7015	0.5761	0.777	0.0015	True	0.2009	0.0381	685.0	0	2.0	1.0	1.0	1.0	0.7015	nan	subclonal	2+1	nan	False
+COLO829	0.4	30	0.7	X	fixed	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.6831	0.6085	0.7349	-0.0169	True	0.1264	0.0263	20645.0	0	2.0	1.0	1.0	1.0	0.6831	nan	subclonal	2+1	nan	False
+COLO829	0.4	30	0.7	X	fixed	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.6831	0.6085	0.7349	-0.0169	True	0.1264	0.0263	11375.0	0	2.0	1.0	1.0	1.0	0.6831	nan	subclonal	2+1	nan	False
+COLO829	0.4	30	0.7	X	fixed	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.6928	0.6139	0.7717	-0.0072	True	0.1578	0.0402	375.0	1	2.0	2.0	1.0	1.0	0.6928	balanced	subclonal	2+2	balanced	False
+COLO829	0.4	30	0.7	X	fixed	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.6989	0.622	0.7758	-0.0011	True	0.1538	0.0392	435.0	2	2.0	2.0	1.0	1.0	0.6989	balanced	subclonal	2+2	balanced	False
+COLO829	0.4	30	0.7	X	no_refit	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.78	0.6495	0.8531	0.08	True	0.2037		30.0	1	2.0	0.0	1.0	1.0	0.78	nan	subclonal	2+0	nan	False
+COLO829	0.4	30	0.7	X	no_refit	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.7876	0.6825	0.8082	0.0876	True	0.1258		360.0	0	2.0	0.0	1.0	1.0	0.7876	nan	subclonal	2+0	nan	False
+COLO829	0.4	30	0.7	X	no_refit	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.7255	0.6	0.804	0.0255	True	0.2039	0.0397	685.0	0	2.0	1.0	1.0	1.0	0.7255	nan	subclonal	2+1	nan	False
+COLO829	0.4	30	0.7	X	no_refit	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.7036	0.6306	0.7574	0.0036	True	0.1267	0.0272	20645.0	0	2.0	1.0	1.0	1.0	0.7036	nan	subclonal	2+1	nan	False
+COLO829	0.4	30	0.7	X	no_refit	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.7036	0.6306	0.7574	0.0036	True	0.1267	0.0272	11375.0	0	2.0	1.0	1.0	1.0	0.7036	nan	subclonal	2+1	nan	False
+COLO829	0.4	30	0.7	X	no_refit	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.7466	0.6606	0.8325	0.0466	True	0.1719	0.0439	375.0	1	2.0	2.0	1.0	1.0	0.7466	balanced	subclonal	2+2	balanced	False
+COLO829	0.4	30	0.7	X	no_refit	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.733	0.6495	0.8165	0.033	True	0.167	0.0426	435.0	2	2.0	2.0	1.0	1.0	0.733	balanced	subclonal	2+2	balanced	False
+COLO829	0.4	30	0.7	X	switch	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.71	0.6306	0.7775	0.01	True	0.1469		30.0	1	2.0	0.0	1.0	1.0	0.71	nan	subclonal	2+0	nan	False
+COLO829	0.4	30	0.7	X	switch	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.7276	0.6734	0.7464	0.0276	True	0.0731		360.0	0	2.0	0.0	1.0	1.0	0.7276	nan	subclonal	2+0	nan	False
+COLO829	0.4	30	0.7	X	switch	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.7137	0.6208	0.7885	0.0137	True	0.1676	0.0378	685.0	0	2.0	1.0	1.0	1.0	0.7137	nan	subclonal	2+1	nan	False
+COLO829	0.4	30	0.7	X	switch	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.7305	0.6628	0.7814	0.0305	True	0.1186	0.0258	20645.0	0	2.0	1.0	1.0	1.0	0.7305	nan	subclonal	2+1	nan	False
+COLO829	0.4	30	0.7	X	switch	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.7305	0.6628	0.7814	0.0305	True	0.1186	0.0258	11375.0	0	2.0	1.0	1.0	1.0	0.7305	nan	subclonal	2+1	nan	False
+COLO829	0.4	30	0.7	X	switch	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.7398	0.6571	0.8224	0.0398	True	0.1653	0.0422	375.0	1	2.0	2.0	1.0	1.0	0.7398	balanced	subclonal	2+2	balanced	False
+COLO829	0.4	30	0.7	X	switch	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.7459	0.6652	0.8267	0.0459	True	0.1614	0.0412	435.0	2	2.0	2.0	1.0	1.0	0.7459	balanced	subclonal	2+2	balanced	False
+COLO829	0.4	30	0.5	Z	default	False	chr2	20000	88000000	87.98	2+1	True	True	1.0	wrong								465.0	1	1.0	1.0	1.0	0.0	0.6277	complex	subclonal	1+1	complex	True
+COLO829	0.4	30	0.5	Z	default	False	chr2	96000000	242110000	146.11	2+1	True	True	0.9995	wrong								955.0	0	1.0	1.0	1.0	0.0	0.6326	complex	subclonal	1+1	complex	True
+COLO829	0.4	30	0.5	Z	default	False	chr3	20000	24520000	24.5	2+0	True	True	1.0	wrong								0.0	1	1.0	0.0	1.0	1.0	0.6958	complex	subclonal	1+0	complex	True
+COLO829	0.4	30	0.5	Z	default	False	chr3	26630000	87000000	60.37	2+2	True	True	1.0	wrong								2280.0	1	1.0	1.0	0.0	0.0	0.78	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	30	0.5	Z	default	False	chr3	94000000	198100000	104.1	2+2	True	True	1.0	wrong								195.0	0	1.0	1.0	0.0	0.0	0.7846	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	30	0.5	Z	default	False	chr5	40000	46000000	45.96	2+0	True	True	1.0	wrong								570.0	0	1.0	0.0	1.0	1.0	0.7087	complex	subclonal	1+0	complex	True
+COLO829	0.4	30	0.5	Z	default	False	chr5	52000000	179640000	127.64	2+0	True	True	1.0	wrong								2045.0	0	1.0	0.0	1.0	1.0	0.6708	complex	subclonal	1+0	complex	True
+COLO829	0.4	30	0.5	Z	default	False	chr10	50000	7590000	7.54	2+0	True	True	1.0	wrong								35.0	1	1.0	0.0	1.0	1.0	0.7572	complex	subclonal	1+0	complex	True
+COLO829	0.4	30	0.5	Z	default	False	chr10	42100000	133620000	91.52	2+0	True	True	1.0	wrong								360.0	0	1.0	0.0	1.0	1.0	0.682	complex	subclonal	1+0	complex	True
+COLO829	0.4	30	0.5	Z	default	False	chr12	80000	33000000	32.92	2+1	True	True	1.0	wrong								940.0	0	1.0	1.0	1.0	0.0	0.6043	complex	subclonal	1+1	complex	True
+COLO829	0.4	30	0.5	Z	default	False	chr12	38000000	132490000	94.49	2+1	True	True	1.0	wrong								755.0	0	1.0	1.0	1.0	0.0	0.6263	complex	subclonal	1+1	complex	True
+COLO829	0.4	30	0.5	Z	default	False	chr17	490000	21740000	21.25	2+1	True	True	1.0	wrong								685.0	0	1.0	1.0	0.0	0.0	0.6628	complex	subclonal	1+1	complex	True
+COLO829	0.4	30	0.5	Z	default	False	chr17	28000000	43320000	15.32	2+1	True	True	1.0	wrong								20645.0	0	1.0	1.0	1.0	0.0	0.6352	complex	subclonal	1+1	complex	True
+COLO829	0.4	30	0.5	Z	default	False	chr17	45510000	79370000	33.86	2+1	True	True	1.0	wrong								11375.0	0	1.0	1.0	1.0	0.0	0.6352	complex	subclonal	1+1	complex	True
+COLO829	0.4	30	0.5	Z	fixed	True	chr2	20000	88000000	87.98	2+1	True	True	1.0	exact	0.4678	0.4212	0.5361	-0.0322	True	0.1149	0.04	465.0	1	1.0	1.0	2.0	1.0	0.5322	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.5	Z	fixed	True	chr2	96000000	242110000	146.11	2+1	True	True	0.9995	exact	0.5052	0.4458	0.5599	0.0052	True	0.1141	0.0387	955.0	0	2.0	1.0	1.0	1.0	0.5052	nan	subclonal	2+1	nan	False
+COLO829	0.4	30	0.5	Z	fixed	True	chr3	20000	24520000	24.5	2+0	True	True	1.0	equivalent								0.0	1	2.0	1.0	1.0	0.0	0.507	ambiguous_pair	subclonal	2+1	ambiguous_pair	False
+COLO829	0.4	30	0.5	Z	fixed	True	chr3	26630000	87000000	60.37	2+2	True	True	1.0	exact	0.474	0.4292	0.5187	-0.026	True	0.0895	0.0228	2280.0	1	1.0	1.0	2.0	2.0	0.526	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	30	0.5	Z	fixed	True	chr3	94000000	198100000	104.1	2+2	True	True	1.0	exact	0.4828	0.4415	0.5241	-0.0172	True	0.0826	0.0211	195.0	0	1.0	1.0	2.0	2.0	0.5172	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	30	0.5	Z	fixed	True	chr5	40000	46000000	45.96	2+0	True	True	1.0	equivalent								570.0	0	1.0	0.0	2.0	1.0	0.5254	ambiguous_pair	subclonal	1+0	ambiguous_pair	False
+COLO829	0.4	30	0.5	Z	fixed	True	chr5	52000000	179640000	127.64	2+0	True	True	1.0	equivalent								2045.0	0	1.0	0.0	2.0	1.0	0.5097	ambiguous_pair	subclonal	1+0	ambiguous_pair	False
+COLO829	0.4	30	0.5	Z	fixed	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	equivalent								35.0	1	1.0	0.0	2.0	1.0	0.5712	nan	subclonal	1+0	nan	False
+COLO829	0.4	30	0.5	Z	fixed	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	equivalent								360.0	0	1.0	0.0	2.0	1.0	0.5055	ambiguous_pair	subclonal	1+0	ambiguous_pair	False
+COLO829	0.4	30	0.5	Z	fixed	True	chr12	80000	33000000	32.92	2+1	True	True	1.0	exact	0.5164	0.4305	0.5702	0.0164	True	0.1397	0.0273	940.0	0	2.0	1.0	1.0	1.0	0.5164	nan	subclonal	2+1	nan	False
+COLO829	0.4	30	0.5	Z	fixed	True	chr12	38000000	132490000	94.49	2+1	True	True	1.0	exact	0.4779	0.432	0.5465	-0.0221	True	0.1145	0.0396	755.0	0	1.0	1.0	2.0	1.0	0.5221	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.5	Z	fixed	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.4656	0.3795	0.5324	-0.0344	True	0.1529	0.0339	685.0	0	1.0	1.0	2.0	1.0	0.5344	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.5	Z	fixed	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.4791	0.4253	0.5251	-0.0209	True	0.0998	0.0234	20645.0	0	1.0	1.0	2.0	1.0	0.5209	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.5	Z	fixed	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.4791	0.4253	0.5251	-0.0209	True	0.0998	0.0234	11375.0	0	1.0	1.0	2.0	1.0	0.5209	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.5	Z	no_refit	False	chr2	20000	88000000	87.98	2+1	True	True	1.0	wrong								465.0	1	1.0	1.0	1.0	0.0	0.6644	complex	subclonal	1+1	complex	True
+COLO829	0.4	30	0.5	Z	no_refit	False	chr2	96000000	242110000	146.11	2+1	True	True	0.9995	wrong								955.0	0	1.0	1.0	1.0	0.0	0.6678	complex	subclonal	1+1	complex	True
+COLO829	0.4	30	0.5	Z	no_refit	False	chr3	20000	24520000	24.5	2+0	True	True	1.0	wrong								0.0	1	1.0	0.0	1.0	1.0	0.6471	complex	subclonal	1+0	complex	True
+COLO829	0.4	30	0.5	Z	no_refit	False	chr3	26630000	87000000	60.37	2+2	True	True	1.0	wrong								2280.0	1	1.0	1.0	0.0	0.0	0.7783	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	30	0.5	Z	no_refit	False	chr3	94000000	198100000	104.1	2+2	True	True	1.0	wrong								195.0	0	1.0	1.0	0.0	0.0	0.784	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	30	0.5	Z	no_refit	False	chr5	40000	46000000	45.96	2+0	True	True	1.0	wrong								570.0	0	1.0	0.0	1.0	1.0	0.6552	complex	subclonal	1+0	complex	True
+COLO829	0.4	30	0.5	Z	no_refit	False	chr5	52000000	179640000	127.64	2+0	True	True	1.0	wrong								2045.0	0	1.0	0.0	1.0	1.0	0.6199	complex	subclonal	1+0	complex	True
+COLO829	0.4	30	0.5	Z	no_refit	False	chr10	50000	7590000	7.54	2+0	True	True	1.0	wrong								35.0	1	1.0	0.0	1.0	1.0	0.713	complex	subclonal	1+0	complex	True
+COLO829	0.4	30	0.5	Z	no_refit	False	chr10	42100000	133620000	91.52	2+0	True	True	1.0	wrong								360.0	0	1.0	0.0	1.0	1.0	0.6311	complex	subclonal	1+0	complex	True
+COLO829	0.4	30	0.5	Z	no_refit	False	chr12	80000	33000000	32.92	2+1	True	True	1.0	wrong								940.0	0	1.0	1.0	1.0	0.0	0.6387	complex	subclonal	1+1	complex	True
+COLO829	0.4	30	0.5	Z	no_refit	False	chr12	38000000	132490000	94.49	2+1	True	True	1.0	wrong								755.0	0	1.0	1.0	1.0	0.0	0.6591	complex	subclonal	1+1	complex	True
+COLO829	0.4	30	0.5	Z	no_refit	False	chr17	490000	21740000	21.25	2+1	True	True	1.0	wrong								685.0	0	1.0	1.0	0.0	0.0	0.6593	complex	subclonal	1+1	complex	True
+COLO829	0.4	30	0.5	Z	no_refit	False	chr17	28000000	43320000	15.32	2+1	True	True	1.0	wrong								20645.0	0	1.0	1.0	1.0	0.0	0.6668	complex	subclonal	1+1	complex	True
+COLO829	0.4	30	0.5	Z	no_refit	False	chr17	45510000	79370000	33.86	2+1	True	True	1.0	wrong								11375.0	0	1.0	1.0	1.0	0.0	0.6668	complex	subclonal	1+1	complex	True
+COLO829	0.4	30	0.5	Z	switch	False	chr2	20000	88000000	87.98	2+1	True	True	1.0	wrong								465.0	1	1.0	1.0	1.0	0.0	0.6709	complex	subclonal	1+1	complex	True
+COLO829	0.4	30	0.5	Z	switch	False	chr2	96000000	242110000	146.11	2+1	True	True	0.9995	wrong								955.0	0	1.0	1.0	1.0	0.0	0.6748	complex	subclonal	1+1	complex	True
+COLO829	0.4	30	0.5	Z	switch	False	chr3	20000	24520000	24.5	2+0	True	True	1.0	wrong								0.0	1	1.0	0.0	1.0	1.0	0.6149	complex	subclonal	1+0	complex	True
+COLO829	0.4	30	0.5	Z	switch	False	chr3	26630000	87000000	60.37	2+2	True	True	1.0	wrong								2280.0	1	1.0	1.0	0.0	0.0	0.7939	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	30	0.5	Z	switch	False	chr3	94000000	198100000	104.1	2+2	True	True	1.0	wrong								195.0	0	1.0	1.0	0.0	0.0	0.7981	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	30	0.5	Z	switch	False	chr5	40000	46000000	45.96	2+0	True	True	1.0	wrong								570.0	0	1.0	0.0	1.0	1.0	0.6286	complex	subclonal	1+0	complex	True
+COLO829	0.4	30	0.5	Z	switch	False	chr5	52000000	179640000	127.64	2+0	True	True	1.0	wrong								2045.0	0	1.0	0.0	1.0	1.0	0.5941	complex	subclonal	1+0	complex	True
+COLO829	0.4	30	0.5	Z	switch	False	chr10	50000	7590000	7.54	2+0	True	True	1.0	wrong								35.0	1	1.0	0.0	1.0	1.0	0.6709	complex	subclonal	1+0	complex	True
+COLO829	0.4	30	0.5	Z	switch	False	chr10	42100000	133620000	91.52	2+0	True	True	1.0	wrong								360.0	0	1.0	0.0	1.0	1.0	0.6048	complex	subclonal	1+0	complex	True
+COLO829	0.4	30	0.5	Z	switch	False	chr12	80000	33000000	32.92	2+1	True	True	1.0	wrong								940.0	0	1.0	1.0	1.0	0.0	0.6508	complex	subclonal	1+1	complex	True
+COLO829	0.4	30	0.5	Z	switch	False	chr12	38000000	132490000	94.49	2+1	True	True	1.0	wrong								755.0	0	1.0	1.0	1.0	0.0	0.6662	complex	subclonal	1+1	complex	True
+COLO829	0.4	30	0.5	Z	switch	False	chr17	490000	21740000	21.25	2+1	True	True	1.0	wrong								685.0	0	1.0	1.0	1.0	0.0	0.629	complex	subclonal	1+1	complex	True
+COLO829	0.4	30	0.5	Z	switch	False	chr17	28000000	43320000	15.32	2+1	True	True	1.0	wrong								20645.0	0	1.0	1.0	1.0	0.0	0.6584	complex	subclonal	1+1	complex	True
+COLO829	0.4	30	0.5	Z	switch	False	chr17	45510000	79370000	33.86	2+1	True	True	1.0	wrong								11375.0	0	1.0	1.0	1.0	0.0	0.6584	complex	subclonal	1+1	complex	True
+COLO829	0.7	30	0.0	control	default	True	chr10	50000	7590000	7.54	2+0	True	False	0.0	none									1							clonal	2+0	nan	False
+COLO829	0.7	30	0.0	control	default	True	chr10	42100000	133620000	91.52	2+0	True	False	0.0	none									0							clonal	2+0	nan	False
+COLO829	0.7	30	0.0	control	default	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.7	30	0.0	control	default	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.7	30	0.0	control	default	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.7	30	0.0	control	default	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									1							clonal	2+2	balanced	False
+COLO829	0.7	30	0.0	control	default	True	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									2							clonal	2+2	balanced	False
+COLO829	0.7	30	0.0	control	fixed	True	chr10	50000	7590000	7.54	2+0	True	False	0.0	none									1							clonal	2+0	nan	False
+COLO829	0.7	30	0.0	control	fixed	True	chr10	42100000	133620000	91.52	2+0	True	False	0.0	none									0							clonal	2+0	nan	False
+COLO829	0.7	30	0.0	control	fixed	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.7	30	0.0	control	fixed	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.7	30	0.0	control	fixed	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.7	30	0.0	control	fixed	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									1							clonal	2+2	balanced	False
+COLO829	0.7	30	0.0	control	fixed	True	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									2							clonal	2+2	balanced	False
+COLO829	0.7	30	0.0	control	no_refit	True	chr10	50000	7590000	7.54	2+0	True	False	0.0	none									1							clonal	2+0	nan	False
+COLO829	0.7	30	0.0	control	no_refit	True	chr10	42100000	133620000	91.52	2+0	True	False	0.0	none									0							clonal	2+0	nan	False
+COLO829	0.7	30	0.0	control	no_refit	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.7	30	0.0	control	no_refit	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.7	30	0.0	control	no_refit	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.7	30	0.0	control	no_refit	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									1							clonal	2+2	balanced	False
+COLO829	0.7	30	0.0	control	no_refit	True	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									2							clonal	2+2	balanced	False
+COLO829	0.7	30	0.0	control	switch	True	chr10	50000	7590000	7.54	2+0	True	False	0.0	none									1							clonal	2+0	nan	False
+COLO829	0.7	30	0.0	control	switch	True	chr10	42100000	133620000	91.52	2+0	True	False	0.0	none									0							clonal	2+0	nan	False
+COLO829	0.7	30	0.0	control	switch	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.7	30	0.0	control	switch	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.7	30	0.0	control	switch	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.7	30	0.0	control	switch	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									1							clonal	2+2	balanced	False
+COLO829	0.7	30	0.0	control	switch	True	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									2							clonal	2+2	balanced	False
+COLO829	0.7	30	0.1	X	default	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	wrong								15990.0	0	1.0	1.0	2.0	1.0	0.8759	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.1	X	default	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.1076	0.0876	0.1207	0.0076	True	0.0331		360.0	0	1.0	1.0	2.0	0.0	0.8924	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.1	X	default	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.7	30	0.1	X	default	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.7	30	0.1	X	default	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.7	30	0.1	X	default	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									1							clonal	1+1	balanced	False
+COLO829	0.7	30	0.1	X	default	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.1225	0.072	0.1729	0.0225	True	0.101	0.0258	870.0	0	1.0	1.0	2.0	2.0	0.8775	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	30	0.1	X	fixed	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.0724	0.0497	0.0915	-0.0276	False	0.0418		15990.0	0	1.0	1.0	2.0	0.0	0.9276	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.1	X	fixed	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.1076	0.0881	0.1215	0.0076	True	0.0333		360.0	0	1.0	1.0	2.0	0.0	0.8924	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.1	X	fixed	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.7	30	0.1	X	fixed	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.7	30	0.1	X	fixed	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.7	30	0.1	X	fixed	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									1							clonal	1+1	balanced	False
+COLO829	0.7	30	0.1	X	fixed	True	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.7	30	0.1	X	no_refit	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.0724	0.0494	0.0909	-0.0276	False	0.0415		15990.0	0	1.0	1.0	2.0	0.0	0.9276	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.1	X	no_refit	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.1076	0.0876	0.1208	0.0076	True	0.0331		360.0	0	1.0	1.0	2.0	0.0	0.8924	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.1	X	no_refit	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.7	30	0.1	X	no_refit	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.7	30	0.1	X	no_refit	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.7	30	0.1	X	no_refit	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									1							clonal	1+1	balanced	False
+COLO829	0.7	30	0.1	X	no_refit	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.111	0.0641	0.1578	0.011	True	0.0936	0.0239	870.0	0	1.0	1.0	2.0	2.0	0.889	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	30	0.1	X	switch	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.0736	0.0538	0.0916	-0.0264	False	0.0378		15990.0	0	1.0	1.0	2.0	0.0	0.9264	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.1	X	switch	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.1076	0.0923	0.1186	0.0076	True	0.0263	0.0305	360.0	0	1.0	1.0	2.0	0.0	0.8924	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.1	X	switch	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.7	30	0.1	X	switch	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.7	30	0.1	X	switch	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.7	30	0.1	X	switch	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									1							clonal	1+1	balanced	False
+COLO829	0.7	30	0.1	X	switch	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.1237	0.0743	0.1732	0.0237	True	0.0989	0.0252	870.0	0	1.0	1.0	2.0	2.0	0.8763	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	30	0.2	X	default	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.14	0.1255	0.1739	-0.06	False	0.0485	0.0346	15990.0	0	1.0	1.0	2.0	0.0	0.86	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.2	X	default	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.2	0.1812	0.2261	0.0	True	0.0449		360.0	0	1.0	1.0	2.0	0.0	0.8	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.2	X	default	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.1806	0.1264	0.2263	-0.0194	True	0.0999	0.0233	685.0	0	1.0	1.0	2.0	1.0	0.8194	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.2	X	default	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.1927	0.1484	0.2242	-0.0073	True	0.0759	0.016	20645.0	0	1.0	1.0	2.0	1.0	0.8073	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.2	X	default	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.1927	0.1484	0.2242	-0.0073	True	0.0759	0.016	11375.0	0	1.0	1.0	2.0	1.0	0.8073	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.2	X	default	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.2121	0.1579	0.2663	0.0121	True	0.1083	0.0276	375.0	1	1.0	1.0	2.0	2.0	0.7879	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	30	0.2	X	default	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.2219	0.1683	0.2756	0.0219	True	0.1073	0.0274	430.0	2	1.0	1.0	2.0	2.0	0.7781	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	30	0.2	X	fixed	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.1403	0.1262	0.175	-0.0597	False	0.0488	0.0118	15990.0	0	1.0	1.0	2.0	0.0	0.8597	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.2	X	fixed	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.2	0.1823	0.2275	0.0	True	0.0452		360.0	0	1.0	1.0	2.0	0.0	0.8	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.2	X	fixed	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.1756	0.1197	0.2216	-0.0244	True	0.1019	0.0234	685.0	0	1.0	1.0	2.0	1.0	0.8244	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.2	X	fixed	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.1905	0.1441	0.2221	-0.0095	True	0.0781	0.0161	20645.0	0	1.0	1.0	2.0	1.0	0.8095	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.2	X	fixed	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.1905	0.1441	0.2221	-0.0095	True	0.0781	0.0161	11375.0	0	1.0	1.0	2.0	1.0	0.8095	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.2	X	fixed	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.1958	0.1419	0.2497	-0.0042	True	0.1078	0.0275	375.0	1	1.0	1.0	2.0	2.0	0.8042	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	30	0.2	X	fixed	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.2056	0.1523	0.259	0.0056	True	0.1067	0.0272	430.0	2	1.0	1.0	2.0	2.0	0.7944	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	30	0.2	X	no_refit	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.14	0.1254	0.1738	-0.06	False	0.0484	0.0526	15990.0	0	1.0	1.0	2.0	0.0	0.86	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.2	X	no_refit	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.2	0.1811	0.226	0.0	True	0.0449		360.0	0	1.0	1.0	2.0	0.0	0.8	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.2	X	no_refit	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.1776	0.1236	0.2227	-0.0224	True	0.099	0.023	685.0	0	1.0	1.0	2.0	1.0	0.8224	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.2	X	no_refit	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.1916	0.1474	0.2229	-0.0084	True	0.0754	0.0159	20645.0	0	1.0	1.0	2.0	1.0	0.8084	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.2	X	no_refit	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.1916	0.1474	0.2229	-0.0084	True	0.0754	0.0159	11375.0	0	1.0	1.0	2.0	1.0	0.8084	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.2	X	no_refit	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.212	0.1613	0.2626	0.012	True	0.1012	0.0258	375.0	1	1.0	1.0	2.0	2.0	0.788	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	30	0.2	X	no_refit	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.21	0.1604	0.2597	0.01	True	0.0993	0.0253	430.0	2	1.0	1.0	2.0	2.0	0.79	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	30	0.2	X	switch	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.1976	0.1613	0.2388	-0.0024	True	0.0775		115.0	1	1.0	1.0	2.0	0.0	0.8024	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.2	X	switch	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.2024	0.1879	0.2191	0.0024	True	0.0311		360.0	0	1.0	1.0	2.0	0.0	0.7976	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.2	X	switch	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.1883	0.1378	0.2345	-0.0117	True	0.0967	0.0235	685.0	0	1.0	1.0	2.0	1.0	0.8117	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.2	X	switch	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.186	0.1495	0.2166	-0.014	True	0.0671	0.0155	20645.0	0	1.0	1.0	2.0	1.0	0.814	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.2	X	switch	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.186	0.1495	0.2166	-0.014	True	0.0671	0.0155	11375.0	0	1.0	1.0	2.0	1.0	0.814	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.2	X	switch	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.2125	0.159	0.266	0.0125	True	0.1071	0.0273	375.0	1	1.0	1.0	2.0	2.0	0.7875	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	30	0.2	X	switch	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.223	0.17	0.276	0.023	True	0.106	0.027	430.0	2	1.0	1.0	2.0	2.0	0.777	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	30	0.3	X	default	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.31	0.2598	0.3646	0.01	True	0.1048		40.0	1	1.0	1.0	2.0	0.0	0.69	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.3	X	default	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.31	0.2799	0.3378	0.01	True	0.0579		360.0	0	1.0	1.0	2.0	0.0	0.69	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.3	X	default	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.2712	0.214	0.317	-0.0288	True	0.103	0.0231	685.0	0	1.0	1.0	2.0	1.0	0.7288	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.3	X	default	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.2873	0.2398	0.319	-0.0127	True	0.0791	0.0161	20645.0	0	1.0	1.0	2.0	1.0	0.7127	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.3	X	default	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.2873	0.2398	0.319	-0.0127	True	0.0791	0.0161	11375.0	0	1.0	1.0	2.0	1.0	0.7127	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.3	X	default	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.3151	0.2606	0.3695	0.0151	True	0.109	0.0278	375.0	1	1.0	1.0	2.0	2.0	0.6849	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	30	0.3	X	default	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.3201	0.2665	0.3737	0.0201	True	0.1072	0.0274	845.0	1	1.0	1.0	2.0	2.0	0.6799	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	30	0.3	X	fixed	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.3276	0.2611	0.3665	0.0276	True	0.1054		40.0	1	1.0	1.0	2.0	0.0	0.6724	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.3	X	fixed	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.31	0.2813	0.3396	0.01	True	0.0582		360.0	0	1.0	1.0	2.0	0.0	0.69	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.3	X	fixed	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.2674	0.2066	0.3131	-0.0326	True	0.1065	0.0231	685.0	0	1.0	1.0	2.0	1.0	0.7326	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.3	X	fixed	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.2857	0.2333	0.3175	-0.0143	True	0.0841	0.0161	20645.0	0	1.0	1.0	2.0	1.0	0.7143	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.3	X	fixed	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.2857	0.2333	0.3175	-0.0143	True	0.0841	0.0161	11375.0	0	1.0	1.0	2.0	1.0	0.7143	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.3	X	fixed	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.301	0.2467	0.3553	0.001	True	0.1086	0.0277	375.0	1	1.0	1.0	2.0	2.0	0.699	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	30	0.3	X	fixed	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.306	0.2526	0.3595	0.006	True	0.1068	0.0273	845.0	1	1.0	1.0	2.0	2.0	0.694	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	30	0.3	X	no_refit	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.31	0.2597	0.3645	0.01	True	0.1048		40.0	1	1.0	1.0	2.0	0.0	0.69	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.3	X	no_refit	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.31	0.2798	0.3377	0.01	True	0.0579		360.0	0	1.0	1.0	2.0	0.0	0.69	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.3	X	no_refit	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.2671	0.208	0.3125	-0.0329	True	0.1045	0.0229	685.0	0	1.0	1.0	2.0	1.0	0.7329	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.3	X	no_refit	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.2855	0.2358	0.317	-0.0145	True	0.0812	0.016	20645.0	0	1.0	1.0	2.0	1.0	0.7145	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.3	X	no_refit	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.2855	0.2358	0.317	-0.0145	True	0.0812	0.016	11375.0	0	1.0	1.0	2.0	1.0	0.7145	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.3	X	no_refit	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.3147	0.2618	0.3677	0.0147	True	0.1059	0.027	375.0	1	1.0	1.0	2.0	2.0	0.6853	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	30	0.3	X	no_refit	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.3074	0.2558	0.359	0.0074	True	0.1033	0.0264	845.0	1	1.0	1.0	2.0	2.0	0.6926	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	30	0.3	X	switch	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.29	0.2573	0.3395	-0.01	True	0.0822		40.0	1	1.0	1.0	2.0	0.0	0.71	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.3	X	switch	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.3076	0.2829	0.3197	0.0076	True	0.0368		360.0	0	1.0	1.0	2.0	0.0	0.6924	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.3	X	switch	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.2874	0.2332	0.334	-0.0126	True	0.1007	0.0236	685.0	0	1.0	1.0	2.0	1.0	0.7126	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.3	X	switch	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.2927	0.2515	0.3237	-0.0073	True	0.0722	0.0157	20645.0	0	1.0	1.0	2.0	1.0	0.7073	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.3	X	switch	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.2927	0.2515	0.3237	-0.0073	True	0.0722	0.0157	11375.0	0	1.0	1.0	2.0	1.0	0.7073	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.3	X	switch	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.3161	0.2606	0.3717	0.0161	True	0.1111	0.0283	375.0	1	1.0	1.0	2.0	2.0	0.6839	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	30	0.3	X	switch	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.3219	0.2672	0.3766	0.0219	True	0.1094	0.0279	845.0	1	1.0	1.0	2.0	2.0	0.6781	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	30	0.5	X	default	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	equivalent								20.0	1	1.0	0.0	2.0	1.0	0.528	ambiguous_pair	subclonal	1+0	ambiguous_pair	False
+COLO829	0.7	30	0.5	X	default	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	equivalent								360.0	0	2.0	1.0	1.0	0.0	0.5177	ambiguous_pair	subclonal	2+1	ambiguous_pair	False
+COLO829	0.7	30	0.5	X	default	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.4973	0.4192	0.5474	-0.0027	True	0.1282	0.0253	685.0	0	1.0	1.0	2.0	1.0	0.5027	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.5	X	default	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.5057	0.4501	0.5398	0.0057	True	0.0897	0.0173	20645.0	0	2.0	1.0	1.0	1.0	0.5057	nan	subclonal	2+1	nan	False
+COLO829	0.7	30	0.5	X	default	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.5057	0.4501	0.5398	0.0057	True	0.0897	0.0173	11375.0	0	2.0	1.0	1.0	1.0	0.5057	nan	subclonal	2+1	nan	False
+COLO829	0.7	30	0.5	X	default	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.5127	0.4517	0.5736	0.0127	True	0.1219	0.0311	375.0	1	2.0	2.0	1.0	1.0	0.5127	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	30	0.5	X	default	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.5158	0.4559	0.5758	0.0158	True	0.1199	0.0306	850.0	1	2.0	2.0	1.0	1.0	0.5158	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	30	0.5	X	fixed	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	equivalent								20.0	1	1.0	0.0	2.0	1.0	0.5375	ambiguous_pair	subclonal	1+0	ambiguous_pair	False
+COLO829	0.7	30	0.5	X	fixed	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	equivalent								360.0	0	2.0	1.0	1.0	0.0	0.5079	ambiguous_pair	subclonal	2+1	ambiguous_pair	False
+COLO829	0.7	30	0.5	X	fixed	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.4928	0.4073	0.5427	-0.0072	True	0.1353	0.0252	685.0	0	1.0	1.0	2.0	1.0	0.5072	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.5	X	fixed	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.5032	0.4391	0.5372	0.0032	True	0.0981	0.0172	20645.0	0	2.0	1.0	1.0	1.0	0.5032	nan	subclonal	2+1	nan	False
+COLO829	0.7	30	0.5	X	fixed	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.5032	0.4391	0.5372	0.0032	True	0.0981	0.0172	11375.0	0	2.0	1.0	1.0	1.0	0.5032	nan	subclonal	2+1	nan	False
+COLO829	0.7	30	0.5	X	fixed	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.4995	0.439	0.5601	-0.0005	True	0.1211	0.0309	375.0	1	1.0	1.0	2.0	2.0	0.5005	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	30	0.5	X	fixed	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.5026	0.4431	0.5622	0.0026	True	0.1191	0.0304	850.0	1	2.0	2.0	1.0	1.0	0.5026	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	30	0.5	X	no_refit	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	equivalent								20.0	1	1.0	0.0	2.0	1.0	0.5303	ambiguous_pair	subclonal	1+0	ambiguous_pair	False
+COLO829	0.7	30	0.5	X	no_refit	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	equivalent								360.0	0	2.0	1.0	1.0	0.0	0.5185	ambiguous_pair	subclonal	2+1	ambiguous_pair	False
+COLO829	0.7	30	0.5	X	no_refit	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.4905	0.4063	0.5399	-0.0095	True	0.1336	0.0249	685.0	0	1.0	1.0	2.0	1.0	0.5095	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.5	X	no_refit	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.5017	0.4418	0.5355	0.0017	True	0.0937	0.0171	20645.0	0	2.0	1.0	1.0	1.0	0.5017	nan	subclonal	2+1	nan	False
+COLO829	0.7	30	0.5	X	no_refit	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.5017	0.4418	0.5355	0.0017	True	0.0937	0.0171	11375.0	0	2.0	1.0	1.0	1.0	0.5017	nan	subclonal	2+1	nan	False
+COLO829	0.7	30	0.5	X	no_refit	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.5119	0.4527	0.5712	0.0119	True	0.1185	0.0302	375.0	1	2.0	2.0	1.0	1.0	0.5119	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	30	0.5	X	no_refit	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.5006	0.4428	0.5583	0.0006	True	0.1155	0.0295	850.0	1	2.0	2.0	1.0	1.0	0.5006	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	30	0.5	X	switch	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	equivalent								20.0	1	1.0	0.0	2.0	1.0	0.5245	ambiguous_pair	subclonal	1+0	ambiguous_pair	False
+COLO829	0.7	30	0.5	X	switch	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	equivalent								360.0	0	2.0	1.0	1.0	0.0	0.5206	ambiguous_pair	subclonal	2+1	ambiguous_pair	False
+COLO829	0.7	30	0.5	X	switch	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.4955	0.4307	0.5436	-0.0045	True	0.1129	0.0243	685.0	0	1.0	1.0	2.0	1.0	0.5045	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.5	X	switch	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.5149	0.4623	0.5477	0.0149	True	0.0854	0.0166	20645.0	0	2.0	1.0	1.0	1.0	0.5149	nan	subclonal	2+1	nan	False
+COLO829	0.7	30	0.5	X	switch	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.5149	0.4623	0.5477	0.0149	True	0.0854	0.0166	11375.0	0	2.0	1.0	1.0	1.0	0.5149	nan	subclonal	2+1	nan	False
+COLO829	0.7	30	0.5	X	switch	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.5132	0.4529	0.5735	0.0132	True	0.1206	0.0308	375.0	1	2.0	2.0	1.0	1.0	0.5132	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	30	0.5	X	switch	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.5177	0.4583	0.5772	0.0177	True	0.1189	0.0303	315.0	2	2.0	2.0	1.0	1.0	0.5177	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	30	0.7	X	default	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.75	0.6476	0.7995	0.05	True	0.1519		20.0	1	2.0	0.0	1.0	1.0	0.75	nan	subclonal	2+0	nan	False
+COLO829	0.7	30	0.7	X	default	True	chr10	42100000	133620000	91.52	2+0	True	True	0.982	exact	0.76	0.6764	0.7871	0.06	True	0.1108		360.0	0	2.0	0.0	1.0	1.0	0.76	nan	subclonal	2+0	nan	False
+COLO829	0.7	30	0.7	X	default	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.7313	0.6275	0.7865	0.0313	True	0.159	0.0279	685.0	0	2.0	1.0	1.0	1.0	0.7313	nan	subclonal	2+1	nan	False
+COLO829	0.7	30	0.7	X	default	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.763	0.6715	0.8009	0.063	True	0.1294	0.0192	20645.0	0	2.0	1.0	1.0	1.0	0.763	nan	subclonal	2+1	nan	False
+COLO829	0.7	30	0.7	X	default	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.763	0.6715	0.8009	0.063	True	0.1294	0.0192	11375.0	0	2.0	1.0	1.0	1.0	0.763	nan	subclonal	2+1	nan	False
+COLO829	0.7	30	0.7	X	default	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.7146	0.6447	0.7845	0.0146	True	0.1397	0.0356	375.0	1	2.0	2.0	1.0	1.0	0.7146	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	30	0.7	X	default	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.7106	0.6419	0.7794	0.0106	True	0.1375	0.0351	315.0	2	2.0	2.0	1.0	1.0	0.7106	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	30	0.7	X	fixed	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.7676	0.6513	0.804	0.0676	True	0.1527		20.0	1	2.0	0.0	1.0	1.0	0.7676	nan	subclonal	2+0	nan	False
+COLO829	0.7	30	0.7	X	fixed	True	chr10	42100000	133620000	91.52	2+0	True	True	0.982	exact	0.7776	0.6802	0.7916	0.0776	True	0.1114		360.0	0	2.0	0.0	1.0	1.0	0.7776	nan	subclonal	2+0	nan	False
+COLO829	0.7	30	0.7	X	fixed	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.7274	0.6102	0.785	0.0274	True	0.1748	0.062	685.0	0	2.0	1.0	1.0	1.0	0.7274	nan	subclonal	2+1	nan	False
+COLO829	0.7	30	0.7	X	fixed	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.7635	0.6507	0.8022	0.0635	True	0.1515	0.0494	20645.0	0	2.0	1.0	1.0	1.0	0.7635	nan	subclonal	2+1	nan	False
+COLO829	0.7	30	0.7	X	fixed	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.7635	0.6507	0.8022	0.0635	True	0.1515	0.0494	11375.0	0	2.0	1.0	1.0	1.0	0.7635	nan	subclonal	2+1	nan	False
+COLO829	0.7	30	0.7	X	fixed	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.7018	0.6321	0.7715	0.0018	True	0.1394	0.0356	375.0	1	2.0	2.0	1.0	1.0	0.7018	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	30	0.7	X	fixed	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.6979	0.6293	0.7665	-0.0021	True	0.1372	0.035	315.0	2	2.0	2.0	1.0	1.0	0.6979	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	30	0.7	X	no_refit	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.75	0.648	0.8	0.05	True	0.1519		20.0	1	2.0	0.0	1.0	1.0	0.75	nan	subclonal	2+0	nan	False
+COLO829	0.7	30	0.7	X	no_refit	True	chr10	42100000	133620000	91.52	2+0	True	True	0.982	exact	0.76	0.6768	0.7876	0.06	True	0.1108		360.0	0	2.0	0.0	1.0	1.0	0.76	nan	subclonal	2+0	nan	False
+COLO829	0.7	30	0.7	X	no_refit	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.7181	0.6036	0.7799	0.0181	True	0.1762	0.062	685.0	0	2.0	1.0	1.0	1.0	0.7181	nan	subclonal	2+1	nan	False
+COLO829	0.7	30	0.7	X	no_refit	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.7528	0.6469	0.7905	0.0528	True	0.1436	0.0191	20645.0	0	2.0	1.0	1.0	1.0	0.7528	nan	subclonal	2+1	nan	False
+COLO829	0.7	30	0.7	X	no_refit	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.7528	0.6469	0.7905	0.0528	True	0.1436	0.0191	11375.0	0	2.0	1.0	1.0	1.0	0.7528	nan	subclonal	2+1	nan	False
+COLO829	0.7	30	0.7	X	no_refit	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.7133	0.643	0.7836	0.0133	True	0.1406	0.0359	375.0	1	2.0	2.0	1.0	1.0	0.7133	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	30	0.7	X	no_refit	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.692	0.6234	0.7607	-0.008	True	0.1373	0.035	315.0	2	2.0	2.0	1.0	1.0	0.692	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	30	0.7	X	switch	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.7	0.6456	0.7469	0.0	True	0.1013		20.0	1	2.0	0.0	1.0	1.0	0.7	nan	subclonal	2+0	nan	False
+COLO829	0.7	30	0.7	X	switch	True	chr10	42100000	133620000	91.52	2+0	True	True	0.9917	exact	0.71	0.6779	0.7386	0.01	True	0.0607		360.0	0	2.0	0.0	1.0	1.0	0.71	nan	subclonal	2+0	nan	False
+COLO829	0.7	30	0.7	X	switch	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.7126	0.6311	0.7653	0.0126	True	0.1342	0.0266	685.0	0	2.0	1.0	1.0	1.0	0.7126	nan	subclonal	2+1	nan	False
+COLO829	0.7	30	0.7	X	switch	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.7529	0.6783	0.789	0.0529	True	0.1107	0.0183	20645.0	0	2.0	1.0	1.0	1.0	0.7529	nan	subclonal	2+1	nan	False
+COLO829	0.7	30	0.7	X	switch	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.7529	0.6783	0.789	0.0529	True	0.1107	0.0183	11375.0	0	2.0	1.0	1.0	1.0	0.7529	nan	subclonal	2+1	nan	False
+COLO829	0.7	30	0.7	X	switch	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.7144	0.6436	0.7852	0.0144	True	0.1415	0.0361	375.0	1	2.0	2.0	1.0	1.0	0.7144	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	30	0.7	X	switch	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.7105	0.6408	0.7802	0.0105	True	0.1394	0.0356	315.0	2	2.0	2.0	1.0	1.0	0.7105	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	30	0.5	Z	default	False	chr2	20000	88000000	87.98	2+1	True	True	1.0	wrong								465.0	1	1.0	1.0	1.0	0.0	0.6501	complex	subclonal	1+1	complex	True
+COLO829	0.7	30	0.5	Z	default	False	chr2	96000000	242110000	146.11	2+1	True	True	0.9995	wrong								955.0	0	1.0	1.0	1.0	0.0	0.6514	complex	subclonal	1+1	complex	True
+COLO829	0.7	30	0.5	Z	default	False	chr3	20000	24520000	24.5	2+0	True	True	1.0	wrong								0.0	1	1.0	0.0	1.0	1.0	0.6803	complex	subclonal	1+0	complex	True
+COLO829	0.7	30	0.5	Z	default	False	chr3	26630000	87000000	60.37	2+2	True	True	1.0	wrong								2280.0	1	1.0	1.0	0.0	0.0	0.7682	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	30	0.5	Z	default	False	chr3	94000000	198100000	104.1	2+2	True	True	1.0	wrong								200.0	0	1.0	1.0	0.0	0.0	0.7725	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	30	0.5	Z	default	False	chr5	40000	46000000	45.96	2+0	True	True	1.0	wrong								565.0	0	1.0	0.0	1.0	1.0	0.6797	complex	subclonal	1+0	complex	True
+COLO829	0.7	30	0.5	Z	default	False	chr5	52000000	179640000	127.64	2+0	True	True	1.0	wrong								1805.0	0	1.0	0.0	1.0	1.0	0.6629	complex	subclonal	1+0	complex	True
+COLO829	0.7	30	0.5	Z	default	False	chr10	50000	7590000	7.54	2+0	True	True	1.0	wrong								20.0	1	1.0	0.0	1.0	1.0	0.7272	complex	subclonal	1+0	complex	True
+COLO829	0.7	30	0.5	Z	default	False	chr10	42100000	133620000	91.52	2+0	True	True	1.0	wrong								360.0	0	1.0	0.0	1.0	1.0	0.6723	complex	subclonal	1+0	complex	True
+COLO829	0.7	30	0.5	Z	default	False	chr12	80000	33000000	32.92	2+1	True	True	1.0	wrong								920.0	0	1.0	1.0	1.0	0.0	0.6372	complex	subclonal	1+1	complex	True
+COLO829	0.7	30	0.5	Z	default	False	chr12	38000000	132490000	94.49	2+1	True	True	1.0	wrong								755.0	0	1.0	1.0	1.0	0.0	0.6503	complex	subclonal	1+1	complex	True
+COLO829	0.7	30	0.5	Z	default	False	chr17	490000	21740000	21.25	2+1	True	True	1.0	wrong								685.0	0	1.0	1.0	1.0	0.0	0.6267	complex	subclonal	1+1	complex	True
+COLO829	0.7	30	0.5	Z	default	False	chr17	28000000	43320000	15.32	2+1	True	True	1.0	wrong								20645.0	0	1.0	1.0	1.0	0.0	0.6549	complex	subclonal	1+1	complex	True
+COLO829	0.7	30	0.5	Z	default	False	chr17	45510000	79370000	33.86	2+1	True	True	1.0	wrong								11375.0	0	1.0	1.0	1.0	0.0	0.6549	complex	subclonal	1+1	complex	True
+COLO829	0.7	30	0.5	Z	fixed	True	chr2	20000	88000000	87.98	2+1	True	True	1.0	exact	0.4684	0.4411	0.5475	-0.0316	True	0.1064	0.0432	465.0	1	1.0	1.0	2.0	1.0	0.5316	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.5	Z	fixed	True	chr2	96000000	242110000	146.11	2+1	True	True	0.9995	exact	0.505	0.4569	0.5672	0.005	True	0.1103	0.0432	955.0	0	2.0	1.0	1.0	1.0	0.505	nan	subclonal	2+1	nan	False
+COLO829	0.7	30	0.5	Z	fixed	True	chr3	20000	24520000	24.5	2+0	True	True	1.0	equivalent								0.0	1	2.0	1.0	1.0	0.0	0.5046	ambiguous_pair	subclonal	2+1	ambiguous_pair	False
+COLO829	0.7	30	0.5	Z	fixed	True	chr3	26630000	87000000	60.37	2+2	True	True	1.0	exact	0.4738	0.4246	0.5229	-0.0262	True	0.0983	0.0251	2280.0	1	1.0	1.0	2.0	2.0	0.5262	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	30	0.5	Z	fixed	True	chr3	94000000	198100000	104.1	2+2	True	True	1.0	exact	0.4824	0.4343	0.5305	-0.0176	True	0.0962	0.0245	200.0	0	1.0	1.0	2.0	2.0	0.5176	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	30	0.5	Z	fixed	True	chr5	40000	46000000	45.96	2+0	True	True	1.0	equivalent								565.0	0	1.0	0.0	2.0	1.0	0.5124	ambiguous_pair	subclonal	1+0	ambiguous_pair	False
+COLO829	0.7	30	0.5	Z	fixed	True	chr5	52000000	179640000	127.64	2+0	True	True	1.0	equivalent								1805.0	0	1.0	0.0	2.0	1.0	0.5055	ambiguous_pair	subclonal	1+0	ambiguous_pair	False
+COLO829	0.7	30	0.5	Z	fixed	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	equivalent								20.0	1	1.0	0.0	2.0	1.0	0.5473	nan	subclonal	1+0	nan	False
+COLO829	0.7	30	0.5	Z	fixed	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	equivalent								360.0	0	1.0	0.0	2.0	1.0	0.502	ambiguous_pair	subclonal	1+0	ambiguous_pair	False
+COLO829	0.7	30	0.5	Z	fixed	True	chr12	80000	33000000	32.92	2+1	True	True	1.0	exact	0.5047	0.4224	0.5476	0.0047	True	0.1252	0.0469	920.0	0	2.0	1.0	1.0	1.0	0.5047	nan	subclonal	2+1	nan	False
+COLO829	0.7	30	0.5	Z	fixed	True	chr12	38000000	132490000	94.49	2+1	True	True	1.0	exact	0.4763	0.4452	0.5528	-0.0237	True	0.1076	0.0431	755.0	0	1.0	1.0	2.0	1.0	0.5237	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.5	Z	fixed	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.4882	0.4014	0.5367	-0.0118	True	0.1354	0.0245	685.0	0	1.0	1.0	2.0	1.0	0.5118	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.5	Z	fixed	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.5014	0.4354	0.5349	0.0014	True	0.0995	0.0169	20645.0	0	2.0	1.0	1.0	1.0	0.5014	nan	subclonal	2+1	nan	False
+COLO829	0.7	30	0.5	Z	fixed	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.5014	0.4354	0.5349	0.0014	True	0.0995	0.0169	11375.0	0	2.0	1.0	1.0	1.0	0.5014	nan	subclonal	2+1	nan	False
+COLO829	0.7	30	0.5	Z	no_refit	False	chr2	20000	88000000	87.98	2+1	True	True	1.0	wrong								465.0	1	1.0	1.0	1.0	0.0	0.6651	complex	subclonal	1+1	complex	True
+COLO829	0.7	30	0.5	Z	no_refit	False	chr2	96000000	242110000	146.11	2+1	True	True	0.9995	wrong								955.0	0	1.0	1.0	1.0	0.0	0.6663	complex	subclonal	1+1	complex	True
+COLO829	0.7	30	0.5	Z	no_refit	False	chr3	20000	24520000	24.5	2+0	True	True	1.0	wrong								0.0	1	1.0	0.0	1.0	1.0	0.6525	complex	subclonal	1+0	complex	True
+COLO829	0.7	30	0.5	Z	no_refit	False	chr3	26630000	87000000	60.37	2+2	True	True	1.0	wrong								2280.0	1	1.0	1.0	0.0	0.0	0.7807	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	30	0.5	Z	no_refit	False	chr3	94000000	198100000	104.1	2+2	True	True	1.0	wrong								200.0	0	1.0	1.0	0.0	0.0	0.7862	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	30	0.5	Z	no_refit	False	chr5	40000	46000000	45.96	2+0	True	True	1.0	wrong								565.0	0	1.0	0.0	1.0	1.0	0.652	complex	subclonal	1+0	complex	True
+COLO829	0.7	30	0.5	Z	no_refit	False	chr5	52000000	179640000	127.64	2+0	True	True	1.0	wrong								1805.0	0	1.0	0.0	1.0	1.0	0.6367	complex	subclonal	1+0	complex	True
+COLO829	0.7	30	0.5	Z	no_refit	False	chr10	50000	7590000	7.54	2+0	True	True	1.0	wrong								20.0	1	1.0	0.0	1.0	1.0	0.6984	complex	subclonal	1+0	complex	True
+COLO829	0.7	30	0.5	Z	no_refit	False	chr10	42100000	133620000	91.52	2+0	True	True	1.0	wrong								360.0	0	1.0	0.0	1.0	1.0	0.6459	complex	subclonal	1+0	complex	True
+COLO829	0.7	30	0.5	Z	no_refit	False	chr12	80000	33000000	32.92	2+1	True	True	1.0	wrong								920.0	0	1.0	1.0	1.0	0.0	0.654	complex	subclonal	1+1	complex	True
+COLO829	0.7	30	0.5	Z	no_refit	False	chr12	38000000	132490000	94.49	2+1	True	True	1.0	wrong								755.0	0	1.0	1.0	1.0	0.0	0.6651	complex	subclonal	1+1	complex	True
+COLO829	0.7	30	0.5	Z	no_refit	False	chr17	490000	21740000	21.25	2+1	True	True	1.0	wrong								685.0	0	1.0	1.0	1.0	0.0	0.6409	complex	subclonal	1+1	complex	True
+COLO829	0.7	30	0.5	Z	no_refit	False	chr17	28000000	43320000	15.32	2+1	True	True	1.0	wrong								20645.0	0	1.0	1.0	1.0	0.0	0.6686	complex	subclonal	1+1	complex	True
+COLO829	0.7	30	0.5	Z	no_refit	False	chr17	45510000	79370000	33.86	2+1	True	True	1.0	wrong								11375.0	0	1.0	1.0	1.0	0.0	0.6686	complex	subclonal	1+1	complex	True
+COLO829	0.7	30	0.5	Z	switch	False	chr2	20000	88000000	87.98	2+1	True	True	1.0	wrong								1190.0	0	1.0	1.0	1.0	0.0	0.6485	complex	subclonal	1+1	complex	True
+COLO829	0.7	30	0.5	Z	switch	False	chr2	96000000	242110000	146.11	2+1	True	True	0.9995	wrong								955.0	0	1.0	1.0	1.0	0.0	0.6544	complex	subclonal	1+1	complex	True
+COLO829	0.7	30	0.5	Z	switch	False	chr3	20000	24520000	24.5	2+0	True	True	1.0	wrong								0.0	1	1.0	0.0	1.0	1.0	0.6738	complex	subclonal	1+0	complex	True
+COLO829	0.7	30	0.5	Z	switch	False	chr3	26630000	87000000	60.37	2+2	True	True	1.0	wrong								2280.0	1	1.0	1.0	0.0	0.0	0.7614	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	30	0.5	Z	switch	False	chr3	94000000	198100000	104.1	2+2	True	True	1.0	wrong								200.0	0	1.0	1.0	0.0	0.0	0.7658	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	30	0.5	Z	switch	False	chr5	40000	46000000	45.96	2+0	True	True	1.0	wrong								565.0	0	1.0	0.0	1.0	1.0	0.6766	complex	subclonal	1+0	complex	True
+COLO829	0.7	30	0.5	Z	switch	False	chr5	52000000	179640000	127.64	2+0	True	True	1.0	wrong								1805.0	0	1.0	0.0	1.0	1.0	0.6562	complex	subclonal	1+0	complex	True
+COLO829	0.7	30	0.5	Z	switch	False	chr10	50000	7590000	7.54	2+0	True	True	1.0	wrong								20.0	1	1.0	0.0	1.0	1.0	0.7221	complex	subclonal	1+0	complex	True
+COLO829	0.7	30	0.5	Z	switch	False	chr10	42100000	133620000	91.52	2+0	True	True	1.0	wrong								360.0	0	1.0	0.0	1.0	1.0	0.6662	complex	subclonal	1+0	complex	True
+COLO829	0.7	30	0.5	Z	switch	False	chr12	80000	33000000	32.92	2+1	True	True	1.0	wrong								920.0	0	1.0	1.0	1.0	0.0	0.641	complex	subclonal	1+1	complex	True
+COLO829	0.7	30	0.5	Z	switch	False	chr12	38000000	132490000	94.49	2+1	True	True	1.0	wrong								755.0	0	1.0	1.0	1.0	0.0	0.6502	complex	subclonal	1+1	complex	True
+COLO829	0.7	30	0.5	Z	switch	False	chr17	490000	21740000	21.25	2+1	True	True	1.0	wrong								685.0	0	1.0	1.0	1.0	0.0	0.6192	complex	subclonal	1+1	complex	True
+COLO829	0.7	30	0.5	Z	switch	False	chr17	28000000	43320000	15.32	2+1	True	True	1.0	wrong								20645.0	0	1.0	1.0	1.0	0.0	0.6412	complex	subclonal	1+1	complex	True
+COLO829	0.7	30	0.5	Z	switch	False	chr17	45510000	79370000	33.86	2+1	True	True	1.0	wrong								11375.0	0	1.0	1.0	1.0	0.0	0.6412	complex	subclonal	1+1	complex	True
+COLO829	0.4	20	0.0	control	default	True	chr10	50000	7590000	7.54	2+0	True	False	0.0	none									1							clonal	2+0	nan	False
+COLO829	0.4	20	0.0	control	default	True	chr10	42100000	133620000	91.52	2+0	True	False	0.0	none									0							clonal	2+0	nan	False
+COLO829	0.4	20	0.0	control	default	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.4	20	0.0	control	default	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.4	20	0.0	control	default	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.4	20	0.0	control	default	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									1							clonal	2+2	balanced	False
+COLO829	0.4	20	0.0	control	default	True	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									2							clonal	2+2	balanced	False
+COLO829	0.4	20	0.0	control	fixed	True	chr10	50000	7590000	7.54	2+0	True	False	0.0	none									1							clonal	2+0	nan	False
+COLO829	0.4	20	0.0	control	fixed	True	chr10	42100000	133620000	91.52	2+0	True	False	0.0	none									0							clonal	2+0	nan	False
+COLO829	0.4	20	0.0	control	fixed	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.4	20	0.0	control	fixed	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.4	20	0.0	control	fixed	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.4	20	0.0	control	fixed	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									1							clonal	2+2	balanced	False
+COLO829	0.4	20	0.0	control	fixed	True	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									2							clonal	2+2	balanced	False
+COLO829	0.4	20	0.0	control	no_refit	True	chr10	50000	7590000	7.54	2+0	True	False	0.0	none									1							clonal	2+0	nan	False
+COLO829	0.4	20	0.0	control	no_refit	True	chr10	42100000	133620000	91.52	2+0	True	False	0.0	none									0							clonal	2+0	nan	False
+COLO829	0.4	20	0.0	control	no_refit	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.4	20	0.0	control	no_refit	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.4	20	0.0	control	no_refit	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.4	20	0.0	control	no_refit	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									1							clonal	2+2	balanced	False
+COLO829	0.4	20	0.0	control	no_refit	True	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									2							clonal	2+2	balanced	False
+COLO829	0.4	20	0.0	control	switch	True	chr10	50000	7590000	7.54	2+0	True	False	0.0	none									1							clonal	2+0	nan	False
+COLO829	0.4	20	0.0	control	switch	True	chr10	42100000	133620000	91.52	2+0	True	False	0.0	none									0							clonal	2+0	nan	False
+COLO829	0.4	20	0.0	control	switch	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.4	20	0.0	control	switch	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.4	20	0.0	control	switch	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.4	20	0.0	control	switch	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									1							clonal	2+2	balanced	False
+COLO829	0.4	20	0.0	control	switch	True	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									2							clonal	2+2	balanced	False
+COLO829	0.4	20	0.1	X	default	True	chr10	50000	7590000	7.54	2+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	20	0.1	X	default	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.1276	0.0937	0.1549	0.0276	True	0.0611		360.0	0	1.0	1.0	2.0	0.0	0.8724	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.1	X	default	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	20	0.1	X	default	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	20	0.1	X	default	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	20	0.1	X	default	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	20	0.1	X	default	True	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									1							clonal	1+1	balanced	False
+COLO829	0.4	20	0.1	X	fixed	True	chr10	50000	7590000	7.54	2+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	20	0.1	X	fixed	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.1118	0.0901	0.1489	0.0118	True	0.0588	0.0936	360.0	0	1.0	1.0	2.0	0.0	0.8882	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.1	X	fixed	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	20	0.1	X	fixed	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	20	0.1	X	fixed	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	20	0.1	X	fixed	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	20	0.1	X	fixed	True	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									1							clonal	1+1	balanced	False
+COLO829	0.4	20	0.1	X	no_refit	True	chr10	50000	7590000	7.54	2+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	20	0.1	X	no_refit	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.1276	0.0929	0.1536	0.0276	True	0.0606		360.0	0	1.0	1.0	2.0	0.0	0.8724	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.1	X	no_refit	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	20	0.1	X	no_refit	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	20	0.1	X	no_refit	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	20	0.1	X	no_refit	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	20	0.1	X	no_refit	True	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									1							clonal	1+1	balanced	False
+COLO829	0.4	20	0.1	X	switch	True	chr10	50000	7590000	7.54	2+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	20	0.1	X	switch	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.1276	0.1003	0.153	0.0276	False	0.0526		360.0	0	1.0	1.0	2.0	0.0	0.8724	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.1	X	switch	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	20	0.1	X	switch	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	20	0.1	X	switch	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	20	0.1	X	switch	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	20	0.1	X	switch	True	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									1							clonal	1+1	balanced	False
+COLO829	0.4	20	0.2	X	default	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.15	0.1168	0.202	-0.05	True	0.0852		15995.0	0	1.0	1.0	2.0	0.0	0.85	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.2	X	default	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.21	0.1784	0.2459	0.01	True	0.0676		360.0	0	1.0	1.0	2.0	0.0	0.79	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.2	X	default	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	20	0.2	X	default	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.2234	0.1484	0.2874	0.0234	True	0.1391	0.0332	20645.0	0	1.0	1.0	2.0	1.0	0.7766	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.2	X	default	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.2234	0.1484	0.2874	0.0234	True	0.1391	0.0332	11375.0	0	1.0	1.0	2.0	1.0	0.7766	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.2	X	default	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.2168	0.145	0.2886	0.0168	True	0.1436	0.0366	670.0	0	1.0	1.0	2.0	2.0	0.7832	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	20	0.2	X	default	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.2328	0.1629	0.3028	0.0328	True	0.1399	0.0357	870.0	0	1.0	1.0	2.0	2.0	0.7672	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	20	0.2	X	fixed	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.15	0.1132	0.1958	-0.05	False	0.0826		15995.0	0	1.0	1.0	2.0	0.0	0.85	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.2	X	fixed	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.2	0.1729	0.2384	0.0	True	0.0655		360.0	0	1.0	1.0	2.0	0.0	0.8	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.2	X	fixed	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	20	0.2	X	fixed	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.2106	0.1363	0.2728	0.0106	True	0.1365	0.0324	20645.0	0	1.0	1.0	2.0	1.0	0.7894	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.2	X	fixed	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.2106	0.1363	0.2728	0.0106	True	0.1365	0.0324	11375.0	0	1.0	1.0	2.0	1.0	0.7894	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.2	X	fixed	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.1986	0.1293	0.2679	-0.0014	True	0.1386	0.0354	670.0	0	1.0	1.0	2.0	2.0	0.8014	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	20	0.2	X	fixed	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.214	0.1465	0.2815	0.014	True	0.135	0.0344	870.0	0	1.0	1.0	2.0	2.0	0.786	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	20	0.2	X	no_refit	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.15	0.1169	0.2022	-0.05	True	0.0853		15995.0	0	1.0	1.0	2.0	0.0	0.85	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.2	X	no_refit	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.21	0.1786	0.2462	0.01	True	0.0676		360.0	0	1.0	1.0	2.0	0.0	0.79	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.2	X	no_refit	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	20	0.2	X	no_refit	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.2135	0.132	0.2803	0.0135	True	0.1482	0.0349	20645.0	0	1.0	1.0	2.0	1.0	0.7865	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.2	X	no_refit	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.2135	0.132	0.2803	0.0135	True	0.1482	0.0349	11375.0	0	1.0	1.0	2.0	1.0	0.7865	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.2	X	no_refit	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.2158	0.1344	0.2971	0.0158	True	0.1626	0.0415	670.0	0	1.0	1.0	2.0	2.0	0.7842	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	20	0.2	X	no_refit	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.2185	0.1391	0.298	0.0185	True	0.1588	0.0405	870.0	0	1.0	1.0	2.0	2.0	0.7815	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	20	0.2	X	switch	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.1647	0.1302	0.2066	-0.0353	True	0.0764		15995.0	0	1.0	1.0	2.0	0.0	0.8353	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.2	X	switch	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.2129	0.1917	0.2453	0.0129	True	0.0536		360.0	0	1.0	1.0	2.0	0.0	0.7871	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.2	X	switch	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	20	0.2	X	switch	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.2087	0.1382	0.2714	0.0087	True	0.1332	0.0327	20645.0	0	1.0	1.0	2.0	1.0	0.7913	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.2	X	switch	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.2087	0.1382	0.2714	0.0087	True	0.1332	0.0327	11375.0	0	1.0	1.0	2.0	1.0	0.7913	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.2	X	switch	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.2164	0.1391	0.2938	0.0164	True	0.1547	0.0395	670.0	0	1.0	1.0	2.0	2.0	0.7836	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	20	0.2	X	switch	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.2342	0.1584	0.31	0.0342	True	0.1516	0.0387	870.0	0	1.0	1.0	2.0	2.0	0.7658	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	20	0.3	X	default	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.23	0.1874	0.2787	-0.07	False	0.0913		15995.0	0	1.0	1.0	2.0	0.0	0.77	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.3	X	default	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.3376	0.2812	0.3616	0.0376	True	0.0803		360.0	0	1.0	1.0	2.0	0.0	0.6624	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.3	X	default	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.2252	0.1326	0.3142	-0.0748	True	0.1816	0.0459	685.0	0	1.0	1.0	2.0	1.0	0.7748	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	20	0.3	X	default	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.3113	0.2364	0.3732	0.0113	True	0.1368	0.0316	20645.0	0	1.0	1.0	2.0	1.0	0.6887	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.3	X	default	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.3113	0.2364	0.3732	0.0113	True	0.1368	0.0316	11375.0	0	1.0	1.0	2.0	1.0	0.6887	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.3	X	default	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.3218	0.2468	0.3968	0.0218	True	0.1499	0.0383	670.0	0	1.0	1.0	2.0	2.0	0.6782	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	20	0.3	X	default	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.3299	0.257	0.4027	0.0299	True	0.1457	0.0372	870.0	0	1.0	1.0	2.0	2.0	0.6701	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	20	0.3	X	fixed	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.22	0.1803	0.2681	-0.08	False	0.0878		15995.0	0	1.0	1.0	2.0	0.0	0.78	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.3	X	fixed	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.31	0.2706	0.3479	0.01	True	0.0773		360.0	0	1.0	1.0	2.0	0.0	0.69	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.3	X	fixed	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.2108	0.1207	0.2965	-0.0892	False	0.1758	0.0442	685.0	0	1.0	1.0	2.0	1.0	0.7892	balanced;ambiguous_pair	subclonal	1+1	balanced;ambiguous_pair	False
+COLO829	0.4	20	0.3	X	fixed	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.2956	0.2217	0.355	-0.0044	True	0.1333	0.0304	20645.0	0	1.0	1.0	2.0	1.0	0.7044	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.3	X	fixed	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.2956	0.2217	0.355	-0.0044	True	0.1333	0.0304	11375.0	0	1.0	1.0	2.0	1.0	0.7044	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.3	X	fixed	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.3004	0.2285	0.3723	0.0004	True	0.1438	0.0367	670.0	0	1.0	1.0	2.0	2.0	0.6996	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	20	0.3	X	fixed	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.3082	0.2383	0.378	0.0082	True	0.1397	0.0356	870.0	0	1.0	1.0	2.0	2.0	0.6918	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	20	0.3	X	no_refit	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.23	0.1874	0.2787	-0.07	False	0.0913		15995.0	0	1.0	1.0	2.0	0.0	0.77	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.3	X	no_refit	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.3376	0.2813	0.3617	0.0376	True	0.0804		360.0	0	1.0	1.0	2.0	0.0	0.6624	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.3	X	no_refit	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.2138	0.1184	0.3035	-0.0862	True	0.1851	0.0464	685.0	0	1.0	1.0	2.0	1.0	0.7862	balanced;ambiguous_pair	subclonal	1+1	balanced;ambiguous_pair	False
+COLO829	0.4	20	0.3	X	no_refit	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.3051	0.2268	0.3673	0.0051	True	0.1404	0.0318	20645.0	0	1.0	1.0	2.0	1.0	0.6949	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.3	X	no_refit	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.3051	0.2268	0.3673	0.0051	True	0.1404	0.0318	11375.0	0	1.0	1.0	2.0	1.0	0.6949	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.3	X	no_refit	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.3212	0.2447	0.3977	0.0212	True	0.1529	0.039	670.0	0	1.0	1.0	2.0	2.0	0.6788	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	20	0.3	X	no_refit	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.3155	0.2415	0.3896	0.0155	True	0.1481	0.0378	870.0	0	1.0	1.0	2.0	2.0	0.6845	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	20	0.3	X	switch	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.2576	0.2149	0.2917	-0.0424	False	0.0767		15995.0	0	1.0	1.0	2.0	0.0	0.7424	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.3	X	switch	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.32	0.2952	0.3536	0.02	True	0.0584		360.0	0	1.0	1.0	2.0	0.0	0.68	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.3	X	switch	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.2367	0.141	0.3295	-0.0633	True	0.1885	0.0477	685.0	0	1.0	1.0	2.0	1.0	0.7633	balanced;ambiguous_pair	subclonal	1+1	balanced;ambiguous_pair	False
+COLO829	0.4	20	0.3	X	switch	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.2997	0.2323	0.3602	-0.0003	True	0.1279	0.0309	20645.0	0	1.0	1.0	2.0	1.0	0.7003	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.3	X	switch	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.2997	0.2323	0.3602	-0.0003	True	0.1279	0.0309	11375.0	0	1.0	1.0	2.0	1.0	0.7003	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.3	X	switch	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.3256	0.2474	0.4038	0.0256	True	0.1564	0.0399	670.0	0	1.0	1.0	2.0	2.0	0.6744	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	20	0.3	X	switch	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.3352	0.259	0.4115	0.0352	True	0.1525	0.0389	870.0	0	1.0	1.0	2.0	2.0	0.6648	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	20	0.5	X	default	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	equivalent								40.0	1	1.0	0.0	2.0	1.0	0.5657	ambiguous_pair	subclonal	1+0	ambiguous_pair	False
+COLO829	0.4	20	0.5	X	default	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	equivalent								360.0	0	2.0	1.0	1.0	0.0	0.5201	ambiguous_pair	subclonal	2+1	ambiguous_pair	False
+COLO829	0.4	20	0.5	X	default	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.4552	0.3655	0.5428	-0.0448	True	0.1773	0.0443	685.0	0	1.0	1.0	2.0	1.0	0.5448	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.5	X	default	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.5276	0.4573	0.5895	0.0276	True	0.1322	0.0314	20645.0	0	2.0	1.0	1.0	1.0	0.5276	nan	subclonal	2+1	nan	False
+COLO829	0.4	20	0.5	X	default	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.5276	0.4573	0.5895	0.0276	True	0.1322	0.0314	11375.0	0	2.0	1.0	1.0	1.0	0.5276	nan	subclonal	2+1	nan	False
+COLO829	0.4	20	0.5	X	default	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.5408	0.4604	0.6212	0.0408	True	0.1608	0.041	675.0	0	2.0	2.0	1.0	1.0	0.5408	balanced	subclonal	2+2	balanced	False
+COLO829	0.4	20	0.5	X	default	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.5519	0.4732	0.6306	0.0519	True	0.1573	0.0401	290.0	2	2.0	2.0	1.0	1.0	0.5519	balanced	subclonal	2+2	balanced	False
+COLO829	0.4	20	0.5	X	fixed	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	equivalent								40.0	1	1.0	0.0	2.0	1.0	0.5796	nan	subclonal	1+0	nan	False
+COLO829	0.4	20	0.5	X	fixed	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	equivalent								360.0	0	1.0	0.0	2.0	1.0	0.5021	ambiguous_pair	subclonal	1+0	ambiguous_pair	False
+COLO829	0.4	20	0.5	X	fixed	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.4254	0.3326	0.5096	-0.0746	True	0.177	0.0427	685.0	0	1.0	1.0	2.0	1.0	0.5746	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.5	X	fixed	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.5	0.4209	0.5597	0.0	True	0.1388	0.0303	20645.0	0	2.0	1.0	1.0	1.0	0.5	nan	subclonal	2+1	nan	False
+COLO829	0.4	20	0.5	X	fixed	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.5	0.4209	0.5597	0.0	True	0.1388	0.0303	11375.0	0	2.0	1.0	1.0	1.0	0.5	nan	subclonal	2+1	nan	False
+COLO829	0.4	20	0.5	X	fixed	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.4949	0.4178	0.572	-0.0051	True	0.1542	0.0393	675.0	0	1.0	1.0	2.0	2.0	0.5051	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	20	0.5	X	fixed	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.5055	0.4301	0.581	0.0055	True	0.1509	0.0385	290.0	2	2.0	2.0	1.0	1.0	0.5055	balanced	subclonal	2+2	balanced	False
+COLO829	0.4	20	0.5	X	no_refit	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	equivalent								40.0	1	1.0	0.0	2.0	1.0	0.5877	nan	subclonal	1+0	nan	False
+COLO829	0.4	20	0.5	X	no_refit	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.56	0.4886	0.5968	0.06	True	0.1082		360.0	0	2.0	0.0	1.0	1.0	0.56	ambiguous_pair	subclonal	2+0	ambiguous_pair	False
+COLO829	0.4	20	0.5	X	no_refit	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.4429	0.3412	0.5323	-0.0571	True	0.1911	0.0453	685.0	0	1.0	1.0	2.0	1.0	0.5571	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.5	X	no_refit	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.524	0.4352	0.5873	0.024	True	0.1522	0.0322	20645.0	0	2.0	1.0	1.0	1.0	0.524	nan	subclonal	2+1	nan	False
+COLO829	0.4	20	0.5	X	no_refit	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.524	0.4352	0.5873	0.024	True	0.1522	0.0322	11375.0	0	2.0	1.0	1.0	1.0	0.524	nan	subclonal	2+1	nan	False
+COLO829	0.4	20	0.5	X	no_refit	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.5321	0.4474	0.6167	0.0321	True	0.1692	0.0432	675.0	0	2.0	2.0	1.0	1.0	0.5321	balanced	subclonal	2+2	balanced	False
+COLO829	0.4	20	0.5	X	no_refit	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.5279	0.4453	0.6105	0.0279	True	0.1651	0.0421	290.0	2	2.0	2.0	1.0	1.0	0.5279	balanced	subclonal	2+2	balanced	False
+COLO829	0.4	20	0.5	X	switch	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	equivalent								40.0	1	1.0	0.0	2.0	1.0	0.5649	ambiguous_pair	subclonal	1+0	ambiguous_pair	False
+COLO829	0.4	20	0.5	X	switch	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.5376	0.4902	0.56	0.0376	True	0.0698		360.0	0	2.0	0.0	1.0	1.0	0.5376	ambiguous_pair	subclonal	2+0	ambiguous_pair	False
+COLO829	0.4	20	0.5	X	switch	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.4648	0.3723	0.5536	-0.0352	True	0.1812	0.0448	685.0	0	1.0	1.0	2.0	1.0	0.5352	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.5	X	switch	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.5226	0.4513	0.5843	0.0226	True	0.133	0.0313	20645.0	0	2.0	1.0	1.0	1.0	0.5226	nan	subclonal	2+1	nan	False
+COLO829	0.4	20	0.5	X	switch	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.5226	0.4513	0.5843	0.0226	True	0.133	0.0313	11375.0	0	2.0	1.0	1.0	1.0	0.5226	nan	subclonal	2+1	nan	False
+COLO829	0.4	20	0.5	X	switch	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.5403	0.4563	0.6243	0.0403	True	0.168	0.0428	675.0	0	2.0	2.0	1.0	1.0	0.5403	balanced	subclonal	2+2	balanced	False
+COLO829	0.4	20	0.5	X	switch	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.5532	0.4708	0.6356	0.0532	True	0.1648	0.042	290.0	2	2.0	2.0	1.0	1.0	0.5532	balanced	subclonal	2+2	balanced	False
+COLO829	0.4	20	0.7	X	default	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.78	0.6353	0.8632	0.08	True	0.2279		40.0	1	2.0	0.0	1.0	1.0	0.78	nan	subclonal	2+0	nan	False
+COLO829	0.4	20	0.7	X	default	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.78	0.6838	0.8174	0.08	True	0.1336		360.0	0	2.0	0.0	1.0	1.0	0.78	nan	subclonal	2+0	nan	False
+COLO829	0.4	20	0.7	X	default	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.6667	0.5714	0.7585	-0.0333	True	0.1871	0.0464	685.0	0	2.0	1.0	1.0	1.0	0.6667	nan	subclonal	2+1	nan	False
+COLO829	0.4	20	0.7	X	default	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.7112	0.6401	0.7757	0.0112	True	0.1356	0.0327	20645.0	0	2.0	1.0	1.0	1.0	0.7112	nan	subclonal	2+1	nan	False
+COLO829	0.4	20	0.7	X	default	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.7112	0.6401	0.7757	0.0112	True	0.1356	0.0327	11375.0	0	2.0	1.0	1.0	1.0	0.7112	nan	subclonal	2+1	nan	False
+COLO829	0.4	20	0.7	X	default	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.7611	0.6733	0.849	0.0611	True	0.1757	0.0448	675.0	0	2.0	2.0	1.0	1.0	0.7611	balanced	subclonal	2+2	balanced	False
+COLO829	0.4	20	0.7	X	default	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.7553	0.6699	0.8406	0.0553	True	0.1707	0.0435	845.0	1	2.0	2.0	1.0	1.0	0.7553	balanced	subclonal	2+2	balanced	False
+COLO829	0.4	20	0.7	X	fixed	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.7576	0.6096	0.8283	0.0576	True	0.2187		40.0	1	2.0	0.0	1.0	1.0	0.7576	nan	subclonal	2+0	nan	False
+COLO829	0.4	20	0.7	X	fixed	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.75	0.6561	0.7843	0.05	True	0.1282		360.0	0	2.0	0.0	1.0	1.0	0.75	nan	subclonal	2+0	nan	False
+COLO829	0.4	20	0.7	X	fixed	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.6276	0.5309	0.7152	-0.0724	True	0.1843	0.0443	685.0	0	2.0	1.0	1.0	1.0	0.6276	nan	subclonal	2+1	nan	False
+COLO829	0.4	20	0.7	X	fixed	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.6743	0.5994	0.7359	-0.0257	True	0.1365	0.0312	20645.0	0	2.0	1.0	1.0	1.0	0.6743	nan	subclonal	2+1	nan	False
+COLO829	0.4	20	0.7	X	fixed	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.6743	0.5994	0.7359	-0.0257	True	0.1365	0.0312	11375.0	0	2.0	1.0	1.0	1.0	0.6743	nan	subclonal	2+1	nan	False
+COLO829	0.4	20	0.7	X	fixed	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.7063	0.6226	0.79	0.0063	True	0.1674	0.0427	675.0	0	2.0	2.0	1.0	1.0	0.7063	balanced	subclonal	2+2	balanced	False
+COLO829	0.4	20	0.7	X	fixed	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.7008	0.6195	0.7821	0.0008	True	0.1626	0.0415	845.0	1	2.0	2.0	1.0	1.0	0.7008	balanced	subclonal	2+2	balanced	False
+COLO829	0.4	20	0.7	X	no_refit	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.7676	0.6174	0.8388	0.0676	True	0.2214		40.0	1	2.0	0.0	1.0	1.0	0.7676	nan	subclonal	2+0	nan	False
+COLO829	0.4	20	0.7	X	no_refit	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.76	0.6645	0.7943	0.06	True	0.1298		360.0	0	2.0	0.0	1.0	1.0	0.76	nan	subclonal	2+0	nan	False
+COLO829	0.4	20	0.7	X	no_refit	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.6394	0.5388	0.7311	-0.0606	True	0.1923	0.0463	685.0	0	2.0	1.0	1.0	1.0	0.6394	nan	subclonal	2+1	nan	False
+COLO829	0.4	20	0.7	X	no_refit	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.6846	0.6065	0.7488	-0.0154	True	0.1423	0.0325	20645.0	0	2.0	1.0	1.0	1.0	0.6846	nan	subclonal	2+1	nan	False
+COLO829	0.4	20	0.7	X	no_refit	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.6846	0.6065	0.7488	-0.0154	True	0.1423	0.0325	11375.0	0	2.0	1.0	1.0	1.0	0.6846	nan	subclonal	2+1	nan	False
+COLO829	0.4	20	0.7	X	no_refit	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.7596	0.6627	0.8564	0.0596	True	0.1937	0.0494	675.0	0	2.0	2.0	1.0	1.0	0.7596	balanced	subclonal	2+2	balanced	False
+COLO829	0.4	20	0.7	X	no_refit	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.736	0.6419	0.8301	0.036	True	0.1882	0.048	845.0	1	2.0	2.0	1.0	1.0	0.736	balanced	subclonal	2+2	balanced	False
+COLO829	0.4	20	0.7	X	switch	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.72	0.6289	0.8018	0.02	True	0.173		40.0	1	2.0	0.0	1.0	1.0	0.72	nan	subclonal	2+0	nan	False
+COLO829	0.4	20	0.7	X	switch	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.73	0.6862	0.7679	0.03	True	0.0817		360.0	0	2.0	0.0	1.0	1.0	0.73	nan	subclonal	2+0	nan	False
+COLO829	0.4	20	0.7	X	switch	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.6901	0.5927	0.7809	-0.0099	True	0.1882	0.046	685.0	0	2.0	1.0	1.0	1.0	0.6901	nan	subclonal	2+1	nan	False
+COLO829	0.4	20	0.7	X	switch	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.7468	0.671	0.8092	0.0468	True	0.1381	0.0317	20645.0	0	2.0	1.0	1.0	1.0	0.7468	nan	subclonal	2+1	nan	False
+COLO829	0.4	20	0.7	X	switch	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.7468	0.671	0.8092	0.0468	True	0.1381	0.0317	11375.0	0	2.0	1.0	1.0	1.0	0.7468	nan	subclonal	2+1	nan	False
+COLO829	0.4	20	0.7	X	switch	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.7586	0.6724	0.8447	0.0586	True	0.1724	0.044	675.0	0	2.0	2.0	1.0	1.0	0.7586	balanced	subclonal	2+2	balanced	False
+COLO829	0.4	20	0.7	X	switch	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.7546	0.6709	0.8383	0.0546	True	0.1674	0.0427	845.0	1	2.0	2.0	1.0	1.0	0.7546	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	20	0.0	control	default	True	chr10	50000	7590000	7.54	2+0	True	False	0.0	none									1							clonal	2+0	nan	False
+COLO829	0.7	20	0.0	control	default	True	chr10	42100000	133620000	91.52	2+0	True	False	0.0	none									0							clonal	2+0	nan	False
+COLO829	0.7	20	0.0	control	default	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.7	20	0.0	control	default	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.7	20	0.0	control	default	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.7	20	0.0	control	default	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									1							clonal	2+2	balanced	False
+COLO829	0.7	20	0.0	control	default	True	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									2							clonal	2+2	balanced	False
+COLO829	0.7	20	0.0	control	fixed	True	chr10	50000	7590000	7.54	2+0	True	False	0.0	none									1							clonal	2+0	nan	False
+COLO829	0.7	20	0.0	control	fixed	True	chr10	42100000	133620000	91.52	2+0	True	False	0.0	none									0							clonal	2+0	nan	False
+COLO829	0.7	20	0.0	control	fixed	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.7	20	0.0	control	fixed	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.7	20	0.0	control	fixed	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.7	20	0.0	control	fixed	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									1							clonal	2+2	balanced	False
+COLO829	0.7	20	0.0	control	fixed	True	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									2							clonal	2+2	balanced	False
+COLO829	0.7	20	0.0	control	no_refit	True	chr10	50000	7590000	7.54	2+0	True	False	0.0	none									1							clonal	2+0	nan	False
+COLO829	0.7	20	0.0	control	no_refit	True	chr10	42100000	133620000	91.52	2+0	True	False	0.0	none									0							clonal	2+0	nan	False
+COLO829	0.7	20	0.0	control	no_refit	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.7	20	0.0	control	no_refit	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.7	20	0.0	control	no_refit	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.7	20	0.0	control	no_refit	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									1							clonal	2+2	balanced	False
+COLO829	0.7	20	0.0	control	no_refit	True	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									2							clonal	2+2	balanced	False
+COLO829	0.7	20	0.0	control	switch	True	chr10	50000	7590000	7.54	2+0	True	False	0.0	none									1							clonal	2+0	nan	False
+COLO829	0.7	20	0.0	control	switch	True	chr10	42100000	133620000	91.52	2+0	True	False	0.0	none									0							clonal	2+0	nan	False
+COLO829	0.7	20	0.0	control	switch	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.7	20	0.0	control	switch	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.7	20	0.0	control	switch	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.7	20	0.0	control	switch	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									1							clonal	2+2	balanced	False
+COLO829	0.7	20	0.0	control	switch	True	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									2							clonal	2+2	balanced	False
+COLO829	0.7	20	0.1	X	default	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.0724	0.0466	0.0961	-0.0276	False	0.0496		15995.0	0	1.0	1.0	2.0	0.0	0.9276	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.1	X	default	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.1076	0.0861	0.1235	0.0076	True	0.0374		280.0	0	1.0	1.0	2.0	0.0	0.8924	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.1	X	default	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.7	20	0.1	X	default	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	1+1	nan	False
+COLO829	0.7	20	0.1	X	default	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	1+1	nan	False
+COLO829	0.7	20	0.1	X	default	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.7	20	0.1	X	default	True	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									1							clonal	1+1	balanced	False
+COLO829	0.7	20	0.1	X	fixed	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.0724	0.047	0.097	-0.0276	False	0.05		15995.0	0	1.0	1.0	2.0	0.0	0.9276	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.1	X	fixed	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.1076	0.0869	0.1246	0.0076	True	0.0377		280.0	0	1.0	1.0	2.0	0.0	0.8924	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.1	X	fixed	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.7	20	0.1	X	fixed	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	1+1	nan	False
+COLO829	0.7	20	0.1	X	fixed	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	1+1	nan	False
+COLO829	0.7	20	0.1	X	fixed	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.7	20	0.1	X	fixed	True	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									1							clonal	1+1	balanced	False
+COLO829	0.7	20	0.1	X	no_refit	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.0724	0.0472	0.0975	-0.0276	False	0.0502		15995.0	0	1.0	1.0	2.0	0.0	0.9276	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.1	X	no_refit	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.1076	0.0873	0.1252	0.0076	True	0.0379		280.0	0	1.0	1.0	2.0	0.0	0.8924	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.1	X	no_refit	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.7	20	0.1	X	no_refit	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	1+1	nan	False
+COLO829	0.7	20	0.1	X	no_refit	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	1+1	nan	False
+COLO829	0.7	20	0.1	X	no_refit	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.7	20	0.1	X	no_refit	True	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									1							clonal	1+1	balanced	False
+COLO829	0.7	20	0.1	X	switch	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.0776	0.0534	0.0996	-0.0224	False	0.0463		15995.0	0	1.0	1.0	2.0	0.0	0.9224	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.1	X	switch	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.1076	0.0932	0.1238	0.0076	True	0.0306		280.0	0	1.0	1.0	2.0	0.0	0.8924	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.1	X	switch	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.7	20	0.1	X	switch	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	1+1	nan	False
+COLO829	0.7	20	0.1	X	switch	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	1+1	nan	False
+COLO829	0.7	20	0.1	X	switch	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.7	20	0.1	X	switch	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.1299	0.0747	0.1851	0.0299	True	0.1104	0.0282	340.0	1	1.0	1.0	2.0	2.0	0.8701	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	20	0.2	X	default	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.13	0.1089	0.1615	-0.07	False	0.0526		15995.0	0	1.0	1.0	2.0	0.0	0.87	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.2	X	default	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.2	0.1802	0.2287	0.0	True	0.0486		280.0	0	1.0	1.0	2.0	0.0	0.8	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.2	X	default	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.1325	0.073	0.1876	-0.0675	False	0.1146	0.0284	685.0	0	1.0	1.0	2.0	1.0	0.8675	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	20	0.2	X	default	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.194	0.144	0.2321	-0.006	True	0.0881	0.0194	20645.0	0	1.0	1.0	2.0	1.0	0.806	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.2	X	default	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.194	0.144	0.2321	-0.006	True	0.0881	0.0194	11375.0	0	1.0	1.0	2.0	1.0	0.806	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.2	X	default	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.2116	0.1519	0.2713	0.0116	True	0.1194	0.0305	670.0	0	1.0	1.0	2.0	2.0	0.7884	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	20	0.2	X	default	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.2161	0.157	0.2752	0.0161	True	0.1182	0.0301	340.0	1	1.0	1.0	2.0	2.0	0.7839	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	20	0.2	X	fixed	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.13	0.1099	0.163	-0.07	False	0.053		15995.0	0	1.0	1.0	2.0	0.0	0.87	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.2	X	fixed	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.2	0.1818	0.2308	0.0	True	0.049		280.0	0	1.0	1.0	2.0	0.0	0.8	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.2	X	fixed	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.7	20	0.2	X	fixed	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.193	0.1413	0.2314	-0.007	True	0.09	0.0196	20645.0	0	1.0	1.0	2.0	1.0	0.807	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.2	X	fixed	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.193	0.1413	0.2314	-0.007	True	0.09	0.0196	11375.0	0	1.0	1.0	2.0	1.0	0.807	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.2	X	fixed	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.2012	0.1414	0.261	0.0012	True	0.1196	0.0305	670.0	0	1.0	1.0	2.0	2.0	0.7988	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	20	0.2	X	fixed	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.2057	0.1465	0.2648	0.0057	True	0.1183	0.0302	340.0	1	1.0	1.0	2.0	2.0	0.7943	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	20	0.2	X	no_refit	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.13	0.1089	0.1615	-0.07	False	0.0526		15995.0	0	1.0	1.0	2.0	0.0	0.87	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.2	X	no_refit	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.2	0.1801	0.2287	0.0	True	0.0486		280.0	0	1.0	1.0	2.0	0.0	0.8	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.2	X	no_refit	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.7	20	0.2	X	no_refit	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.1909	0.1399	0.2287	-0.0091	True	0.0889	0.0193	20645.0	0	1.0	1.0	2.0	1.0	0.8091	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.2	X	no_refit	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.1909	0.1399	0.2287	-0.0091	True	0.0889	0.0193	11375.0	0	1.0	1.0	2.0	1.0	0.8091	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.2	X	no_refit	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.2057	0.1479	0.2634	0.0057	True	0.1154	0.0294	670.0	0	1.0	1.0	2.0	2.0	0.7943	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	20	0.2	X	no_refit	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.1979	0.1413	0.2545	-0.0021	True	0.1132	0.0289	340.0	1	1.0	1.0	2.0	2.0	0.8021	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	20	0.2	X	switch	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.1553	0.1311	0.1753	-0.0447	False	0.0442		15995.0	0	1.0	1.0	2.0	0.0	0.8447	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.2	X	switch	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.2024	0.1861	0.2206	0.0024	True	0.0345		280.0	0	1.0	1.0	2.0	0.0	0.7976	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.2	X	switch	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.1435	0.0852	0.1998	-0.0565	False	0.1145	0.0288	685.0	0	1.0	1.0	2.0	1.0	0.8565	balanced;ambiguous_pair	subclonal	1+1	balanced;ambiguous_pair	False
+COLO829	0.7	20	0.2	X	switch	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.1892	0.1474	0.2256	-0.0108	True	0.0782	0.0186	20645.0	0	1.0	1.0	2.0	1.0	0.8108	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.2	X	switch	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.1892	0.1474	0.2256	-0.0108	True	0.0782	0.0186	11375.0	0	1.0	1.0	2.0	1.0	0.8108	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.2	X	switch	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.217	0.1596	0.2744	0.017	True	0.1148	0.0293	670.0	0	1.0	1.0	2.0	2.0	0.783	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	20	0.2	X	switch	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.2211	0.1644	0.2778	0.0211	True	0.1134	0.0289	340.0	1	1.0	1.0	2.0	2.0	0.7789	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	20	0.3	X	default	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.2	0.1753	0.2385	-0.1	False	0.0632		12760.0	0	1.0	1.0	2.0	0.0	0.8	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.3	X	default	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.3176	0.2732	0.3341	0.0176	True	0.0608		280.0	0	1.0	1.0	2.0	0.0	0.6824	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.3	X	default	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.2497	0.1862	0.3042	-0.0503	True	0.118	0.0276	685.0	0	1.0	1.0	2.0	1.0	0.7503	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.3	X	default	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.2875	0.2308	0.3255	-0.0125	True	0.0947	0.0192	20645.0	0	1.0	1.0	2.0	1.0	0.7125	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.3	X	default	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.2875	0.2308	0.3255	-0.0125	True	0.0947	0.0192	11375.0	0	1.0	1.0	2.0	1.0	0.7125	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.3	X	default	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.3111	0.248	0.3742	0.0111	True	0.1263	0.0322	675.0	0	1.0	1.0	2.0	2.0	0.6889	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	20	0.3	X	default	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.3133	0.2509	0.3757	0.0133	True	0.1248	0.0318	290.0	2	1.0	1.0	2.0	2.0	0.6867	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	20	0.3	X	fixed	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.2176	0.1769	0.2407	-0.0824	False	0.0638		12760.0	0	1.0	1.0	2.0	0.0	0.7824	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.3	X	fixed	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.31	0.2757	0.3371	0.01	True	0.0614		280.0	0	1.0	1.0	2.0	0.0	0.69	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.3	X	fixed	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.2478	0.1821	0.3026	-0.0522	True	0.1205	0.0278	685.0	0	1.0	1.0	2.0	1.0	0.7522	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.3	X	fixed	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.2877	0.2283	0.3259	-0.0123	True	0.0976	0.0194	20645.0	0	1.0	1.0	2.0	1.0	0.7123	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.3	X	fixed	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.2877	0.2283	0.3259	-0.0123	True	0.0976	0.0194	11375.0	0	1.0	1.0	2.0	1.0	0.7123	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.3	X	fixed	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.302	0.2387	0.3653	0.002	True	0.1266	0.0323	675.0	0	1.0	1.0	2.0	2.0	0.698	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	20	0.3	X	fixed	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.3043	0.2417	0.3668	0.0043	True	0.1251	0.0319	290.0	2	1.0	1.0	2.0	2.0	0.6957	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	20	0.3	X	no_refit	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.2	0.1753	0.2386	-0.1	False	0.0632		12760.0	0	1.0	1.0	2.0	0.0	0.8	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.3	X	no_refit	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.3176	0.2733	0.3341	0.0176	True	0.0608		280.0	0	1.0	1.0	2.0	0.0	0.6824	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.3	X	no_refit	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.2427	0.1763	0.297	-0.0573	False	0.1208	0.0275	685.0	0	1.0	1.0	2.0	1.0	0.7573	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.3	X	no_refit	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.284	0.224	0.3219	-0.016	True	0.0979	0.0192	20645.0	0	1.0	1.0	2.0	1.0	0.716	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.3	X	no_refit	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.284	0.224	0.3219	-0.016	True	0.0979	0.0192	11375.0	0	1.0	1.0	2.0	1.0	0.716	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.3	X	no_refit	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.3051	0.2412	0.369	0.0051	True	0.1279	0.0326	675.0	0	1.0	1.0	2.0	2.0	0.6949	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	20	0.3	X	no_refit	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.2948	0.232	0.3576	-0.0052	True	0.1255	0.032	290.0	2	1.0	1.0	2.0	2.0	0.7052	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	20	0.3	X	switch	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.2876	0.2363	0.3293	-0.0124	True	0.0929		40.0	1	1.0	1.0	2.0	0.0	0.7124	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.3	X	switch	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.29	0.2783	0.3183	-0.01	True	0.0399		280.0	0	1.0	1.0	2.0	0.0	0.71	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.3	X	switch	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.268	0.2083	0.3229	-0.032	True	0.1146	0.0278	685.0	0	1.0	1.0	2.0	1.0	0.732	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.3	X	switch	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.2874	0.2417	0.3242	-0.0126	True	0.0826	0.0187	20645.0	0	1.0	1.0	2.0	1.0	0.7126	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.3	X	switch	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.2874	0.2417	0.3242	-0.0126	True	0.0826	0.0187	11375.0	0	1.0	1.0	2.0	1.0	0.7126	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.3	X	switch	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.3163	0.2557	0.3769	0.0163	True	0.1212	0.0309	675.0	0	1.0	1.0	2.0	2.0	0.6837	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	20	0.3	X	switch	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.3181	0.2582	0.3779	0.0181	True	0.1196	0.0305	290.0	2	1.0	1.0	2.0	2.0	0.6819	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	20	0.5	X	default	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	equivalent								25.0	1	1.0	0.0	2.0	1.0	0.5276	ambiguous_pair	subclonal	1+0	ambiguous_pair	False
+COLO829	0.7	20	0.5	X	default	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	equivalent								220.0	0	2.0	1.0	1.0	0.0	0.5097	ambiguous_pair	subclonal	2+1	ambiguous_pair	False
+COLO829	0.7	20	0.5	X	default	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.4584	0.3801	0.5175	-0.0416	True	0.1374	0.0298	685.0	0	1.0	1.0	2.0	1.0	0.5416	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.5	X	default	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.487	0.4168	0.5279	-0.013	True	0.1111	0.0207	20645.0	0	1.0	1.0	2.0	1.0	0.513	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.5	X	default	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.487	0.4168	0.5279	-0.013	True	0.1111	0.0207	11375.0	0	1.0	1.0	2.0	1.0	0.513	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.5	X	default	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.5175	0.4441	0.591	0.0175	True	0.1469	0.0375	670.0	0	2.0	2.0	1.0	1.0	0.5175	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	20	0.5	X	default	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.511	0.4387	0.5832	0.011	True	0.1445	0.0369	825.0	1	2.0	2.0	1.0	1.0	0.511	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	20	0.5	X	fixed	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	equivalent								25.0	1	1.0	0.0	2.0	1.0	0.5341	ambiguous_pair	subclonal	1+0	ambiguous_pair	False
+COLO829	0.7	20	0.5	X	fixed	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	equivalent								220.0	0	2.0	1.0	1.0	0.0	0.503	ambiguous_pair	subclonal	2+1	ambiguous_pair	False
+COLO829	0.7	20	0.5	X	fixed	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.4555	0.3733	0.5144	-0.0445	True	0.1411	0.0297	685.0	0	1.0	1.0	2.0	1.0	0.5445	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.5	X	fixed	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.4854	0.4096	0.5262	-0.0146	True	0.1166	0.0206	20645.0	0	1.0	1.0	2.0	1.0	0.5146	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.5	X	fixed	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.4854	0.4096	0.5262	-0.0146	True	0.1166	0.0206	11375.0	0	1.0	1.0	2.0	1.0	0.5146	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.5	X	fixed	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.5086	0.4355	0.5817	0.0086	True	0.1463	0.0373	670.0	0	2.0	2.0	1.0	1.0	0.5086	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	20	0.5	X	fixed	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.5021	0.4301	0.574	0.0021	True	0.1439	0.0367	825.0	1	2.0	2.0	1.0	1.0	0.5021	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	20	0.5	X	no_refit	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	equivalent								25.0	1	1.0	0.0	2.0	1.0	0.5351	ambiguous_pair	subclonal	1+0	ambiguous_pair	False
+COLO829	0.7	20	0.5	X	no_refit	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	equivalent								220.0	0	2.0	1.0	1.0	0.0	0.5054	ambiguous_pair	subclonal	2+1	ambiguous_pair	False
+COLO829	0.7	20	0.5	X	no_refit	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.452	0.3666	0.5106	-0.048	True	0.144	0.0295	685.0	0	1.0	1.0	2.0	1.0	0.548	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.5	X	no_refit	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.484	0.4051	0.5247	-0.016	True	0.1196	0.0206	20645.0	0	1.0	1.0	2.0	1.0	0.516	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.5	X	no_refit	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.484	0.4051	0.5247	-0.016	True	0.1196	0.0206	11375.0	0	1.0	1.0	2.0	1.0	0.516	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.5	X	no_refit	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.5121	0.44	0.5843	0.0121	True	0.1443	0.0368	670.0	0	2.0	2.0	1.0	1.0	0.5121	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	20	0.5	X	no_refit	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.491	0.4206	0.5614	-0.009	True	0.1408	0.0359	825.0	1	1.0	1.0	2.0	2.0	0.509	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	20	0.5	X	switch	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	equivalent								25.0	1	1.0	0.0	2.0	1.0	0.5247	ambiguous_pair	subclonal	1+0	ambiguous_pair	False
+COLO829	0.7	20	0.5	X	switch	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	equivalent								220.0	0	2.0	1.0	1.0	0.0	0.5129	ambiguous_pair	subclonal	2+1	ambiguous_pair	False
+COLO829	0.7	20	0.5	X	switch	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.4824	0.4102	0.5403	-0.0176	True	0.1301	0.0292	685.0	0	1.0	1.0	2.0	1.0	0.5176	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.5	X	switch	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.5249	0.4614	0.5649	0.0249	True	0.1035	0.0202	20645.0	0	2.0	1.0	1.0	1.0	0.5249	nan	subclonal	2+1	nan	False
+COLO829	0.7	20	0.5	X	switch	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.5249	0.4614	0.5649	0.0249	True	0.1035	0.0202	11375.0	0	2.0	1.0	1.0	1.0	0.5249	nan	subclonal	2+1	nan	False
+COLO829	0.7	20	0.5	X	switch	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.5218	0.4508	0.5929	0.0218	True	0.1422	0.0363	670.0	0	2.0	2.0	1.0	1.0	0.5218	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	20	0.5	X	switch	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.5148	0.445	0.5846	0.0148	True	0.1397	0.0356	825.0	1	2.0	2.0	1.0	1.0	0.5148	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	20	0.7	X	default	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.75	0.6421	0.8045	0.05	True	0.1625		20.0	1	2.0	0.0	1.0	1.0	0.75	nan	subclonal	2+0	nan	False
+COLO829	0.7	20	0.7	X	default	True	chr10	42100000	133620000	91.52	2+0	True	True	0.993	exact	0.77	0.6792	0.7938	0.07	True	0.1146		220.0	0	2.0	0.0	1.0	1.0	0.77	nan	subclonal	2+0	nan	False
+COLO829	0.7	20	0.7	X	default	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.7247	0.6	0.7903	0.0247	True	0.1903	0.033	685.0	0	2.0	1.0	1.0	1.0	0.7247	nan	subclonal	2+1	nan	False
+COLO829	0.7	20	0.7	X	default	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.7391	0.6245	0.7841	0.0391	True	0.1596	0.0227	20645.0	0	2.0	1.0	1.0	1.0	0.7391	nan	subclonal	2+1	nan	False
+COLO829	0.7	20	0.7	X	default	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.7391	0.6245	0.7841	0.0391	True	0.1596	0.0227	11375.0	0	2.0	1.0	1.0	1.0	0.7391	nan	subclonal	2+1	nan	False
+COLO829	0.7	20	0.7	X	default	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.704	0.6206	0.7873	0.004	True	0.1667	0.0425	370.0	1	2.0	2.0	1.0	1.0	0.704	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	20	0.7	X	default	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.6944	0.6124	0.7765	-0.0056	True	0.1641	0.0419	310.0	2	2.0	2.0	1.0	1.0	0.6944	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	20	0.7	X	fixed	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.7676	0.6461	0.8096	0.0676	True	0.1635		20.0	1	2.0	0.0	1.0	1.0	0.7676	nan	subclonal	2+0	nan	False
+COLO829	0.7	20	0.7	X	fixed	True	chr10	42100000	133620000	91.52	2+0	True	True	0.993	exact	0.77	0.6835	0.7988	0.07	True	0.1153		220.0	0	2.0	0.0	1.0	1.0	0.77	nan	subclonal	2+0	nan	False
+COLO829	0.7	20	0.7	X	fixed	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.7265	0.5968	0.7923	0.0265	True	0.1954	0.0331	685.0	0	2.0	1.0	1.0	1.0	0.7265	nan	subclonal	2+1	nan	False
+COLO829	0.7	20	0.7	X	fixed	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.7422	0.6212	0.7875	0.0422	True	0.1662	0.0228	20645.0	0	2.0	1.0	1.0	1.0	0.7422	nan	subclonal	2+1	nan	False
+COLO829	0.7	20	0.7	X	fixed	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.7422	0.6212	0.7875	0.0422	True	0.1662	0.0228	11375.0	0	2.0	1.0	1.0	1.0	0.7422	nan	subclonal	2+1	nan	False
+COLO829	0.7	20	0.7	X	fixed	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.6999	0.6164	0.7835	-0.0001	True	0.1671	0.0426	370.0	1	2.0	2.0	1.0	1.0	0.6999	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	20	0.7	X	fixed	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.6904	0.6082	0.7726	-0.0096	True	0.1644	0.0419	310.0	2	2.0	2.0	1.0	1.0	0.6904	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	20	0.7	X	no_refit	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.76	0.6474	0.8112	0.06	True	0.1638		20.0	1	2.0	0.0	1.0	1.0	0.76	nan	subclonal	2+0	nan	False
+COLO829	0.7	20	0.7	X	no_refit	True	chr10	42100000	133620000	91.52	2+0	True	True	0.993	exact	0.77	0.6848	0.8003	0.07	True	0.1155		220.0	0	2.0	0.0	1.0	1.0	0.77	nan	subclonal	2+0	nan	False
+COLO829	0.7	20	0.7	X	no_refit	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.7088	0.5885	0.7879	0.0088	True	0.1994	0.0727	685.0	0	2.0	1.0	1.0	1.0	0.7088	nan	subclonal	2+1	nan	False
+COLO829	0.7	20	0.7	X	no_refit	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.7197	0.6043	0.7645	0.0197	True	0.1602	0.0226	20645.0	0	2.0	1.0	1.0	1.0	0.7197	nan	subclonal	2+1	nan	False
+COLO829	0.7	20	0.7	X	no_refit	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.7197	0.6043	0.7645	0.0197	True	0.1602	0.0226	11375.0	0	2.0	1.0	1.0	1.0	0.7197	nan	subclonal	2+1	nan	False
+COLO829	0.7	20	0.7	X	no_refit	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.7044	0.6219	0.7868	0.0044	True	0.1649	0.0421	370.0	1	2.0	2.0	1.0	1.0	0.7044	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	20	0.7	X	no_refit	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.6776	0.5971	0.758	-0.0224	True	0.1609	0.0411	315.0	2	2.0	2.0	1.0	1.0	0.6776	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	20	0.7	X	switch	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.7	0.6375	0.7486	0.0	True	0.1111		20.0	1	2.0	0.0	1.0	1.0	0.7	nan	subclonal	2+0	nan	False
+COLO829	0.7	20	0.7	X	switch	True	chr10	42100000	133620000	91.52	2+0	True	True	0.9943	exact	0.7276	0.6782	0.7421	0.0276	True	0.0638		220.0	0	2.0	0.0	1.0	1.0	0.7276	nan	subclonal	2+0	nan	False
+COLO829	0.7	20	0.7	X	switch	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.7138	0.6219	0.7759	0.0138	True	0.154	0.0313	685.0	0	2.0	1.0	1.0	1.0	0.7138	nan	subclonal	2+1	nan	False
+COLO829	0.7	20	0.7	X	switch	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.7469	0.6635	0.7899	0.0469	True	0.1264	0.0217	20645.0	0	2.0	1.0	1.0	1.0	0.7469	nan	subclonal	2+1	nan	False
+COLO829	0.7	20	0.7	X	switch	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.7469	0.6635	0.7899	0.0469	True	0.1264	0.0217	11375.0	0	2.0	1.0	1.0	1.0	0.7469	nan	subclonal	2+1	nan	False
+COLO829	0.7	20	0.7	X	switch	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.7067	0.6265	0.7868	0.0067	True	0.1602	0.0409	370.0	1	2.0	2.0	1.0	1.0	0.7067	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	20	0.7	X	switch	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.6966	0.6179	0.7754	-0.0034	True	0.1575	0.0402	310.0	2	2.0	2.0	1.0	1.0	0.6966	balanced	subclonal	2+2	balanced	False
+HG008	0.4	20	0.0	control	default	True	chr9	10000	21950000	21.94	1+0	True	False	0.0	none									0							clonal	1+0	nan	False
+HG008	0.4	20	0.0	control	default	True	chr9	22940000	138390000	115.45	1+0	True	False	0.0	none									0							clonal	1+0	nan	False
+HG008	0.4	20	0.0	control	default	True	chr17	10000	32310000	32.3	1+0	True	False	0.0	none									0							clonal	1+0	nan	False
+HG008	0.4	20	0.0	control	default	True	chr17	32680000	39890000	7.21	1+0	True	False	0.0	none									1							clonal	1+0	nan	False
+HG008	0.4	20	0.0	control	default	True	chr17	39890000	53930000	14.04	2+0	True	False	0.0	none									1							clonal	2+0	nan	False
+HG008	0.4	20	0.0	control	default	True	chr17	53950000	83250000	29.3	2+0	True	False	0.0	none									0							clonal	2+0	nan	False
+HG008	0.4	20	0.0	control	fixed	True	chr9	10000	21950000	21.94	1+0	True	False	0.0	none									0							clonal	1+0	nan	False
+HG008	0.4	20	0.0	control	fixed	True	chr9	22940000	138390000	115.45	1+0	True	False	0.0	none									0							clonal	1+0	nan	False
+HG008	0.4	20	0.0	control	fixed	True	chr17	10000	32310000	32.3	1+0	True	False	0.0	none									0							clonal	1+0	nan	False
+HG008	0.4	20	0.0	control	fixed	True	chr17	32680000	39890000	7.21	1+0	True	False	0.0	none									1							clonal	1+0	nan	False
+HG008	0.4	20	0.0	control	fixed	True	chr17	39890000	53930000	14.04	2+0	True	False	0.0	none									1							clonal	2+0	nan	False
+HG008	0.4	20	0.0	control	fixed	True	chr17	53950000	83250000	29.3	2+0	True	False	0.0	none									0							clonal	2+0	nan	False
+HG008	0.4	20	0.0	control	no_refit	True	chr9	10000	21950000	21.94	1+0	True	False	0.0	none									0							clonal	1+0	nan	False
+HG008	0.4	20	0.0	control	no_refit	True	chr9	22940000	138390000	115.45	1+0	True	False	0.0	none									0							clonal	1+0	nan	False
+HG008	0.4	20	0.0	control	no_refit	True	chr17	10000	32310000	32.3	1+0	True	False	0.0	none									0							clonal	1+0	nan	False
+HG008	0.4	20	0.0	control	no_refit	True	chr17	32680000	39890000	7.21	1+0	True	False	0.0	none									1							clonal	1+0	nan	False
+HG008	0.4	20	0.0	control	no_refit	True	chr17	39890000	53930000	14.04	2+0	True	False	0.0	none									1							clonal	2+0	nan	False
+HG008	0.4	20	0.0	control	no_refit	True	chr17	53950000	83250000	29.3	2+0	True	False	0.0	none									0							clonal	2+0	nan	False
+HG008	0.4	20	0.0	control	switch	True	chr9	10000	21950000	21.94	1+0	True	False	0.0	none									0							clonal	1+0	nan	False
+HG008	0.4	20	0.0	control	switch	True	chr9	22940000	138390000	115.45	1+0	True	False	0.0	none									0							clonal	1+0	nan	False
+HG008	0.4	20	0.0	control	switch	True	chr17	10000	32310000	32.3	1+0	True	False	0.0	none									0							clonal	1+0	nan	False
+HG008	0.4	20	0.0	control	switch	True	chr17	32680000	39890000	7.21	1+0	True	False	0.0	none									1							clonal	1+0	nan	False
+HG008	0.4	20	0.0	control	switch	True	chr17	39890000	53930000	14.04	2+0	True	False	0.0	none									1							clonal	2+0	nan	False
+HG008	0.4	20	0.0	control	switch	True	chr17	53950000	83250000	29.3	2+0	True	False	0.0	none									0							clonal	2+0	nan	False
+HG008	0.4	20	0.1	X	default	True	chr9	10000	21950000	21.94	1+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+HG008	0.4	20	0.1	X	default	True	chr9	22940000	138390000	115.45	1+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+HG008	0.4	20	0.1	X	default	True	chr17	10000	32310000	32.3	1+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+HG008	0.4	20	0.1	X	default	True	chr17	32680000	39890000	7.21	1+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+HG008	0.4	20	0.1	X	default	True	chr17	39890000	53930000	14.04	2+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+HG008	0.4	20	0.1	X	default	True	chr17	53950000	83250000	29.3	2+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+HG008	0.4	20	0.1	X	fixed	True	chr9	10000	21950000	21.94	1+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+HG008	0.4	20	0.1	X	fixed	True	chr9	22940000	138390000	115.45	1+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+HG008	0.4	20	0.1	X	fixed	True	chr17	10000	32310000	32.3	1+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+HG008	0.4	20	0.1	X	fixed	True	chr17	32680000	39890000	7.21	1+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+HG008	0.4	20	0.1	X	fixed	True	chr17	39890000	53930000	14.04	2+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+HG008	0.4	20	0.1	X	fixed	True	chr17	53950000	83250000	29.3	2+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+HG008	0.4	20	0.1	X	no_refit	True	chr9	10000	21950000	21.94	1+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+HG008	0.4	20	0.1	X	no_refit	True	chr9	22940000	138390000	115.45	1+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+HG008	0.4	20	0.1	X	no_refit	True	chr17	10000	32310000	32.3	1+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+HG008	0.4	20	0.1	X	no_refit	True	chr17	32680000	39890000	7.21	1+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+HG008	0.4	20	0.1	X	no_refit	True	chr17	39890000	53930000	14.04	2+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+HG008	0.4	20	0.1	X	no_refit	True	chr17	53950000	83250000	29.3	2+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+HG008	0.4	20	0.1	X	switch	True	chr9	10000	21950000	21.94	1+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+HG008	0.4	20	0.1	X	switch	True	chr9	22940000	138390000	115.45	1+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+HG008	0.4	20	0.1	X	switch	True	chr17	10000	32310000	32.3	1+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+HG008	0.4	20	0.1	X	switch	True	chr17	32680000	39890000	7.21	1+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+HG008	0.4	20	0.1	X	switch	True	chr17	39890000	53930000	14.04	2+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+HG008	0.4	20	0.1	X	switch	True	chr17	53950000	83250000	29.3	2+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+HG008	0.4	20	0.2	X	default	True	chr9	10000	21950000	21.94	1+0	True	False	0.0	none									0							clonal	1+1	nan	False
+HG008	0.4	20	0.2	X	default	True	chr9	22940000	138390000	115.45	1+0	True	True	0.6247	exact	0.2214	0.1628	0.2665	0.0214	True	0.1037	0.0545	21665.0	0	1.0	1.0	1.0	0.0	0.7786	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.2	X	default	True	chr17	10000	32310000	32.3	1+0	True	True	0.8755	exact	0.2719	0.1907	0.3385	0.0719	True	0.1477	0.0348	25535.0	0	1.0	1.0	1.0	0.0	0.7281	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.2	X	default	True	chr17	32680000	39890000	7.21	1+0	True	True	1.0	exact	0.2607	0.2197	0.3177	0.0607	False	0.098	0.0205	24700.0	0	1.0	1.0	1.0	0.0	0.7393	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.2	X	default	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	wrong								21285.0	0	1.0	1.0	1.0	0.0	0.7393	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.2	X	default	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	wrong								13665.0	0	1.0	1.0	1.0	0.0	0.7393	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.2	X	fixed	True	chr9	10000	21950000	21.94	1+0	True	False	0.0	none									0							clonal	1+1	nan	False
+HG008	0.4	20	0.2	X	fixed	True	chr9	22940000	138390000	115.45	1+0	True	True	0.6247	exact	0.2136	0.1612	0.2651	0.0136	True	0.104	0.0545	21665.0	0	1.0	1.0	1.0	0.0	0.7864	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.2	X	fixed	True	chr17	10000	32310000	32.3	1+0	True	True	0.8755	exact	0.2698	0.188	0.3366	0.0698	True	0.1486	0.0349	25535.0	0	1.0	1.0	1.0	0.0	0.7302	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.2	X	fixed	True	chr17	32680000	39890000	7.21	1+0	True	True	1.0	exact	0.2598	0.2187	0.3155	0.0598	False	0.0969	0.0206	24700.0	0	1.0	1.0	1.0	0.0	0.7402	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.2	X	fixed	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	wrong								21285.0	0	1.0	1.0	1.0	0.0	0.7402	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.2	X	fixed	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	wrong								13665.0	0	1.0	1.0	1.0	0.0	0.7402	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.2	X	no_refit	True	chr9	10000	21950000	21.94	1+0	True	False	0.0	none									0							clonal	1+1	nan	False
+HG008	0.4	20	0.2	X	no_refit	True	chr9	22940000	138390000	115.45	1+0	True	True	0.6247	exact	0.2009	0.1593	0.265	0.0009	True	0.1057	0.0205	21665.0	0	1.0	1.0	1.0	0.0	0.7991	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.2	X	no_refit	True	chr17	10000	32310000	32.3	1+0	True	True	0.8755	exact	0.2556	0.1655	0.3259	0.0556	True	0.1603	0.0431	25535.0	0	1.0	1.0	1.0	0.0	0.7444	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.2	X	no_refit	True	chr17	32680000	39890000	7.21	1+0	True	True	1.0	exact	0.2593	0.2168	0.3108	0.0593	False	0.0941	0.0212	24700.0	0	1.0	1.0	1.0	0.0	0.7407	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.2	X	no_refit	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	wrong								21285.0	0	1.0	1.0	1.0	0.0	0.7407	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.2	X	no_refit	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	wrong								13665.0	0	1.0	1.0	1.0	0.0	0.7407	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.2	X	switch	True	chr9	10000	21950000	21.94	1+0	True	False	0.0	none									0							clonal	1+1	nan	False
+HG008	0.4	20	0.2	X	switch	True	chr9	22940000	138390000	115.45	1+0	True	True	0.6247	exact	0.2192	0.1678	0.2601	0.0192	True	0.0923	0.0214	21665.0	0	1.0	1.0	1.0	0.0	0.7808	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.2	X	switch	True	chr17	10000	32310000	32.3	1+0	True	True	0.8755	exact	0.2641	0.1905	0.3291	0.0641	True	0.1386	0.0339	25535.0	0	1.0	1.0	1.0	0.0	0.7359	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.2	X	switch	True	chr17	32680000	39890000	7.21	1+0	True	True	1.0	exact	0.2716	0.2291	0.3219	0.0716	False	0.0928	0.0213	24700.0	0	1.0	1.0	1.0	0.0	0.7284	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.2	X	switch	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	wrong								21285.0	0	1.0	1.0	1.0	0.0	0.7284	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.2	X	switch	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	wrong								13665.0	0	1.0	1.0	1.0	0.0	0.7284	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.3	X	default	True	chr9	10000	21950000	21.94	1+0	True	True	1.0	exact	0.2582	0.2108	0.3332	-0.0418	True	0.1223	0.0236	8495.0	0	1.0	1.0	1.0	0.0	0.7418	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.3	X	default	True	chr9	22940000	138390000	115.45	1+0	True	True	0.7633	exact	0.3081	0.2655	0.3718	0.0081	True	0.1063	0.0553	11550.0	0	1.0	1.0	1.0	0.0	0.6919	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.3	X	default	True	chr17	10000	32310000	32.3	1+0	True	True	0.8759	exact	0.3663	0.2811	0.4303	0.0663	True	0.1492	0.0332	5210.0	0	1.0	1.0	1.0	0.0	0.6337	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.3	X	default	True	chr17	32680000	39890000	7.21	1+0	True	True	1.0	exact	0.3627	0.2626	0.4379	0.0627	True	0.1753	0.0391	4375.0	0	1.0	1.0	1.0	0.0	0.6373	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.3	X	default	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	exact	0.25	0.2072	0.3027	-0.05	True	0.0955		16135.0	0	1.0	1.0	2.0	0.0	0.75	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.3	X	default	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	exact	0.25	0.2072	0.3027	-0.05	True	0.0955		5685.0	0	1.0	1.0	2.0	0.0	0.75	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.3	X	fixed	True	chr9	10000	21950000	21.94	1+0	True	True	1.0	exact	0.2561	0.2085	0.3296	-0.0439	True	0.1211	0.0591	8495.0	0	1.0	1.0	1.0	0.0	0.7439	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.3	X	fixed	True	chr9	22940000	138390000	115.45	1+0	True	True	0.7633	exact	0.3102	0.2621	0.367	0.0102	True	0.1049	0.0543	11550.0	0	1.0	1.0	1.0	0.0	0.6898	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.3	X	fixed	True	chr17	10000	32310000	32.3	1+0	True	True	0.8759	exact	0.3619	0.2789	0.4247	0.0619	True	0.1457	0.0325	5210.0	0	1.0	1.0	1.0	0.0	0.6381	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.3	X	fixed	True	chr17	32680000	39890000	7.21	1+0	True	True	1.0	exact	0.3586	0.2608	0.4324	0.0586	True	0.1716	0.0384	4375.0	0	1.0	1.0	1.0	0.0	0.6414	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.3	X	fixed	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	exact	0.25	0.2037	0.2976	-0.05	False	0.0939		16135.0	0	1.0	1.0	2.0	0.0	0.75	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.3	X	fixed	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	exact	0.25	0.2037	0.2976	-0.05	False	0.0939		5685.0	0	1.0	1.0	2.0	0.0	0.75	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.3	X	no_refit	True	chr9	10000	21950000	21.94	1+0	True	True	1.0	exact	0.273	0.2144	0.3389	-0.027	True	0.1245	0.0612	8495.0	0	1.0	1.0	1.0	0.0	0.727	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.3	X	no_refit	True	chr9	22940000	138390000	115.45	1+0	True	True	0.7633	exact	0.2987	0.2628	0.3667	-0.0013	True	0.1039	0.0181	11550.0	0	1.0	1.0	1.0	0.0	0.7013	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.3	X	no_refit	True	chr17	10000	32310000	32.3	1+0	True	True	0.8759	exact	0.3426	0.2587	0.4158	0.0426	True	0.1571	0.0704	4740.0	0	1.0	1.0	1.0	0.0	0.6574	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.3	X	no_refit	True	chr17	32680000	39890000	7.21	1+0	True	True	1.0	exact	0.3158	0.2384	0.4189	0.0158	True	0.1805	0.0786	3905.0	0	1.0	1.0	1.0	0.0	0.6842	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.3	X	no_refit	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	exact	0.27	0.2274	0.3178	-0.03	True	0.0904		21285.0	0	1.0	1.0	2.0	0.0	0.73	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.3	X	no_refit	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	exact	0.27	0.2274	0.3178	-0.03	True	0.0904		6155.0	0	1.0	1.0	2.0	0.0	0.73	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.3	X	switch	True	chr9	10000	21950000	21.94	1+0	True	True	1.0	exact	0.2615	0.2139	0.3222	-0.0385	True	0.1083	0.0307	8495.0	0	1.0	1.0	1.0	0.0	0.7385	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.3	X	switch	True	chr9	22940000	138390000	115.45	1+0	True	True	0.7633	exact	0.3157	0.2691	0.3578	0.0157	True	0.0887	0.0551	11550.0	0	1.0	1.0	1.0	0.0	0.6843	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.3	X	switch	True	chr17	10000	32310000	32.3	1+0	True	True	0.8759	exact	0.3528	0.2807	0.4144	0.0528	True	0.1337	0.0319	4740.0	0	1.0	1.0	1.0	0.0	0.6472	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.3	X	switch	True	chr17	32680000	39890000	7.21	1+0	True	True	1.0	exact	0.345	0.2596	0.4186	0.045	True	0.159	0.0382	3905.0	0	1.0	1.0	1.0	0.0	0.655	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.3	X	switch	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	exact	0.28	0.2501	0.3226	-0.02	True	0.0725		21285.0	0	1.0	1.0	2.0	0.0	0.72	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.3	X	switch	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	exact	0.28	0.2501	0.3226	-0.02	True	0.0725		6155.0	0	1.0	1.0	2.0	0.0	0.72	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.5	X	default	True	chr9	10000	21950000	21.94	1+0	True	True	1.0	exact	0.4859	0.4437	0.5656	-0.0141	True	0.1219	0.0213	8500.0	0	1.0	1.0	1.0	0.0	0.5141	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.5	X	default	True	chr9	22940000	138390000	115.45	1+0	True	True	0.8038	exact	0.5107	0.4776	0.5903	0.0107	True	0.1127	0.0167	11550.0	0	1.0	0.0	1.0	1.0	0.5107	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.5	X	default	True	chr17	10000	32310000	32.3	1+0	True	True	0.8755	exact	0.5743	0.477	0.6422	0.0743	True	0.1652	0.0691	2915.0	0	1.0	0.0	1.0	1.0	0.5743	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.5	X	default	True	chr17	32680000	39890000	7.21	1+0	True	True	0.7379	exact	0.5186	0.4422	0.6376	0.0186	True	0.1954	0.0384	3970.0	1	1.0	0.0	1.0	1.0	0.5186	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.5	X	default	True	chr17	39890000	53930000	14.04	2+0	True	True	0.99	equivalent								14725.0	1	1.0	0.0	2.0	1.0	0.5406	ambiguous_pair	subclonal	1+0	ambiguous_pair	False
+HG008	0.4	20	0.5	X	default	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	equivalent								6965.0	0	1.0	0.0	2.0	1.0	0.5406	ambiguous_pair	subclonal	1+0	ambiguous_pair	False
+HG008	0.4	20	0.5	X	fixed	True	chr9	10000	21950000	21.94	1+0	True	True	1.0	exact	0.466	0.4261	0.5501	-0.034	True	0.124	0.0202	8500.0	0	1.0	1.0	1.0	0.0	0.534	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.5	X	fixed	True	chr9	22940000	138390000	115.45	1+0	True	True	0.8038	exact	0.4986	0.4572	0.5717	-0.0014	True	0.1145	0.0524	11550.0	0	1.0	1.0	1.0	0.0	0.5014	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.5	X	fixed	True	chr17	10000	32310000	32.3	1+0	True	True	0.8755	exact	0.5599	0.4661	0.617	0.0599	True	0.1509	0.0295	2915.0	0	1.0	0.0	1.0	1.0	0.5599	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.5	X	fixed	True	chr17	32680000	39890000	7.21	1+0	True	True	0.9667	exact	0.5051	0.4278	0.6189	0.0051	True	0.1911	0.08	3095.0	1	1.0	0.0	1.0	1.0	0.5051	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.5	X	fixed	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	equivalent								15480.0	1	1.0	0.0	2.0	1.0	0.5578	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.5	X	fixed	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	equivalent								6965.0	0	1.0	0.0	2.0	1.0	0.5578	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.5	X	no_refit	True	chr9	10000	21950000	21.94	1+0	True	True	1.0	exact	0.475	0.4341	0.5638	-0.025	True	0.1297	0.0215	8500.0	0	1.0	1.0	1.0	0.0	0.525	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.5	X	no_refit	True	chr9	22940000	138390000	115.45	1+0	True	True	0.8038	exact	0.4938	0.4617	0.5732	-0.0062	True	0.1115	0.0163	11550.0	0	1.0	1.0	1.0	0.0	0.5062	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.5	X	no_refit	True	chr17	10000	32310000	32.3	1+0	True	True	0.8755	exact	0.5127	0.4492	0.6106	0.0127	True	0.1614	0.0707	2915.0	0	1.0	0.0	1.0	1.0	0.5127	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.5	X	no_refit	True	chr17	32680000	39890000	7.21	1+0	True	True	0.7379	exact	0.4962	0.4215	0.6082	-0.0038	True	0.1868	0.0376	3970.0	1	1.0	1.0	1.0	0.0	0.5038	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.5	X	no_refit	True	chr17	39890000	53930000	14.04	2+0	True	True	0.99	equivalent								14725.0	1	1.0	0.0	2.0	1.0	0.5226	ambiguous_pair	subclonal	1+0	ambiguous_pair	False
+HG008	0.4	20	0.5	X	no_refit	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	equivalent								6965.0	0	1.0	0.0	2.0	1.0	0.5226	ambiguous_pair	subclonal	1+0	ambiguous_pair	False
+HG008	0.4	20	0.5	X	switch	True	chr9	10000	21950000	21.94	1+0	True	True	1.0	exact	0.4916	0.4494	0.5545	-0.0084	True	0.1051	0.0213	8500.0	0	1.0	1.0	1.0	0.0	0.5084	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.5	X	switch	True	chr9	22940000	138390000	115.45	1+0	True	True	0.8038	exact	0.5206	0.4878	0.5779	0.0206	True	0.09	0.0166	11550.0	0	1.0	0.0	1.0	1.0	0.5206	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.5	X	switch	True	chr17	10000	32310000	32.3	1+0	True	True	0.8755	exact	0.5671	0.4876	0.625	0.0671	True	0.1374	0.0299	2915.0	0	1.0	0.0	1.0	1.0	0.5671	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.5	X	switch	True	chr17	32680000	39890000	7.21	1+0	True	True	0.7379	exact	0.5231	0.4473	0.6201	0.0231	True	0.1728	0.0381	3970.0	1	1.0	0.0	1.0	1.0	0.5231	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.5	X	switch	True	chr17	39890000	53930000	14.04	2+0	True	True	0.99	equivalent								14725.0	1	1.0	0.0	2.0	1.0	0.5514	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.5	X	switch	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	equivalent								6965.0	0	1.0	0.0	2.0	1.0	0.5514	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.7	X	default	True	chr9	10000	21950000	21.94	1+0	True	True	1.0	exact	0.6874	0.6481	0.7747	-0.0126	True	0.1266	0.0199	10595.0	0	1.0	0.0	1.0	1.0	0.6874	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.7	X	default	True	chr9	22940000	138390000	115.45	1+0	True	True	0.7997	exact	0.7245	0.6931	0.8228	0.0245	True	0.1296	0.0162	11550.0	0	1.0	0.0	1.0	1.0	0.7245	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.7	X	default	True	chr17	10000	32310000	32.3	1+0	True	True	0.8755	exact	0.7937	0.6825	0.8592	0.0937	True	0.1767	0.0715	2915.0	0	1.0	0.0	1.0	1.0	0.7937	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.7	X	default	True	chr17	32680000	39890000	7.21	1+0	True	True	0.7379	exact	0.7311	0.6571	0.8664	0.0311	True	0.2093	0.0372	3970.0	1	1.0	0.0	1.0	1.0	0.7311	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.7	X	default	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	exact	0.81	0.7038	0.858	0.11	False	0.1542		14655.0	1	2.0	0.0	1.0	1.0	0.81	nan	subclonal	2+0	nan	False
+HG008	0.4	20	0.7	X	default	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	exact	0.81	0.7038	0.858	0.11	False	0.1542		7035.0	0	2.0	0.0	1.0	1.0	0.81	nan	subclonal	2+0	nan	False
+HG008	0.4	20	0.7	X	fixed	True	chr9	10000	21950000	21.94	1+0	True	True	1.0	exact	0.6396	0.6034	0.7339	-0.0604	True	0.1305	0.0185	10595.0	0	1.0	0.0	1.0	1.0	0.6396	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.7	X	fixed	True	chr9	22940000	138390000	115.45	1+0	True	True	0.7997	exact	0.6997	0.645	0.7723	-0.0003	True	0.1273	0.054	11550.0	0	1.0	0.0	1.0	1.0	0.6997	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.7	X	fixed	True	chr17	10000	32310000	32.3	1+0	True	True	0.8755	exact	0.7475	0.6471	0.8012	0.0475	True	0.1541	0.0277	2915.0	0	1.0	0.0	1.0	1.0	0.7475	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.7	X	fixed	True	chr17	32680000	39890000	7.21	1+0	True	True	0.7379	exact	0.7098	0.6165	0.8149	0.0098	True	0.1984	0.0793	3970.0	1	1.0	0.0	1.0	1.0	0.7098	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.7	X	fixed	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	exact	0.75	0.6511	0.7937	0.05	True	0.1426		14655.0	1	2.0	0.0	1.0	1.0	0.75	nan	subclonal	2+0	nan	False
+HG008	0.4	20	0.7	X	fixed	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	exact	0.75	0.6511	0.7937	0.05	True	0.1426		7035.0	0	2.0	0.0	1.0	1.0	0.75	nan	subclonal	2+0	nan	False
+HG008	0.4	20	0.7	X	no_refit	True	chr9	10000	21950000	21.94	1+0	True	True	1.0	exact	0.6513	0.6142	0.7515	-0.0487	True	0.1373	0.0218	10595.0	0	1.0	0.0	1.0	1.0	0.6513	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.7	X	no_refit	True	chr9	22940000	138390000	115.45	1+0	True	True	0.7997	exact	0.6819	0.6522	0.7776	-0.0181	True	0.1254	0.0158	11550.0	0	1.0	0.0	1.0	1.0	0.6819	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.7	X	no_refit	True	chr17	10000	32310000	32.3	1+0	True	True	0.8755	exact	0.7057	0.6291	0.8002	0.0057	True	0.1711	0.0721	2915.0	0	1.0	0.0	1.0	1.0	0.7057	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.7	X	no_refit	True	chr17	32680000	39890000	7.21	1+0	True	True	0.7379	exact	0.6836	0.6131	0.8077	-0.0164	True	0.1946	0.0354	3970.0	1	1.0	0.0	1.0	1.0	0.6836	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.7	X	no_refit	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	exact	0.7776	0.6624	0.8075	0.0776	True	0.1451		14655.0	1	2.0	0.0	1.0	1.0	0.7776	nan	subclonal	2+0	nan	False
+HG008	0.4	20	0.7	X	no_refit	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	exact	0.7776	0.6624	0.8075	0.0776	True	0.1451		7035.0	0	2.0	0.0	1.0	1.0	0.7776	nan	subclonal	2+0	nan	False
+HG008	0.4	20	0.7	X	switch	True	chr9	10000	21950000	21.94	1+0	True	True	1.0	exact	0.7014	0.6629	0.7669	0.0014	True	0.104	0.0194	10595.0	0	1.0	0.0	1.0	1.0	0.7014	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.7	X	switch	True	chr9	22940000	138390000	115.45	1+0	True	True	0.7997	exact	0.7337	0.703	0.7985	0.0337	False	0.0954	0.0155	11550.0	0	1.0	0.0	1.0	1.0	0.7337	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.7	X	switch	True	chr17	10000	32310000	32.3	1+0	True	True	0.8755	exact	0.7906	0.7111	0.8557	0.0906	False	0.1446	0.0711	2915.0	0	1.0	0.0	1.0	1.0	0.7906	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.7	X	switch	True	chr17	32680000	39890000	7.21	1+0	True	True	0.7379	exact	0.751	0.678	0.8527	0.051	True	0.1746	0.0367	3970.0	1	1.0	0.0	1.0	1.0	0.751	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.7	X	switch	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	exact	0.75	0.695	0.7929	0.05	True	0.0979		14655.0	1	2.0	0.0	1.0	1.0	0.75	nan	subclonal	2+0	nan	False
+HG008	0.4	20	0.7	X	switch	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	exact	0.75	0.695	0.7929	0.05	True	0.0979		7035.0	0	2.0	0.0	1.0	1.0	0.75	nan	subclonal	2+0	nan	False
+HG008	0.7	20	0.0	control	default	True	chr9	10000	21950000	21.94	1+0	True	False	0.0	none									1							clonal	1+0	nan	False
+HG008	0.7	20	0.0	control	default	True	chr9	22940000	138390000	115.45	1+0	True	True	0.6624	equivalent								9015.0	1	1.0	0.0	2.0	0.0	0.9224	nan	subclonal	1+0	nan	True
+HG008	0.7	20	0.0	control	default	True	chr17	10000	32310000	32.3	1+0	True	False	0.0	none									1							clonal	1+0	nan	False
+HG008	0.7	20	0.0	control	default	True	chr17	32680000	39890000	7.21	1+0	True	False	0.0	none									2							clonal	1+0	nan	False
+HG008	0.7	20	0.0	control	default	True	chr17	39890000	53930000	14.04	2+0	True	False	0.0	none									1							clonal	2+0	nan	False
+HG008	0.7	20	0.0	control	default	True	chr17	53950000	83250000	29.3	2+0	True	False	0.0	none									0							clonal	2+0	nan	False
+HG008	0.7	20	0.0	control	fixed	True	chr9	10000	21950000	21.94	1+0	True	False	0.0	none									1							clonal	1+0	nan	False
+HG008	0.7	20	0.0	control	fixed	True	chr9	22940000	138390000	115.45	1+0	True	False	0.025	exact	0.6689	0.584	0.7486	-0.3311	False	0.1646	0.042	46370.0	1	1.0	0.0	1.0	1.0	0.6689	complex	clonal	1+0	nan	True
+HG008	0.7	20	0.0	control	fixed	True	chr17	10000	32310000	32.3	1+0	True	False	0.0	none									1							clonal	1+0	nan	False
+HG008	0.7	20	0.0	control	fixed	True	chr17	32680000	39890000	7.21	1+0	True	False	0.0	none									2							clonal	1+0	nan	False
+HG008	0.7	20	0.0	control	fixed	True	chr17	39890000	53930000	14.04	2+0	True	False	0.0	none									1							clonal	2+0	nan	False
+HG008	0.7	20	0.0	control	fixed	True	chr17	53950000	83250000	29.3	2+0	True	False	0.0	none									0							clonal	2+0	nan	False
+HG008	0.7	20	0.0	control	no_refit	True	chr9	10000	21950000	21.94	1+0	True	False	0.0	none									1							clonal	1+0	nan	False
+HG008	0.7	20	0.0	control	no_refit	True	chr9	22940000	138390000	115.45	1+0	True	True	0.6624	equivalent								9015.0	1	1.0	0.0	2.0	0.0	0.9097	nan	subclonal	1+0	nan	True
+HG008	0.7	20	0.0	control	no_refit	True	chr17	10000	32310000	32.3	1+0	True	False	0.0	none									1							clonal	1+0	nan	False
+HG008	0.7	20	0.0	control	no_refit	True	chr17	32680000	39890000	7.21	1+0	True	False	0.0	none									2							clonal	1+0	nan	False
+HG008	0.7	20	0.0	control	no_refit	True	chr17	39890000	53930000	14.04	2+0	True	False	0.0	none									1							clonal	2+0	nan	False
+HG008	0.7	20	0.0	control	no_refit	True	chr17	53950000	83250000	29.3	2+0	True	False	0.0	none									0							clonal	2+0	nan	False
+HG008	0.7	20	0.0	control	switch	True	chr9	10000	21950000	21.94	1+0	True	False	0.0	none									1							clonal	1+0	nan	False
+HG008	0.7	20	0.0	control	switch	True	chr9	22940000	138390000	115.45	1+0	True	False	0.1705	equivalent								47885.0	1	1.0	0.0	2.0	1.0	0.9336	nan	clonal	1+0	nan	True
+HG008	0.7	20	0.0	control	switch	True	chr17	10000	32310000	32.3	1+0	True	False	0.0	none									1							clonal	1+0	nan	False
+HG008	0.7	20	0.0	control	switch	True	chr17	32680000	39890000	7.21	1+0	True	False	0.0	none									2							clonal	1+0	nan	False
+HG008	0.7	20	0.0	control	switch	True	chr17	39890000	53930000	14.04	2+0	True	False	0.0	none									1							clonal	2+0	nan	False
+HG008	0.7	20	0.0	control	switch	True	chr17	53950000	83250000	29.3	2+0	True	False	0.0	none									0							clonal	2+0	nan	False
+HG008	0.7	20	0.1	X	default	True	chr9	10000	21950000	21.94	1+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+HG008	0.7	20	0.1	X	default	True	chr9	22940000	138390000	115.45	1+0	True	True	0.6247	exact	0.0963	0.0666	0.1313	-0.0037	True	0.0647	0.0412	21665.0	0	1.0	1.0	1.0	0.0	0.9037	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.1	X	default	True	chr17	10000	32310000	32.3	1+0	True	True	0.8755	exact	0.1448	0.0987	0.184	0.0448	True	0.0853	0.0206	20385.0	0	1.0	1.0	1.0	0.0	0.8552	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.1	X	default	True	chr17	32680000	39890000	7.21	1+0	True	True	1.0	exact	0.1304	0.1036	0.1706	0.0304	False	0.067	0.0133	19550.0	0	1.0	1.0	1.0	0.0	0.8696	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.1	X	default	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	wrong								16135.0	0	1.0	1.0	1.0	0.0	0.8696	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.1	X	default	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	wrong								13665.0	0	1.0	1.0	1.0	0.0	0.8696	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.1	X	fixed	True	chr9	10000	21950000	21.94	1+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+HG008	0.7	20	0.1	X	fixed	True	chr9	22940000	138390000	115.45	1+0	True	True	0.6247	exact	0.0909	0.0643	0.1278	-0.0091	True	0.0635	0.013	21665.0	0	1.0	1.0	1.0	0.0	0.9091	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.1	X	fixed	True	chr17	10000	32310000	32.3	1+0	True	True	0.8755	exact	0.1405	0.0942	0.1793	0.0405	True	0.0851	0.0204	20385.0	0	1.0	1.0	1.0	0.0	0.8595	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.1	X	fixed	True	chr17	32680000	39890000	7.21	1+0	True	True	1.0	exact	0.1275	0.101	0.1663	0.0275	False	0.0654	0.0131	19550.0	0	1.0	1.0	1.0	0.0	0.8725	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.1	X	fixed	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	wrong								16135.0	0	1.0	1.0	1.0	0.0	0.8725	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.1	X	fixed	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	wrong								13665.0	0	1.0	1.0	1.0	0.0	0.8725	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.1	X	no_refit	True	chr9	10000	21950000	21.94	1+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+HG008	0.7	20	0.1	X	no_refit	True	chr9	22940000	138390000	115.45	1+0	True	True	0.6247	exact	0.0939	0.0674	0.1321	-0.0061	True	0.0647	0.0133	21665.0	0	1.0	1.0	1.0	0.0	0.9061	ambiguous_pair	subclonal	1+1	ambiguous_pair	False
+HG008	0.7	20	0.1	X	no_refit	True	chr17	10000	32310000	32.3	1+0	True	False	0.1759	exact	0.1407	0.1157	0.1812	0.0407	False	0.0655	0.0124	38775.0	0	1.0	1.0	1.0	0.0	0.8593	ambiguous_pair	clonal	1+1	nan	False
+HG008	0.7	20	0.1	X	no_refit	True	chr17	32680000	39890000	7.21	1+0	True	True	1.0	exact	0.1407	0.1157	0.1812	0.0407	False	0.0655	0.0124	24700.0	0	1.0	1.0	1.0	0.0	0.8593	ambiguous_pair	subclonal	1+1	ambiguous_pair	False
+HG008	0.7	20	0.1	X	no_refit	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	wrong								21285.0	0	1.0	1.0	1.0	0.0	0.8593	ambiguous_pair	subclonal	1+1	ambiguous_pair	False
+HG008	0.7	20	0.1	X	no_refit	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	wrong								13665.0	0	1.0	1.0	1.0	0.0	0.8593	ambiguous_pair	subclonal	1+1	ambiguous_pair	False
+HG008	0.7	20	0.1	X	switch	True	chr9	10000	21950000	21.94	1+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+HG008	0.7	20	0.1	X	switch	True	chr9	22940000	138390000	115.45	1+0	True	True	0.6247	exact	0.0961	0.0686	0.1277	-0.0039	True	0.0591	0.0156	21665.0	0	1.0	1.0	1.0	0.0	0.9039	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.1	X	switch	True	chr17	10000	32310000	32.3	1+0	True	True	0.8755	exact	0.1407	0.0982	0.1788	0.0407	True	0.0806	0.0199	20385.0	0	1.0	1.0	1.0	0.0	0.8593	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.1	X	switch	True	chr17	32680000	39890000	7.21	1+0	True	True	1.0	exact	0.1348	0.1072	0.1681	0.0348	False	0.0609	0.0137	19550.0	0	1.0	1.0	1.0	0.0	0.8652	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.1	X	switch	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	wrong								16135.0	0	1.0	1.0	1.0	0.0	0.8652	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.1	X	switch	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	wrong								13665.0	0	1.0	1.0	1.0	0.0	0.8652	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.2	X	default	True	chr9	10000	21950000	21.94	1+0	True	True	1.0	exact	0.1733	0.148	0.2163	-0.0267	True	0.0684	0.0127	8495.0	0	1.0	1.0	1.0	0.0	0.8267	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.2	X	default	True	chr9	22940000	138390000	115.45	1+0	True	True	0.7633	exact	0.2242	0.1839	0.2451	0.0242	True	0.0612	0.0111	11550.0	0	1.0	1.0	1.0	0.0	0.7758	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.2	X	default	True	chr17	10000	32310000	32.3	1+0	True	True	0.8755	exact	0.2453	0.2041	0.2799	0.0453	False	0.0758	0.0179	5210.0	0	1.0	1.0	1.0	0.0	0.7547	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.2	X	default	True	chr17	32680000	39890000	7.21	1+0	True	True	1.0	exact	0.2482	0.1931	0.289	0.0482	True	0.0959	0.0212	4375.0	0	1.0	1.0	1.0	0.0	0.7518	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.2	X	default	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	exact	0.17	0.1505	0.208	-0.03	True	0.0576		16005.0	0	1.0	1.0	2.0	0.0	0.83	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.2	X	default	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	exact	0.17	0.1505	0.208	-0.03	True	0.0576		5685.0	0	1.0	1.0	2.0	0.0	0.83	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.2	X	fixed	True	chr9	10000	21950000	21.94	1+0	True	True	1.0	exact	0.1694	0.1443	0.2102	-0.0306	True	0.0659	0.0126	8495.0	0	1.0	1.0	1.0	0.0	0.8306	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.2	X	fixed	True	chr9	22940000	138390000	115.45	1+0	True	True	0.7633	exact	0.2143	0.1789	0.2403	0.0143	True	0.0614	0.0336	11550.0	0	1.0	1.0	1.0	0.0	0.7857	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.2	X	fixed	True	chr17	10000	32310000	32.3	1+0	True	True	0.8755	exact	0.2393	0.1963	0.2735	0.0393	True	0.0772	0.0177	5210.0	0	1.0	1.0	1.0	0.0	0.7607	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.2	X	fixed	True	chr17	32680000	39890000	7.21	1+0	True	True	1.0	exact	0.2418	0.1861	0.2822	0.0418	True	0.0961	0.0209	4375.0	0	1.0	1.0	1.0	0.0	0.7582	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.2	X	fixed	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	exact	0.17	0.1483	0.2051	-0.03	True	0.0568		16005.0	0	1.0	1.0	2.0	0.0	0.83	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.2	X	fixed	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	exact	0.17	0.1483	0.2051	-0.03	True	0.0568		5685.0	0	1.0	1.0	2.0	0.0	0.83	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.2	X	no_refit	True	chr9	10000	21950000	21.94	1+0	True	True	1.0	exact	0.1792	0.1473	0.2215	-0.0208	True	0.0743	0.0597	8495.0	0	1.0	1.0	1.0	0.0	0.8208	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.2	X	no_refit	True	chr9	22940000	138390000	115.45	1+0	True	True	0.7633	exact	0.2004	0.1763	0.2407	0.0004	True	0.0644	0.058	11550.0	0	1.0	1.0	1.0	0.0	0.7996	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.2	X	no_refit	True	chr17	10000	32310000	32.3	1+0	True	True	0.8755	exact	0.2267	0.1707	0.2637	0.0267	True	0.093	0.0192	4060.0	0	1.0	1.0	1.0	0.0	0.7733	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.2	X	no_refit	True	chr17	32680000	39890000	7.21	1+0	True	True	1.0	exact	0.229	0.1645	0.2757	0.029	True	0.1113	0.0654	3225.0	1	1.0	1.0	1.0	0.0	0.771	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.2	X	no_refit	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	exact	0.18	0.1591	0.2125	-0.02	True	0.0534		21285.0	1	1.0	1.0	2.0	0.0	0.82	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.2	X	no_refit	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	exact	0.18	0.1591	0.2125	-0.02	True	0.0534		6835.0	0	1.0	1.0	2.0	0.0	0.82	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.2	X	switch	True	chr9	10000	21950000	21.94	1+0	True	True	1.0	exact	0.1774	0.1519	0.2115	-0.0226	True	0.0595	0.0128	8495.0	0	1.0	1.0	1.0	0.0	0.8226	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.2	X	switch	True	chr9	22940000	138390000	115.45	1+0	True	True	0.7633	exact	0.2076	0.1803	0.2329	0.0076	True	0.0526	0.0327	11550.0	0	1.0	1.0	1.0	0.0	0.7924	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.2	X	switch	True	chr17	10000	32310000	32.3	1+0	True	True	0.8755	exact	0.2405	0.2038	0.2739	0.0405	False	0.0701	0.0173	4060.0	0	1.0	1.0	1.0	0.0	0.7595	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.2	X	switch	True	chr17	32680000	39890000	7.21	1+0	True	True	1.0	exact	0.2375	0.1911	0.2782	0.0375	True	0.0871	0.0211	3225.0	1	1.0	1.0	1.0	0.0	0.7625	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.2	X	switch	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	exact	0.1924	0.1712	0.2159	-0.0076	True	0.0447		16005.0	1	1.0	1.0	2.0	0.0	0.8076	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.2	X	switch	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	exact	0.1924	0.1712	0.2159	-0.0076	True	0.0447		6835.0	0	1.0	1.0	2.0	0.0	0.8076	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.3	X	default	True	chr9	10000	21950000	21.94	1+0	True	True	1.0	exact	0.2749	0.2525	0.3225	-0.0251	True	0.07	0.0113	8500.0	0	1.0	1.0	1.0	0.0	0.7251	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.3	X	default	True	chr9	22940000	138390000	115.45	1+0	True	True	0.8038	exact	0.3231	0.2772	0.3419	0.0231	True	0.0647	0.0101	11550.0	0	1.0	1.0	1.0	0.0	0.6769	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.3	X	default	True	chr17	10000	32310000	32.3	1+0	True	True	0.8755	exact	0.3353	0.2959	0.367	0.0353	True	0.0711	0.0164	3930.0	0	1.0	1.0	1.0	0.0	0.6647	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.3	X	default	True	chr17	32680000	39890000	7.21	1+0	True	True	1.0	exact	0.3345	0.2796	0.3743	0.0345	True	0.0947	0.0206	3095.0	1	1.0	1.0	1.0	0.0	0.6655	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.3	X	default	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	exact	0.3	0.2614	0.3313	0.0	True	0.07		16130.0	1	1.0	1.0	2.0	0.0	0.7	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.3	X	default	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	exact	0.3	0.2614	0.3313	0.0	True	0.07		6965.0	0	1.0	1.0	2.0	0.0	0.7	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.3	X	fixed	True	chr9	10000	21950000	21.94	1+0	True	True	1.0	exact	0.2735	0.251	0.318	-0.0265	True	0.067	0.0113	8500.0	0	1.0	1.0	1.0	0.0	0.7265	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.3	X	fixed	True	chr9	22940000	138390000	115.45	1+0	True	True	0.7634	exact	0.3151	0.274	0.3406	0.0151	True	0.0666	0.0321	11550.0	0	1.0	1.0	1.0	0.0	0.6849	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.3	X	fixed	True	chr17	10000	32310000	32.3	1+0	True	True	0.8755	exact	0.3328	0.29	0.3646	0.0328	True	0.0746	0.0164	3930.0	0	1.0	1.0	1.0	0.0	0.6672	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.3	X	fixed	True	chr17	32680000	39890000	7.21	1+0	True	True	1.0	exact	0.3315	0.2739	0.3714	0.0315	True	0.0975	0.0207	3095.0	1	1.0	1.0	1.0	0.0	0.6685	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.3	X	fixed	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	exact	0.3	0.2614	0.3313	0.0	True	0.07		16130.0	1	1.0	1.0	2.0	0.0	0.7	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.3	X	fixed	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	exact	0.3	0.2614	0.3313	0.0	True	0.07		6965.0	0	1.0	1.0	2.0	0.0	0.7	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.3	X	no_refit	True	chr9	10000	21950000	21.94	1+0	True	True	1.0	exact	0.2801	0.2536	0.3329	-0.0199	True	0.0793	0.0583	8500.0	0	1.0	1.0	1.0	0.0	0.7199	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.3	X	no_refit	True	chr9	22940000	138390000	115.45	1+0	True	True	0.7634	exact	0.3012	0.2703	0.341	0.0012	True	0.0707	0.0566	11550.0	0	1.0	1.0	1.0	0.0	0.6988	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.3	X	no_refit	True	chr17	10000	32310000	32.3	1+0	True	True	0.8755	exact	0.3223	0.2605	0.3564	0.0223	True	0.0959	0.0177	3930.0	0	1.0	1.0	1.0	0.0	0.6777	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.3	X	no_refit	True	chr17	32680000	39890000	7.21	1+0	True	True	1.0	exact	0.3221	0.2521	0.3653	0.0221	True	0.1132	0.0429	3095.0	1	1.0	1.0	1.0	0.0	0.6779	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.3	X	no_refit	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	exact	0.31	0.2702	0.3377	0.01	True	0.0675		21285.0	1	1.0	1.0	2.0	0.0	0.69	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.3	X	no_refit	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	exact	0.31	0.2702	0.3377	0.01	True	0.0675		6965.0	0	1.0	1.0	2.0	0.0	0.69	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.3	X	switch	True	chr9	10000	21950000	21.94	1+0	True	True	1.0	exact	0.2825	0.2601	0.3176	-0.0175	True	0.0575	0.0114	8500.0	0	1.0	1.0	1.0	0.0	0.7175	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.3	X	switch	True	chr9	22940000	138390000	115.45	1+0	True	True	0.8392	exact	0.305	0.2773	0.3296	0.005	True	0.0523	0.0322	11550.0	0	1.0	1.0	1.0	0.0	0.695	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.3	X	switch	True	chr17	10000	32310000	32.3	1+0	True	True	0.8755	exact	0.3305	0.2942	0.3609	0.0305	True	0.0667	0.0157	3930.0	0	1.0	1.0	1.0	0.0	0.6695	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.3	X	switch	True	chr17	32680000	39890000	7.21	1+0	True	True	1.0	exact	0.3283	0.2821	0.3662	0.0283	True	0.0841	0.0196	3095.0	1	1.0	1.0	1.0	0.0	0.6717	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.3	X	switch	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	exact	0.2829	0.2667	0.3157	-0.0171	True	0.049		16130.0	1	1.0	1.0	2.0	0.0	0.7171	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.3	X	switch	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	exact	0.2829	0.2667	0.3157	-0.0171	True	0.049		6965.0	0	1.0	1.0	2.0	0.0	0.7171	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.5	X	default	False	chr9	10000	21950000	21.94	1+0	True	False	0.0	none									0							clonal	2+1	nan	False
+HG008	0.7	20	0.5	X	default	False	chr9	22940000	138390000	115.45	1+0	True	False	0.0	none									0							clonal	2+1	nan	False
+HG008	0.7	20	0.5	X	default	False	chr17	10000	32310000	32.3	1+0	True	False	0.0	none									0							clonal	2+1	nan	False
+HG008	0.7	20	0.5	X	default	False	chr17	32680000	39890000	7.21	1+0	True	False	0.0	none									1							clonal	2+1	nan	False
+HG008	0.7	20	0.5	X	default	False	chr17	39890000	53930000	14.04	2+0	True	False	0.0	none									1							clonal	3+1	nan	False
+HG008	0.7	20	0.5	X	default	False	chr17	53950000	83250000	29.3	2+0	True	False	0.0	none									0							clonal	3+1	nan	False
+HG008	0.7	20	0.5	X	fixed	True	chr9	10000	21950000	21.94	1+0	True	True	1.0	exact	0.4641	0.4452	0.5063	-0.0359	True	0.0611	0.0095	10595.0	0	1.0	1.0	1.0	0.0	0.5359	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.5	X	fixed	True	chr9	22940000	138390000	115.45	1+0	True	True	0.8289	exact	0.501	0.4743	0.5508	0.001	True	0.0765	0.0301	11550.0	0	1.0	0.0	1.0	1.0	0.501	nan	subclonal	1+0	nan	False
+HG008	0.7	20	0.5	X	fixed	True	chr17	10000	32310000	32.3	1+0	True	True	0.8755	exact	0.5347	0.4881	0.5624	0.0347	True	0.0743	0.0143	2915.0	0	1.0	0.0	1.0	1.0	0.5347	nan	subclonal	1+0	nan	False
+HG008	0.7	20	0.5	X	fixed	True	chr17	32680000	39890000	7.21	1+0	True	True	0.9667	exact	0.5115	0.4739	0.5846	0.0115	True	0.1107	0.0435	3025.0	1	1.0	0.0	1.0	1.0	0.5115	nan	subclonal	1+0	nan	False
+HG008	0.7	20	0.5	X	fixed	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	equivalent								14655.0	1	1.0	0.0	2.0	1.0	0.5419	nan	subclonal	1+0	nan	False
+HG008	0.7	20	0.5	X	fixed	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	equivalent								7035.0	0	1.0	0.0	2.0	1.0	0.5419	nan	subclonal	1+0	nan	False
+HG008	0.7	20	0.5	X	no_refit	False	chr9	10000	21950000	21.94	1+0	True	False	0.0	none									0							clonal	2+1	nan	False
+HG008	0.7	20	0.5	X	no_refit	False	chr9	22940000	138390000	115.45	1+0	True	False	0.0	none									0							clonal	2+1	nan	False
+HG008	0.7	20	0.5	X	no_refit	False	chr17	10000	32310000	32.3	1+0	True	False	0.0	none									0							clonal	2+1	nan	False
+HG008	0.7	20	0.5	X	no_refit	False	chr17	32680000	39890000	7.21	1+0	True	False	0.0	none									1							clonal	2+1	nan	False
+HG008	0.7	20	0.5	X	no_refit	False	chr17	39890000	53930000	14.04	2+0	True	False	0.0	none									1							clonal	3+1	nan	False
+HG008	0.7	20	0.5	X	no_refit	False	chr17	53950000	83250000	29.3	2+0	True	False	0.0	none									0							clonal	3+1	nan	False
+HG008	0.7	20	0.5	X	switch	False	chr9	10000	21950000	21.94	1+0	True	False	0.0	none									0							clonal	2+1	nan	False
+HG008	0.7	20	0.5	X	switch	False	chr9	22940000	138390000	115.45	1+0	True	False	0.0	none									0							clonal	2+1	nan	False
+HG008	0.7	20	0.5	X	switch	False	chr17	10000	32310000	32.3	1+0	True	False	0.0	none									0							clonal	2+1	nan	False
+HG008	0.7	20	0.5	X	switch	False	chr17	32680000	39890000	7.21	1+0	True	False	0.0	none									1							clonal	2+1	nan	False
+HG008	0.7	20	0.5	X	switch	False	chr17	39890000	53930000	14.04	2+0	True	False	0.0	none									1							clonal	3+1	nan	False
+HG008	0.7	20	0.5	X	switch	False	chr17	53950000	83250000	29.3	2+0	True	False	0.0	none									0							clonal	3+1	nan	False
+HG008	0.7	20	0.7	X	default	True	chr9	10000	21950000	21.94	1+0	True	True	1.0	exact	0.6662	0.65	0.7091	-0.0338	True	0.0591	0.0082	8495.0	0	1.0	0.0	1.0	1.0	0.6662	nan	subclonal	1+0	nan	False
+HG008	0.7	20	0.7	X	default	True	chr9	22940000	138390000	115.45	1+0	True	True	0.8233	exact	0.689	0.6766	0.7402	-0.011	True	0.0636	0.0085	11520.0	0	1.0	0.0	1.0	1.0	0.689	nan	subclonal	1+0	nan	False
+HG008	0.7	20	0.7	X	default	True	chr17	10000	32310000	32.3	1+0	True	True	0.8759	exact	0.7377	0.6801	0.7606	0.0377	True	0.0805	0.012	2880.0	0	1.0	0.0	1.0	1.0	0.7377	nan	subclonal	1+0	nan	False
+HG008	0.7	20	0.7	X	default	True	chr17	32680000	39890000	7.21	1+0	True	True	0.957	exact	0.6965	0.6671	0.7599	-0.0035	True	0.0928	0.0148	3025.0	1	1.0	0.0	1.0	1.0	0.6965	nan	subclonal	1+0	nan	False
+HG008	0.7	20	0.7	X	default	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	exact	0.75	0.6615	0.7787	0.05	True	0.1172		14655.0	1	2.0	0.0	1.0	1.0	0.75	nan	subclonal	2+0	nan	False
+HG008	0.7	20	0.7	X	default	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	exact	0.75	0.6615	0.7787	0.05	True	0.1172		7035.0	0	2.0	0.0	1.0	1.0	0.75	nan	subclonal	2+0	nan	False
+HG008	0.7	20	0.7	X	fixed	True	chr9	10000	21950000	21.94	1+0	True	True	1.0	exact	0.6751	0.6587	0.7144	-0.0249	True	0.0557	0.0083	8495.0	0	1.0	0.0	1.0	1.0	0.6751	nan	subclonal	1+0	nan	False
+HG008	0.7	20	0.7	X	fixed	True	chr9	22940000	138390000	115.45	1+0	True	True	0.8233	exact	0.6984	0.6858	0.7442	-0.0016	True	0.0584	0.0069	11520.0	0	1.0	0.0	1.0	1.0	0.6984	nan	subclonal	1+0	nan	False
+HG008	0.7	20	0.7	X	fixed	True	chr17	10000	32310000	32.3	1+0	True	True	0.8759	exact	0.7463	0.6828	0.7706	0.0463	True	0.0877	0.0324	2880.0	0	1.0	0.0	1.0	1.0	0.7463	nan	subclonal	1+0	nan	False
+HG008	0.7	20	0.7	X	fixed	True	chr17	32680000	39890000	7.21	1+0	True	True	0.957	exact	0.7055	0.6755	0.7655	0.0055	True	0.0899	0.015	3025.0	1	1.0	0.0	1.0	1.0	0.7055	nan	subclonal	1+0	nan	False
+HG008	0.7	20	0.7	X	fixed	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	exact	0.76	0.671	0.7899	0.06	True	0.1189		14655.0	1	2.0	0.0	1.0	1.0	0.76	nan	subclonal	2+0	nan	False
+HG008	0.7	20	0.7	X	fixed	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	exact	0.76	0.671	0.7899	0.06	True	0.1189		7035.0	0	2.0	0.0	1.0	1.0	0.76	nan	subclonal	2+0	nan	False
+HG008	0.7	20	0.7	X	no_refit	True	chr9	10000	21950000	21.94	1+0	True	True	1.0	exact	0.6676	0.651	0.7453	-0.0324	True	0.0944	0.0112	8495.0	0	1.0	0.0	1.0	1.0	0.6676	nan	subclonal	1+0	nan	False
+HG008	0.7	20	0.7	X	no_refit	True	chr9	22940000	138390000	115.45	1+0	True	True	0.8233	exact	0.6886	0.6759	0.7614	-0.0114	True	0.0855	0.0071	11520.0	0	1.0	0.0	1.0	1.0	0.6886	nan	subclonal	1+0	nan	False
+HG008	0.7	20	0.7	X	no_refit	True	chr17	10000	32310000	32.3	1+0	True	True	0.8759	exact	0.6862	0.6474	0.7552	-0.0138	True	0.1078	0.0524	2880.0	0	1.0	0.0	1.0	1.0	0.6862	nan	subclonal	1+0	nan	False
+HG008	0.7	20	0.7	X	no_refit	True	chr17	32680000	39890000	7.21	1+0	True	True	0.957	exact	0.6946	0.6638	0.7647	-0.0054	True	0.101	0.0154	3025.0	1	1.0	0.0	1.0	1.0	0.6946	nan	subclonal	1+0	nan	False
+HG008	0.7	20	0.7	X	no_refit	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	exact	0.75	0.6617	0.7788	0.05	True	0.1172		14655.0	1	2.0	0.0	1.0	1.0	0.75	nan	subclonal	2+0	nan	False
+HG008	0.7	20	0.7	X	no_refit	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	exact	0.75	0.6617	0.7788	0.05	True	0.1172		7035.0	0	2.0	0.0	1.0	1.0	0.75	nan	subclonal	2+0	nan	False
+HG008	0.7	20	0.7	X	switch	False	chr9	10000	21950000	21.94	1+0	True	True	1.0	wrong								8500.0	0	2.0	1.0	2.0	0.0	0.6409	nan	subclonal	2+1	nan	False
+HG008	0.7	20	0.7	X	switch	False	chr9	22940000	138390000	115.45	1+0	True	True	0.764	wrong								11520.0	0	2.0	1.0	2.0	0.0	0.5915	nan	subclonal	2+1	nan	False
+HG008	0.7	20	0.7	X	switch	False	chr17	10000	32310000	32.3	1+0	True	True	0.8759	wrong								2880.0	0	2.0	1.0	2.0	0.0	0.5214	nan	subclonal	2+1	nan	False
+HG008	0.7	20	0.7	X	switch	False	chr17	32680000	39890000	7.21	1+0	True	True	0.957	wrong								3095.0	1	2.0	1.0	2.0	0.0	0.5552	nan	subclonal	2+1	nan	False
+HG008	0.7	20	0.7	X	switch	False	chr17	39890000	53930000	14.04	2+0	True	True	1.0	wrong								9955.0	1	3.0	1.0	4.0	0.0	0.5724	nan	subclonal	3+1	nan	False
+HG008	0.7	20	0.7	X	switch	False	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	wrong								6965.0	0	3.0	1.0	4.0	0.0	0.5724	nan	subclonal	3+1	nan	False

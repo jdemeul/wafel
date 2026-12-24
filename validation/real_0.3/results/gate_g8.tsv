@@ -1,0 +1,6 @@
+variant	right	G8 found	Mb outside (right in both)	2 Mb f>=0.2	2 Mb f=0.1	5 Mb f>=0.2	5 Mb f=0.1	10 Mb f>=0.2	10 Mb f=0.1	20 Mb f>=0.2	20 Mb f=0.1	exact states	covers	mean error
+default	45 of 48	54 of 81	119.9	10 of 27	0 of 11	16 of 27	1 of 11	17 of 27	1 of 11	21 of 27	2 of 11	62 of 68	64 of 67	0.02
+v020	40 of 48	59 of 81	325.4	11 of 27	0 of 11	16 of 27	1 of 11	18 of 27	1 of 11	25 of 27	2 of 11	71 of 74	68 of 74	-0.0042
+no_allowance	45 of 48	57 of 81	239.9	12 of 27	0 of 11	16 of 27	1 of 11	18 of 27	1 of 11	23 of 27	3 of 11	71 of 74	69 of 77	-0.0007
+no_refit	41 of 48	55 of 81	152.3	10 of 27	0 of 11	16 of 27	1 of 11	16 of 27	1 of 11	23 of 27	2 of 11	64 of 69	64 of 67	0.0204
+fixed	48 of 48	77 of 108	112.0	12 of 36	0 of 12	24 of 36	1 of 12	23 of 36	1 of 12	30 of 36	2 of 12	79 of 93	83 of 85	0.0156

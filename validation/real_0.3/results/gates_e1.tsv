@@ -1,0 +1,8 @@
+variant	right undiluted	right dilution_TNu	right dilution_TNf	right stage 3	right in both	Mb 0.2.0	Mb	found f>=0.2	found f=0.1	interval covers f	cover share	mean fraction error	fixed: error 2+0	fixed: error 2+1	fixed: error 2+2	fixed: error 1+0	control events called	control: any overlap
+v020 (0.2.0)	2 of 2	11 of 12	13 of 14	32 of 38	32	336.0	336.0	133 of 134	27 of 40	107 of 152	0.704	-0.0112	-0.0357 (n=51)	-0.0384 (n=53)	-0.0079 (n=39)	-0.0174 (n=35)	0 of 40	1 of 40
+default	2 of 2	10 of 12	13 of 14	33 of 38	32	336.0	96.6	138 of 140	12 of 40	132 of 138	0.957	0.0102	-0.0052 (n=40)	-0.0226 (n=46)	+0.0008 (n=33)	+0.0073 (n=34)	0 of 40	1 of 40
+no_refit	2 of 2	11 of 12	14 of 14	32 of 38	32	336.0	105.0	130 of 134	10 of 40	120 of 130	0.923	0.0021					0 of 40	1 of 40
+no_allowance	2 of 2	10 of 12	13 of 14	33 of 38	32	336.0	314.7	140 of 140	31 of 40	118 of 159	0.742	-0.0037					0 of 40	1 of 40
+switch	2 of 2	11 of 12	14 of 14	35 of 38	32	336.0	124.9	152 of 154	13 of 40	141 of 152	0.928	0.0097	-0.0154 (n=42)	-0.0124 (n=46)	+0.0010 (n=33)	+0.0092 (n=34)	1 of 40	1 of 40
+tiebreak_any	2 of 2	10 of 12	13 of 14	34 of 38	32	336.0	96.6	145 of 147	12 of 40	139 of 145	0.959	0.0117					0 of 40	1 of 40
+no_breakpoints	2 of 2	10 of 12	13 of 14	31 of 38	30	334.9	102.1	132 of 134	12 of 40	127 of 135	0.941	0.0083					0 of 40	1 of 40

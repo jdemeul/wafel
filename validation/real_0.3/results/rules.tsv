@@ -1,0 +1,10 @@
+rule	line	right default	right other	Mb default	Mb other	right in both
+DR1 no_refit	COLO829	81 of 90	77 of 90	70.8	77.1	75
+DR1 no_refit	HG008	57 of 62	58 of 62	166.3	187.6	56
+DR1 no_refit	both	138 of 152	135 of 152	111.6	124.3	131
+DR2 switch	COLO829	59 of 66	61 of 66	71.9	91.0	59
+DR2 switch	HG008	34 of 38	35 of 38	170.7	191.6	33
+DR2 switch	both	93 of 104	96 of 104	107.3	127.1	92
+DR3 tags against vote	COLO829	22 of 26	24 of 26	64.8	73.2	22
+DR3 tags against vote	HG008	11 of 12	11 of 12	168.1	202.6	11
+DR3 tags against vote	both	33 of 38	35 of 38	99.2	116.3	33

@@ -1,0 +1,13 @@
+line	variant	depth_only	other	towards_half
+COLO829	default	0.0 of 26.2	119.4 of 146.2	0.8 of 157.1
+COLO829	no_allowance	2.2 of 26.2	144.1 of 146.2	144.3 of 157.1
+COLO829	no_breakpoints	0.0 of 26.2	119.4 of 146.2	0.8 of 157.1
+COLO829	no_refit	0.0 of 26.2	119.1 of 146.2	0.8 of 157.1
+COLO829	switch	0.0 of 26.2	120.2 of 146.2	3.0 of 157.1
+COLO829	tiebreak_any	0.0 of 26.2	119.4 of 146.2	0.8 of 157.1
+HG008	default	4.3 of 159.7	115.1 of 292.1	2.5 of 32.0
+HG008	no_allowance	48.1 of 159.7	205.6 of 292.1	31.4 of 32.0
+HG008	no_breakpoints	4.3 of 159.7	115.1 of 292.1	2.5 of 32.0
+HG008	no_refit	4.2 of 159.7	135.5 of 292.1	2.6 of 32.0
+HG008	switch	4.5 of 159.7	122.0 of 292.1	6.1 of 32.0
+HG008	tiebreak_any	4.3 of 159.7	115.1 of 292.1	2.5 of 32.0

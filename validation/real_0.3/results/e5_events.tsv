@@ -1,0 +1,269 @@
+line	purity_true	depth	f	set	variant	fit_ok	chrom	start	end	mb	state	two_state	detected	cov_subclonal	state_class	frac_hat	frac_lo	frac_hi	frac_err	covered	frac_width	frac_se	bnd_err_kb	n_edges_found	call_n_maj1	call_n_min1	call_n_maj2	call_n_min2	call_frac1	call_flags	mid_call	mid_state	mid_flags	any_complex
+COLO829	0.4	30	0.0	control	timing	True	chr10	50000	7590000	7.54	2+0	True	False	0.0	none									1							clonal	2+0	nan	False
+COLO829	0.4	30	0.0	control	timing	True	chr10	42100000	133620000	91.52	2+0	True	False	0.0	none									0							clonal	2+0	nan	False
+COLO829	0.4	30	0.0	control	timing	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.4	30	0.0	control	timing	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.4	30	0.0	control	timing	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.4	30	0.0	control	timing	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									1							clonal	2+2	balanced	False
+COLO829	0.4	30	0.0	control	timing	True	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									2							clonal	2+2	balanced	False
+COLO829	0.4	30	0.1	X	timing	True	chr10	50000	7590000	7.54	2+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	30	0.1	X	timing	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.1176	0.0883	0.1402	0.0176	True	0.0519		280.0	1	1.0	1.0	2.0	0.0	0.8824	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.1	X	timing	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	30	0.1	X	timing	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	30	0.1	X	timing	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	30	0.1	X	timing	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									1							clonal	1+1	balanced	False
+COLO829	0.4	30	0.1	X	timing	True	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	30	0.2	X	timing	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.1376	0.0981	0.1692	-0.0624	False	0.0711		15990.0	0	1.0	1.0	2.0	0.0	0.8624	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.2	X	timing	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.21	0.1825	0.2431	0.01	True	0.0605		360.0	0	1.0	1.0	2.0	0.0	0.79	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.2	X	timing	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.2081	0.1221	0.286	0.0081	True	0.1639	0.0403	685.0	0	1.0	1.0	2.0	1.0	0.7919	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	30	0.2	X	timing	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.2258	0.1623	0.2792	0.0258	True	0.1168	0.0275	20645.0	0	1.0	1.0	2.0	1.0	0.7742	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.2	X	timing	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.2258	0.1623	0.2792	0.0258	True	0.1168	0.0275	11375.0	0	1.0	1.0	2.0	1.0	0.7742	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.2	X	timing	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.2239	0.1528	0.2949	0.0239	True	0.1421	0.0363	375.0	1	1.0	1.0	2.0	2.0	0.7761	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	30	0.2	X	timing	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.2432	0.1738	0.3127	0.0432	True	0.1389	0.0354	895.0	0	1.0	1.0	2.0	2.0	0.7568	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	30	0.3	X	timing	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.21	0.1728	0.2532	-0.09	False	0.0803		15990.0	0	1.0	1.0	2.0	0.0	0.79	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.3	X	timing	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.32	0.2828	0.3576	0.02	True	0.0748		360.0	0	1.0	1.0	2.0	0.0	0.68	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.3	X	timing	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.2986	0.2025	0.377	-0.0014	True	0.1745	0.04	685.0	0	1.0	1.0	2.0	1.0	0.7014	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.3	X	timing	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.3065	0.2304	0.3606	0.0065	True	0.1302	0.0276	20645.0	0	1.0	1.0	2.0	1.0	0.6935	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.3	X	timing	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.3065	0.2304	0.3606	0.0065	True	0.1302	0.0276	11375.0	0	1.0	1.0	2.0	1.0	0.6935	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.3	X	timing	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.2895	0.2116	0.3674	-0.0105	True	0.1558	0.0397	375.0	1	1.0	1.0	2.0	2.0	0.7105	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	30	0.3	X	timing	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.3136	0.2372	0.39	0.0136	True	0.1528	0.039	870.0	1	1.0	1.0	2.0	2.0	0.6864	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	30	0.5	X	timing	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	equivalent								35.0	1	1.0	0.0	2.0	1.0	0.5622	ambiguous_pair	subclonal	1+0	ambiguous_pair	False
+COLO829	0.4	30	0.5	X	timing	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.5676	0.4873	0.589	0.0676	True	0.1017		360.0	0	2.0	0.0	1.0	1.0	0.5676	ambiguous_pair	subclonal	2+0	ambiguous_pair	False
+COLO829	0.4	30	0.5	X	timing	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.498	0.3948	0.5761	-0.002	True	0.1813	0.0395	685.0	0	1.0	1.0	2.0	1.0	0.502	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.5	X	timing	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.4912	0.4201	0.5451	-0.0088	True	0.1249	0.0273	20645.0	0	1.0	1.0	2.0	1.0	0.5088	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.5	X	timing	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.4912	0.4201	0.5451	-0.0088	True	0.1249	0.0273	11375.0	0	1.0	1.0	2.0	1.0	0.5088	nan	subclonal	1+1	nan	False
+COLO829	0.4	30	0.5	X	timing	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.5263	0.4459	0.6066	0.0263	True	0.1607	0.041	375.0	1	2.0	2.0	1.0	1.0	0.5263	balanced	subclonal	2+2	balanced	False
+COLO829	0.4	30	0.5	X	timing	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.5375	0.4592	0.6158	0.0375	True	0.1566	0.0399	845.0	1	2.0	2.0	1.0	1.0	0.5375	balanced	subclonal	2+2	balanced	False
+COLO829	0.4	30	0.7	X	timing	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.7876	0.6422	0.8505	0.0876	True	0.2084		30.0	1	2.0	0.0	1.0	1.0	0.7876	nan	subclonal	2+0	nan	False
+COLO829	0.4	30	0.7	X	timing	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.78	0.6869	0.8148	0.08	True	0.128		360.0	0	2.0	0.0	1.0	1.0	0.78	nan	subclonal	2+0	nan	False
+COLO829	0.4	30	0.7	X	timing	True	chr17	490000	21740000	21.25	2+1	True	True	0.9958	exact	0.6722	0.5894	0.753	-0.0278	True	0.1636	0.0409	225.0	1	2.0	1.0	1.0	1.0	0.6722	nan	subclonal	2+1	nan	False
+COLO829	0.4	30	0.7	X	timing	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.7008	0.6429	0.7554	0.0008	True	0.1125	0.0277	20645.0	0	2.0	1.0	1.0	1.0	0.7008	nan	subclonal	2+1	nan	False
+COLO829	0.4	30	0.7	X	timing	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.7008	0.6429	0.7554	0.0008	True	0.1125	0.0277	11375.0	0	2.0	1.0	1.0	1.0	0.7008	nan	subclonal	2+1	nan	False
+COLO829	0.4	30	0.7	X	timing	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.7562	0.6779	0.8345	0.0562	True	0.1566	0.0399	375.0	1	2.0	2.0	1.0	1.0	0.7562	balanced	subclonal	2+2	balanced	False
+COLO829	0.4	30	0.7	X	timing	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.7628	0.6868	0.8388	0.0628	True	0.152	0.0388	435.0	2	2.0	2.0	1.0	1.0	0.7628	balanced	subclonal	2+2	balanced	False
+COLO829	0.4	30	0.5	Z	timing	False	chr2	20000	88000000	87.98	2+1	True	True	1.0	wrong								465.0	1	1.0	1.0	1.0	0.0	0.6801	complex	subclonal	1+1	complex	True
+COLO829	0.4	30	0.5	Z	timing	False	chr2	96000000	242110000	146.11	2+1	True	True	0.9995	wrong								955.0	0	1.0	1.0	1.0	0.0	0.6891	complex	subclonal	1+1	complex	True
+COLO829	0.4	30	0.5	Z	timing	False	chr3	20000	24520000	24.5	2+0	True	True	1.0	wrong								0.0	1	1.0	0.0	1.0	1.0	0.5981	complex	subclonal	1+0	complex	True
+COLO829	0.4	30	0.5	Z	timing	False	chr3	26630000	87000000	60.37	2+2	True	True	1.0	wrong								2280.0	1	1.0	1.0	0.0	0.0	0.7997	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	30	0.5	Z	timing	False	chr3	94000000	198100000	104.1	2+2	True	True	1.0	wrong								155.0	1	1.0	1.0	0.0	0.0	0.8038	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	30	0.5	Z	timing	False	chr5	40000	46000000	45.96	2+0	True	True	1.0	wrong								570.0	0	1.0	0.0	1.0	1.0	0.6119	complex	subclonal	1+0	complex	True
+COLO829	0.4	30	0.5	Z	timing	False	chr5	52000000	179640000	127.64	2+0	True	True	1.0	wrong								2045.0	0	1.0	0.0	1.0	1.0	0.5693	complex	subclonal	1+0	complex	True
+COLO829	0.4	30	0.5	Z	timing	False	chr10	50000	7590000	7.54	2+0	True	True	1.0	wrong								35.0	1	1.0	0.0	1.0	1.0	0.6531	complex	subclonal	1+0	complex	True
+COLO829	0.4	30	0.5	Z	timing	False	chr10	42100000	133620000	91.52	2+0	True	True	1.0	wrong								360.0	0	1.0	0.0	1.0	1.0	0.5854	complex	subclonal	1+0	complex	True
+COLO829	0.4	30	0.5	Z	timing	False	chr12	80000	33000000	32.92	2+1	True	True	1.0	wrong								940.0	0	1.0	1.0	1.0	0.0	0.6551	complex	subclonal	1+1	complex	True
+COLO829	0.4	30	0.5	Z	timing	False	chr12	38000000	132490000	94.49	2+1	True	True	1.0	wrong								755.0	0	1.0	1.0	1.0	0.0	0.6781	complex	subclonal	1+1	complex	True
+COLO829	0.4	30	0.5	Z	timing	False	chr17	490000	21740000	21.25	2+1	True	True	1.0	wrong								685.0	0	1.0	1.0	0.0	0.0	0.6992	complex	subclonal	1+1	complex	True
+COLO829	0.4	30	0.5	Z	timing	False	chr17	28000000	43320000	15.32	2+1	True	True	1.0	wrong								20645.0	0	1.0	1.0	1.0	0.0	0.685	complex;ambiguous_pair	subclonal	1+1	complex;ambiguous_pair	True
+COLO829	0.4	30	0.5	Z	timing	False	chr17	45510000	79370000	33.86	2+1	True	True	1.0	wrong								11375.0	0	1.0	1.0	1.0	0.0	0.685	complex;ambiguous_pair	subclonal	1+1	complex;ambiguous_pair	True
+COLO829	0.7	30	0.0	control	timing	True	chr10	50000	7590000	7.54	2+0	True	False	0.0	none									1							clonal	2+0	nan	False
+COLO829	0.7	30	0.0	control	timing	True	chr10	42100000	133620000	91.52	2+0	True	False	0.0	none									0							clonal	2+0	nan	False
+COLO829	0.7	30	0.0	control	timing	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.7	30	0.0	control	timing	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.7	30	0.0	control	timing	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.7	30	0.0	control	timing	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									1							clonal	2+2	balanced	False
+COLO829	0.7	30	0.0	control	timing	True	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									1							clonal	2+2	balanced	False
+COLO829	0.7	30	0.1	X	timing	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.0676	0.045	0.0884	-0.0324	False	0.0434		15990.0	0	1.0	1.0	2.0	0.0	0.9324	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.1	X	timing	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.1024	0.0862	0.1204	0.0024	True	0.0342		360.0	0	1.0	1.0	2.0	0.0	0.8976	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.1	X	timing	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.7	30	0.1	X	timing	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.7	30	0.1	X	timing	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.7	30	0.1	X	timing	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.7	30	0.1	X	timing	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.1155	0.0711	0.1599	0.0155	True	0.0888	0.0227	870.0	0	1.0	1.0	2.0	2.0	0.8845	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	30	0.2	X	timing	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.13	0.1147	0.1637	-0.07	False	0.049	0.025	15990.0	0	1.0	1.0	2.0	0.0	0.87	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.2	X	timing	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.2	0.1813	0.2274	0.0	True	0.0461		360.0	0	1.0	1.0	2.0	0.0	0.8	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.2	X	timing	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.1864	0.1298	0.2338	-0.0136	True	0.104	0.0241	685.0	0	1.0	1.0	2.0	1.0	0.8136	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.2	X	timing	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.192	0.1466	0.2248	-0.008	True	0.0783	0.0167	20645.0	0	1.0	1.0	2.0	1.0	0.808	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.2	X	timing	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.192	0.1466	0.2248	-0.008	True	0.0783	0.0167	11375.0	0	1.0	1.0	2.0	1.0	0.808	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.2	X	timing	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.2046	0.1533	0.2559	0.0046	True	0.1025	0.0262	375.0	1	1.0	1.0	2.0	2.0	0.7954	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	30	0.2	X	timing	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.2148	0.1642	0.2655	0.0148	True	0.1013	0.0258	430.0	2	1.0	1.0	2.0	2.0	0.7852	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	30	0.3	X	timing	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.31	0.2548	0.3631	0.01	True	0.1083		40.0	1	1.0	1.0	2.0	0.0	0.69	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.3	X	timing	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.31	0.2804	0.3397	0.01	True	0.0592		360.0	0	1.0	1.0	2.0	0.0	0.69	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.3	X	timing	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.2763	0.218	0.3232	-0.0237	True	0.1052	0.0237	685.0	0	1.0	1.0	2.0	1.0	0.7237	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.3	X	timing	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.2798	0.2368	0.3124	-0.0202	True	0.0756	0.0165	20645.0	0	1.0	1.0	2.0	1.0	0.7202	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.3	X	timing	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.2798	0.2368	0.3124	-0.0202	True	0.0756	0.0165	11375.0	0	1.0	1.0	2.0	1.0	0.7202	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.3	X	timing	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.3087	0.2597	0.3577	0.0087	True	0.098	0.025	675.0	0	1.0	1.0	2.0	2.0	0.6913	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	30	0.3	X	timing	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.3142	0.2661	0.3623	0.0142	True	0.0961	0.0245	845.0	1	1.0	1.0	2.0	2.0	0.6858	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	30	0.5	X	timing	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	equivalent								20.0	1	1.0	0.0	2.0	1.0	0.5377	ambiguous_pair	subclonal	1+0	ambiguous_pair	False
+COLO829	0.7	30	0.5	X	timing	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	equivalent								360.0	0	2.0	1.0	1.0	0.0	0.5084	ambiguous_pair	subclonal	2+1	ambiguous_pair	False
+COLO829	0.7	30	0.5	X	timing	True	chr17	490000	21740000	21.25	2+1	True	True	0.9953	exact	0.4786	0.4155	0.5302	-0.0214	True	0.1147	0.0261	230.0	1	1.0	1.0	2.0	1.0	0.5214	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.5	X	timing	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.4911	0.4454	0.526	-0.0089	True	0.0806	0.0177	20645.0	0	1.0	1.0	2.0	1.0	0.5089	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.5	X	timing	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.4911	0.4454	0.526	-0.0089	True	0.0806	0.0177	11375.0	0	1.0	1.0	2.0	1.0	0.5089	nan	subclonal	1+1	nan	False
+COLO829	0.7	30	0.5	X	timing	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.5106	0.456	0.5651	0.0106	True	0.1091	0.0278	375.0	1	2.0	2.0	1.0	1.0	0.5106	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	30	0.5	X	timing	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.5136	0.4601	0.567	0.0136	True	0.1069	0.0273	435.0	2	2.0	2.0	1.0	1.0	0.5136	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	30	0.7	X	timing	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.7576	0.6392	0.7944	0.0576	True	0.1552		20.0	1	2.0	0.0	1.0	1.0	0.7576	nan	subclonal	2+0	nan	False
+COLO829	0.7	30	0.7	X	timing	True	chr10	42100000	133620000	91.52	2+0	True	True	0.982	exact	0.76	0.6775	0.7897	0.06	True	0.1122		360.0	0	2.0	0.0	1.0	1.0	0.76	nan	subclonal	2+0	nan	False
+COLO829	0.7	30	0.7	X	timing	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.7235	0.6292	0.7795	0.0235	True	0.1503	0.0283	685.0	0	2.0	1.0	1.0	1.0	0.7235	nan	subclonal	2+1	nan	False
+COLO829	0.7	30	0.7	X	timing	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.7422	0.6721	0.7808	0.0422	True	0.1087	0.0195	20645.0	0	2.0	1.0	1.0	1.0	0.7422	nan	subclonal	2+1	nan	False
+COLO829	0.7	30	0.7	X	timing	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.7422	0.6721	0.7808	0.0422	True	0.1087	0.0195	11375.0	0	2.0	1.0	1.0	1.0	0.7422	nan	subclonal	2+1	nan	False
+COLO829	0.7	30	0.7	X	timing	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.7159	0.6533	0.7784	0.0159	True	0.1251	0.0319	375.0	1	2.0	2.0	1.0	1.0	0.7159	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	30	0.7	X	timing	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.7126	0.6514	0.7737	0.0126	True	0.1223	0.0312	845.0	1	2.0	2.0	1.0	1.0	0.7126	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	30	0.5	Z	timing	False	chr2	20000	88000000	87.98	2+1	True	True	1.0	wrong								1190.0	0	1.0	1.0	1.0	0.0	0.6323	complex	subclonal	1+1	complex	True
+COLO829	0.7	30	0.5	Z	timing	False	chr2	96000000	242110000	146.11	2+1	True	True	0.9995	wrong								955.0	0	1.0	1.0	1.0	0.0	0.6413	complex	subclonal	1+1	complex	True
+COLO829	0.7	30	0.5	Z	timing	False	chr3	20000	24520000	24.5	2+0	True	True	1.0	wrong								0.0	1	1.0	0.0	1.0	1.0	0.6985	complex	subclonal	1+0	complex	True
+COLO829	0.7	30	0.5	Z	timing	False	chr3	26630000	87000000	60.37	2+2	True	True	1.0	wrong								2280.0	1	1.0	1.0	0.0	0.0	0.7629	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	30	0.5	Z	timing	False	chr3	94000000	198100000	104.1	2+2	True	True	1.0	wrong								200.0	0	1.0	1.0	0.0	0.0	0.7678	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	30	0.5	Z	timing	False	chr5	40000	46000000	45.96	2+0	True	True	1.0	wrong								565.0	0	1.0	0.0	1.0	1.0	0.7004	complex	subclonal	1+0	complex	True
+COLO829	0.7	30	0.5	Z	timing	False	chr5	52000000	179640000	127.64	2+0	True	True	1.0	wrong								1805.0	0	1.0	0.0	1.0	1.0	0.6707	complex	subclonal	1+0	complex	True
+COLO829	0.7	30	0.5	Z	timing	False	chr10	50000	7590000	7.54	2+0	True	True	1.0	wrong								20.0	1	1.0	0.0	1.0	1.0	0.7466	complex	subclonal	1+0	complex	True
+COLO829	0.7	30	0.5	Z	timing	False	chr10	42100000	133620000	91.52	2+0	True	True	1.0	wrong								360.0	0	1.0	0.0	1.0	1.0	0.6878	complex	subclonal	1+0	complex	True
+COLO829	0.7	30	0.5	Z	timing	False	chr12	80000	33000000	32.92	2+1	True	True	1.0	wrong								920.0	0	1.0	1.0	1.0	0.0	0.6163	complex	subclonal	1+1	complex	True
+COLO829	0.7	30	0.5	Z	timing	False	chr12	38000000	132490000	94.49	2+1	True	True	1.0	wrong								755.0	0	1.0	1.0	1.0	0.0	0.6183	complex	subclonal	1+1	complex	True
+COLO829	0.7	30	0.5	Z	timing	False	chr17	490000	21740000	21.25	2+1	True	True	1.0	wrong								685.0	1	1.0	1.0	1.0	0.0	0.6109	complex	subclonal	1+1	complex	True
+COLO829	0.7	30	0.5	Z	timing	False	chr17	28000000	43320000	15.32	2+1	True	True	1.0	wrong								20645.0	0	1.0	1.0	1.0	0.0	0.6422	complex	subclonal	1+1	complex	True
+COLO829	0.7	30	0.5	Z	timing	False	chr17	45510000	79370000	33.86	2+1	True	True	1.0	wrong								11375.0	0	1.0	1.0	1.0	0.0	0.6422	complex	subclonal	1+1	complex	True
+COLO829	0.4	20	0.0	control	timing	True	chr10	50000	7590000	7.54	2+0	True	False	0.0	none									1							clonal	2+0	nan	False
+COLO829	0.4	20	0.0	control	timing	True	chr10	42100000	133620000	91.52	2+0	True	False	0.0	none									0							clonal	2+0	nan	False
+COLO829	0.4	20	0.0	control	timing	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.4	20	0.0	control	timing	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.4	20	0.0	control	timing	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.4	20	0.0	control	timing	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									1							clonal	2+2	balanced	False
+COLO829	0.4	20	0.0	control	timing	True	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									2							clonal	2+2	balanced	False
+COLO829	0.4	20	0.1	X	timing	True	chr10	50000	7590000	7.54	2+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	20	0.1	X	timing	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.12	0.0945	0.1573	0.02	True	0.0628		360.0	0	1.0	1.0	2.0	0.0	0.88	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.1	X	timing	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	20	0.1	X	timing	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	20	0.1	X	timing	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	20	0.1	X	timing	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	20	0.1	X	timing	True	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									1							clonal	1+1	balanced	False
+COLO829	0.4	20	0.2	X	timing	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.15	0.1167	0.2053	-0.05	True	0.0886	0.1219	15995.0	0	1.0	1.0	2.0	0.0	0.85	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.2	X	timing	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.22	0.1878	0.2582	0.02	True	0.0703		360.0	0	1.0	1.0	2.0	0.0	0.78	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.2	X	timing	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.4	20	0.2	X	timing	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.2165	0.1363	0.2836	0.0165	True	0.1473	0.0349	20645.0	0	1.0	1.0	2.0	1.0	0.7835	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.2	X	timing	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.2165	0.1363	0.2836	0.0165	True	0.1473	0.0349	11375.0	0	1.0	1.0	2.0	1.0	0.7835	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.2	X	timing	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.2072	0.1307	0.2838	0.0072	True	0.1531	0.039	670.0	0	1.0	1.0	2.0	2.0	0.7928	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	20	0.2	X	timing	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.2236	0.1486	0.2985	0.0236	True	0.1499	0.0382	455.0	1	1.0	1.0	2.0	2.0	0.7764	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	20	0.3	X	timing	False	chr10	50000	7590000	7.54	2+0	True	True	1.0	wrong								15995.0	0	2.0	1.0	2.0	2.0	0.7449	nan	subclonal	2+1	nan	False
+COLO829	0.4	20	0.3	X	timing	False	chr10	42100000	133620000	91.52	2+0	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.4	20	0.3	X	timing	False	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	2+2	balanced	False
+COLO829	0.4	20	0.3	X	timing	False	chr17	28000000	43320000	15.32	2+1	True	True	1.0	wrong								20645.0	0	2.0	2.0	2.0	1.0	0.6453	nan	subclonal	2+2	nan	False
+COLO829	0.4	20	0.3	X	timing	False	chr17	45510000	79370000	33.86	2+1	True	True	1.0	wrong								11375.0	0	2.0	2.0	2.0	1.0	0.6453	nan	subclonal	2+2	nan	False
+COLO829	0.4	20	0.3	X	timing	False	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									0							clonal	2+2	balanced	False
+COLO829	0.4	20	0.3	X	timing	False	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									0							clonal	2+2	balanced	False
+COLO829	0.4	20	0.5	X	timing	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	equivalent								120.0	1	1.0	0.0	2.0	1.0	0.5735	nan	subclonal	1+0	nan	False
+COLO829	0.4	20	0.5	X	timing	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.5676	0.484	0.5922	0.0676	True	0.1083		360.0	0	2.0	0.0	1.0	1.0	0.5676	ambiguous_pair	subclonal	2+0	ambiguous_pair	False
+COLO829	0.4	20	0.5	X	timing	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.4632	0.3646	0.5538	-0.0368	True	0.1893	0.0459	685.0	0	1.0	1.0	2.0	1.0	0.5368	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.5	X	timing	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.5205	0.4442	0.5846	0.0205	True	0.1403	0.0325	20645.0	0	2.0	1.0	1.0	1.0	0.5205	nan	subclonal	2+1	nan	False
+COLO829	0.4	20	0.5	X	timing	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.5205	0.4442	0.5846	0.0205	True	0.1403	0.0325	11375.0	0	2.0	1.0	1.0	1.0	0.5205	nan	subclonal	2+1	nan	False
+COLO829	0.4	20	0.5	X	timing	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.5394	0.4549	0.624	0.0394	True	0.1691	0.0431	675.0	0	2.0	2.0	1.0	1.0	0.5394	balanced	subclonal	2+2	balanced	False
+COLO829	0.4	20	0.5	X	timing	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.5512	0.4684	0.634	0.0512	True	0.1656	0.0422	335.0	1	2.0	2.0	1.0	1.0	0.5512	balanced	subclonal	2+2	balanced	False
+COLO829	0.4	20	0.7	X	timing	False	chr10	50000	7590000	7.54	2+0	True	True	1.0	wrong								35.0	1	1.0	0.0	1.0	1.0	0.8174	complex	subclonal	1+0	complex	True
+COLO829	0.4	20	0.7	X	timing	False	chr10	42100000	133620000	91.52	2+0	True	True	1.0	wrong								360.0	0	1.0	0.0	1.0	1.0	0.7787	nan	subclonal	1+0	nan	False
+COLO829	0.4	20	0.7	X	timing	False	chr17	490000	21740000	21.25	2+1	True	True	1.0	wrong								685.0	0	1.0	1.0	1.0	0.0	0.6292	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.7	X	timing	False	chr17	28000000	43320000	15.32	2+1	True	True	1.0	wrong								20645.0	0	1.0	1.0	1.0	0.0	0.6387	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.7	X	timing	False	chr17	45510000	79370000	33.86	2+1	True	True	1.0	wrong								11375.0	0	1.0	1.0	1.0	0.0	0.6387	nan	subclonal	1+1	nan	False
+COLO829	0.4	20	0.7	X	timing	False	chr20	80000	25000000	24.92	2+2	True	True	1.0	wrong								675.0	0	1.0	1.0	0.0	0.0	0.893	balanced	subclonal	1+1	balanced	False
+COLO829	0.4	20	0.7	X	timing	False	chr20	32000000	64130000	32.13	2+2	True	True	1.0	wrong								845.0	1	1.0	1.0	0.0	0.0	0.8902	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	20	0.0	control	timing	True	chr10	50000	7590000	7.54	2+0	True	False	0.0	none									1							clonal	2+0	nan	False
+COLO829	0.7	20	0.0	control	timing	True	chr10	42100000	133620000	91.52	2+0	True	False	0.0	none									0							clonal	2+0	nan	False
+COLO829	0.7	20	0.0	control	timing	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.7	20	0.0	control	timing	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.7	20	0.0	control	timing	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	2+1	nan	False
+COLO829	0.7	20	0.0	control	timing	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									1							clonal	2+2	balanced	False
+COLO829	0.7	20	0.0	control	timing	True	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									2							clonal	2+2	balanced	False
+COLO829	0.7	20	0.1	X	timing	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.0753	0.0461	0.1011	-0.0247	True	0.055		15995.0	0	1.0	1.0	2.0	0.0	0.9247	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.1	X	timing	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.1029	0.0888	0.1293	0.0029	True	0.0405		280.0	0	1.0	1.0	2.0	0.0	0.8971	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.1	X	timing	True	chr17	490000	21740000	21.25	2+1	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.7	20	0.1	X	timing	True	chr17	28000000	43320000	15.32	2+1	True	False	0.0	none									0							clonal	1+1	nan	False
+COLO829	0.7	20	0.1	X	timing	True	chr17	45510000	79370000	33.86	2+1	True	False	0.0	none									0							clonal	1+1	nan	False
+COLO829	0.7	20	0.1	X	timing	True	chr20	80000	25000000	24.92	2+2	True	False	0.0	none									0							clonal	1+1	balanced	False
+COLO829	0.7	20	0.1	X	timing	True	chr20	32000000	64130000	32.13	2+2	True	False	0.0	none									1							clonal	1+1	balanced	False
+COLO829	0.7	20	0.2	X	timing	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.13	0.1077	0.1624	-0.07	False	0.0547		15995.0	0	1.0	1.0	2.0	0.0	0.87	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.2	X	timing	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.2	0.1802	0.2301	0.0	True	0.0499		280.0	0	1.0	1.0	2.0	0.0	0.8	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.2	X	timing	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.1484	0.0877	0.205	-0.0516	True	0.1173	0.0292	685.0	0	1.0	1.0	2.0	1.0	0.8516	balanced;ambiguous_pair	subclonal	1+1	balanced;ambiguous_pair	False
+COLO829	0.7	20	0.2	X	timing	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.1956	0.1458	0.235	-0.0044	True	0.0892	0.0201	20645.0	0	1.0	1.0	2.0	1.0	0.8044	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.2	X	timing	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.1956	0.1458	0.235	-0.0044	True	0.0892	0.0201	11375.0	0	1.0	1.0	2.0	1.0	0.8044	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.2	X	timing	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.2098	0.155	0.2646	0.0098	True	0.1096	0.0279	670.0	0	1.0	1.0	2.0	2.0	0.7902	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	20	0.2	X	timing	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.2133	0.1594	0.2673	0.0133	True	0.108	0.0275	340.0	1	1.0	1.0	2.0	2.0	0.7867	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	20	0.3	X	timing	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.27	0.2129	0.329	-0.03	True	0.1161		25.0	1	1.0	1.0	2.0	0.0	0.73	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.3	X	timing	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	exact	0.3	0.2683	0.3296	0.0	True	0.0613		280.0	0	1.0	1.0	2.0	0.0	0.7	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.3	X	timing	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.2627	0.2019	0.3179	-0.0373	True	0.1161	0.0279	685.0	0	1.0	1.0	2.0	1.0	0.7373	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.3	X	timing	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.286	0.2366	0.3247	-0.014	True	0.0881	0.0196	20645.0	0	1.0	1.0	2.0	1.0	0.714	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.3	X	timing	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.286	0.2366	0.3247	-0.014	True	0.0881	0.0196	11375.0	0	1.0	1.0	2.0	1.0	0.714	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.3	X	timing	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.3167	0.2603	0.3731	0.0167	True	0.1128	0.0288	675.0	0	1.0	1.0	2.0	2.0	0.6833	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	20	0.3	X	timing	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.318	0.2625	0.3735	0.018	True	0.1111	0.0283	290.0	2	1.0	1.0	2.0	2.0	0.682	balanced	subclonal	1+1	balanced	False
+COLO829	0.7	20	0.5	X	timing	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	equivalent								25.0	1	1.0	0.0	2.0	1.0	0.5194	ambiguous_pair	subclonal	1+0	ambiguous_pair	False
+COLO829	0.7	20	0.5	X	timing	True	chr10	42100000	133620000	91.52	2+0	True	True	1.0	equivalent								220.0	0	2.0	1.0	1.0	0.0	0.5183	ambiguous_pair	subclonal	2+1	ambiguous_pair	False
+COLO829	0.7	20	0.5	X	timing	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.4607	0.3948	0.5198	-0.0393	True	0.1249	0.0298	685.0	0	1.0	1.0	2.0	1.0	0.5393	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.5	X	timing	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.4694	0.4196	0.5103	-0.0306	True	0.0907	0.0207	20645.0	0	1.0	1.0	2.0	1.0	0.5306	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.5	X	timing	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.4694	0.4196	0.5103	-0.0306	True	0.0907	0.0207	11375.0	0	1.0	1.0	2.0	1.0	0.5306	nan	subclonal	1+1	nan	False
+COLO829	0.7	20	0.5	X	timing	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.5264	0.4611	0.5917	0.0264	True	0.1306	0.0333	670.0	0	2.0	2.0	1.0	1.0	0.5264	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	20	0.5	X	timing	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.5191	0.4552	0.583	0.0191	True	0.1279	0.0326	870.0	0	2.0	2.0	1.0	1.0	0.5191	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	20	0.7	X	timing	True	chr10	50000	7590000	7.54	2+0	True	True	1.0	exact	0.74	0.6302	0.7955	0.04	True	0.1653		45.0	1	2.0	0.0	1.0	1.0	0.74	nan	subclonal	2+0	nan	False
+COLO829	0.7	20	0.7	X	timing	True	chr10	42100000	133620000	91.52	2+0	True	True	0.993	exact	0.76	0.6751	0.7904	0.06	True	0.1154		220.0	0	2.0	0.0	1.0	1.0	0.76	nan	subclonal	2+0	nan	False
+COLO829	0.7	20	0.7	X	timing	True	chr17	490000	21740000	21.25	2+1	True	True	1.0	exact	0.7393	0.6144	0.8058	0.0393	True	0.1915	0.0352	685.0	0	2.0	1.0	1.0	1.0	0.7393	nan	subclonal	2+1	nan	False
+COLO829	0.7	20	0.7	X	timing	True	chr17	28000000	43320000	15.32	2+1	True	True	1.0	exact	0.7119	0.6317	0.7575	0.0119	True	0.1257	0.023	20645.0	0	2.0	1.0	1.0	1.0	0.7119	nan	subclonal	2+1	nan	False
+COLO829	0.7	20	0.7	X	timing	True	chr17	45510000	79370000	33.86	2+1	True	True	1.0	exact	0.7119	0.6317	0.7575	0.0119	True	0.1257	0.023	11375.0	0	2.0	1.0	1.0	1.0	0.7119	nan	subclonal	2+1	nan	False
+COLO829	0.7	20	0.7	X	timing	True	chr20	80000	25000000	24.92	2+2	True	True	1.0	exact	0.7113	0.6366	0.7859	0.0113	True	0.1492	0.0381	675.0	0	2.0	2.0	1.0	1.0	0.7113	balanced	subclonal	2+2	balanced	False
+COLO829	0.7	20	0.7	X	timing	True	chr20	32000000	64130000	32.13	2+2	True	True	1.0	exact	0.6992	0.626	0.7723	-0.0008	True	0.1464	0.0373	430.0	2	2.0	2.0	1.0	1.0	0.6992	balanced	subclonal	2+2	balanced	False
+HG008	0.4	20	0.0	control	timing	True	chr9	10000	21950000	21.94	1+0	True	False	0.0	none									0							clonal	1+0	nan	False
+HG008	0.4	20	0.0	control	timing	True	chr9	22940000	138390000	115.45	1+0	True	False	0.0	none									0							clonal	1+0	nan	False
+HG008	0.4	20	0.0	control	timing	True	chr17	10000	32310000	32.3	1+0	True	False	0.0	none									0							clonal	1+0	nan	False
+HG008	0.4	20	0.0	control	timing	True	chr17	32680000	39890000	7.21	1+0	True	False	0.0	none									1							clonal	1+0	nan	False
+HG008	0.4	20	0.0	control	timing	True	chr17	39890000	53930000	14.04	2+0	True	False	0.0	none									1							clonal	2+0	nan	False
+HG008	0.4	20	0.0	control	timing	True	chr17	53950000	83250000	29.3	2+0	True	False	0.0	none									0							clonal	2+0	nan	False
+HG008	0.4	20	0.1	X	timing	True	chr9	10000	21950000	21.94	1+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+HG008	0.4	20	0.1	X	timing	True	chr9	22940000	138390000	115.45	1+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+HG008	0.4	20	0.1	X	timing	True	chr17	10000	32310000	32.3	1+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+HG008	0.4	20	0.1	X	timing	True	chr17	32680000	39890000	7.21	1+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+HG008	0.4	20	0.1	X	timing	True	chr17	39890000	53930000	14.04	2+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+HG008	0.4	20	0.1	X	timing	True	chr17	53950000	83250000	29.3	2+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+HG008	0.4	20	0.2	X	timing	True	chr9	10000	21950000	21.94	1+0	True	False	0.0	none									0							clonal	1+1	nan	False
+HG008	0.4	20	0.2	X	timing	True	chr9	22940000	138390000	115.45	1+0	True	True	0.6247	exact	0.2059	0.1634	0.272	0.0059	True	0.1086	0.0253	21665.0	0	1.0	1.0	1.0	0.0	0.7941	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.2	X	timing	True	chr17	10000	32310000	32.3	1+0	True	True	0.8755	exact	0.2702	0.1832	0.3406	0.0702	True	0.1575	0.0369	25535.0	0	1.0	1.0	1.0	0.0	0.7298	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.2	X	timing	True	chr17	32680000	39890000	7.21	1+0	True	True	1.0	exact	0.2632	0.2199	0.3216	0.0632	False	0.1018	0.0216	24700.0	0	1.0	1.0	1.0	0.0	0.7368	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.2	X	timing	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	wrong								21285.0	0	1.0	1.0	1.0	0.0	0.7368	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.2	X	timing	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	wrong								13665.0	0	1.0	1.0	1.0	0.0	0.7368	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.3	X	timing	True	chr9	10000	21950000	21.94	1+0	True	True	1.0	exact	0.264	0.2151	0.3391	-0.036	True	0.124	0.0243	8495.0	0	1.0	1.0	1.0	0.0	0.736	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.3	X	timing	True	chr9	22940000	138390000	115.45	1+0	True	True	0.7633	exact	0.3019	0.265	0.3732	0.0019	True	0.1081	0.0216	11550.0	0	1.0	1.0	1.0	0.0	0.6981	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.3	X	timing	True	chr17	10000	32310000	32.3	1+0	True	True	0.8759	exact	0.3625	0.2745	0.4288	0.0625	True	0.1543	0.0344	5210.0	0	1.0	1.0	1.0	0.0	0.6375	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.3	X	timing	True	chr17	32680000	39890000	7.21	1+0	True	True	1.0	exact	0.345	0.2444	0.4231	0.045	True	0.1787	0.0406	4375.0	0	1.0	1.0	1.0	0.0	0.655	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.3	X	timing	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	exact	0.2676	0.2088	0.3062	-0.0324	True	0.0974		16135.0	0	1.0	1.0	2.0	0.0	0.7324	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.3	X	timing	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	exact	0.2676	0.2088	0.3062	-0.0324	True	0.0974		5685.0	0	1.0	1.0	2.0	0.0	0.7324	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.5	X	timing	True	chr9	10000	21950000	21.94	1+0	True	True	1.0	exact	0.482	0.44	0.5613	-0.018	True	0.1213	0.0212	8500.0	0	1.0	1.0	1.0	0.0	0.518	nan	subclonal	1+1	nan	False
+HG008	0.4	20	0.5	X	timing	True	chr9	22940000	138390000	115.45	1+0	True	True	0.7634	exact	0.5002	0.4672	0.5814	0.0002	True	0.1142	0.0169	11550.0	0	1.0	0.0	1.0	1.0	0.5002	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.5	X	timing	True	chr17	10000	32310000	32.3	1+0	True	True	0.8755	exact	0.5592	0.4632	0.6197	0.0592	True	0.1565	0.0312	2915.0	0	1.0	0.0	1.0	1.0	0.5592	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.5	X	timing	True	chr17	32680000	39890000	7.21	1+0	True	True	0.7379	exact	0.5042	0.4274	0.6261	0.0042	True	0.1988	0.04	3970.0	1	1.0	0.0	1.0	1.0	0.5042	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.5	X	timing	True	chr17	39890000	53930000	14.04	2+0	True	True	0.99	equivalent								14725.0	1	1.0	0.0	2.0	1.0	0.5491	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.5	X	timing	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	equivalent								6965.0	0	1.0	0.0	2.0	1.0	0.5491	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.7	X	timing	True	chr9	10000	21950000	21.94	1+0	True	True	1.0	exact	0.6798	0.6408	0.7743	-0.0202	True	0.1335	0.0198	10595.0	0	1.0	0.0	1.0	1.0	0.6798	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.7	X	timing	True	chr9	22940000	138390000	115.45	1+0	True	True	0.7997	exact	0.7353	0.6811	0.8153	0.0353	True	0.1342	0.0544	11550.0	0	1.0	0.0	1.0	1.0	0.7353	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.7	X	timing	True	chr17	10000	32310000	32.3	1+0	True	True	0.8755	exact	0.7817	0.679	0.8399	0.0817	True	0.1609	0.0301	2915.0	0	1.0	0.0	1.0	1.0	0.7817	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.7	X	timing	True	chr17	32680000	39890000	7.21	1+0	True	True	0.7379	exact	0.7484	0.65	0.8624	0.0484	True	0.2124	0.0833	3970.0	1	1.0	0.0	1.0	1.0	0.7484	nan	subclonal	1+0	nan	False
+HG008	0.4	20	0.7	X	timing	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	exact	0.7947	0.6794	0.8305	0.0947	True	0.1511		14655.0	1	2.0	0.0	1.0	1.0	0.7947	nan	subclonal	2+0	nan	False
+HG008	0.4	20	0.7	X	timing	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	exact	0.7947	0.6794	0.8305	0.0947	True	0.1511		7035.0	0	2.0	0.0	1.0	1.0	0.7947	nan	subclonal	2+0	nan	False
+HG008	0.7	20	0.0	control	timing	True	chr9	10000	21950000	21.94	1+0	True	False	0.0	none									1							clonal	1+0	nan	False
+HG008	0.7	20	0.0	control	timing	True	chr9	22940000	138390000	115.45	1+0	True	False	0.0152	exact	0.6819	0.5934	0.7651	-0.3181	False	0.1717	0.0438	56845.0	1	1.0	0.0	1.0	1.0	0.6819	complex	clonal	1+0	nan	True
+HG008	0.7	20	0.0	control	timing	True	chr17	10000	32310000	32.3	1+0	True	False	0.0	none									1							clonal	1+0	nan	False
+HG008	0.7	20	0.0	control	timing	True	chr17	32680000	39890000	7.21	1+0	True	False	0.0	none									2							clonal	1+0	nan	False
+HG008	0.7	20	0.0	control	timing	True	chr17	39890000	53930000	14.04	2+0	True	False	0.0	none									1							clonal	2+0	nan	False
+HG008	0.7	20	0.0	control	timing	True	chr17	53950000	83250000	29.3	2+0	True	False	0.0	none									0							clonal	2+0	nan	False
+HG008	0.7	20	0.1	X	timing	True	chr9	10000	21950000	21.94	1+0	True	False	0.0	none									0							clonal	1+1	balanced	False
+HG008	0.7	20	0.1	X	timing	True	chr9	22940000	138390000	115.45	1+0	True	True	0.6247	exact	0.0922	0.0637	0.1309	-0.0078	True	0.0673	0.0137	21665.0	0	1.0	1.0	1.0	0.0	0.9078	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.1	X	timing	True	chr17	10000	32310000	32.3	1+0	True	True	0.8755	exact	0.1425	0.0931	0.1836	0.0425	True	0.0905	0.0217	20385.0	0	1.0	1.0	1.0	0.0	0.8575	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.1	X	timing	True	chr17	32680000	39890000	7.21	1+0	True	True	1.0	exact	0.1252	0.0971	0.1661	0.0252	True	0.069	0.0139	19550.0	0	1.0	1.0	1.0	0.0	0.8748	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.1	X	timing	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	wrong								16135.0	0	1.0	1.0	1.0	0.0	0.8748	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.1	X	timing	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	wrong								13665.0	0	1.0	1.0	1.0	0.0	0.8748	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.2	X	timing	True	chr9	10000	21950000	21.94	1+0	True	True	1.0	exact	0.1796	0.1539	0.221	-0.0204	True	0.0671	0.0129	10605.0	0	1.0	1.0	1.0	0.0	0.8204	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.2	X	timing	True	chr9	22940000	138390000	115.45	1+0	True	True	0.7998	exact	0.2151	0.179	0.2436	0.0151	True	0.0647	0.0384	11550.0	0	1.0	1.0	1.0	0.0	0.7849	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.2	X	timing	True	chr17	10000	32310000	32.3	1+0	True	True	0.8755	exact	0.2346	0.1882	0.2714	0.0346	True	0.0832	0.019	5205.0	0	1.0	1.0	1.0	0.0	0.7654	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.2	X	timing	True	chr17	32680000	39890000	7.21	1+0	True	True	1.0	exact	0.2338	0.1769	0.277	0.0338	True	0.1	0.0224	4370.0	0	1.0	1.0	1.0	0.0	0.7662	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.2	X	timing	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	exact	0.17	0.1475	0.2059	-0.03	True	0.0584		16135.0	0	1.0	1.0	2.0	0.0	0.83	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.2	X	timing	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	exact	0.17	0.1475	0.2059	-0.03	True	0.0584		5690.0	0	1.0	1.0	2.0	0.0	0.83	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.3	X	timing	True	chr9	10000	21950000	21.94	1+0	True	True	1.0	exact	0.2744	0.2509	0.3237	-0.0256	True	0.0727	0.0119	8500.0	0	1.0	1.0	1.0	0.0	0.7256	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.3	X	timing	True	chr9	22940000	138390000	115.45	1+0	True	True	0.7634	exact	0.318	0.2698	0.3378	0.018	True	0.068	0.0121	11550.0	0	1.0	1.0	1.0	0.0	0.682	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.3	X	timing	True	chr17	10000	32310000	32.3	1+0	True	True	0.8755	exact	0.323	0.2785	0.3566	0.023	True	0.0781	0.0174	5210.0	0	1.0	1.0	1.0	0.0	0.677	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.3	X	timing	True	chr17	32680000	39890000	7.21	1+0	True	True	1.0	exact	0.3357	0.2728	0.3751	0.0357	True	0.1024	0.0204	4375.0	0	1.0	1.0	1.0	0.0	0.6643	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.3	X	timing	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	exact	0.31	0.2694	0.3387	0.01	True	0.0693		21285.0	0	1.0	1.0	2.0	0.0	0.69	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.3	X	timing	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	exact	0.31	0.2694	0.3387	0.01	True	0.0693		5685.0	0	1.0	1.0	2.0	0.0	0.69	nan	subclonal	1+1	nan	False
+HG008	0.7	20	0.5	X	timing	False	chr9	10000	21950000	21.94	1+0	True	False	0.0	none									0							clonal	2+1	nan	False
+HG008	0.7	20	0.5	X	timing	False	chr9	22940000	138390000	115.45	1+0	True	False	0.0	none									0							clonal	2+1	nan	False
+HG008	0.7	20	0.5	X	timing	False	chr17	10000	32310000	32.3	1+0	True	False	0.0	none									0							clonal	2+1	nan	False
+HG008	0.7	20	0.5	X	timing	False	chr17	32680000	39890000	7.21	1+0	True	False	0.0	none									1							clonal	2+1	nan	False
+HG008	0.7	20	0.5	X	timing	False	chr17	39890000	53930000	14.04	2+0	True	False	0.0	none									1							clonal	3+1	nan	False
+HG008	0.7	20	0.5	X	timing	False	chr17	53950000	83250000	29.3	2+0	True	False	0.0	none									0							clonal	3+1	nan	False
+HG008	0.7	20	0.7	X	timing	True	chr9	10000	21950000	21.94	1+0	True	True	1.0	exact	0.6665	0.6492	0.7158	-0.0335	True	0.0666	0.0087	9275.0	0	1.0	0.0	1.0	1.0	0.6665	nan	subclonal	1+0	nan	False
+HG008	0.7	20	0.7	X	timing	True	chr9	22940000	138390000	115.45	1+0	True	True	0.8178	exact	0.6963	0.6757	0.7502	-0.0037	True	0.0744	0.0275	11520.0	0	1.0	0.0	1.0	1.0	0.6963	nan	subclonal	1+0	nan	False
+HG008	0.7	20	0.7	X	timing	True	chr17	10000	32310000	32.3	1+0	True	True	0.8759	exact	0.7442	0.6857	0.7687	0.0442	True	0.0829	0.0127	2880.0	0	1.0	0.0	1.0	1.0	0.7442	nan	subclonal	1+0	nan	False
+HG008	0.7	20	0.7	X	timing	True	chr17	32680000	39890000	7.21	1+0	True	True	0.957	exact	0.7012	0.6698	0.7726	0.0012	True	0.1029	0.0158	3025.0	1	1.0	0.0	1.0	1.0	0.7012	nan	subclonal	1+0	nan	False
+HG008	0.7	20	0.7	X	timing	True	chr17	39890000	53930000	14.04	2+0	True	True	1.0	exact	0.75	0.66	0.7786	0.05	True	0.1186		14655.0	1	2.0	0.0	1.0	1.0	0.75	nan	subclonal	2+0	nan	False
+HG008	0.7	20	0.7	X	timing	True	chr17	53950000	83250000	29.3	2+0	True	True	0.9997	exact	0.75	0.66	0.7786	0.05	True	0.1186		7035.0	0	2.0	0.0	1.0	1.0	0.75	nan	subclonal	2+0	nan	False

@@ -36,3 +36,4 @@
 - E3, rule 11: gates, flips and pooled rules recomputed by the separate agent from the raw fits: same verdicts. It found that `rules_pooled.py` left E4 out of the DR1 megabases (other column name); corrected, the script now stops on missing values.
 - E3, found after scoring: X2 holds COLO829 chr18 and parts of HG008 chr20, which are called subclonal in unplanted controls. X2 was not redrawn. Proposal: draw chromosomes from truth tables and from the controls of another seed.
 - 2026-12-24, correction: COLO829 chr18 was put to Jonas as an open question, but the round 1 report had already matched it (with 1p and 10p) to a published subclone. `scripts/g2_known_subclone.py` was written after the gates had been read; it gives G2 without chr18 as a second reading and decides nothing.
+- 2026-12-24, decided by Jonas ("Keep it in"): COLO829 chr18 stays in the truth table. No table or gate changes.

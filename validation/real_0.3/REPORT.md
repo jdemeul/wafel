@@ -133,7 +133,7 @@ E3: 0 of 954 fits failed, 95 rerun at random and identical. The same agent recom
 ## For Jonas
 
 1. Do not release this commit. Evidence: G1 (dilutions) and G5 on seed 1; the loss at f of 0.1 holds in every draw.
-2. Agree to blank COLO829 chr18 (12.2 to 79.9 Mb) in the truth table from the next round on, as 1p already is, and not to plant events there.
+2. Decided by Jonas, 24 December 2026: COLO829 chr18 stays in the truth table as clonal 2+1. G2 keeps counting the subclone there, for every version alike; the figure without chr18 is given beside it.
 3. Decide DR1 and DR3. The rules give no recommendation, because the lines disagree. The differences are of the size seen between draws.
 4. Keep HCC1395 unseen until a candidate passes on this material. It is the only independent line, and it can be used as a first look once.
 5. Look at the lost warning flags before the next candidate.
